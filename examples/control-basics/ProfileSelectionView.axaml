@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ProfileSelectionView"
+             x:DataType="local:ProfileSelectionViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #ProfilePicker}" Content="Output profile" />
+        <ComboBox x:Name="ProfilePicker" HorizontalAlignment="Left" MinWidth="180"
+                  PlaceholderText="Choose a profile"
+                  ItemsSource="{Binding Profiles}"
+                  SelectedItem="{Binding SelectedProfile, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="local:OutputProfile">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock x:Name="ProfileDetail" Text="{Binding Detail}" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>
