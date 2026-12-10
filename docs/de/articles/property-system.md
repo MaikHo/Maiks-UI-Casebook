@@ -10,6 +10,14 @@ Registriere die Property auf dem besitzenden Typ. Der CLR-Wrapper ruft GetValue 
 
 Eine Direct Property registriert einen Zugriff auf einen CLR-Wert. SetAndRaise aktualisiert das Backing Field und meldet die Änderung über Avalonia. Am Button sieht man beides: Command nutzt das Styled-Property-System, IsPressed ist direkt und von außen schreibgeschützt.
 
+## Welcher Wert gewinnt? <!-- casebook:value-precedence -->
+
+Bei einer Styled Property kommen mehrere Werte infrage. In Avalonia 12.2.1 steht Animation vor LocalValue, danach folgen StyleTrigger, Template, Style und Inherited. Der Standardwert aus den Metadaten greift, wenn kein wirksamer Wert gefunden wird. Eine lokale Zuweisung ist deshalb kein neutraler Standard: Sie kann einen Setter verdecken. Entfernt ClearValue diesen lokalen Wert, kommt der weiterhin passende Style wieder zum Zug.
+
+## Attached Properties: Der Wert gehört zum Kind <!-- casebook:attached-properties -->
+
+Eine Attached Property hat einen registrierenden Typ und einen Host-Typ. Grid.Column wird vom Grid definiert, steht aber am Kind, das die Spaltenposition trägt. Am Grid selbst stellst du die Spaltendefinitionen ein. Beim eigenen Control solltest du eine Attached Property nur dann einführen, wenn die Information wirklich auf anderen Objekten stehen soll. Für den internen Zustand des StatusBadge genügt hier die Direct Property.
+
 ## So liest du das Beispiel <!-- casebook:using-the-example -->
 
 StatusBadge besitzt seine eigenen Eigenschaften. Seine View setzt die Werte und definiert das Template. Die Dateien unten zeigen die vollständige Verbindung.
@@ -44,3 +52,9 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
 - [DirectProperty.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/DirectProperty.cs>)
 - [AvaloniaObject.SetAndRaise](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L749-L774>)
 - [Button: Registrierung von IsPressed](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L83-L96>)
+- [BindingPriority](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/BindingPriority.cs#L9-L49>)
+- [RegisterAttached](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaProperty.cs#L336-L377>)
+- [Grid: Column](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L27-L68>)
+- [ClearValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L130-L148>)
+- [Grid.ColumnProperty](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L2734-L2746>)
+- [ValueStore.GetValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L282-L310>)

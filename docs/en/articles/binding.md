@@ -14,6 +14,10 @@ DataContext is the runtime object. NameView.axaml.cs creates the NameViewModel a
 
 With PropertyChanged as UpdateSourceTrigger, changing the text field writes to Name without waiting for focus to leave. The setter raises separate notifications for Name and Greeting. Without the second notification, the greeting would not know its derived text needs to be read again.
 
+## Separate update timing from the UI thread <!-- casebook:update-thread -->
+
+UpdateSourceTrigger controls when the source is written, not which thread is used. BindingExpression handles PropertyChanged and LostFocus separately. This example writes Name as the user types. Run computation in the background if needed, but return to Dispatcher.UIThread before accessing controls directly. Post schedules the action without waiting for it to run. This does not imply a thread-safety guarantee for arbitrary events or binding variants.
+
 ## Expected result <!-- casebook:expected-result -->
 
 The Binding tab starts with Guest in the field and Hello, Guest! below it. Replace Guest with Ada: while the field keeps focus, the label reads Hello, Ada!. An empty field shows Enter a name. Nothing is saved.
@@ -36,9 +40,13 @@ View: The text field edits Name and the greeting reads Greeting. The two binding
 
 ## Verification <!-- casebook:verification -->
 
-Checked with Avalonia 12.2.1: .NET build and Linux headless input without losing focus, ViewModel update, and empty input. No native window test.
+Checked with Avalonia 12.2.1: .NET build and Linux headless input without losing focus, ViewModel update, and empty input. A separate headless check rejects direct control access on a worker and applies a dispatched update on the UI thread. No native window test.
 
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia: Data binding syntax](<https://docs.avaloniaui.net/docs/data-binding/data-binding-syntax>)
 - [Avalonia: Compiled bindings](<https://docs.avaloniaui.net/docs/data-binding/compiled-bindings>)
+- [BindingExpression: UpdateSourceTrigger](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L378-L426>)
+- [AvaloniaObject: thread access](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L114-L148>)
+- [Dispatcher.CheckAccess and VerifyAccess](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Threading/Dispatcher.cs#L60-L87>)
+- [Dispatcher.Post](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Threading/Dispatcher.Invoke.cs#L606-L625>)

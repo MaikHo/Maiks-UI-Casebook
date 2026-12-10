@@ -10,6 +10,14 @@ Register the styled property on its owner type. The CLR wrapper goes through Get
 
 A direct property registers an accessor to a CLR value. SetAndRaise updates a backing field and raises Avalonia’s change notification. The Button class offers a paired example: Command uses the styled value system; IsPressed is registered as a direct, read-only property.
 
+## Which value wins? <!-- casebook:value-precedence -->
+
+A styled property can have several competing values. In Avalonia 12.2.1 the order is Animation, LocalValue, StyleTrigger, Template, Style and Inherited. The metadata default applies when there is no effective value. A local assignment is not a neutral default: it can hide a setter. When ClearValue removes that local value, the still applicable style can take effect again.
+
+## Attached properties: the child carries the value <!-- casebook:attached-properties -->
+
+An attached property has a registering type and a host type. Grid defines Grid.Column, but the child carries the column position. Column definitions belong to the grid itself. Use a custom attached property when the information actually belongs on another object. For internal StatusBadge state, a direct property is sufficient here.
+
 ## Read the example as a fragment <!-- casebook:using-the-example -->
 
 StatusBadge owns its properties. The view assigns the values and supplies the template. The files below show the complete connection.
@@ -44,3 +52,9 @@ Avalonia 12.2.1: .NET build and Linux headless test. No native window test.
 - [DirectProperty.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/DirectProperty.cs>)
 - [AvaloniaObject.SetAndRaise](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L749-L774>)
 - [Button: read-only IsPressed registration](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L83-L96>)
+- [BindingPriority](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/BindingPriority.cs#L9-L49>)
+- [RegisterAttached](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaProperty.cs#L336-L377>)
+- [Grid: Column](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L27-L68>)
+- [ClearValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L130-L148>)
+- [Grid.ColumnProperty](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L2734-L2746>)
+- [ValueStore.GetValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L282-L310>)

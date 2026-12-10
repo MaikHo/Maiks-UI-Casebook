@@ -14,6 +14,10 @@ Auto richtet sich hier nach der breiteren der beiden Beschriftungen. Die Stern-S
 
 Grid.Row und Grid.Column stehen am Kind im Grid. Die Zählung beginnt bei null; ohne Angabe landet ein Kind in Zeile und Spalte null. Die Anordnung steht in der View. Ein ViewModel wäre erst für bearbeitbaren Anwendungszustand, Validierung oder Speichern nötig, nicht für Abstände.
 
+## Messen ist nicht Anordnen <!-- casebook:measure-arrange -->
+
+Measure erhält eine verfügbare Größe und ermittelt DesiredSize. Arrange erhält danach das Rechteck, in dem das Control angeordnet werden soll. Bei einer Layoutänderung markiert InvalidateMeasure die Messung und Anordnung als ungültig und meldet das bei einem angebundenen LayoutManager an. Die Größe unmittelbar nach einer Änderung zu lesen, ist daher kein Nachweis für das neue Layout. Im Test wird das Layout gezielt aktualisiert, bevor die Bounds der Felder verglichen werden.
+
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Öffne den Reiter Layout. Name und Notes bilden links eine Spalte. Ziehe das Fenster breiter: Das rechte Textfeld wächst, die linke Spalte nicht. Unter dem zweiten Label bleiben die Hinweise untereinander. Das Feld ist bedienbar, speichert aber nichts.
@@ -38,3 +42,6 @@ Geprüft mit Avalonia 12.2.1: .NET-Build und Linux-Headless-Layoutprüfung bei z
 
 - [Avalonia: Work with Grid layouts](<https://docs.avaloniaui.net/docs/how-to/grid-how-to>)
 - [Avalonia: Choose a layout panel](<https://docs.avaloniaui.net/docs/layout/choosing-a-layout-panel>)
+- [Layoutable: Measure, Arrange, InvalidateMeasure](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Layout/Layoutable.cs#L359-L456>)
+- [Grid: MeasureOverride](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L246-L291>)
+- [StackPanel: MeasureOverride](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/StackPanel.cs#L228-L269>)
