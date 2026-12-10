@@ -106,10 +106,22 @@
           "layout",
           "Layout and large lists",
           "Avalonia 12.2.1 uses a VirtualizingStackPanel by default. If replacing ItemsPanel or the control template, recheck scrolling and virtualization with realistic data."
+        ],
+        [
+          "expected-result",
+          "Expected result",
+          "The sample shows three sizes: Small, Medium, and Large. Select Medium and the text below the list becomes “Medium”. With no selection, it reads “No selection”."
         ]
       ],
       "sample": "Example: bind the selection",
-      "verification": "Checked against Avalonia 12.2.1. The XAML fragment expects Options and SelectedOption on the ViewModel. No native run for this example.",
+      "verification": "The standalone sample pins Avalonia 12.2.1. The build checks compiled bindings; no native window test was run.",
+            "sample_project": "Complete project and run command",
+      "part_notes": {
+        "Option.cs": "Model: Each Option object is one row in the list. This sample needs only its Label, for example “Medium”.",
+        "MainWindowViewModel.cs": "ViewModel: Options contains three Option objects. SelectedOption holds just the current selection. PropertyChanged lets the text below the list update.",
+        "MainWindow.axaml.cs": "View code: Create the ViewModel and assign it to the window’s DataContext. That is where the ListBox reads its bindings. The XAML x:DataType checks types; it doesn't create an object.",
+        "MainWindow.axaml": "View: ItemsSource supplies the list. Each DataTemplate has one Option as its data context, so it binds directly to Label. SelectedItem writes back to the ViewModel. The text below shows the current selection."
+      },
       "sources": [
         [
           "ListBox.cs",

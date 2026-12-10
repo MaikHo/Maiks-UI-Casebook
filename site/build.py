@@ -22,6 +22,29 @@ CONTROL_GROUPS = {"button": "interaction", "listbox": "interaction", "templated-
 CASE_CODE = {"button": ("xml", "XAML"), "listbox": ("xml", "XAML"), "property-system": ("csharp", "C#"), "templated-control": ("csharp", "C#")}
 
 
+SAMPLE_DIR = HERE.parent / "examples" / "listbox-selection"
+LISTBOX_PARTS = (
+    ("Option.cs", "csharp"),
+    ("MainWindowViewModel.cs", "csharp"),
+    ("MainWindow.axaml.cs", "csharp"),
+    ("MainWindow.axaml", "xml"),
+)
+
+
+def example_sources(entry):
+    if entry["id"] == "listbox":
+        return [(name, syntax, (SAMPLE_DIR / name).read_text(encoding="utf-8")) for name, syntax in LISTBOX_PARTS]
+    syntax, label = CASE_CODE.get(entry["id"], ("", "Code"))
+    snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
+    return [(label, syntax, snippet)]
+
+
+def code_example(label, syntax, code, explanation=""):
+    note = f'<p>{escape(explanation)}</p>' if explanation else ""
+    return (f'<figure class="code-example"><figcaption>{escape(label)}</figcaption>{note}'
+            f'<pre><code>{color_code(code, syntax)}</code></pre></figure>')
+
+
 def color_code(code, language, _attributes=""):
     lexer = LEXERS.get(language)
     if lexer is None:
@@ -31,21 +54,24 @@ def color_code(code, language, _attributes=""):
 
 MARKDOWN = MarkdownIt("commonmark", {"html": False, "highlight": color_code}).enable("table")
 SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
+COPY_VERSION = sha256((HERE / "code-copy.js").read_bytes()).hexdigest()[:12]
 SEARCH_VERSION = sha256((HERE / "search.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
-VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
+VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "code-copy.js", *(SAMPLE_DIR / name for name, _ in LISTBOX_PARTS), HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
 def document(lang, title, stylesheet, body, *, search=False):
-    script = stylesheet.removesuffix("style.css") + "share.js"
+    assets = stylesheet.removesuffix("style.css")
+    script = assets + "share.js"
+    copy_script = f'<script src="{assets}code-copy.js?v={COPY_VERSION}" defer></script>'
     search_script = f'<script src="../../search.js?v={SEARCH_VERSION}" defer></script>' if search else ""
     return (
         '<!doctype html>\n'
         f'<html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)}</title><link rel="stylesheet" href="{stylesheet}?v={STYLESHEET_VERSION}"></head>'
-        f'<body>{body}<script src="{script}?v={SHARE_VERSION}" defer></script>{search_script}</body></html>\n'
+        f'<body>{body}<script src="{script}?v={SHARE_VERSION}" defer></script>{search_script}{copy_script}</body></html>\n'
     )
 
 
@@ -60,7 +86,7 @@ def header(lang, labels, home, english_url, german_url, page, *, search_href=Non
     search_href = search_href if search_href is not None else f"{home}search/"
     return (
         f'<header><a class="brand" href="{current_release(home)}">{BRAND}</a>'
-        f'<div class="header-actions"><a class="search-link" href="{current_release(search_href)}">{escape(labels["search"])}</a><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
+        f'<div class="header-actions"><a class="search-link" href="{current_release(search_href)}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>{escape(labels["search"])}</a><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
         f'<a href="{current_release(target)}" lang="{code}" hreflang="{code}">{title}</a></nav>'
         f'<div class="share"><details class="share-details"'
         f' data-copied="{escape(labels["share_copied"])}" data-manual="{escape(labels["share_manual"])}">'
@@ -161,16 +187,18 @@ def case_page(lang, labels, catalog, entry):
         for anchor, title, copy in entry["sections"]
     )
     sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
-    snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
-    syntax, syntax_label = CASE_CODE.get(entry["id"], ("", "Code"))
-    snippet = color_code(snippet, syntax)
+    sample = "".join(code_example(name, syntax, code, entry.get("part_notes", {}).get(name, ""))
+                     for name, syntax, code in example_sources(entry))
+    if entry["id"] == "listbox":
+        guide = "README.de.md" if lang == "de" else "README.md"
+        sample += (f'<p><a href="{REPO}/blob/main/examples/listbox-selection/{guide}">'
+                   f'{escape(entry["sample_project"])}</a></p>')
     body = (
         header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
         f'<main class="reference"><p><a href="{current_release(relative_home)}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
-        f'<h2 id="example">{escape(entry["sample"])}</h2><figure class="code-example">'
-        f'<figcaption>{syntax_label}</figcaption><pre><code>{snippet}</code></pre></figure>'
+        f'<h2 id="example">{escape(entry["sample"])}</h2>{sample}'
         f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
         f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main>{outline_panel}</div></div>'
         f'<footer>{escape(labels["notice"])}</footer>'
@@ -223,7 +251,7 @@ def search_page(lang, labels, catalog):
     english, german = ("./", alternate) if lang == "en" else (alternate, "./")
     rows = []
     for entry in catalog["entries"]:
-        snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
+        snippet = " ".join(code for _, _, code in example_sources(entry))
         detail = " ".join(text for _, title, copy in entry["sections"] for text in (title, copy))
         content = " ".join((entry["id"], entry["intro"], detail, snippet))
         rows.append((entry["title"], entry["intro"], f'../{entry["path"]}/', content))
@@ -276,6 +304,7 @@ def build(output):
     shutil.copyfile(HERE / "style.css", output / "style.css")
     shutil.copyfile(HERE / "share.js", output / "share.js")
     shutil.copyfile(HERE / "search.js", output / "search.js")
+    shutil.copyfile(HERE / "code-copy.js", output / "code-copy.js")
 
 
 if __name__ == "__main__":
