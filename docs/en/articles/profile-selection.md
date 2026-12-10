@@ -30,6 +30,17 @@ Open the **Output Profile** tab in the sample app. The box initially shows “Ch
 
 [Full runnable project and start command](../../../examples/control-basics/README.md)
 
+## When the selection or details do not appear <!-- casebook:binding-checks -->
+
+| What you see | Where to look first |
+| --- | --- |
+| The list is empty. | In `ProfileSelectionView.axaml.cs`, check that the displayed view gets a ViewModel instance as its `DataContext`. Then check `Profiles` in the ViewModel and `ItemsSource` in XAML. `x:DataType` lets the compiler check the binding path; it does not set the `DataContext`. |
+| The list has items but their names are missing. | Inside the `DataTemplate`, each item is an `OutputProfile`. Bind `Name` from that model, not `Detail` from the ViewModel. |
+| The ComboBox shows “Print”, but the ViewModel gets no matching selection. | In XAML, check the TwoWay binding on `SelectedItem` and set a breakpoint in the `SelectedProfile` setter. It expects an `OutputProfile` from the list or `null`, not a name or ID. |
+| `SelectedProfile` changes, but the detail text stays the same. | In the setter, check for the separate `PropertyChanged` notification for `Detail`. The text block binds to `Detail`; notifying only for `SelectedProfile` does not update it here. |
+
+As a quick check, set `SelectedProfile = null` in the ViewModel. In this example the placeholder and “No output profile selected.” should reappear. Check the list, the selected object, and the details separately.
+
 ## Provenance and verification <!-- casebook:verification -->
 
 Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 and .NET 10. The headless program checks the unselected state, keyboard selection from the open list, the visible name and details, and clearing the selection from the ViewModel. A native window and screen readers were not tested.
@@ -38,3 +49,4 @@ Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 
 
 - [ComboBox source for keyboard input and presentation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ComboBox.cs)
 - [Avalonia Docs: ComboBox](https://docs.avaloniaui.net/controls/input/selectors/combobox)
+- [Avalonia Docs: Compiled bindings](https://docs.avaloniaui.net/docs/data-binding/compiled-bindings)

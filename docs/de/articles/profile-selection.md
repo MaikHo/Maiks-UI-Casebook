@@ -30,6 +30,17 @@ Du zeigst zwei Ausgabeprofile an. Intern braucht jedes Profil eine ID und eine B
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Wenn Auswahl oder Detailtext nicht erscheinen <!-- casebook:binding-checks -->
+
+| Was du siehst | Wo du zuerst nachsiehst |
+| --- | --- |
+| Die Liste ist leer. | Prüfe in `ProfileSelectionView.axaml.cs`, ob die angezeigte View eine Instanz des ViewModels als `DataContext` erhält. Prüfe danach `Profiles` im ViewModel und `ItemsSource` im XAML. `x:DataType` hilft dem Compiler beim Prüfen des Pfads; es setzt den `DataContext` nicht. |
+| Die Liste hat Einträge, aber ihre Namen fehlen. | Im `DataTemplate` ist der jeweilige Eintrag ein `OutputProfile`. Binde dort `Name` aus diesem Modell, nicht `Detail` aus dem ViewModel. |
+| Die ComboBox zeigt „Print“, aber im ViewModel kommt keine passende Auswahl an. | Prüfe im XAML die TwoWay-Bindung von `SelectedItem` und setze einen Haltepunkt im Setter von `SelectedProfile`. Der Setter erwartet ein `OutputProfile` aus der Liste oder `null`, keinen Namen und keine ID. |
+| `SelectedProfile` ändert sich, aber der Detailtext bleibt stehen. | Prüfe im Setter die separate `PropertyChanged`-Meldung für `Detail`. Der Textblock bindet `Detail`; eine Meldung nur für `SelectedProfile` reicht hier nicht. |
+
+Leere die Auswahl im ViewModel testweise mit `SelectedProfile = null`. In diesem Beispiel sollten wieder der Platzhalter und „No output profile selected.“ erscheinen. Prüfe Liste, Auswahlobjekt und Detailtext getrennt.
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
 Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft Start ohne Auswahl, Auswahl aus der geöffneten Liste per Tastatur, sichtbaren Profilnamen und Detailtext sowie das Leeren aus dem ViewModel. Ein natives Fenster und Screenreader wurden nicht geprüft.
@@ -38,3 +49,4 @@ Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalon
 
 - [ComboBox-Quellcode mit Tastatursteuerung und Darstellung](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ComboBox.cs)
 - [Avalonia Docs: ComboBox](https://docs.avaloniaui.net/controls/input/selectors/combobox)
+- [Avalonia Docs: Compiled bindings](https://docs.avaloniaui.net/docs/data-binding/compiled-bindings)
