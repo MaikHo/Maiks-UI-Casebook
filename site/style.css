@@ -40,3 +40,23 @@ footer { border-top: 1px solid #9aaba1; }
   .article-menu summary { cursor: pointer; font-weight: 700; }
   .article-menu summary:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
 }
+
+.reference-layout { grid-template-areas: "topics content"; }
+.reference-layout.has-outline { grid-template-areas: "topics outline" "topics content"; }
+.article-sidebar, .article-menu { grid-area: topics; }
+.reference-layout .reference { grid-area: content; }
+.article-outline { grid-area: outline; min-inline-size: 0; margin-block: 1rem 0; color: #172f32; }
+.article-outline details { padding: .6rem .8rem; border: 1px solid #9aaba1; border-radius: .6rem; background: #fff; }
+.article-outline summary { cursor: pointer; font-weight: 700; }
+.article-outline summary:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
+.article-outline ol { margin-block: .4rem 0; padding-inline-start: 1.15rem; overflow-wrap: anywhere; }
+.article-outline li + li { margin-block-start: .25rem; }
+@media (min-width: 68rem) {
+  .reference-layout.has-outline { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, 13rem); grid-template-areas: "topics content outline"; }
+  .article-outline { position: sticky; inset-block-start: 1rem; max-block-size: calc(100vh - 2rem); overflow: auto; margin-block-end: 1rem; }
+}
+@media (max-width: 48rem) {
+  .reference-layout { grid-template-areas: "topics" "content"; }
+  .reference-layout.has-outline { grid-template-areas: "topics" "outline" "content"; }
+  .article-outline { margin-block: .15rem .5rem; }
+}

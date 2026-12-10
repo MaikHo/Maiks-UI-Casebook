@@ -47,7 +47,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn(("link", {"rel": "stylesheet", "href": f"style.css?v={builder.STYLESHEET_VERSION}"}), page.tags)
         self.assertNotIn('<details class="language-switch"', html)
         self.assertIn(">Deutsch</a>", html)
-        self.assertIn(("a", {"href": "de/", "lang": "de", "hreflang": "de"}), page.tags)
+        self.assertIn(("a", {"href": f"de/?v={builder.SITE_VERSION}", "lang": "de", "hreflang": "de"}), page.tags)
 
     def test_reciprocal_switches_and_languages(self):
         for lang, other, url, label in (("en", "de", "../de/", "Deutsch"), ("de", "en", "../", "English")):
@@ -55,7 +55,7 @@ class BuildTests(unittest.TestCase):
                 page = Page(self.out / lang / "index.html")
                 self.assertIn(("html", {"lang": lang}), page.tags)
                 switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
-                self.assertEqual(switches, [{"href": url, "lang": other, "hreflang": other}])
+                self.assertEqual(switches, [{"href": f"{url}?v={builder.SITE_VERSION}", "lang": other, "hreflang": other}])
                 self.assertIn(f">{label}</a>", (self.out / lang / "index.html").read_text(encoding="utf-8"))
                 self.assertIn(("nav", {"class": "language-switch", "aria-label": "Language" if lang == "en" else "Sprache"}), page.tags)
                 self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
@@ -65,7 +65,7 @@ class BuildTests(unittest.TestCase):
             for path in ("controls/button", "foundations/property-system"):
                 page = Page(self.out / lang / path / "index.html")
                 switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
-                self.assertEqual(switches, [{"href": f"../../../{other}/{path}/", "lang": other, "hreflang": other}])
+                self.assertEqual(switches, [{"href": f"../../../{other}/{path}/?v={builder.SITE_VERSION}", "lang": other, "hreflang": other}])
                 self.assertTrue(any(tag == "pre" for tag, _ in page.tags))
         root = Page(self.out / "index.html")
         self.assertIn(("a", {"href": "en/controls/button/"}), root.tags)
@@ -86,12 +86,13 @@ class BuildTests(unittest.TestCase):
             for path in ("controls/button", "foundations/property-system"):
                 page = Page(self.out / lang / path / "index.html")
                 self.assertIn(("aside", {"class": "article-sidebar"}), page.tags)
-                self.assertIn(("details", {"class": "article-menu"}), page.tags)
+                self.assertIn(("details", {"class": "article-menu", "open": None}), page.tags)
+                self.assertIn(("aside", {"class": "article-outline"}), page.tags)
                 active = [data for tag, data in page.tags if tag == "a" and data.get("aria-current") == "page"]
                 self.assertEqual([link["href"] for link in active], [f"../../{path}/"] * 2)
                 for section in ("example", "verification", "sources"):
                     self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
-                    self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 2)
+                    self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
 
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):
