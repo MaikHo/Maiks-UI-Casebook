@@ -4,7 +4,7 @@ Ein Slider eignet sich, wenn man einen Vorschauwert schnell verändern möchte. 
 
 ## Typ und Eigenschaften <!-- casebook:type-and-api -->
 
-Avalonia 12.2.1: `Slider` erbt von `RangeBase`. `Minimum` und `Maximum` begrenzen den Bereich, `Value` ist der aktuelle Wert. `SmallChange` ist die angeforderte Änderung per Pfeiltaste. Bei aktivem `IsSnapToTickEnabled` rastert der Slider diese Änderung beim Bedienen; ohne ausdrücklich gesetzte `Ticks` gibt `TickFrequency` den Abstand der Rasterpunkte an. Würde der Pfeilschritt zurück auf denselben Rasterpunkt runden, sucht die Tastaturbehandlung den nächsten Punkt in der gewählten Richtung. Die Eigenschaften allein validieren keine Werte, die aus dem ViewModel kommen.
+Avalonia 12.2.1: `Slider` erbt von `RangeBase`. `Minimum` und `Maximum` begrenzen den Bereich, `Value` ist der aktuelle Wert. `SmallChange` ist die angeforderte Änderung per Pfeiltaste. Bei aktivem `IsSnapToTickEnabled` rastert der Slider diese Änderung beim Bedienen; ohne ausdrücklich gesetzte `Ticks` gibt `TickFrequency` den Abstand der Rasterpunkte an. Würde der Pfeilschritt zurück auf denselben Rasterpunkt runden, sucht die Tastaturbehandlung den nächsten Punkt in der gewählten Richtung. Auch gebundene Werte begrenzt `RangeBase.Value` auf den Wertebereich. Das Raster rundet sie aber nicht automatisch auf einen Rasterpunkt.
 
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 

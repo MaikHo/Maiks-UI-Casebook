@@ -4,7 +4,7 @@ Use a Slider when a person should be able to adjust a preview quickly. Ticks hel
 
 ## Type and properties <!-- casebook:type-and-api -->
 
-In Avalonia 12.2.1, `Slider` inherits from `RangeBase`. `Minimum` and `Maximum` bound the range; `Value` is the current value. `SmallChange` is the requested arrow-key step. With `IsSnapToTickEnabled` enabled, the Slider snaps during interaction. If `Ticks` is not set explicitly, `TickFrequency` sets the spacing. When the arrow step would snap back to the same tick, the keyboard handler finds the next tick in that direction. These properties do not validate values sent by the view model.
+In Avalonia 12.2.1, `Slider` inherits from `RangeBase`. `Minimum` and `Maximum` bound the range; `Value` is the current value. `SmallChange` is the requested arrow-key step. With `IsSnapToTickEnabled` enabled, the Slider snaps during interaction. If `Ticks` is not set explicitly, `TickFrequency` sets the spacing. When the arrow step would snap back to the same tick, the keyboard handler finds the next tick in that direction. `RangeBase.Value` also clamps values received through a binding to the range. Snapping does not round those values to a tick.
 
 ## Expected result <!-- casebook:expected-result -->
 

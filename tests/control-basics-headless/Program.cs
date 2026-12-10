@@ -263,6 +263,9 @@ sliderModel.PreviewValue = 23;
 Dispatcher.UIThread.RunJobs();
 Assert(slider.Value == 23 && sliderText.Text == "Preview: 23 %",
     "A model update between ticks is not rounded by the Slider binding");
+sliderModel.PreviewValue = 120;
+Dispatcher.UIThread.RunJobs();
+Assert(slider.Value == 100, "RangeBase still clamps a bound value outside the range");
 window.Close();
 
 Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, and Slider keyboard/model updates");
