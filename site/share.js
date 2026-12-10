@@ -1,14 +1,17 @@
 "use strict";
 
-const shareButton = document.querySelector(".share-button");
-if (shareButton) {
-  const field = document.querySelector(".share-url");
+const shareDetails = document.querySelector(".share-details");
+if (shareDetails) {
+  const trigger = shareDetails.querySelector("summary");
+  const field = shareDetails.querySelector(".share-url");
   const status = document.querySelector(".share-status");
-  shareButton.hidden = false;
-  shareButton.addEventListener("click", async () => {
-    const link = new URL(location.href);
-    link.search = "";
-    field.hidden = true;
+  const canonical = field.value;
+  trigger.addEventListener("click", async (event) => {
+    if (shareDetails.open) return;
+    event.preventDefault();
+    const link = new URL(canonical);
+    link.hash = location.hash;
+    field.value = link.href;
     status.textContent = "";
     if (typeof navigator.share === "function") {
       try {
@@ -20,13 +23,12 @@ if (shareButton) {
     }
     try {
       await navigator.clipboard.writeText(link.href);
-      status.textContent = shareButton.dataset.copied;
+      status.textContent = shareDetails.dataset.copied;
     } catch {
-      field.value = link.href;
-      field.hidden = false;
+      shareDetails.open = true;
       field.focus();
       field.select();
-      status.textContent = shareButton.dataset.manual;
+      status.textContent = shareDetails.dataset.manual;
     }
   });
 }

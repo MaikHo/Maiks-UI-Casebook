@@ -11,6 +11,7 @@ from markdown_it import MarkdownIt
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/MaikHo/Maiks-UI-Casebook"
 BRAND = "Maik’s UI Casebook"
+PUBLIC_BASE = "https://maikho.github.io/Maiks-UI-Casebook/"
 LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
@@ -31,15 +32,23 @@ def document(lang, title, stylesheet, body):
     )
 
 
-def header(lang, labels, home, english_url, german_url):
+def current_release(href):
+    path, separator, fragment = href.partition("#")
+    return f"{path}?v={SITE_VERSION}{separator}{fragment}" if path else href
+
+
+def header(lang, labels, home, english_url, german_url, page):
     code, target, title = ("de", german_url, "Deutsch") if lang == "en" else ("en", english_url, "English")
+    canonical = escape(PUBLIC_BASE + page)
     return (
-        f'<header><a class="brand" href="{home}">{BRAND}</a>'
+        f'<header><a class="brand" href="{current_release(home)}">{BRAND}</a>'
         f'<div class="header-actions"><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
-        f'<a href="{target}?v={SITE_VERSION}" lang="{code}" hreflang="{code}">{title}</a></nav>'
-        f'<div class="share"><button type="button" class="share-button" hidden'
+        f'<a href="{current_release(target)}" lang="{code}" hreflang="{code}">{title}</a></nav>'
+        f'<div class="share"><details class="share-details"'
         f' data-copied="{escape(labels["share_copied"])}" data-manual="{escape(labels["share_manual"])}">'
-        f'{escape(labels["share"])}</button><input class="share-url" aria-label="{escape(labels["share_url"])}" readonly hidden>'
+        f'<summary class="share-button">{escape(labels["share"])}</summary>'
+        f'<div class="share-panel"><input class="share-url" aria-label="{escape(labels["share_url"])}"'
+        f' value="{canonical}" readonly></div></details>'
         f'<span class="share-status" role="status"></span></div></div></header>'
     )
 
@@ -55,14 +64,13 @@ def language_page(lang, labels, catalog, *, at_root=False):
         f"<article><h3>{escape(title)}</h3><p>{escape(body)}</p></article>"
         for title, body in labels["topics"]
     )
-    navigation = catalog_navigation(catalog, entry_prefix)
+    navigation = catalog_navigation(catalog, entry_prefix, labels["project"])
     body = (
-        header(lang, labels, home_url, english_url, german_url)
+        header(lang, labels, home_url, english_url, german_url, "" if at_root else f"{lang}/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
-        f'<li><a href="{entry_prefix}project/">{label["project"]}</a></li>'
         f'<li><a href="{REPO}/blob/main/project/roadmap.md">{label["roadmap"]}</a></li>'
         f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div>'
         f'<footer>{label["notice"]}</footer>'
@@ -70,11 +78,11 @@ def language_page(lang, labels, catalog, *, at_root=False):
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
-def catalog_navigation(catalog, relative_home, *, current_id=None):
+def catalog_navigation(catalog, relative_home, project_label, *, current_id=None, in_project=False):
     def group(title, links):
         active_attr = ' aria-current="page"'
         items = "".join(
-            f'<li><a href="{href}"{active_attr if current else ""}>{escape(text)}</a></li>'
+            f'<li><a href="{current_release(href)}"{active_attr if current else ""}>{escape(text)}</a></li>'
             for href, text, current in links
         )
         return f'<h2>{escape(title)}</h2><ul>{items}</ul>' if items else ""
@@ -91,7 +99,10 @@ def catalog_navigation(catalog, relative_home, *, current_id=None):
         (f'{relative_home}{other["path"]}/#example', other["title"], False)
         for other in catalog["entries"]
     ])
-    return f'<nav aria-label="{escape(nav["site_label"])}">{topics}{examples}</nav>'
+    project_link = f'{relative_home}project/'
+    current = ' aria-current="page"' if in_project else ""
+    project = f'<p class="project-link"><a href="{current_release(project_link)}"{current}>{escape(project_label)}</a></p>'
+    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{topics}{examples}</nav>'
 
 
 def navigation_panel(navigation, label):
@@ -118,7 +129,7 @@ def case_page(lang, labels, catalog, entry):
     german = "./" if lang == "de" else parallel
     outline = [(anchor, title) for anchor, title, _ in entry["sections"]]
     outline.extend([("example", entry["sample"]), ("verification", catalog["verification"]), ("sources", catalog["sources"])])
-    navigation = catalog_navigation(catalog, relative_home, current_id=entry["id"])
+    navigation = catalog_navigation(catalog, relative_home, labels["project"], current_id=entry["id"])
     outline_panel = article_outline(catalog["navigation"]["on_page"], outline)
     sections = "".join(
         f'<h2 id="{anchor}">{escape(title)}</h2><p>{escape(copy)}</p>'
@@ -127,9 +138,9 @@ def case_page(lang, labels, catalog, entry):
     sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
     snippet = escape((HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8"))
     body = (
-        header(lang, labels, relative_home, english, german)
+        header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
         + f'<div class="reference-layout has-outline">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
-        f'<main class="reference"><p><a href="{relative_home}">{escape(catalog["back"])}</a></p>'
+        f'<main class="reference"><p><a href="{current_release(relative_home)}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
         f'<h2 id="example">{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
         f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
@@ -157,7 +168,7 @@ def render_readme(lang, text):
             outline.append((slug, title))
         for child in token.children or ():
             if child.type == "link_open" and child.attrGet("href") == PROJECT_READMES[other]:
-                child.attrSet("href", f"../../{other}/project/")
+                child.attrSet("href", current_release(f"../../{other}/project/"))
     return MARKDOWN.renderer.render(tokens, MARKDOWN.options, {}), outline
 
 
@@ -167,9 +178,9 @@ def project_page(lang, labels, catalog):
     main, outline = render_readme(lang, text)
     parallel = f"../../{other}/project/"
     english, german = ("./", parallel) if lang == "en" else (parallel, "./")
-    nav = catalog_navigation(catalog, "../")
+    nav = catalog_navigation(catalog, "../", labels["project"], in_project=True)
     body = (
-        header(lang, labels, "../", english, german)
+        header(lang, labels, "../", english, german, f"{lang}/project/")
         + f'<div class="reference-layout has-outline">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
         f'<main class="reference project-guide">{main}</main>'
         f'{article_outline(catalog["navigation"]["on_page"], outline)}</div>'

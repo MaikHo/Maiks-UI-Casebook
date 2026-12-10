@@ -63,11 +63,15 @@ footer { border-top: 1px solid #9aaba1; }
 
 .header-actions { display: flex; flex-wrap: wrap; align-items: start; justify-content: end; gap: .45rem; }
 .share { position: relative; }
-.share-button { min-block-size: 2.75rem; padding-inline: .75rem; border: 1px solid #9aaba1; border-radius: .55rem; background: #fff; color: #075a51; font: inherit; font-weight: 650; cursor: pointer; }
+.share-button { min-block-size: 2.75rem; padding-inline: .75rem; border: 1px solid #9aaba1; border-radius: .55rem; background: #fff; color: #075a51; font: inherit; font-weight: 650; cursor: pointer; line-height: 2.65rem; }
 .share-button:focus-visible, .share-url:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
-.share-url, .share-status:not(:empty) { position: absolute; z-index: 1; inset-inline-end: 0; inline-size: max-content; max-inline-size: 75vw; background: #fff; border: 1px solid #9aaba1; border-radius: .4rem; padding: .3rem .5rem; }
+.share-panel, .share-status:not(:empty) { position: absolute; z-index: 1; inset-inline-end: 0; inline-size: max-content; max-inline-size: 75vw; background: #fff; border: 1px solid #9aaba1; border-radius: .4rem; padding: .3rem .5rem; }
 .share-status:not(:empty) { top: calc(100% + .35rem); }
-.share-url { top: calc(100% + 3rem); inline-size: 17rem; }
+.share-panel { top: calc(100% + .35rem); inline-size: 18rem; }
+.share-url { inline-size: 100%; padding: .2rem; }
+.share-details[open] + .share-status:not(:empty) { top: calc(100% + 3rem); }
+.project-link { margin: 0 0 .85rem; font-weight: 700; }
+.article-menu .project-link { margin-block-start: .6rem; }
 .project-guide img { display: block; max-width: 100%; height: auto; }
 .project-guide table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .project-guide th, .project-guide td { border: 1px solid #9aaba1; padding: .4rem .6rem; text-align: left; }
