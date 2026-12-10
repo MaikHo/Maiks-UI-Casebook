@@ -1,6 +1,5 @@
 {
   "en": {
-    "other": "Deutsch",
     "title": "Avalonia, one UI case at a time.",
     "lead": "Look up a control, see how it works, and find an example you can verify yourself.",
     "scope": "What will be in the Casebook",
@@ -25,10 +24,10 @@
     "state": "This is the initial navigation. Search, detailed references and examples are not yet published.",
     "roadmap": "Project roadmap",
     "issues": "GitHub issues",
-    "notice": "Independent project; not affiliated with Avalonia UI."
+    "notice": "Independent project; not affiliated with Avalonia UI.",
+    "language_nav": "Language"
   },
   "de": {
-    "other": "English",
     "title": "Avalonia zum Nachschlagen und Ausprobieren.",
     "lead": "Schlag ein Control nach, verstehe, wie es funktioniert, und probiere ein nachvollziehbares Beispiel aus.",
     "scope": "Was ins Casebook kommt",
@@ -53,6 +52,7 @@
     "state": "Das ist der erste Einstieg. Suche, ausführliche Referenzen und Beispiele sind noch nicht veröffentlicht.",
     "roadmap": "Projektplan",
     "issues": "GitHub-Issues",
-    "notice": "Unabhängiges Projekt; gehört nicht zum Avalonia-Hersteller."
+    "notice": "Unabhängiges Projekt; gehört nicht zum Avalonia-Hersteller.",
+    "language_nav": "Sprache"
   }
 }
