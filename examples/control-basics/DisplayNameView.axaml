@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.DisplayNameView"
+             x:DataType="local:DisplayNameViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #DisplayNameInput}" Content="Display name" />
+        <TextBox x:Name="DisplayNameInput"
+                 Text="{Binding DraftName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <Button x:Name="ApplyNameButton" Content="Apply" Command="{Binding ApplyCommand}" />
+        <TextBlock Text="Last applied name:" />
+        <TextBlock x:Name="AppliedNameText" Text="{Binding AppliedName}" />
+    </StackPanel>
+</UserControl>

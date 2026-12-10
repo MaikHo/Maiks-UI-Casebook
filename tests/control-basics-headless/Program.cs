@@ -211,7 +211,41 @@ Assert(switchControl.IsChecked == false && switchStatus.Text == "Preview disable
     "View model can turn the switch off");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, and ToggleSwitch state");
+var displayName = new DisplayNameView();
+window = Show(displayName);
+var nameState = (DisplayNameViewModel)displayName.DataContext!;
+var nameInput = displayName.FindControl<TextBox>("DisplayNameInput")!;
+var applyName = displayName.FindControl<Button>("ApplyNameButton")!;
+var appliedName = displayName.FindControl<TextBlock>("AppliedNameText")!;
+Assert(nameInput.Text == "Guest" && appliedName.Text == "Guest"
+    && !DataValidationErrors.GetHasErrors(nameInput), "Valid initial display name");
+Assert(nameInput.Focus(), "Display name input receives focus");
+nameInput.SelectAll();
+window.KeyTextInput("Al");
+Dispatcher.UIThread.RunJobs();
+Assert(nameState.DraftName == "Al" && DataValidationErrors.GetHasErrors(nameInput)
+    && Texts(displayName).Contains("Use at least three characters.")
+    && !applyName.IsEffectivelyEnabled && appliedName.Text == "Guest",
+    "Typed short name reaches binding validation, shows the message and disables Apply");
+nameInput.SelectAll();
+window.KeyTextInput("  Ada  ");
+Dispatcher.UIThread.RunJobs();
+Assert(!DataValidationErrors.GetHasErrors(nameInput) && applyName.IsEffectivelyEnabled
+    && appliedName.Text == "Guest", "Correction clears the error without applying the draft");
+Click(window, applyName);
+Assert(nameState.AppliedName == "Ada" && appliedName.Text == "Ada", "Apply commits the trimmed name");
+Assert(nameInput.Focus(), "Display name input can be edited again");
+nameInput.SelectAll();
+window.KeyTextInput(" ");
+Dispatcher.UIThread.RunJobs();
+Assert(DataValidationErrors.GetHasErrors(nameInput) && Texts(displayName).Contains("Enter a display name.")
+    && !applyName.IsEffectivelyEnabled, "Whitespace-only input is rejected with a different message");
+nameState.ApplyCommand.Execute(null);
+Assert(nameState.AppliedName == "Ada" && appliedName.Text == "Ada",
+    "Invalid input after Apply cannot replace the last valid value");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, and display name validation/apply");
 
 static Window Show(Control content, double width = 480)
 {

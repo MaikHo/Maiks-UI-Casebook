@@ -26,3 +26,5 @@ Threshold trennt Entwurf und bestätigten Grenzwert. Ändere 40 auf 65, übernim
 **Output Profile:** Wähle ein Profil in der ComboBox. Im Feld steht der Name; die Details kommen aus dem ausgewählten Objekt.
 
 **ToggleSwitch:** Schalte die Vorschau ein und wieder aus. Der Text beschreibt nur den aktuellen Zustand im Fenster; es wird nichts gespeichert.
+
+Display Name zeigt Fehler beim Tippen. Ein ungültiger Entwurf ändert den zuletzt übernommenen Anzeigenamen nicht.
