@@ -1,0 +1,40 @@
+# Slider: range, step size and snapping
+
+Use a Slider when a person should be able to adjust a preview quickly. Ticks help with input. If your application must save only specific values, enforce that rule separately in the view model or domain logic.
+
+## Type and properties <!-- casebook:type-and-api -->
+
+In Avalonia 12.2.1, `Slider` inherits from `RangeBase`. `Minimum` and `Maximum` bound the range; `Value` is the current value. `SmallChange` is the requested arrow-key step. With `IsSnapToTickEnabled` enabled, the Slider snaps during interaction. If `Ticks` is not set explicitly, `TickFrequency` sets the spacing. When the arrow step would snap back to the same tick, the keyboard handler finds the next tick in that direction. These properties do not validate values sent by the view model.
+
+## Expected result <!-- casebook:expected-result -->
+
+From the repository root, run `dotnet run --project examples/control-basics` and open **Slider**. It starts at 20%. Focus the control. Right moves the preview to 30%, and Left goes back to 20%. The headless test then sets the view model directly to 23%. The control and readout accept 23% even though it is between ticks.
+
+## Example: bind the preview value to the view <!-- casebook:example -->
+
+**View model:** `PreviewValue` holds one `double` and notifies the view when it changes. This sample needs no separate model object and does not save anything.
+
+{{code path="SliderPreviewViewModel.cs"}}
+
+**View code:** The constructor creates the view model and assigns it to the `DataContext`. The XAML's `x:DataType` checks the bindings at build time; it does not create a view model.
+
+{{code path="SliderPreviewView.axaml.cs"}}
+
+**XAML:** Two-way binding connects `Value` and `PreviewValue`. Arrow keys act on the focused Slider. The readout reads the same value and adds the unit.
+
+{{code path="SliderPreviewView.axaml"}}
+
+[Complete project and run command](../../../examples/control-basics/README.md)
+
+## Common mistakes <!-- casebook:diagnosis -->
+
+Does an arrow key move by 10 instead of 2? `SmallChange` is the requested step and `TickFrequency` is the tick spacing. A value loaded from application state may fall between ticks. That is not a contradiction: snapping is an input behavior. Define a separate rule if those values are invalid for your application.
+
+## Verification <!-- casebook:verification -->
+
+The headless check covers the initial value and readout, Right and Left on the focused standard Slider, and a view-model update to 23%. Pointer gestures, native windows, alternative themes and screen-reader behavior are outside the test. Original MIT example; no new dependencies or assets.
+
+## Sources <!-- casebook:sources -->
+
+- [Slider.cs: keyboard and snapping](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Slider.cs)
+- [RangeBase.cs: range and current value](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/RangeBase.cs)

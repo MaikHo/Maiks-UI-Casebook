@@ -32,3 +32,5 @@ Fehlerhilfe zum ComboBox-Beispiel: [#52](https://github.com/MaikHo/Maiks-UI-Case
 Control-Referenz: [#64](https://github.com/MaikHo/Maiks-UI-Casebook/issues/64) ergänzt einen ToggleSwitch mit beidseitiger Bindung. Der Schalter zeigt einen Zustand an und speichert keine Einstellung.
 
 Praxisfall [#66](https://github.com/MaikHo/Maiks-UI-Casebook/issues/66): Textentwurf, Binding-Fehler und bestätigten Anzeigenamen getrennt erklären. Abnahme erst mit exakter CI und beiden öffentlichen Artikeln.
+
+Control-Referenz [#67](https://github.com/MaikHo/Maiks-UI-Casebook/issues/67): Slider mit Tastaturbedienung und Wert zwischen zwei Rastermarken; Headless, GitHub-CI und öffentliche Fassungen getrennt prüfen.

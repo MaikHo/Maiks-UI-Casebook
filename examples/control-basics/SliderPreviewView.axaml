@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.SliderPreviewView"
+             x:DataType="local:SliderPreviewViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #PreviewSlider}" Content="Preview level" />
+        <Slider x:Name="PreviewSlider" Minimum="0" Maximum="100"
+                SmallChange="2" TickFrequency="10" IsSnapToTickEnabled="True"
+                Value="{Binding PreviewValue, Mode=TwoWay}" />
+        <TextBlock x:Name="PreviewValueText"
+                   Text="{Binding PreviewValue, StringFormat='Preview: {0:0} %'}" />
+    </StackPanel>
+</UserControl>
