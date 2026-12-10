@@ -36,7 +36,7 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 15)
+        self.assertEqual(len(contents(self.out)), 19)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -62,13 +62,13 @@ class BuildTests(unittest.TestCase):
 
     def test_first_cases_are_linked_and_have_localized_counterparts(self):
         for lang, other in (("en", "de"), ("de", "en")):
-            for path in ("controls/button", "foundations/property-system"):
+            for path in ("controls/button", "foundations/property-system", "controls/listbox", "controls/templated-control"):
                 page = Page(self.out / lang / path / "index.html")
                 switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
                 self.assertEqual(switches, [{"href": f"../../../{other}/{path}/?v={builder.SITE_VERSION}", "lang": other, "hreflang": other}])
                 self.assertTrue(any(tag == "pre" for tag, _ in page.tags))
         root = Page(self.out / "index.html")
-        self.assertIn(("a", {"href": "en/controls/button/"}), root.tags)
+        self.assertIn(("a", {"href": f"en/controls/button/?v={builder.SITE_VERSION}"}), root.tags)
 
     def test_category_navigation_is_available_directly_on_each_homepage(self):
         for folder, label, prefix in (("", "Browse Casebook", "en/"), ("en", "Browse Casebook", ""), ("de", "Casebook durchsuchen", "")):
@@ -78,7 +78,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(("details", {"class": "article-menu", "open": None}), page.tags)
                 self.assertIn(("nav", {"aria-label": label}), page.tags)
                 for path in ("controls/button", "foundations/property-system"):
-                    self.assertIn(("a", {"href": f"{prefix}{path}/"}), page.tags)
+                    self.assertIn(("a", {"href": f"{prefix}{path}/?v={builder.SITE_VERSION}"}), page.tags)
                 self.assertFalse(any("aria-current" in attrs or attrs.get("href", "").startswith("#") for _, attrs in page.tags))
 
     def test_article_navigation_has_active_entry_and_section_targets(self):
@@ -89,7 +89,7 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(("details", {"class": "article-menu", "open": None}), page.tags)
                 self.assertIn(("aside", {"class": "article-outline"}), page.tags)
                 active = [data for tag, data in page.tags if tag == "a" and data.get("aria-current") == "page"]
-                self.assertEqual([link["href"] for link in active], [f"../../{path}/"] * 2)
+                self.assertEqual([link["href"] for link in active], [f"../../{path}/?v={builder.SITE_VERSION}"] * 2)
                 for section in ("example", "verification", "sources"):
                     self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
                     self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
@@ -107,7 +107,7 @@ class BuildTests(unittest.TestCase):
             path_svg = f"assets/casebook-flow-{lang}.svg"
             self.assertIn(f'src="{path_svg}"', html)
             self.assertEqual((path.parent / path_svg).read_bytes(), (ROOT / path_svg).read_bytes())
-            self.assertIn(("a", {"href": "project/"}), Page(self.out / lang / "index.html").tags)
+            self.assertIn(("a", {"href": f"project/?v={builder.SITE_VERSION}"}), Page(self.out / lang / "index.html").tags)
 
     def test_readme_raw_html_is_escaped(self):
         html, anchors = builder.render_readme("en", "## Repeat\n\n## Repeat\n\n<script>alert(1)</script>")
@@ -115,13 +115,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", html)
         self.assertEqual([anchor for anchor, _ in anchors], ["repeat", "repeat-2"])
 
-    def test_share_action_has_no_unusable_button_without_script(self):
+    def test_share_is_present_in_static_html_with_clean_page_url(self):
         for path in self.out.rglob("*.html"):
             tags = Page(path).tags
             self.assertEqual(sum(tag == "script" for tag, _ in tags), 1)
-            buttons = [attrs for tag, attrs in tags if tag == "button" and attrs.get("class") == "share-button"]
-            self.assertEqual(len(buttons), 1)
-            self.assertIn("hidden", buttons[0])
+            summaries = [attrs for tag, attrs in tags if tag == "summary" and attrs.get("class") == "share-button"]
+            self.assertEqual(summaries, [{"class": "share-button"}])
+            fields = [attrs for tag, attrs in tags if tag == "input" and attrs.get("class") == "share-url"]
+            relative = path.parent.relative_to(self.out).as_posix()
+            self.assertEqual(fields[0]["value"], builder.PUBLIC_BASE + (relative + "/" if relative != "." else ""))
+            self.assertIn("readonly", fields[0])
+            self.assertNotIn("hidden", fields[0])
             self.assertTrue(any(attrs.get("role") == "status" for _, attrs in tags))
 
     def test_links_resolve_under_a_project_subdirectory(self):

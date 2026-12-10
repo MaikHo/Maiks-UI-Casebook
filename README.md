@@ -6,7 +6,7 @@ Eine unabhängige Avalonia-Referenz für Entwickler, die ein Control verstehen, 
 
 ## Heute veröffentlicht
 
-[Button: Click oder Command?](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/) und [Styled und Direct Properties](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/property-system/) sind jeweils auf Deutsch und Englisch verfügbar. Die Codeausschnitte sind anhand des Avalonia-Quellcodes überprüft, aber keine eigenständig gebauten Avalonia-Apps. Eine lokale Site-Vorschau ist kein nativer Avalonia-Test.
+[Button: Click oder Command?](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/) und [Styled und Direct Properties](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/property-system/) sind jeweils auf Deutsch und Englisch verfügbar. Die Codeausschnitte sind anhand des Avalonia-Quellcodes überprüft, aber keine eigenständig gebauten Avalonia-Apps. Eine lokale Site-Vorschau ist kein nativer Avalonia-Test. [ListBox](https://maikho.github.io/Maiks-UI-Casebook/de/controls/listbox/) und [TemplatedControl](https://maikho.github.io/Maiks-UI-Casebook/de/controls/templated-control/) sind ebenfalls verfügbar.
 
 ## Lokal bauen und prüfen
 
