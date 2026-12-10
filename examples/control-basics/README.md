@@ -28,3 +28,5 @@ Threshold keeps the draft separate from the confirmed value. Change 40 to 65, cl
 **ToggleSwitch:** Turn the preview on and off. The text reports the current state in the window; nothing is saved.
 
 Display Name shows validation errors while you type. An invalid draft never changes the last applied name.
+
+Slider shows a preview level as a percentage. Focus the control and use the arrow keys. Nothing is saved.

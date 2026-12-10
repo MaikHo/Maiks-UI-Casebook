@@ -245,7 +245,30 @@ Assert(nameState.AppliedName == "Ada" && appliedName.Text == "Ada",
     "Invalid input after Apply cannot replace the last valid value");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, and display name validation/apply");
+var sliderView = new SliderPreviewView();
+window = Show(sliderView);
+var sliderModel = (SliderPreviewViewModel)sliderView.DataContext!;
+var slider = sliderView.FindControl<Slider>("PreviewSlider")!;
+var sliderText = sliderView.FindControl<TextBlock>("PreviewValueText")!;
+Assert(slider.Value == 20 && sliderText.Text == "Preview: 20 %", "Slider displays the initial ViewModel value");
+Assert(slider.Focus(), "Slider receives keyboard focus");
+window.KeyPressQwerty(PhysicalKey.ArrowRight, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(slider.Value == 30 && sliderModel.PreviewValue == 30 && sliderText.Text == "Preview: 30 %",
+    "ArrowRight advances to the next tick instead of stopping at 22 or returning to 20");
+window.KeyPressQwerty(PhysicalKey.ArrowLeft, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(slider.Value == 20 && sliderModel.PreviewValue == 20, "ArrowLeft moves to the previous tick");
+sliderModel.PreviewValue = 23;
+Dispatcher.UIThread.RunJobs();
+Assert(slider.Value == 23 && sliderText.Text == "Preview: 23 %",
+    "A model update between ticks is not rounded by the Slider binding");
+sliderModel.PreviewValue = 120;
+Dispatcher.UIThread.RunJobs();
+Assert(slider.Value == 100, "RangeBase still clamps a bound value outside the range");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, and Slider keyboard/model updates");
 
 static Window Show(Control content, double width = 480)
 {
