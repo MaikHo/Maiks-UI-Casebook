@@ -5,3 +5,13 @@
 - Cite source versions and exact files. Check MIT provenance per adopted file and delivered dependency (including transitives and assets); list non-delivered build/test tools separately. Do not copy unverified material or include private information.
 - Report source review, build, automated tests, headless runs and native runs separately. Do not promote discovery to runtime verification. For useful diagrams, verify Markdown and Pages rendering plus a text alternative.
 - Release only the verified artifact. Update the roadmap and evidence in the PR; close only issues whose acceptance criteria are fulfilled.
+
+## Beginner-friendly examples
+
+Every published example shows its expected result, the actual files in reading
+order, and what connects them. Explain where data or state is created; where a
+ViewModel or control is instantiated; and how the View receives it (for example,
+through DataContext, a command, or TemplateBinding). Do not add a dummy model or
+ViewModel just to fill a role. Show individually copyable blocks from the same
+source files that the build checks, link a complete project and its run command,
+and document what was tested and what still was not.

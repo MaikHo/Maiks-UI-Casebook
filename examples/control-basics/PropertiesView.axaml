@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.PropertiesView">
+    <UserControl.Styles>
+        <Style Selector="local|StatusBadge">
+            <Setter Property="Caption" Value="From style" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="local:StatusBadge">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{TemplateBinding Caption}" />
+                        <TextBlock Text="Length:" />
+                        <TextBlock Text="{TemplateBinding CaptionLength}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </UserControl.Styles>
+    <StackPanel Margin="16" Spacing="8">
+        <local:StatusBadge x:Name="FromStyle" />
+        <local:StatusBadge x:Name="FromLocalValue" Caption="Local" />
+    </StackPanel>
+</UserControl>

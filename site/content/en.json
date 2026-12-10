@@ -19,11 +19,16 @@
         [
           "one-action",
           "Put the action in one place",
-          "In the sample, SaveCommand is a public ICommand on the current DataContext. Put validation and availability in that command, and raise CanExecuteChanged when eligibility changes. Do not bind a command and separately run the same save in a Click handler."
+          "The sample command is always available. If a real action can become unavailable, express that in CanExecute and signal changes through CanExecuteChanged. Do not execute the same action again in a Click handler."
+        ],
+        [
+          "expected-result",
+          "Expected result",
+          "Open the Button tab. It starts with “Not saved”. Click Save once and the text changes to “Saved 1 time(s)”. The example counts clicks and does not save a file. It needs no separate model."
         ]
       ],
-      "sample": "Example: bind the Save action",
-      "verification": "Checked against Avalonia 12.2.1 source. This is a XAML fragment for an existing ViewModel, not a standalone or runtime-tested app.",
+      "sample": "Example: follow SaveCommand from the ViewModel to the button",
+      "verification": "Avalonia 12.2.1: .NET build and Linux headless test. No native window test.",
       "sources": [
         [
           "Button.cs: declaration and properties",
@@ -41,7 +46,13 @@
           "Avalonia documentation: Button",
           "https://docs.avaloniaui.net/controls/input/buttons/button"
         ]
-      ]
+      ],
+      "part_notes": {
+        "SaveViewModel.cs": "ViewModel: SaveCommand is the public object that the button binds to. Its Execute invokes Save, which increments the count and reports that Status changed.",
+        "SaveView.axaml.cs": "View code: Create the SaveViewModel and assign it to DataContext. The XAML x:DataType checks bindings; it does not create the object.",
+        "SaveView.axaml": "View: Command binds to SaveCommand and the TextBlock binds to Status. No extra Click handler is needed because the button invokes the command."
+      },
+      "sample_project": "Complete project and run command"
     },
     {
       "path": "foundations/property-system",
@@ -62,11 +73,16 @@
         [
           "using-the-example",
           "Read the example as a fragment",
-          "Place this member in a class derived from Control and import Avalonia. The Caption property gets a default of Ready. The class declaration and template are not included."
+          "StatusBadge owns its properties. The view assigns the values and supplies the template. The files below show the complete connection."
+        ],
+        [
+          "expected-result",
+          "Expected result",
+          "In the Property System tab, the first row says “From style” and the second says “Local”. The second value is set directly in XAML and takes precedence. Each badge shows the length of its current caption."
         ]
       ],
-      "sample": "Example: register a styled property",
-      "verification": "Source-checked against Avalonia 12.2.1. No standalone application build or native UI execution is claimed for this fragment.",
+      "sample": "Example: Styled and Direct Properties in one control",
+      "verification": "Avalonia 12.2.1: .NET build and Linux headless test. No native window test.",
       "sources": [
         [
           "StyledProperty.cs",
@@ -84,7 +100,13 @@
           "Button: read-only IsPressed registration",
           "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L83-L96"
         ]
-      ]
+      ],
+      "part_notes": {
+        "StatusBadge.cs": "Control: Caption can be set from outside and defaults to Ready. CaptionLength is a read-only Direct Property that the control recalculates when Caption changes.",
+        "PropertiesView.axaml.cs": "View code: Loads the XAML. The badge owns its state here, so no ViewModel is needed.",
+        "PropertiesView.axaml": "View: The style sets Caption and supplies the template. One instance uses the style value and the other sets Caption directly. TemplateBinding reads from each badge, not its DataContext."
+      },
+      "sample_project": "Complete project and run command"
     },
     {
       "path": "controls/listbox",
@@ -115,7 +137,7 @@
       ],
       "sample": "Example: bind the selection",
       "verification": "The standalone sample pins Avalonia 12.2.1. The build and Linux headless test check the initial state, selection in both directions, and clearing the selection. No native window test was run.",
-            "sample_project": "Complete project and run command",
+      "sample_project": "Complete project and run command",
       "part_notes": {
         "Option.cs": "Model: Each Option object is one row in the list. This sample needs only its Label, for example “Medium”.",
         "MainWindowViewModel.cs": "ViewModel: Options contains three Option objects. SelectedOption holds just the current selection. SelectedLabel returns the name or “No selection”. PropertyChanged updates the text when the selection changes.",
@@ -157,10 +179,15 @@
           "lifecycle",
           "Account for reapplication",
           "Do not assume the template is applied only once. If subscribing to part events, detach the handler from the old part before attaching to the new part."
+        ],
+        [
+          "expected-result",
+          "Expected result",
+          "In the TemplatedControl tab, the initial text is “Not activated”. Click Activate to see “Activated 1 time(s)”. The control owns the behavior; XAML defines its presentation."
         ]
       ],
-      "sample": "Example: find an optional template part",
-      "verification": "Checked against Avalonia 12.2.1. Fragment for a TemplatedControl subclass with a named template part, not a standalone runnable project.",
+      "sample": "Example: connect a control to its replaceable template",
+      "verification": "Avalonia 12.2.1: .NET build and Linux headless test. No native window test.",
       "sources": [
         [
           "TemplatedControl.cs",
@@ -174,7 +201,13 @@
           "OnApplyTemplate",
           "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L412-L445"
         ]
-      ]
+      ],
+      "part_notes": {
+        "ActionBadge.cs": "Control: OnApplyTemplate looks up PART_Action within the template’s namescope. The old handler is detached when the template changes. A template may omit the part, leaving no internal button to trigger the action.",
+        "TemplateView.axaml.cs": "View code: Loads the XAML. No ViewModel is needed because the count and status belong to the control.",
+        "TemplateView.axaml": "View and template: The view creates ActionBadge. Its template supplies PART_Action and displays the control’s Status through TemplateBinding."
+      },
+      "sample_project": "Complete project and run command"
     }
   ],
   "back": "Back to the Casebook",
@@ -184,9 +217,14 @@
     "label": "Article navigation",
     "categories": {
       "foundations": "Foundations",
-      "controls": "Controls", "examples": "Practical examples"
+      "controls": "Controls",
+      "examples": "Practical examples"
     },
-    "control_groups": {"interaction": "Input & selection", "templates": "Custom controls & templates", "other": "Other controls"},
+    "control_groups": {
+      "interaction": "Input & selection",
+      "templates": "Custom controls & templates",
+      "other": "Other controls"
+    },
     "on_page": "On this page",
     "site_label": "Browse Casebook"
   }

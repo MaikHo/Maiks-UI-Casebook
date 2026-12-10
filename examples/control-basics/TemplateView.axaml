@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.TemplateView">
+    <StackPanel Margin="16">
+        <local:ActionBadge x:Name="Badge">
+            <local:ActionBadge.Template>
+                <ControlTemplate TargetType="local:ActionBadge">
+                    <StackPanel Spacing="8">
+                        <Button x:Name="PART_Action" Content="Activate" />
+                        <TextBlock Text="{TemplateBinding Status}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </local:ActionBadge.Template>
+        </local:ActionBadge>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,42 @@
+using System;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Themes.Fluent;
+
+namespace ControlBasics;
+
+internal static class Program
+{
+    [STAThread]
+    public static void Main(string[] args) =>
+        AppBuilder.Configure<SampleApp>().UsePlatformDetect()
+            .StartWithClassicDesktopLifetime(args);
+}
+
+public sealed class SampleApp : Application
+{
+    public override void Initialize() => Styles.Add(new FluentTheme());
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = new Window
+            {
+                Title = "Avalonia Control Basics",
+                Width = 580, Height = 350,
+                Content = new TabControl
+                {
+                    ItemsSource = new TabItem[]
+                    {
+                        new() { Header = "Button", Content = new SaveView() },
+                        new() { Header = "Property System", Content = new PropertiesView() },
+                        new() { Header = "TemplatedControl", Content = new TemplateView() }
+                    }
+                }
+            };
+        }
+        base.OnFrameworkInitializationCompleted();
+    }
+}
