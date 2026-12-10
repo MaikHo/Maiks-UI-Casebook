@@ -30,19 +30,21 @@ def color_code(code, language, _attributes=""):
 
 MARKDOWN = MarkdownIt("commonmark", {"html": False, "highlight": color_code}).enable("table")
 SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
+SEARCH_VERSION = sha256((HERE / "search.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
-VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
+VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
-def document(lang, title, stylesheet, body):
+def document(lang, title, stylesheet, body, *, search=False):
     script = stylesheet.removesuffix("style.css") + "share.js"
+    search_script = f'<script src="../../search.js?v={SEARCH_VERSION}" defer></script>' if search else ""
     return (
         '<!doctype html>\n'
         f'<html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)}</title><link rel="stylesheet" href="{stylesheet}?v={STYLESHEET_VERSION}"></head>'
-        f'<body>{body}<script src="{script}?v={SHARE_VERSION}" defer></script></body></html>\n'
+        f'<body>{body}<script src="{script}?v={SHARE_VERSION}" defer></script>{search_script}</body></html>\n'
     )
 
 
@@ -51,12 +53,13 @@ def current_release(href):
     return f"{path}?v={SITE_VERSION}{separator}{fragment}" if path else href
 
 
-def header(lang, labels, home, english_url, german_url, page):
+def header(lang, labels, home, english_url, german_url, page, *, search_href=None):
     code, target, title = ("de", german_url, "Deutsch") if lang == "en" else ("en", english_url, "English")
     canonical = escape(PUBLIC_BASE + page)
+    search_href = search_href if search_href is not None else f"{home}search/"
     return (
         f'<header><a class="brand" href="{current_release(home)}">{BRAND}</a>'
-        f'<div class="header-actions"><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
+        f'<div class="header-actions"><a class="search-link" href="{current_release(search_href)}">{escape(labels["search"])}</a><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
         f'<a href="{current_release(target)}" lang="{code}" hreflang="{code}">{title}</a></nav>'
         f'<div class="share"><details class="share-details"'
         f' data-copied="{escape(labels["share_copied"])}" data-manual="{escape(labels["share_manual"])}">'
@@ -80,7 +83,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
     )
     navigation = catalog_navigation(catalog, entry_prefix, labels["project"])
     body = (
-        header(lang, labels, home_url, english_url, german_url, "" if at_root else f"{lang}/")
+        header(lang, labels, home_url, english_url, german_url, "" if at_root else f"{lang}/", search_href=f"{entry_prefix}search/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface">'
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="topic-list">{topics}</section>'
@@ -206,6 +209,36 @@ def project_page(lang, labels, catalog):
     return document(lang, f'{labels["project"]} | {BRAND}', "../../style.css", body)
 
 
+def search_page(lang, labels, catalog):
+    other = "de" if lang == "en" else "en"
+    alternate = f"../../{other}/search/"
+    english, german = ("./", alternate) if lang == "en" else (alternate, "./")
+    rows = []
+    for entry in catalog["entries"]:
+        snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
+        detail = " ".join(text for _, title, copy in entry["sections"] for text in (title, copy))
+        content = " ".join((entry["id"], entry["intro"], detail, snippet))
+        rows.append((entry["title"], entry["intro"], f'../{entry["path"]}/', content))
+    readme = (HERE.parent / PROJECT_READMES[lang]).read_text(encoding="utf-8")
+    rows.append((labels["project"], "", "../project/", readme))
+    items = "".join(
+        f'<li data-search-text="{escape(content)}"><a href="{current_release(href)}">{escape(title)}</a>'
+        + (f'<p>{escape(intro)}</p>' if intro else "") + "</li>"
+        for title, intro, href, content in rows
+    )
+    nav = catalog_navigation(catalog, "../", labels["project"])
+    body = (
+        header(lang, labels, "../", english, german, f"{lang}/search/", search_href="./")
+        + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
+        f'<div class="reading-surface"><main class="reference"><h1>{escape(labels["search"])}</h1>'
+        f'<div data-search-form hidden><label for="casebook-query">{escape(labels["search_label"])}</label>'
+        '<input id="casebook-query" type="search" maxlength="160" autocomplete="off">'
+        f'<p data-search-empty role="status" hidden>{escape(labels["search_empty"])}</p></div>'
+        f'<ul class="search-results">{items}</ul></main></div></div><footer>{escape(labels["notice"])}</footer>'
+    )
+    return document(lang, f'{labels["search"]} | {BRAND}', "../../style.css", body, search=True)
+
+
 def build(output):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Output directory must be empty: {output}")
@@ -217,6 +250,9 @@ def build(output):
         target = output / lang
         target.mkdir()
         (target / "index.html").write_text(language_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
+        search = target / "search"
+        search.mkdir()
+        (search / "index.html").write_text(search_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
         project = target / "project"
         (project / "assets").mkdir(parents=True)
         (project / "index.html").write_text(project_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
@@ -231,6 +267,7 @@ def build(output):
     shutil.copyfile(HERE.parent / "LICENSE", output / "LICENSE")
     shutil.copyfile(HERE / "style.css", output / "style.css")
     shutil.copyfile(HERE / "share.js", output / "share.js")
+    shutil.copyfile(HERE / "search.js", output / "search.js")
 
 
 if __name__ == "__main__":

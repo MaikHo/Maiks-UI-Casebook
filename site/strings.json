@@ -30,7 +30,10 @@
     "share": "Share",
     "share_copied": "Link copied.",
     "share_manual": "Link selected for copying.",
-    "share_url": "Share link"
+    "share_url": "Share link",
+    "search": "Search",
+    "search_label": "Search articles, controls, or code",
+    "search_empty": "No matches. Try a shorter search."
   },
   "de": {
     "title": "Avalonia zum Nachschlagen und Ausprobieren.",
@@ -63,6 +66,9 @@
     "share": "Teilen",
     "share_copied": "Link kopiert.",
     "share_manual": "Link zum Kopieren ausgewählt.",
-    "share_url": "Link zum Teilen"
+    "share_url": "Link zum Teilen",
+    "search": "Suche",
+    "search_label": "Artikel, Controls oder Code suchen",
+    "search_empty": "Keine Treffer. Versuch es mit einem kürzeren Suchbegriff."
   }
 }
