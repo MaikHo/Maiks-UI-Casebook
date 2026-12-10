@@ -1,0 +1,49 @@
+{
+  "id": "toggle-switch",
+  "path": "controls/toggle-switch",
+  "group": "interaction",
+  "order": 55,
+  "project": "control-basics",
+  "catalog": {
+    "kind": "control-reference",
+    "tags": [
+      "ischecked",
+      "mvvm",
+      "toggle"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
+    "symbols": [
+      {
+        "name": "ToggleSwitch",
+        "namespace": "Avalonia.Controls",
+        "assembly": "Avalonia.Controls",
+        "package": "Avalonia",
+        "baseType": "ToggleButton"
+      }
+    ],
+    "license": "MIT",
+    "provenance": {
+      "origin": "original",
+      "sources": [
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ToggleSwitch.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/ToggleSwitch.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/ToggleButton.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/Primitives/ToggleButton.cs"
+        }
+      ],
+      "notices": []
+    },
+    "verification": {
+      "status": "documented",
+      "evidence": []
+    }
+  }
+}

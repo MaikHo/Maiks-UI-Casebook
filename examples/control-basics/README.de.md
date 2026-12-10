@@ -24,3 +24,5 @@ Den Beispielcode stellt das Casebook unter MIT bereit. Die Avalonia-Pakete
 Threshold trennt Entwurf und bestätigten Grenzwert. Ändere 40 auf 65, übernimm mit Apply und prüfe dann den ungültigen Wert 95.
 
 **Output Profile:** Wähle ein Profil in der ComboBox. Im Feld steht der Name; die Details kommen aus dem ausgewählten Objekt.
+
+**ToggleSwitch:** Schalte die Vorschau ein und wieder aus. Der Text beschreibt nur den aktuellen Zustand im Fenster; es wird nichts gespeichert.

@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.PreviewSwitchView"
+             x:DataType="local:PreviewSwitchViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <ToggleSwitch x:Name="PreviewSwitch"
+                      AutomationProperties.Name="Preview"
+                      IsChecked="{Binding PreviewEnabled, Mode=TwoWay}"
+                      IsThreeState="False"
+                      OnContent="On"
+                      OffContent="Off" />
+        <TextBlock x:Name="PreviewStatus" Text="{Binding Status, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>
