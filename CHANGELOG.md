@@ -1,6 +1,5 @@
-# Changelog / Änderungen
+# Änderungen
 
-## Unreleased / Unveröffentlicht
+## Unveröffentlicht
 
-- EN: Establish the bilingual structure, provenance policy, metadata templates and static navigation.
-- DE: Zweisprachige Struktur, Herkunftsregeln, Metadatenvorlagen und statische Navigation angelegt.
+- Sprachfassungen in getrennten Dateien, Herkunftsregeln, Metadatenvorlagen und statische Navigation angelegt.

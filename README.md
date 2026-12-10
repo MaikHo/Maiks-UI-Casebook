@@ -1,19 +1,16 @@
 # Maik’s UI Casebook
 
-**Avalonia, one UI case at a time.**  
 **Avalonia zum Nachschlagen und Ausprobieren.**
 
-[English](docs/en/README.md) · [Deutsch](docs/de/README.md) · [Roadmap](project/roadmap.md) · [Issues](https://github.com/MaikHo/Maiks-UI-Casebook/issues)
+[English README](README.en.md) · [Deutsch: Einstieg](docs/de/README.md) · [Projektplan](project/roadmap.md) · [GitHub-Issues](https://github.com/MaikHo/Maiks-UI-Casebook/issues)
 
-| Looking for … | Was du hier findest |
+| Wenn du … | Das findest du hier |
 | --- | --- |
-| Framework foundations | Properties, Binding, Layout, Rendering und UI-Thread |
-| Standard controls | API, Vererbung, Templates und Erweiterungspunkte |
-| Reusable examples | Kleine C#/XAML-Beispiele mit Herkunft und Prüfnachweisen |
-| UI architecture | MVVM, Testbarkeit und Entscheidungen aus der Praxis |
+| das Framework verstehen willst | Properties, Binding, Layout, Rendering und UI-Thread |
+| ein Standardcontrol nachschlagen willst | API, Vererbung, Templates und Erweiterungspunkte |
+| ein Beispiel ausprobieren willst | Kleine C#/XAML-Beispiele mit Herkunft und Prüfnachweisen |
+| eine Oberfläche strukturieren willst | MVVM, Testbarkeit und Entscheidungen aus Praxisprojekten |
 
-This is an independent project. The initial structure is ready for content; entries will distinguish documentation from verified builds, tests and runtime checks.
+Die Sammlung ist im Aufbau. Dokumentierte, gebaute und tatsächlich ausgeführte Beispiele werden getrennt gekennzeichnet. Das Casebook ist ein unabhängiges Projekt und gehört nicht zu Avalonia UI.
 
-Unabhängiges Projekt, kein Angebot des Avalonia-Herstellers. Die Themenübersicht beschreibt den Aufbau. Sie verspricht noch keine fertigen Referenzen oder geprüften Beispiele.
-
-[Contributing / Mitarbeit](CONTRIBUTING.md) · [Sources / Quellen](project/sources.md) · [MIT](LICENSE)
+[Mitarbeit](CONTRIBUTING.md) · [Quellen](project/sources.md) · [MIT-Lizenz](LICENSE)
