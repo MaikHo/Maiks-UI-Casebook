@@ -23,19 +23,11 @@ def document(lang, title, stylesheet, body):
 
 
 def header(lang, labels, home, english_url, german_url):
-    def language_link(code, url, title):
-        current = ' aria-current="page"' if code == lang else ""
-        return (
-            f'<a href="{url}" lang="{code}" hreflang="{code}" '
-            f'aria-label="{title}"{current}>{title}</a>'
-        )
-
-    switch = language_link("en", english_url, "English") + " " + language_link("de", german_url, "Deutsch")
-    current_label = "English" if lang == "en" else "Deutsch"
+    code, target, title = ("de", german_url, "Deutsch") if lang == "en" else ("en", english_url, "English")
     return (
         f'<header><a class="brand" href="{home}">{BRAND}</a>'
-        f'<details class="language-switch"><summary>{current_label}</summary>'
-        f'<nav aria-label="{escape(labels["language_nav"])}">{switch}</nav></details></header>'
+        f'<nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
+        f'<a href="{target}" lang="{code}" hreflang="{code}">{title}</a></nav></header>'
     )
 
 
