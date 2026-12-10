@@ -26,6 +26,22 @@ Der Reiter startet mit 40 %. Gib 65 ein und bestätige die Eingabe mit Enter. Di
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Eingabe und Übernehmen sind zwei Schritte <!-- casebook:state-trace -->
+
+Enter bestätigt im Beispiel den Text im Zahlenfeld. Der daraus entstandene `Value` gelangt per TwoWay-Binding in `Draft`. Erst der Aufruf von `ApplyCommand` ändert `Applied`. Die Tabelle liest sich von oben nach unten:
+
+| Aktion | `Draft` | `Applied` | Übernehmen möglich? |
+| --- | ---: | ---: | --- |
+| Beispiel öffnen | 40 | 40 | Ja |
+| 65 eingeben und Enter drücken | 65 | 40 | Ja |
+| Apply klicken | 65 | 65 | Ja |
+| 95 als Wert eintragen | 95 | 65 | Nein, außerhalb der Fachgrenzen |
+| Entwurf leeren | `null` | 65 | Nein, Wert fehlt |
+| 10 als Wert eintragen | 10 | 65 | Ja, untere Grenze erlaubt |
+| Apply klicken | 10 | 10 | Ja |
+
+Wenn `Draft` korrekt ankommt, Apply aber nicht freigegeben wird, prüfe zuerst `ApplyCommand.CanExecute` und das Signal `CanExecuteChanged`. Bleibt nur der Anzeigetext stehen, prüfe die Meldung für `AppliedText`. Siehe auch [Button: Wenn der Command nicht läuft](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/#command-checks).
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
 Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Projekt: Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft einen getippten Wert mit Enter, den Datenfluss über die Value-Eigenschaft und den echten Apply-Button. Es prüft auch den leeren Entwurf und die direkte Command-Ausführung bei ungültigem Wert. Dezimaltrennzeichen und ein natives Fenster wurden nicht geprüft.
@@ -34,3 +50,4 @@ Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete
 
 - [Avalonia 12.2.1: NumericUpDown und nullable Value](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs)
 - [Avalonia 12.2.1: Button kombiniert IsEnabled und CanExecute](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L203-L206). Im Test ist `IsEffectivelyEnabled` maßgeblich; `IsEnabled` allein ist nicht der wirksame Zustand.
+- [Avalonia: Enter bestätigt den Eingabetext](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs#L494-L503)
