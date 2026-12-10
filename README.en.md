@@ -58,7 +58,8 @@ Available: repository → verified build → GitHub Pages. Catalog search is ava
 ### Search, MCP and RAG: planned path
 
 - **Catalog and CLI:** [JSON catalog](https://maikho.github.io/Maiks-UI-Casebook/catalog/index-v1.json) · [Offline search and filters](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/catalog).
-- **MCP (#11):** An optional read-only adapter can expose search and retrieval. An agent could look up `Button` and `Command`, then fetch the relevant section. It needs no GitHub write permissions or arbitrary URL access.
+- **Read-only search skill:** [Instructions with a reproducible example](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/skills/casebook-search/SKILL.md). Filter by language, version, license and test evidence, then read only the four files needed for the case.
+- **Optional MCP:** An optional read-only adapter can expose search and retrieval. An agent could look up `Button` and `Command`, then fetch the relevant section. It needs no GitHub write permissions or arbitrary URL access.
 - **RAG:** If keyword search misses free-form questions, retrieve semantically relevant sections and provide them with provenance. Keep language, case ID, Avalonia version, Git revision and URL. Index the source text, not navigation or duplicate HTML. Treat unsupported answers as unverified.
 
 Browser search and the catalog are available. MCP and RAG are not included yet.

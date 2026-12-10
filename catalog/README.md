@@ -27,3 +27,5 @@ Sprachpfade. `test-verified` mit Headless-Nachweis bedeutet keinen nativen Test.
 öffentliche Export und keine weitere Quelle für Artikeltexte. Die Browser-Suche
 auf Pages bleibt separat benutzbar. Ein MCP-Server und ein RAG-Index sind noch
 nicht enthalten.
+
+**Anwendungsfall:** [Deutsche Suchanleitung](../docs/de/suchanleitung.md) · [English search skill](../skills/casebook-search/SKILL.md).
