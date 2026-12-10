@@ -22,3 +22,21 @@ footer { border-top: 1px solid #9aaba1; }
 .reference h1 { max-width: 24ch; }
 .reference p, .reference li { max-width: 65ch; }
 .reference pre { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid #9aaba1; border-radius: .55rem; background: #fff; }
+
+.reference-layout { max-inline-size: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2rem); display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+.reference-layout .reference { margin: 0; min-inline-size: 0; padding-inline: 0; overflow-wrap: anywhere; }
+.reference-layout .reference pre { overflow-wrap: normal; }
+.article-sidebar { margin-block: 1rem; padding: 1rem; border: 1px solid #9aaba1; border-radius: .6rem; background: #fff; }
+.article-sidebar h2, .article-menu h2 { font-size: 1rem; margin-block: 1rem .25rem; }
+.article-sidebar h2:first-child { margin-block-start: 0; }
+.article-sidebar ul, .article-menu ul { margin-block: 0; padding-inline-start: 1.15rem; overflow-wrap: anywhere; }
+.article-sidebar li + li, .article-menu li + li { margin-block-start: .2rem; }
+.article-sidebar [aria-current="page"], .article-menu [aria-current="page"] { font-weight: 750; }
+.article-menu { display: none; }
+@media (max-width: 48rem) {
+  .reference-layout { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .article-sidebar { display: none; }
+  .article-menu { display: block; min-inline-size: 0; margin-block: .5rem; border: 1px solid #9aaba1; border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+  .article-menu summary { cursor: pointer; font-weight: 700; }
+  .article-menu summary:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
+}

@@ -7,14 +7,17 @@
       "intro": "Nutze Click für Verhalten, das zur View gehört. Nutze Command, wenn die Aktion im ViewModel liegt und die Oberfläche anzeigen soll, ob sie gerade möglich ist.",
       "sections": [
         [
+          "type-and-api",
           "Typ und API",
           "Avalonia.Controls.Button erbt von ContentControl und implementiert ICommandSource und IClickableControl. Command und CommandParameter sind Styled Properties. IsPressed ist eine schreibgeschützte Direct Property: Sie zeigt einen Zustand an und löst selbst keine Aktion aus."
         ],
         [
+          "event-order",
           "Click kommt vor dem Command",
           "Click wird an übergeordnete Controls weitergereicht. In Avalonia 12.2.1 löst der Button zunächst Click aus. Markiert ein Handler das Ereignis als behandelt, wird der Command übersprungen. Andernfalls prüft der Button CanExecute mit dem übergebenen Parameter, bevor Execute aufgerufen wird. Ein negatives CanExecute wirkt sich auch darauf aus, ob der Button bedienbar ist."
         ],
         [
+          "one-action",
           "Die Aktion nur einmal auslösen",
           "Im Beispiel ist SaveCommand ein öffentlicher ICommand im aktuellen DataContext. Der Command prüft, ob gespeichert werden darf. Wenn sich das ändert, signalisiert er es per CanExecuteChanged. Vermeide es, neben dem gebundenen Command dieselbe Speicheraktion noch einmal im Click-Handler auszuführen."
         ]
@@ -47,14 +50,17 @@
       "intro": "Soll ein Style oder Theme den Wert eines Controls bestimmen können, ist eine Styled Property der erste Kandidat. Für Zustand, den das Control in einem Feld hält, kommt eine Direct Property infrage.",
       "sections": [
         [
+          "styled-properties",
           "Styled Properties lassen sich stylen",
           "Registriere die Property auf dem besitzenden Typ. Der CLR-Wrapper ruft GetValue und SetValue auf. Ein normal gesetzter lokaler Wert kann Vorrang vor einem Style-Setter haben. Hinterlege einen bloßen Standardwert deshalb in den Metadaten der Property."
         ],
         [
+          "direct-properties",
           "Direct Properties legen Control-Zustand offen",
           "Eine Direct Property registriert einen Zugriff auf einen CLR-Wert. SetAndRaise aktualisiert das Backing Field und meldet die Änderung über Avalonia. Am Button sieht man beides: Command nutzt das Styled-Property-System, IsPressed ist direkt und von außen schreibgeschützt."
         ],
         [
+          "using-the-example",
           "So liest du das Beispiel",
           "Füge das Member in eine von Control abgeleitete Klasse ein und importiere Avalonia. Caption erhält Ready als Standardwert. Klassendeklaration und Template sind nicht Teil des Ausschnitts."
         ]
@@ -83,7 +89,15 @@
   ],
   "browse": "Erste Fälle zum Nachschlagen",
   "back": "Zurück zum Casebook",
-  "related": "Passender Artikel",
   "sources": "Quellen",
-  "verification": "Prüfnachweis"
+  "verification": "Prüfnachweis",
+  "navigation": {
+    "label": "Artikelnavigation",
+    "categories": {
+      "foundations": "Grundlagen",
+      "controls": "Controls"
+    },
+    "examples": "Beispiele",
+    "on_page": "Auf dieser Seite"
+  }
 }
