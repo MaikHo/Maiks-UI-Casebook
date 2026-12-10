@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-entry",
+  "kind": "article",
+  "translations": {
+    "en": {
+      "title": "Synthetic entry",
+      "path": "docs/en/synthetic-entry.md"
+    },
+    "de": {
+      "title": "Synthetischer Eintrag",
+      "path": "docs/de/synthetic-entry.md"
+    }
+  },
+  "categories": [
+    "foundation"
+  ],
+  "tags": [
+    "example"
+  ],
+  "versions": {},
+  "symbols": [],
+  "files": [],
+  "license": "MIT",
+  "provenance": {
+    "origin": "original",
+    "sources": [],
+    "notices": []
+  },
+  "verification": {
+    "status": "documented",
+    "evidence": []
+  }
+}

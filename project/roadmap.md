@@ -1,0 +1,20 @@
+# Projektplan
+
+Maßgeblich für Prioritäten und Abnahme sind die GitHub-Issues.
+
+| Meilenstein | Ergebnis | Issues |
+| --- | --- | --- |
+| M001 | Ausgangslage und überprüfbare Quellen | [#1](https://github.com/MaikHo/Maiks-UI-Casebook/issues/1), #3 |
+| M002 | Gemeinsames Repository, DE/EN-Einstiege | #2, #5 |
+| M003 | Versionierter Datensatz, Vorlagen und Katalog | #4, #6 |
+| M004 | Eigenschaften, Binding, Elementbäume, Layout, Rendering, Threading, Barrierefreiheit | #7 |
+| M005 | Inventar der öffentlichen Standardcontrols; einzeln geprüfte Referenzen | #8, #9 |
+| M006 | OneShots und weitere MIT-Kandidaten systematisch prüfen | #10 |
+| M007 | Erstes wiederverwendbares Beispiel; Praxisfälle u. a. aus HMI sowie .NET/MVVM und Testarchitektur | #7, #9, #10 |
+| M008 | Portabler Skill, deterministische Suche, Vorbereitung für RAG | #6, #11 |
+| M009 | Responsive Veröffentlichung, Sprachwechsel, Diagramm-/Linkchecks | #5, #12 |
+| M010 | Quellenupdates, Prüfnachweise und Pflege | #12 |
+
+Erstes Paket: #1–#5. Weitere Arbeit folgt den Abhängigkeiten der Issues. Der öffentliche Einstieg und fachliche Inhalte haben je eine getrennte DE- und EN-Datei. Native Ausführung, CI und öffentliche Website werden getrennt geprüft.
+
+Das Casebook ist weder eine Avalonia-Distribution noch ein Katalog kommerzieller Controls.

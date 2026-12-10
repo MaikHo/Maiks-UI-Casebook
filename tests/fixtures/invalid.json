@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-entry",
+  "kind": "article",
+  "translations": {
+    "en": {
+      "title": "Synthetic entry",
+      "path": "docs/en/synthetic-entry.md"
+    }
+  },
+  "categories": [
+    "foundation"
+  ],
+  "tags": [
+    "example"
+  ],
+  "versions": {},
+  "symbols": [],
+  "files": [],
+  "license": "unknown",
+  "provenance": {
+    "origin": "original",
+    "sources": [],
+    "notices": []
+  },
+  "verification": {
+    "status": "documented",
+    "evidence": []
+  }
+}
