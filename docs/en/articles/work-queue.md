@@ -30,6 +30,16 @@ View: Use TwoWay for the check box and list selection so that the view model rec
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 
+## When the list and details disagree <!-- casebook:filter-checks -->
+
+| What you see | Where to look first |
+| --- | --- |
+| The check box changes, but the list does not. | Check `OnlyOpen` in the view model first. If the value arrives, check the `VisibleItems` notification and the `ItemsSource` binding. Notifying only `OnlyOpen` does not tell this ListBox that the list changed. |
+| The completed item disappears, but its details remain. | Check that the `OnlyOpen` setter resets the selection with `Selected = null`. The `Selected` setter must also notify the view that `Detail` changed. |
+| The same item should remain selected after filtering. | That is a different rule from the one in this example. Look up the old item’s stable ID in the new list. Select the corresponding object only if it is still visible. The old list position may now refer to a different item. |
+
+To see the difference in the existing sample, select **Inventory files**, enable the filter, select **Review export**, and disable the filter. The existing headless test checks cleared selection **and** cleared details when enabling the filter, then checks the restored list and cleared selection when disabling it. This example does not preserve selection by stable ID. The [ListBox reference](https://maikho.github.io/Maiks-UI-Casebook/en/controls/listbox/#items-and-selection) explains why the two bindings are separate.
+
 ## Origin and verification <!-- casebook:verification -->
 
 An original implementation. RelayDesk inspired only the list-and-details idea; no source, styling or assets were copied. The project pins Avalonia 12.2.1 and .NET 10. The headless test project covers selection, changing details and toggling the filter in both directions. No native desktop test or published runnable preview.

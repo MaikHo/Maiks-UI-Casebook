@@ -30,6 +30,16 @@ View: Stelle CheckBox und ListBox auf TwoWay, damit Filter und Auswahl ins ViewM
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Wenn Liste und Detail nicht dasselbe zeigen <!-- casebook:filter-checks -->
+
+| Was du siehst | Wo du zuerst nachsiehst |
+| --- | --- |
+| Das Häkchen wechselt, die Liste aber nicht. | Prüfe zuerst `OnlyOpen` im ViewModel. Kommt der Wert dort an, prüfe die Meldung für `VisibleItems` und das `ItemsSource`-Binding. Wird nur `OnlyOpen` gemeldet, weiß die ListBox in diesem Beispiel noch nichts von der neuen Liste. |
+| Der erledigte Eintrag verschwindet, rechts steht aber noch sein Text. | Prüfe, ob der Setter von `OnlyOpen` die Auswahl mit `Selected = null` zurücksetzt. Der Setter von `Selected` muss auch die Änderung von `Detail` melden. |
+| Nach dem Filtern soll derselbe Eintrag ausgewählt bleiben. | Das ist eine andere Regel als im Beispiel. Suche die alte fachliche ID in der neuen Liste. Wähle das passende Objekt nur dann aus, wenn es sichtbar geblieben ist. Die frühere Listenposition kann jetzt zu einem ganz anderen Eintrag gehören. |
+
+Für die Gegenprobe im vorhandenen Beispiel: erst **Inventory files** auswählen, filtern, dann **Review export** auswählen und den Filter wieder abschalten. Der bestehende Headless-Test prüft beim Einschalten die leere Auswahl **und** den leeren Detailzustand, beim Ausschalten die wiederhergestellte Liste und die leere Auswahl. Eine Auswahl nach stabiler ID ist hier nicht implementiert. Die [ListBox-Referenz](https://maikho.github.io/Maiks-UI-Casebook/de/controls/listbox/#items-and-selection) erklärt die beiden getrennten Bindings.
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
 Eigenständig umgesetzt. Von RelayDesk stammt nur die Idee einer Liste mit getrenntem Detailbereich, kein Quellcode, kein Styling und kein Asset. Das Projekt pinnt Avalonia 12.2.1 und .NET 10. Das Headless-Testprojekt prüft Auswahl, Detailwechsel und den Filter in beiden Richtungen. Kein nativer Fenstertest und keine veröffentlichte ausführbare Vorschau.
