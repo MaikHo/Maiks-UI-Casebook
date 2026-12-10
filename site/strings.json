@@ -33,7 +33,25 @@
     "share_url": "Share link",
     "search": "Search",
     "search_label": "Search articles, controls, or code",
-    "search_empty": "No matches. Try a shorter search."
+    "search_empty": "No matches. Try a shorter search.",
+    "catalog": {
+      "back": "Back to the Casebook",
+      "navigation": {
+        "label": "Article navigation",
+        "categories": {
+          "foundations": "Foundations",
+          "controls": "Controls",
+          "examples": "Practical examples"
+        },
+        "control_groups": {
+          "interaction": "Input & selection",
+          "templates": "Custom controls & templates",
+          "other": "Other controls"
+        },
+        "on_page": "On this page",
+        "site_label": "Browse Casebook"
+      }
+    }
   },
   "de": {
     "title": "Avalonia zum Nachschlagen und Ausprobieren.",
@@ -69,6 +87,24 @@
     "share_url": "Link zum Teilen",
     "search": "Suche",
     "search_label": "Artikel, Controls oder Code suchen",
-    "search_empty": "Keine Treffer. Versuch es mit einem kürzeren Suchbegriff."
+    "search_empty": "Keine Treffer. Versuch es mit einem kürzeren Suchbegriff.",
+    "catalog": {
+      "back": "Zurück zum Casebook",
+      "navigation": {
+        "label": "Artikelnavigation",
+        "categories": {
+          "foundations": "Grundlagen",
+          "controls": "Controls",
+          "examples": "Praxisbeispiele"
+        },
+        "control_groups": {
+          "interaction": "Eingabe & Auswahl",
+          "templates": "Eigene Controls & Templates",
+          "other": "Weitere Controls"
+        },
+        "on_page": "Auf dieser Seite",
+        "site_label": "Casebook durchsuchen"
+      }
+    }
   }
 }

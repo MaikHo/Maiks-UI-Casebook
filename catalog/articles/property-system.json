@@ -1,0 +1,12 @@
+{
+  "id": "property-system",
+  "path": "foundations/property-system",
+  "group": null,
+  "order": 20,
+  "project": "control-basics",
+  "files": [
+    "StatusBadge.cs",
+    "PropertiesView.axaml.cs",
+    "PropertiesView.axaml"
+  ]
+}

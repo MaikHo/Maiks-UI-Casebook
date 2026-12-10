@@ -1,0 +1,49 @@
+# ListBox: Einträge anzeigen und auswählen
+
+Nutze ListBox, wenn eine Liste nicht nur angezeigt werden soll, sondern der Benutzer daraus Einträge auswählen kann.
+
+## Typ und API {#type-and-api}
+
+ListBox erbt von SelectingItemsControl. ItemsSource liefert die Einträge. SelectedItem bindet bei Einfachauswahl den gewählten Eintrag an das ViewModel; SelectionMode bestimmt, welche Auswahl erlaubt ist.
+
+## Daten und Auswahl auseinanderhalten {#items-and-selection}
+
+ItemsSource ist die Liste, nicht der ausgewählte Eintrag. Binde den gewählten Eintrag separat. Für Mehrfachauswahl plane mehrere ausgewählte Werte statt einer einzelnen SelectedItem-Property ein.
+
+## Layout und große Listen {#layout}
+
+Avalonia 12.2.1 setzt standardmäßig ein VirtualizingStackPanel ein. Wer ItemsPanel oder das ControlTemplate ersetzt, sollte Scrollen und Virtualisierung mit realistischen Daten erneut prüfen.
+
+## Erwartetes Ergebnis {#expected-result}
+
+Im Beispiel stehen drei Größen zur Auswahl: Small, Medium und Large. Klickst du auf Medium, erscheint unter der Liste „Medium“. Ohne Auswahl steht dort „No selection“.
+
+## Beispiel: eine Auswahl binden {#example}
+
+### Option.cs
+
+Modell: Jedes Option-Objekt ist genau ein Listeneintrag. Für dieses Beispiel reicht die Eigenschaft Label, etwa „Medium“.
+
+### MainWindowViewModel.cs
+
+ViewModel: Hier entsteht die Liste Options mit drei Option-Objekten. SelectedOption enthält nur das aktuell ausgewählte Objekt. SelectedLabel liefert den Namen oder „No selection“. PropertyChanged aktualisiert die Anzeige, sobald die Auswahl wechselt.
+
+### MainWindow.axaml.cs
+
+Code der View: Hier wird das ViewModel instanziiert und als DataContext des Fensters gesetzt. Von dort liest die ListBox ihre Bindings. x:DataType im XAML prüft die Typen, erzeugt aber kein Objekt.
+
+### MainWindow.axaml
+
+View: ItemsSource bindet die Liste. Im DataTemplate ist jeweils ein einzelnes Option-Objekt der Datenkontext, deshalb bindet Label direkt. SelectedItem schreibt die Auswahl zurück ins ViewModel. Die Zeile darunter zeigt den Namen der aktuellen Auswahl.
+
+[Vollständiges Projekt mit Startbefehl](../../../examples/listbox-selection/README.de.md)
+
+## Prüfnachweis {#verification}
+
+Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test prüfen Startzustand, Auswahl in beide Richtungen und das Aufheben der Auswahl. Kein nativer Fenstertest.
+
+## Quellen {#sources}
+
+- [ListBox.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L20-L72>)
+- [ListBox Template-Suche](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L155-L164>)
+- [Avalonia ListBox Referenz](<https://docs.avaloniaui.net/controls/data-display/collections/listbox>)
