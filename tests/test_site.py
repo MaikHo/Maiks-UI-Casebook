@@ -39,7 +39,7 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 25)
+        self.assertEqual(len(contents(self.out)), 27)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -61,10 +61,11 @@ class BuildTests(unittest.TestCase):
         for lang in ("de", "en"):
             page = Page(self.out / lang / "search/index.html")
             rows = [attrs["data-search-text"] for tag, attrs in page.tags if tag == "li" and "data-search-text" in attrs]
-            self.assertEqual(len(rows), 6)
+            self.assertEqual(len(rows), 7)
             self.assertTrue(any("StyledProperty" in text for text in rows))
             self.assertTrue(any("SaveCommand" in text for text in rows))
             self.assertTrue(any("UpdateSourceTrigger" in text and "NameViewModel" in text for text in rows))
+            self.assertTrue(any("ColumnDefinitions" in text and "NotesPanel" in text for text in rows))
             self.assertIn(("script", {"src": f"../../search.js?v={builder.SEARCH_VERSION}", "defer": None}), page.tags)
 
     def test_reciprocal_switches_and_languages(self):
@@ -80,7 +81,7 @@ class BuildTests(unittest.TestCase):
 
     def test_first_cases_are_linked_and_have_localized_counterparts(self):
         for lang, other in (("en", "de"), ("de", "en")):
-            for path in ("controls/button", "foundations/property-system", "controls/listbox", "controls/templated-control", "foundations/binding"):
+            for path in ("controls/button", "foundations/property-system", "controls/listbox", "controls/templated-control", "foundations/binding", "foundations/layout"):
                 page = Page(self.out / lang / path / "index.html")
                 switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
                 self.assertEqual(switches, [{"href": f"../../../{other}/{path}/?v={builder.SITE_VERSION}", "lang": other, "hreflang": other}])
@@ -148,7 +149,7 @@ class BuildTests(unittest.TestCase):
 
     def test_examples_are_explained_and_render_the_exact_project_files(self):
         for lang in ("de", "en"):
-            for relative in ("controls/button", "controls/listbox", "foundations/property-system", "controls/templated-control", "foundations/binding"):
+            for relative in ("controls/button", "controls/listbox", "foundations/property-system", "controls/templated-control", "foundations/binding", "foundations/layout"):
                 with self.subTest(lang=lang, relative=relative):
                     pages = json.loads((builder.HERE / "content" / f"{lang}.json").read_text(encoding="utf-8"))
                     entry = next(entry for entry in pages["entries"] if entry["path"] == relative)

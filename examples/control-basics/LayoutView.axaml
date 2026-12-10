@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.LayoutView">
+    <Grid x:Name="FormGrid"
+          Margin="16"
+          ColumnDefinitions="Auto,*"
+          RowDefinitions="Auto,Auto"
+          ColumnSpacing="12"
+          RowSpacing="8">
+        <Label Target="{Binding #NameField}" VerticalAlignment="Center">Name</Label>
+        <TextBox x:Name="NameField" Grid.Column="1" Text="Guest" />
+        <TextBlock Grid.Row="1" Text="Notes" />
+        <StackPanel x:Name="NotesPanel" Grid.Row="1" Grid.Column="1" Spacing="8">
+            <TextBlock Text="The editor grows with the window." TextWrapping="Wrap" />
+            <TextBlock Text="This sample does not save input." TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</UserControl>
