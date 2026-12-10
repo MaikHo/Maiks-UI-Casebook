@@ -22,3 +22,5 @@ Die [Inhaltsstruktur](entscheidungen/001-inhaltsstruktur.md) (#37) verwendet ein
 Das Casebook ist weder eine Avalonia-Distribution noch ein Katalog kommerzieller Controls.
 
 [Veröffentlichungsabnahme und wiederholbarer Pflegeablauf](veroeffentlichungsabnahme.md) dokumentiert den geprüften öffentlichen Stand (#12/#18).
+
+Weiterer Praxisfall: [#48](https://github.com/MaikHo/Maiks-UI-Casebook/issues/48) trennt einen editierbaren Grenzwert von seiner ausdrücklichen Übernahme.

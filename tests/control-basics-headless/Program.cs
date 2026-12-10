@@ -127,7 +127,38 @@ Click(window, filter);
 Assert(workItems.ItemCount == 2 && workItems.SelectedIndex == -1, "Disabling filter restores the list and clears selection");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch and work queue filter");
+var threshold = new ThresholdView();
+window = Show(threshold);
+var model = (ThresholdViewModel)threshold.DataContext!;
+var draft = threshold.FindControl<NumericUpDown>("DraftInput")!;
+var hint = threshold.FindControl<TextBlock>("DraftHint")!;
+var apply = threshold.FindControl<Button>("ApplyButton")!;
+var applied = threshold.FindControl<TextBlock>("AppliedValue")!;
+Assert(draft.Value == 40 && model.Applied == 40 && apply.IsEffectivelyEnabled, "Initial threshold state");
+draft.Value = 65;
+Dispatcher.UIThread.RunJobs();
+Assert(model.Draft == 65 && model.Applied == 40 && applied.Text == "Applied: 40 %",
+    "A valid draft updates the ViewModel without applying itself");
+Click(window, apply);
+Assert(model.Applied == 65 && applied.Text == "Applied: 65 %", "Button applies the valid draft");
+draft.Value = 95;
+Dispatcher.UIThread.RunJobs();
+Assert(model.Draft == 95 && !apply.IsEffectivelyEnabled && hint.Text == "Allowed range: 10–90 %.",
+    "Business range is narrower than the editing range");
+model.ApplyCommand.Execute(null);
+Assert(model.Applied == 65, "Direct command invocation is also guarded");
+model.Draft = null;
+Dispatcher.UIThread.RunJobs();
+Assert(draft.Value is null && !apply.IsEffectivelyEnabled && hint.Text == "Enter a value.",
+    "An empty draft round-trips and does not change the applied value");
+model.Draft = 10;
+Dispatcher.UIThread.RunJobs();
+Assert(draft.Value == 10 && apply.IsEffectivelyEnabled, "A valid boundary enables the button again");
+Click(window, apply);
+Assert(model.Applied == 10, "Lower boundary is inclusive");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, and threshold draft/apply");
 
 static Window Show(Control content, double width = 480)
 {

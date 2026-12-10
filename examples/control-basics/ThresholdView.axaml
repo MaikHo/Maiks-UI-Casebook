@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ThresholdView"
+             x:DataType="local:ThresholdViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #DraftInput}" Content="Draft threshold (%)" />
+        <NumericUpDown x:Name="DraftInput"
+                       Value="{Binding Draft, Mode=TwoWay}"
+                       Minimum="0" Maximum="100" Increment="1"
+                       HorizontalAlignment="Left" MinWidth="130" />
+        <TextBlock x:Name="DraftHint" Text="{Binding Hint}" TextWrapping="Wrap" />
+        <Button x:Name="ApplyButton" Content="Apply" Command="{Binding ApplyCommand}" />
+        <TextBlock x:Name="AppliedValue" Text="{Binding AppliedText}" />
+    </StackPanel>
+</UserControl>
