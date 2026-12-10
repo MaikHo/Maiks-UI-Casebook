@@ -6,6 +6,14 @@ Ein TemplatedControl ist sinnvoll, wenn das Verhalten eines wiederverwendbaren C
 
 TemplatedControl erbt von Control. Die Template-Property liefert die Vorlage. Das Control erzeugt daraus die visuellen Elemente und ruft OnApplyTemplate auf. Benötigst du nur eine feste Komposition für eine View, reicht ein UserControl häufig aus.
 
+## Was das Framework übernimmt <!-- casebook:template-contract -->
+
+Template ist eine Styled Property; das Framework entscheidet mit dem versiegelten ApplyTemplate über das Erzeugen und Ersetzen des Templatebaums. Dein Erweiterungspunkt ist OnApplyTemplate: Erst dort liefert das Framework den neuen Namensbereich. Wird Template null, ist das kein allgemeines Signal für einen erneuten OnApplyTemplate-Aufruf. Wenn die sofortige Freigabe alter Ressourcen wichtig ist, berücksichtige auch den Zeitpunkt von Template-Änderung oder Detach.
+
+## Theme, Komposition oder Unterklasse? <!-- casebook:extension -->
+
+TemplatedControl selbst führt in dieser Version keine eigenen Pseudoklassen ein. Der sichtbare Status im Beispiel kommt aus einer Direct Property und TemplateBinding. Verwende ein Theme, wenn nur das Aussehen wechselt. Verwende ein UserControl, wenn der Aufbau fest zur View gehört. Eine Unterklasse von TemplatedControl lohnt sich, wenn mehrere Themes denselben Verhaltensvertrag liefern sollen.
+
 ## Template Parts finden <!-- casebook:template-parts -->
 
 Ein benanntes Element im Template suchst du in OnApplyTemplate über e.NameScope. Der Name ist ein Vertrag mit dem Template, keine Garantie: Ein angepasstes Theme kann das Element weglassen.
@@ -43,3 +51,4 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
 - [TemplatedControl.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L14-L40>)
 - [ApplyTemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L320-L367>)
 - [OnApplyTemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L412-L445>)
+- [TemplatedControl: Eigenschaften](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L14-L95>)

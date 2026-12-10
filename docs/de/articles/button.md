@@ -6,6 +6,14 @@ Nutze Click für Verhalten, das zur View gehört. Nutze Command, wenn die Aktion
 
 Avalonia.Controls.Button erbt von ContentControl und implementiert ICommandSource und IClickableControl. Command und CommandParameter sind Styled Properties. IsPressed ist eine schreibgeschützte Direct Property: Sie zeigt einen Zustand an und löst selbst keine Aktion aus.
 
+## Aussehen ändern, Verhalten behalten <!-- casebook:appearance -->
+
+Die Vererbungskette beginnt bei Button → ContentControl → TemplatedControl → Control. Beschriftung, Icon und andere Inhalte gehören in Content; das Theme bestimmt, wie sie erscheinen. Button setzt `:pressed` aus IsPressed und `:flyout-open` aus dem Flyout-Zustand. Benutze diese Pseudoklassen in Styles für visuelles Feedback. Sie lösen selbst keinen Command aus.
+
+## Wann eine Unterklasse sinnvoll ist <!-- casebook:extension -->
+
+Für andere Farben, Inhalte oder Aktionen reichen in der Regel Style, Content oder Command. Erst wenn sich das Verhalten jedes Buttons dieses Typs ändern soll, ist eine Unterklasse mit OnClick sinnvoll. Ein Override ohne base.OnClick übernimmt bewusst die Verantwortung für das ausgelassene Standardverhalten, einschließlich Click-Ereignis, Command, Flyout und Plattformfeedback.
+
 ## Click kommt vor dem Command <!-- casebook:event-order -->
 
 Click wird an übergeordnete Controls weitergereicht. In Avalonia 12.2.1 löst der Button zunächst Click aus. Markiert ein Handler das Ereignis als behandelt, wird der Command übersprungen. Andernfalls prüft der Button CanExecute mit dem übergebenen Parameter, bevor Execute aufgerufen wird. Ein negatives CanExecute wirkt sich auch darauf aus, ob der Button bedienbar ist.
@@ -36,7 +44,7 @@ View: Command bindet an SaveCommand und der TextBlock an Status. Kein zusätzlic
 
 ## Prüfnachweis <!-- casebook:verification -->
 
-Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
+Avalonia 12.2.1: Linux-Headless-Test prüft regulären Command und dass ein behandeltes Click-Ereignis ihn nicht nochmals ausführt. Flyout, Fokus, Themes und native Fenster wurden dabei nicht geprüft.
 
 ## Quellen <!-- casebook:sources -->
 
@@ -44,3 +52,6 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
 - [Effektiver Aktivierungszustand](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L192-L207>)
 - [OnClick: Ereignis und Command](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L352-L379>)
 - [Avalonia-Dokumentation: Button](<https://docs.avaloniaui.net/controls/input/buttons/button>)
+- [Button: Pseudoklassen](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L32-L52>)
+- [Button: UpdatePseudoClasses](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L723-L729>)
+- [ContentControl: Standardtemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L18-L59>)

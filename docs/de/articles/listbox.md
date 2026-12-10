@@ -6,6 +6,14 @@ Nutze ListBox, wenn eine Liste nicht nur angezeigt werden soll, sondern der Benu
 
 ListBox erbt von SelectingItemsControl. ItemsSource liefert die Einträge. SelectedItem bindet bei Einfachauswahl den gewählten Eintrag an das ViewModel; SelectionMode bestimmt, welche Auswahl erlaubt ist.
 
+## Datenobjekt, Container und Darstellung <!-- casebook:containers -->
+
+Die Vererbung läuft von ListBox über SelectingItemsControl und ItemsControl zu TemplatedControl. Ein Option-Objekt ist der Datenwert, ListBoxItem der Auswahl-Container. `:selected` und `:pressed` gehören an den ListBoxItem, nicht an das Modell. Das DataTemplate gestaltet den Inhalt, ein Style für ListBoxItem gestaltet den Container. So bleibt die Auswahl im ViewModel von der Farbe des ausgewählten Eintrags getrennt.
+
+## Den passenden Erweiterungspunkt wählen <!-- casebook:customize -->
+
+Ändere das ItemTemplate für den Inhalt, den Container-Style für Auswahl und Fokus und das ItemsPanel nur dann, wenn sich die Anordnung ändern soll. Ein eigenes ControlTemplate ersetzt den Rahmen der ganzen Liste: ListBox sucht beim Anwenden nach einem IScrollable-Objekt namens PART_ScrollViewer. Fehlt es, bleibt die öffentliche Scroll-Referenz leer. Daraus folgt nicht, dass jede Form der Bewegung unmöglich ist. Die vorhandene virtuelle Standardanordnung wird durch einen Ersatz des Panels nicht automatisch übernommen.
+
 ## Daten und Auswahl auseinanderhalten <!-- casebook:items-and-selection -->
 
 ItemsSource ist die Liste, nicht der ausgewählte Eintrag. Binde den gewählten Eintrag separat. Für Mehrfachauswahl plane mehrere ausgewählte Werte statt einer einzelnen SelectedItem-Property ein.
@@ -40,10 +48,15 @@ View: ItemsSource bindet die Liste. Im DataTemplate ist jeweils ein einzelnes Op
 
 ## Prüfnachweis <!-- casebook:verification -->
 
-Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test prüfen Startzustand, Auswahl in beide Richtungen und das Aufheben der Auswahl. Kein nativer Fenstertest.
+Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test prüfen Startzustand, Auswahl in beide Richtungen und das Aufheben der Auswahl. Der Test prüft außerdem den realisierten ListBoxItem mit IsSelected und :selected nach Auswahl, Wechsel und Aufheben. Keine Probe für große Listen, Alternativthemes oder native Fenster.
 
 ## Quellen <!-- casebook:sources -->
 
 - [ListBox.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L20-L72>)
 - [ListBox Template-Suche](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L155-L164>)
 - [Avalonia ListBox Referenz](<https://docs.avaloniaui.net/controls/data-display/collections/listbox>)
+- [ListBoxItem: Container, IsSelected und Pseudoklassen](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBoxItem.cs#L12-L43>)
+- [SelectingItemsControl](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs#L25-L53>)
+- [ItemsControl](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ItemsControl.cs>)
+- [ListBox: PART_ScrollViewer](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L159-L164>)
+- [SelectableMixin](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Mixins/SelectableMixin.cs#L28-L54>)
