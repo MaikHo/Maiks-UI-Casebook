@@ -2,23 +2,23 @@
 
 Choose a ListBox when displaying items is not enough and the user also needs to select them.
 
-## Type and API {#type-and-api}
+## Type and API <!-- casebook:type-and-api -->
 
 ListBox derives from SelectingItemsControl. ItemsSource supplies the items. In single-select mode, SelectedItem binds the chosen item to the ViewModel; SelectionMode controls the permitted selection.
 
-## Keep data and selection separate {#items-and-selection}
+## Keep data and selection separate <!-- casebook:items-and-selection -->
 
 ItemsSource is the list, not the chosen item. Bind that choice separately. For multiple selection, plan for multiple selected values rather than a single SelectedItem property.
 
-## Layout and large lists {#layout}
+## Layout and large lists <!-- casebook:layout -->
 
 Avalonia 12.2.1 uses a VirtualizingStackPanel by default. If replacing ItemsPanel or the control template, recheck scrolling and virtualization with realistic data.
 
-## Expected result {#expected-result}
+## Expected result <!-- casebook:expected-result -->
 
 The sample shows three sizes: Small, Medium, and Large. Select Medium and the text below the list becomes “Medium”. With no selection, it reads “No selection”.
 
-## Example: bind the selection {#example}
+## Example: bind the selection <!-- casebook:example -->
 
 ### Option.cs
 
@@ -38,11 +38,11 @@ View: ItemsSource supplies the list. Each DataTemplate has one Option as its dat
 
 [Complete project and run command](../../../examples/listbox-selection/README.md)
 
-## Verification {#verification}
+## Verification <!-- casebook:verification -->
 
 The standalone sample pins Avalonia 12.2.1. The build and Linux headless test check the initial state, selection in both directions, and clearing the selection. No native window test was run.
 
-## Sources {#sources}
+## Sources <!-- casebook:sources -->
 
 - [ListBox.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L20-L72>)
 - [ListBox template lookup](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L155-L164>)

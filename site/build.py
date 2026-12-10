@@ -2,12 +2,14 @@ from argparse import ArgumentParser
 from html import escape
 from hashlib import sha256
 import json
+from os import environ
 from pathlib import Path
 import shutil
 import re
 
 from markdown_it import MarkdownIt
 from content import load_catalogs
+from catalog_export import render_catalog
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import BashLexer, CSharpLexer, XmlLexer
@@ -246,11 +248,14 @@ def search_page(lang, labels, catalog):
     return document(lang, f'{labels["search"]} | {BRAND}', "../../style.css", body, search=True)
 
 
-def build(output):
+def build(output, *, revision=None):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Output directory must be empty: {output}")
     labels, catalogs = LABELS, CATALOGS
+    published_index = render_catalog(catalogs, HERE.parent, REPO, revision)
     output.mkdir(parents=True, exist_ok=True)
+    (output / "catalog").mkdir()
+    (output / "catalog/index-v1.json").write_text(published_index, encoding="utf-8")
     (output / "index.html").write_text(language_page("en", labels["en"], catalogs["en"], at_root=True), encoding="utf-8")
     for lang in LANGUAGES:
         target = output / lang
@@ -280,4 +285,6 @@ def build(output):
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
-    build(parser.parse_args().output)
+    parser.add_argument("--revision", default=environ.get("GITHUB_SHA"))
+    args = parser.parse_args()
+    build(args.output, revision=args.revision)

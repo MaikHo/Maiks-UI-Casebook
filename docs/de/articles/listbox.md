@@ -2,23 +2,23 @@
 
 Nutze ListBox, wenn eine Liste nicht nur angezeigt werden soll, sondern der Benutzer daraus Einträge auswählen kann.
 
-## Typ und API {#type-and-api}
+## Typ und API <!-- casebook:type-and-api -->
 
 ListBox erbt von SelectingItemsControl. ItemsSource liefert die Einträge. SelectedItem bindet bei Einfachauswahl den gewählten Eintrag an das ViewModel; SelectionMode bestimmt, welche Auswahl erlaubt ist.
 
-## Daten und Auswahl auseinanderhalten {#items-and-selection}
+## Daten und Auswahl auseinanderhalten <!-- casebook:items-and-selection -->
 
 ItemsSource ist die Liste, nicht der ausgewählte Eintrag. Binde den gewählten Eintrag separat. Für Mehrfachauswahl plane mehrere ausgewählte Werte statt einer einzelnen SelectedItem-Property ein.
 
-## Layout und große Listen {#layout}
+## Layout und große Listen <!-- casebook:layout -->
 
 Avalonia 12.2.1 setzt standardmäßig ein VirtualizingStackPanel ein. Wer ItemsPanel oder das ControlTemplate ersetzt, sollte Scrollen und Virtualisierung mit realistischen Daten erneut prüfen.
 
-## Erwartetes Ergebnis {#expected-result}
+## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Im Beispiel stehen drei Größen zur Auswahl: Small, Medium und Large. Klickst du auf Medium, erscheint unter der Liste „Medium“. Ohne Auswahl steht dort „No selection“.
 
-## Beispiel: eine Auswahl binden {#example}
+## Beispiel: eine Auswahl binden <!-- casebook:example -->
 
 ### Option.cs
 
@@ -38,11 +38,11 @@ View: ItemsSource bindet die Liste. Im DataTemplate ist jeweils ein einzelnes Op
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/listbox-selection/README.de.md)
 
-## Prüfnachweis {#verification}
+## Prüfnachweis <!-- casebook:verification -->
 
 Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test prüfen Startzustand, Auswahl in beide Richtungen und das Aufheben der Auswahl. Kein nativer Fenstertest.
 
-## Quellen {#sources}
+## Quellen <!-- casebook:sources -->
 
 - [ListBox.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L20-L72>)
 - [ListBox Template-Suche](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L155-L164>)

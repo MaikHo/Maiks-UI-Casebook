@@ -2,23 +2,23 @@
 
 Ein Formular soll seine Spalten ausrichten, aber beim Vergrößern nicht die Beschriftungen auseinanderziehen. Dieses Beispiel zeigt, wie das Grid den Platz verteilt und wann ein StackPanel ausreicht.
 
-## Grid für Zeilen und Spalten, StackPanel für eine Richtung {#panel-choice}
+## Grid für Zeilen und Spalten, StackPanel für eine Richtung <!-- casebook:panel-choice -->
 
 Im Grid stehen Beschriftungen und Inhalte zeilenweise nebeneinander. In der zweiten rechten Zelle stehen zwei Hinweise einfach untereinander. Dafür genügt ein vertikales StackPanel; ein zweites Grid wäre unnötig.
 
-## Welche Spalte wächst? {#column-sizing}
+## Welche Spalte wächst? <!-- casebook:column-sizing -->
 
 Auto richtet sich hier nach der breiteren der beiden Beschriftungen. Die Stern-Spalte erhält den verbleibenden Platz nach Beschriftung und Spaltenabstand. Wird das Fenster breiter, bleibt die linke Spalte gleich und das Textfeld rechts wächst. Ein sehr langer Text links kann Auto trotzdem verbreitern. Bei kleiner Breite wechselt das Grid nicht automatisch zu einer Spalte.
 
-## Wo gehört die Anordnung hin? {#where-to-put-code}
+## Wo gehört die Anordnung hin? <!-- casebook:where-to-put-code -->
 
 Grid.Row und Grid.Column stehen am Kind im Grid. Die Zählung beginnt bei null; ohne Angabe landet ein Kind in Zeile und Spalte null. Die Anordnung steht in der View. Ein ViewModel wäre erst für bearbeitbaren Anwendungszustand, Validierung oder Speichern nötig, nicht für Abstände.
 
-## Erwartetes Ergebnis {#expected-result}
+## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Öffne den Reiter Layout. Name und Notes bilden links eine Spalte. Ziehe das Fenster breiter: Das rechte Textfeld wächst, die linke Spalte nicht. Unter dem zweiten Label bleiben die Hinweise untereinander. Das Feld ist bedienbar, speichert aber nichts.
 
-## Beispiel: Formular mit zwei Spalten {#example}
+## Beispiel: Formular mit zwei Spalten <!-- casebook:example -->
 
 ### LayoutView.axaml.cs
 
@@ -30,11 +30,11 @@ View: Das äußere Grid ordnet Felder nach Zeilen und Spalten. Grid.Column=1 set
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 
-## Prüfnachweis {#verification}
+## Prüfnachweis <!-- casebook:verification -->
 
 Geprüft mit Avalonia 12.2.1: .NET-Build und Linux-Headless-Layoutprüfung bei zwei Fensterbreiten. Kein nativer Fenstertest.
 
-## Quellen {#sources}
+## Quellen <!-- casebook:sources -->
 
 - [Avalonia: Work with Grid layouts](<https://docs.avaloniaui.net/docs/how-to/grid-how-to>)
 - [Avalonia: Choose a layout panel](<https://docs.avaloniaui.net/docs/layout/choosing-a-layout-panel>)

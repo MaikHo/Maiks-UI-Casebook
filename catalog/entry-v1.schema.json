@@ -24,7 +24,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$"
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
     },
     "kind": {
       "enum": [
@@ -57,6 +57,18 @@
             "path": {
               "type": "string",
               "pattern": "^docs/en/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.md$"
+            },
+            "publicPath": {
+              "type": "string",
+              "pattern": "^(?:de|en)/[a-z0-9-]+/[a-z0-9-]+/$"
+            },
+            "sourceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "sourceUrl": {
+              "type": "string",
+              "pattern": "^https://"
             }
           }
         },
@@ -75,6 +87,18 @@
             "path": {
               "type": "string",
               "pattern": "^docs/de/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.md$"
+            },
+            "publicPath": {
+              "type": "string",
+              "pattern": "^(?:de|en)/[a-z0-9-]+/[a-z0-9-]+/$"
+            },
+            "sourceSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "sourceUrl": {
+              "type": "string",
+              "pattern": "^https://"
             }
           }
         }

@@ -9,10 +9,12 @@ python3 site/build.py --output site/dist
 python3 -m http.server 8080 --directory site/dist
 ```
 
-Öffne `http://localhost:8080/`. Der Builder erwartet einen neuen oder leeren Ausgabeordner. PRs prüfen, aber veröffentlichen nicht. Main veröffentlicht erst, wenn GitHub Actions als Pages-Quelle eingerichtet ist. Die Browser-Suche ist bereits verfügbar. Der maschinenlesbare Katalog und die CLI-Suche gehören zu #6; weitergehende Darstellungsprüfungen zu #12.
+Öffne `http://localhost:8080/`. Der Builder erwartet einen neuen oder leeren Ausgabeordner. PRs prüfen, aber veröffentlichen nicht. Main veröffentlicht erst, wenn GitHub Actions als Pages-Quelle eingerichtet ist. Die Browser-Suche ist bereits verfügbar. Der Build erzeugt außerdem `catalog/index-v1.json`; weitere Darstellungsprüfungen gehören zu #12.
 Die Seiten `/de/project/` und `/en/project/` entstehen aus den jeweiligen READMEs. HTML aus Markdown wird nicht als HTML übernommen.
 
-## Einen Artikel hinzufügen oder übersetzen
+## Einen Artikel veröffentlichen
+
+Für einen Entwurf genügt [eine Sprache und normales Markdown](../CONTRIBUTING.md). Erst zur Integration ergänzt die Redaktion die folgenden Angaben.
 
 1. Lege `catalog/articles/<id>.json` an. Bestehende IDs und Pfade nie für eine
    Umbenennung ändern. `path` hat genau zwei Teile: Kategorie und Artikelname.
@@ -20,9 +22,9 @@ Die Seiten `/de/project/` und `/en/project/` entstehen aus den jeweiligen README
    `order` legt die Reihenfolge fest (bei Gleichstand sortiert die ID).
 2. Schreibe je eine Datei `docs/de/articles/<id>.md` und
    `docs/en/articles/<id>.md`. Beginne mit Titel und Einleitung. Schreibe
-   Abschnittsüberschriften als `## Titel {#dauerhafter-anker}`. Die sichtbaren
+   Abschnittsüberschriften als `## Titel <!-- casebook:dauerhafter-anker -->`. Die sichtbaren
    Titel dürfen sich ändern; Anker und Reihenfolge bleiben zwischen Sprachen
-   gleich. Die Website blendet den Ankerzusatz aus. `expected-result`, `example`,
+   gleich. Der Anker steht in einem Markdown-Kommentar und erscheint nicht als Überschriftentext. `expected-result`, `example`,
    `verification` und `sources` sind Pflicht.
 3. Verwende im Abschnitt `example` je Originaldatei eine H3 mit ihrem Dateinamen
    und einen erklärenden Absatz. Beende ihn mit einem relativen Link zur

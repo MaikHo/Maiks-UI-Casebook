@@ -3,9 +3,11 @@ import json
 from pathlib import Path
 import re
 
+from catalog_export import catalog_fields
+
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 SOURCE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*\.(?:cs|axaml)")
-SECTION = re.compile(r"(.+?) \{#([a-z0-9]+(?:-[a-z0-9]+)*)\}")
+SECTION = re.compile(r"(.+?) <!-- casebook:([a-z0-9]+(?:-[a-z0-9]+)*) -->")
 REQUIRED = {"expected-result", "example", "verification", "sources"}
 
 
@@ -109,10 +111,12 @@ def load_catalogs(root, labels, md, make_example, repo_url):
     ids, routes, inputs, metadata = set(), set(), set(), []
     for path in paths:
         m = json.loads(file_in(root, path.relative_to(root)).read_text(encoding="utf-8"))
-        if set(m) != {"id", "path", "group", "order", "project", "files"}:
+        if set(m) != {"id", "path", "group", "order", "project", "files", "catalog"}:
             raise ValueError(f"{path.name}: unexpected or missing metadata fields")
         key = m["id"]
         verify_slug(key, "article ID")
+        if key[0].isdigit():
+            raise ValueError(f"{key}: article ID must begin with a letter")
         verify_slug(m["project"], "example project")
         if path.stem != key or key in ids:
             raise ValueError(f"Duplicate or misnamed article ID: {key}")
@@ -134,6 +138,7 @@ def load_catalogs(root, labels, md, make_example, repo_url):
         inputs.add(path)
         for n in names:
             inputs.add(file_in(root, f'examples/{m["project"]}/{n}'))
+        catalog_fields(m)
         metadata.append(m)
     for lang in languages:
         actual = {f.stem for f in folders[lang].glob("*.md")}

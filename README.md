@@ -1,5 +1,7 @@
 # Maik’s UI Casebook
 
+[Artikelentwurf einreichen](https://github.com/MaikHo/Maiks-UI-Casebook/issues/new?template=article.md) · [So funktioniert die Mitarbeit](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/CONTRIBUTING.md)
+
 [English README](README.en.md) · [Website ansehen](https://maikho.github.io/Maiks-UI-Casebook/de/) · [Issues](https://github.com/MaikHo/Maiks-UI-Casebook/issues)
 
 Eine unabhängige Avalonia-Referenz für Entwickler, die ein Control verstehen, gezielt einsetzen und sauber erweitern wollen.
@@ -31,33 +33,35 @@ Die Vorschau startet auf http://localhost:8080/. Unter `/de/` ist die deutsche F
 ## Einen Eintrag ergänzen
 
 1. Suche ein vorhandenes Issue oder erstelle eines mit Ziel und Abnahmekriterien. Bündele zusammengehörige Änderungen in einem Branch und PR.
-2. Lege getrennte DE- und EN-Texte in `site/content/` an. Beide Fassungen verwenden dieselbe ID und denselben Pfad. Nutze feste Abschnitts-IDs, damit Links bei Textkorrekturen gültig bleiben.
-3. Lege einen gemeinsamen C#/XAML-Ausschnitt unter `site/content/<id>.txt` ab. Halte Framework-Version, Originalquelle, Herkunft, Lizenz und Prüfniveau fest. Unterscheide Quellprüfung, Build, automatisierten Test und nativen Lauf.
+2. Reiche den Entwurf auf Deutsch oder Englisch ein. Für die Veröffentlichung liegen die Sprachfassungen getrennt in `docs/de/articles/` und `docs/en/articles/`; ID und Sprungmarken bleiben stabil.
+3. Lass C# und XAML im vollständigen Beispiel unter `examples/`. Halte Version, Quelle, Lizenz und Prüfnachweis fest.
 4. Führe den Test und den lokalen Build aus. Prüfe am veröffentlichten Stand zusätzlich beide Sprachwege, Navigation, Inhaltsverzeichnis und direkte Links.
+
+**Du möchtest selbst einen Artikel schreiben?** [Deutsch oder Englisch genügt für den Entwurf](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/CONTRIBUTING.md).
 
 ### Relevante Dateien
 
 | Datei | Aufgabe |
 | --- | --- |
 | `README.md` / `README.en.md` | Diese Projektbeschreibung. Der Pages-Build übernimmt daraus die jeweilige Projektseite. |
-| `site/content/de.json` / `en.json` | Texte, ID, Pfad, Quellen und Prüfnachweis je Fachseite. |
-| `site/content/<id>.txt` | Gemeinsamer Codeausschnitt. Keine doppelte Pflege pro Sprache. |
-| `catalog/entry-v1.schema.json` | Versionierter Entwurf für den separaten Katalog. Der aktuelle Site-Build rendert die Inhaltsdateien; die Katalogsuche ist noch nicht verfügbar. |
+| `docs/de/articles/` und `docs/en/articles/` | Fachartikel in getrennten Sprachdateien. |
+| `catalog/articles/` und `examples/` | Gemeinsame Metadaten und Originalcode. |
+| `catalog/entry-v1.schema.json` | Schema des öffentlichen JSON-Katalogs. |
 | `site/build.py` / `tests/test_site.py` | Statischer Build und Prüfungen für Links, Sprache, Navigation und Reproduzierbarkeit. |
 
 ## Vom Repo zur Website und später zum Agenten
 
-![Aktuell: Repo → geprüfter Build → GitHub Pages. Geplant: Katalogsuche → MCP oder RAG.](assets/casebook-flow-de.svg)
+![Aktuell: Repo → geprüfter Build → GitHub Pages. Katalogsuche verfügbar; MCP und RAG geplant.](assets/casebook-flow-de.svg)
 
-Aktuell: Repo → geprüfter Build → GitHub Pages. Geplant: Katalogsuche → MCP oder RAG.
+Aktuell: Repo → geprüfter Build → GitHub Pages. Katalogsuche verfügbar; MCP und RAG geplant.
 
 ### Suche, MCP und RAG: der geplante Weg
 
-- **Katalog (#6):** Zuerst eine nachvollziehbare Suche nach ID, Typ, API-Begriff, Sprache, Version und Prüfniveau. Einen Treffer mit Quelle, exaktem Repo-Stand und Link ausgeben. Alte Indizes sind abgeleitete Daten, nicht die Quelle.
+- **Katalog und CLI:** [JSON-Katalog](https://maikho.github.io/Maiks-UI-Casebook/catalog/index-v1.json) · [Lokale Suche und Filter](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/catalog).
 - **MCP (#11):** Ein optionaler lesender Adapter kann Such- und Abruffunktionen anbieten. Ein Agent könnte nach `Button` und `Command` suchen und den passenden Abschnitt abrufen. Dafür braucht er keine GitHub-Schreibrechte und keine Rechte, fremde URLs aufzurufen.
 - **RAG:** Falls Stichwortsuche bei freien Fragen nicht reicht, werden Abschnitte semantisch gesucht und der Antwort mit Herkunft beigegeben. Pro Abschnitt Sprache, Fall-ID, Avalonia-Version, Git-Revision und URL erhalten. Keine Navigation oder HTML-Kopien als Wissensquelle indizieren. Antworten ohne passenden Nachweis als unbelegt behandeln.
 
-Die Browser-Suche ist verfügbar. Der maschinenlesbare Katalog samt CLI-Suche, ein MCP-Server und ein RAG-Index sind noch nicht verfügbar.
+Browser-Suche und Katalog sind verfügbar. MCP und RAG sind noch nicht enthalten.
 
 [Issue #6](https://github.com/MaikHo/Maiks-UI-Casebook/issues/6) · [Issue #11](https://github.com/MaikHo/Maiks-UI-Casebook/issues/11) · [MCP-Spezifikation](https://modelcontextprotocol.io/specification/2026-07-28)
 

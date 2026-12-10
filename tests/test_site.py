@@ -59,7 +59,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         expected = {Path(p) for p in ("index.html", "LICENSE", "schema/entry-v1.json",
-                                       "style.css", "share.js", "search.js", "code-copy.js")}
+                                       "style.css", "share.js", "search.js", "code-copy.js", "catalog/index-v1.json")}
         for lang in ("de", "en"):
             expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html",
                                                   f"project/assets/casebook-flow-{lang}.svg")}
@@ -324,13 +324,30 @@ class EditorialSourceTests(unittest.TestCase):
         text = self.en.read_text(encoding="utf-8")
         for new, error in (("alternative", "same section anchors"), ("event-order", "duplicate section anchor")):
             with self.subTest(new=new):
-                self.en.write_text(text.replace("{#type-and-api}", "{#" + new + "}"), encoding="utf-8")
+                self.en.write_text(text.replace("<!-- casebook:type-and-api -->", "<!-- casebook:" + new + " -->"), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, error):
                     self.load()
 
+    def test_editorial_anchors_are_not_visible_in_markdown_preview(self):
+        from markdown_it import MarkdownIt
+
+        class Preview(HTMLParser):
+            def handle_data(self, data):
+                self.seen.append(data)
+
+        parser = Preview()
+        parser.seen = []
+        preview = MarkdownIt("commonmark", {"html": True})
+        files = sorted(self.root.glob("docs/*/articles/*.md"))
+        self.assertTrue(files)
+        for file in files:
+            parser.feed(preview.render(file.read_text(encoding="utf-8")))
+        self.assertNotIn("casebook:", "".join(parser.seen))
+        self.assertNotIn("{#", "".join(parser.seen))
+
     def test_renders_article_markdown_without_enabling_raw_html(self):
         text = self.en.read_text(encoding="utf-8")
-        self.en.write_text(text.replace("{#type-and-api}\n", "{#type-and-api}\n\n- **Retained** `inline` text.\n\n<script>demo</script>\n"), encoding="utf-8")
+        self.en.write_text(text.replace("<!-- casebook:type-and-api -->\n", "<!-- casebook:type-and-api -->\n\n- **Retained** `inline` text.\n\n<script>demo</script>\n"), encoding="utf-8")
         entry = next(x for x in self.load()["en"]["entries"] if x["id"] == "button")
         self.assertIn("<strong>Retained</strong> <code>inline</code>", entry["html"])
         self.assertIn("Retained inline", entry["search_detail"])
