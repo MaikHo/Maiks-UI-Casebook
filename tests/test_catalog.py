@@ -49,6 +49,23 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.run_search("--base", "unknown", "--format", "json").strip(), "[]")
         self.assertEqual(self.run_search("erwartetes nicht vorhandenes Ergebnis", "--lang", "de").strip(), "Keine Treffer.")
 
+    def test_documented_work_queue_search_reads_only_one_article_and_three_code_files(self):
+        filters = ("--id", "work-queue", "--kind", "snippet", "--avalonia", "12.2.1",
+                   "--dotnet", "10.0", "--verification", "test-verified", "--format", "json")
+        for lang in ("en", "de"):
+            with self.subTest(language=lang):
+                hits = json.loads(self.run_search(*filters, "--lang", lang, "--license", "MIT"))
+                self.assertEqual(len(hits), 1)
+                hit = hits[0]
+                self.assertEqual(hit["translations"][lang]["path"], f"docs/{lang}/articles/work-queue.md")
+                self.assertEqual(hit["files"], ["examples/control-basics/WorkQueueViewModel.cs",
+                                                "examples/control-basics/WorkQueueView.axaml.cs",
+                                                "examples/control-basics/WorkQueueView.axaml"])
+                self.assertEqual(hit["verification"]["status"], "test-verified")
+                self.assertTrue(hit["verification"]["evidence"])
+                self.assertEqual(json.loads(self.run_search(*filters, "--lang", lang,
+                                                            "--license", "Apache-2.0")), [])
+
     def test_unknown_revision_and_unproven_status_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "full lowercase"):
             render_catalog(build.CATALOGS, ROOT, build.REPO, "main")

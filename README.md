@@ -58,7 +58,8 @@ Aktuell: Repo → geprüfter Build → GitHub Pages. Katalogsuche verfügbar; MC
 ### Suche, MCP und RAG: der geplante Weg
 
 - **Katalog und CLI:** [JSON-Katalog](https://maikho.github.io/Maiks-UI-Casebook/catalog/index-v1.json) · [Lokale Suche und Filter](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/catalog).
-- **MCP (#11):** Ein optionaler lesender Adapter kann Such- und Abruffunktionen anbieten. Ein Agent könnte nach `Button` und `Command` suchen und den passenden Abschnitt abrufen. Dafür braucht er keine GitHub-Schreibrechte und keine Rechte, fremde URLs aufzurufen.
+- **Lesender Suchskill:** [Suchanleitung mit reproduzierbarem Beispiel](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/docs/de/suchanleitung.md). Filtert Sprache, Version, Lizenz und Prüfnachweis und zeigt, welche vier Dateien für den Fall genügen.
+- **Optional MCP:** Ein optionaler lesender Adapter kann Such- und Abruffunktionen anbieten. Ein Agent könnte nach `Button` und `Command` suchen und den passenden Abschnitt abrufen. Dafür braucht er keine GitHub-Schreibrechte und keine Rechte, fremde URLs aufzurufen.
 - **RAG:** Falls Stichwortsuche bei freien Fragen nicht reicht, werden Abschnitte semantisch gesucht und der Antwort mit Herkunft beigegeben. Pro Abschnitt Sprache, Fall-ID, Avalonia-Version, Git-Revision und URL erhalten. Keine Navigation oder HTML-Kopien als Wissensquelle indizieren. Antworten ohne passenden Nachweis als unbelegt behandeln.
 
 Browser-Suche und Katalog sind verfügbar. MCP und RAG sind noch nicht enthalten.
