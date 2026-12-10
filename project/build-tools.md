@@ -11,3 +11,5 @@ Nicht Teil der ausgelieferten Website oder der Beispiele.
 | actions/deploy-pages | [MIT-Hinweis des Originals](https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/LICENSE), exakter Workflow-Stand |
 
 Optionale lokale Gegenproben mit Chromium und einem JSON-Schema-Validator werden nicht mit ausgeliefert.
+
+Markdown-Rendern im Build: [markdown-it-py 4.0.0](https://pypi.org/project/markdown-it-py/4.0.0/) und [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/). Die Wheels sind per SHA-256 fixiert und werden nicht ausgeliefert. Rohes HTML ist deaktiviert.

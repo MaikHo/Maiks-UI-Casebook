@@ -25,7 +25,12 @@
     "roadmap": "Project roadmap",
     "issues": "GitHub issues",
     "notice": "Independent project; not affiliated with Avalonia UI.",
-    "language_nav": "Language"
+    "language_nav": "Language",
+    "project": "Project & development",
+    "share": "Share",
+    "share_copied": "Link copied.",
+    "share_manual": "Link selected for copying.",
+    "share_url": "Share link"
   },
   "de": {
     "title": "Avalonia zum Nachschlagen und Ausprobieren.",
@@ -53,6 +58,11 @@
     "roadmap": "Projektplan",
     "issues": "GitHub-Issues",
     "notice": "Unabhängiges Projekt; gehört nicht zum Avalonia-Hersteller.",
-    "language_nav": "Sprache"
+    "language_nav": "Sprache",
+    "project": "Projekt & Entwicklung",
+    "share": "Teilen",
+    "share_copied": "Link kopiert.",
+    "share_manual": "Link zum Kopieren ausgewählt.",
+    "share_url": "Link zum Teilen"
   }
 }
