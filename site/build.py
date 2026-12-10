@@ -7,6 +7,9 @@ import shutil
 import re
 
 from markdown_it import MarkdownIt
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import BashLexer, CSharpLexer, XmlLexer
 
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/MaikHo/Maiks-UI-Casebook"
@@ -14,7 +17,18 @@ BRAND = "Maik’s UI Casebook"
 PUBLIC_BASE = "https://maikho.github.io/Maiks-UI-Casebook/"
 LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
-MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
+LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
+CASE_CODE = {"button": ("xml", "XAML"), "listbox": ("xml", "XAML"), "property-system": ("csharp", "C#"), "templated-control": ("csharp", "C#")}
+
+
+def color_code(code, language, _attributes=""):
+    lexer = LEXERS.get(language)
+    if lexer is None:
+        return escape(code)
+    return highlight(code, lexer(stripnl=False, ensurenl=False), HtmlFormatter(nowrap=True, classprefix="tok-"))
+
+
+MARKDOWN = MarkdownIt("commonmark", {"html": False, "highlight": color_code}).enable("table")
 SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
 VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
@@ -67,12 +81,12 @@ def language_page(lang, labels, catalog, *, at_root=False):
     navigation = catalog_navigation(catalog, entry_prefix, labels["project"])
     body = (
         header(lang, labels, home_url, english_url, german_url, "" if at_root else f"{lang}/")
-        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
+        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface">'
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
-        f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
+        f'<h2>{label["scope"]}</h2><section class="topic-list">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
         f'<li><a href="{REPO}/blob/main/project/roadmap.md">{label["roadmap"]}</a></li>'
-        f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div>'
+        f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div></div>'
         f'<footer>{label["notice"]}</footer>'
     )
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
@@ -85,7 +99,7 @@ def catalog_navigation(catalog, relative_home, project_label, *, current_id=None
             f'<li><a href="{current_release(href)}"{active_attr if current else ""}>{escape(text)}</a></li>'
             for href, text, current in links
         )
-        return f'<h2>{escape(title)}</h2><ul>{items}</ul>' if items else ""
+        return f'<details class="topic-group" open><summary>{escape(title)}</summary><ul>{items}</ul></details>' if items else ""
 
     nav = catalog["navigation"]
     topics = "".join(
@@ -136,15 +150,18 @@ def case_page(lang, labels, catalog, entry):
         for anchor, title, copy in entry["sections"]
     )
     sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
-    snippet = escape((HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8"))
+    snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
+    syntax, syntax_label = CASE_CODE.get(entry["id"], ("", "Code"))
+    snippet = color_code(snippet, syntax)
     body = (
         header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
-        + f'<div class="reference-layout has-outline">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
+        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
         f'<main class="reference"><p><a href="{current_release(relative_home)}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
-        f'<h2 id="example">{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
+        f'<h2 id="example">{escape(entry["sample"])}</h2><figure class="code-example">'
+        f'<figcaption>{syntax_label}</figcaption><pre><code>{snippet}</code></pre></figure>'
         f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
-        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main>{outline_panel}</div>'
+        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main>{outline_panel}</div></div>'
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{entry["title"]} | {BRAND}', "../../../style.css", body)
@@ -181,9 +198,9 @@ def project_page(lang, labels, catalog):
     nav = catalog_navigation(catalog, "../", labels["project"], in_project=True)
     body = (
         header(lang, labels, "../", english, german, f"{lang}/project/")
-        + f'<div class="reference-layout has-outline">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
+        + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
         f'<main class="reference project-guide">{main}</main>'
-        f'{article_outline(catalog["navigation"]["on_page"], outline)}</div>'
+        f'{article_outline(catalog["navigation"]["on_page"], outline)}</div></div>'
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{labels["project"]} | {BRAND}', "../../style.css", body)

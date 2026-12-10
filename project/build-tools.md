@@ -13,3 +13,5 @@ Nicht Teil der ausgelieferten Website oder der Beispiele.
 Optionale lokale Gegenproben mit Chromium und einem JSON-Schema-Validator werden nicht mit ausgeliefert.
 
 Markdown-Rendern im Build: [markdown-it-py 4.0.0](https://pypi.org/project/markdown-it-py/4.0.0/) und [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/). Die Wheels sind per SHA-256 fixiert und werden nicht ausgeliefert. Rohes HTML ist deaktiviert.
+
+Syntaxfarben: [Pygments 2.21.0](https://pypi.org/project/Pygments/2.21.0/) (BSD-2-Clause, nur im Build). Ausgeliefert werden die markierten Codeausschnitte und das eigene Stylesheet, keine Pygments-Bibliothek.
