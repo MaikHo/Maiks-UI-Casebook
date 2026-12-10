@@ -244,11 +244,15 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sum("open" in attrs for attrs in subgroups), 2)
         html = (self.out / "de/controls/button/index.html").read_text(encoding="utf-8")
         self.assertIn('open><summary>Eingabe &amp; Auswahl</summary>', html)
-        self.assertNotIn('<summary>Praxisbeispiele</summary>', html)
+        self.assertEqual('<summary>Praxisbeispiele</summary>' in html,
+                         any(entry['path'].startswith('examples/') for entry in editorial_entries('de')))
+        self.assertNotIn('open><summary>Praxisbeispiele</summary>', html)
         self.assertEqual(html.count('aria-current="page"'), 2)
         english = (self.out / "en/controls/templated-control/index.html").read_text(encoding="utf-8")
         self.assertIn('open><summary>Custom controls &amp; templates</summary>', english)
-        self.assertNotIn('<summary>Practical examples</summary>', english)
+        self.assertEqual('<summary>Practical examples</summary>' in english,
+                         any(entry['path'].startswith('examples/') for entry in editorial_entries('en')))
+        self.assertNotIn('open><summary>Practical examples</summary>', english)
 
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):

@@ -18,3 +18,5 @@ dotnet run --project examples/control-basics --no-restore
 `Program.cs` startet das Fenster und verbindet die fünf Ansichten als Reiter.
 Den Beispielcode stellt das Casebook unter MIT bereit. Die Avalonia-Pakete
 (12.2.1) werden per NuGet bezogen, nicht von GitHub Pages als Binärdateien ausgeliefert.
+
+`Work Queue` zeigt Filter, Auswahl und Detail in einem kleinen eigenständigen Fall. Der Bestand ist fiktiv; beim Filterwechsel wird die alte Auswahl bewusst gelöscht.

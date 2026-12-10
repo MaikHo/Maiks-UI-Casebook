@@ -1,0 +1,41 @@
+{
+  "id": "work-queue",
+  "path": "examples/work-queue",
+  "group": null,
+  "order": 70,
+  "project": "control-basics",
+  "catalog": {
+    "kind": "snippet",
+    "tags": [
+      "filter",
+      "master-detail",
+      "listbox",
+      "checkbox",
+      "mvvm"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
+    "symbols": [],
+    "license": "MIT",
+    "provenance": {
+      "origin": "original",
+      "sources": [
+        {
+          "url": "https://github.com/AvaloniaUI/avalonia.oneshots/blob/3145e6fb6ddc148ce7ac2f0e690b5f3a179a403f/samples/api-client-webhook-inspector/README.md",
+          "revision": "3145e6fb6ddc148ce7ac2f0e690b5f3a179a403f",
+          "path": "samples/api-client-webhook-inspector/README.md"
+        }
+      ],
+      "notices": []
+    },
+    "verification": {
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48575837160",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/da7891fa512a855b5213f86d491f0fd6b2352c07/tests/control-basics-headless/Program.cs"
+      ]
+    }
+  }
+}
