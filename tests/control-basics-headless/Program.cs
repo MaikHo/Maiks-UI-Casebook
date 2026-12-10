@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
@@ -37,6 +38,24 @@ Assert(input.Text == "Lin" && greeting.Text == "Hello, Lin!", "ViewModel updates
 nameModel.Name = "";
 Assert(string.IsNullOrEmpty(input.Text) && greeting.Text == "Enter a name", "Empty input shows a prompt");
 window.Close();
+
+var threadProbe = new TextBlock { Text = "before" };
+bool rejected = Task.Run(() =>
+{
+    try
+    {
+        _ = threadProbe.Text;
+        return false;
+    }
+    catch (InvalidOperationException)
+    {
+        Dispatcher.UIThread.Post(() => threadProbe.Text = "after");
+        return true;
+    }
+}).GetAwaiter().GetResult();
+Assert(rejected && threadProbe.Text == "before", "Direct worker access rejected; queued update not applied yet");
+Dispatcher.UIThread.RunJobs();
+Assert(threadProbe.Text == "after", "Posted update runs on the UI thread");
 
 var properties = new PropertiesView();
 window = Show(properties);
@@ -82,7 +101,7 @@ otherButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 Assert(badge.Status == "Activated 2 time(s)", "New part connected exactly once");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column and UI-thread dispatch");
 
 static Window Show(Control content, double width = 480)
 {
@@ -100,6 +119,8 @@ static (double LabelColumn, double Editor, bool Stacked) ReadLayout(double width
     var grid = view.FindControl<Grid>("FormGrid")!;
     var editor = view.FindControl<TextBox>("NameField")!;
     var notes = view.FindControl<StackPanel>("NotesPanel")!;
+    Assert(Grid.GetColumn(new TextBlock()) == 0 && Grid.GetColumn(editor) == 1 && Grid.GetColumn(notes) == 1,
+        "Grid.Column is stored on the child and defaults to zero");
     var result = (
         grid.ColumnDefinitions[0].ActualWidth,
         editor.Bounds.Width,
