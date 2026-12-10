@@ -4,8 +4,32 @@
   "group": null,
   "order": 40,
   "project": "control-basics",
-  "files": [
-    "LayoutView.axaml.cs",
-    "LayoutView.axaml"
-  ]
+  "catalog": {
+    "kind": "article",
+    "tags": [
+      "auto",
+      "columndefinitions",
+      "grid",
+      "stackpanel",
+      "star"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
+    "symbols": [],
+    "license": "MIT",
+    "provenance": {
+      "origin": "original",
+      "sources": [],
+      "notices": []
+    },
+    "verification": {
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48561618478",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/684c73891946cf872ea22458252c58ef50c5d1e8/tests/control-basics-headless/Program.cs"
+      ]
+    }
+  }
 }

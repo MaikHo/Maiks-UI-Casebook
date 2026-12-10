@@ -1,5 +1,7 @@
 # Maik’s UI Casebook
 
+[Submit an article draft](https://github.com/MaikHo/Maiks-UI-Casebook/issues/new?template=article.en.md) · [Contribution guide](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/CONTRIBUTING.en.md)
+
 [Deutsche README](README.md) · [Open the website](https://maikho.github.io/Maiks-UI-Casebook/) · [Issues](https://github.com/MaikHo/Maiks-UI-Casebook/issues)
 
 An independent Avalonia reference for developers who want to understand controls, use them deliberately and extend them safely.
@@ -31,33 +33,35 @@ Open http://localhost:8080/. The German version is at `/de/`. Use a new or empty
 ## Add a case
 
 1. Find or create an issue with a goal and acceptance criteria. Keep related changes in one branch and pull request.
-2. Create separate English and German entries under `site/content/`. Keep the same case ID and path in both. Use stable section IDs so prose edits do not break links.
-3. Put shared C#/XAML in `site/content/<id>.txt`. Record the framework version, original source, provenance, license and verification level. Distinguish source review, build, automated testing and native execution.
+2. Submit a draft in English or German. When published, the translations live separately in `docs/en/articles/` and `docs/de/articles/`, with shared IDs and stable anchors.
+3. Keep C# and XAML in the complete example under `examples/`. Record the version, source, license and verification.
 4. Run the tests and local build. After publication check both language paths, navigation, outlines and direct links.
+
+**Want to write an article?** [An English or German draft is enough](https://github.com/MaikHo/Maiks-UI-Casebook/issues/new?template=article.en.md). The editors take care of translation and publishing metadata.
 
 ### Where things live
 
 | File | Purpose |
 | --- | --- |
 | `README.md` / `README.en.md` | The project documentation; the Pages build renders the matching language. |
-| `site/content/de.json` / `en.json` | Localized articles, case ID, path, sources and verification. |
-| `site/content/<id>.txt` | Shared snippet; no language-specific code duplication. |
-| `catalog/entry-v1.schema.json` | Versioned design for the future catalog. The current build renders the content files; catalog search is not available yet. |
+| `docs/en/articles/` and `docs/de/articles/` | Separate article source files per language. |
+| `catalog/articles/` and `examples/` | Shared metadata and original source code. |
+| `catalog/entry-v1.schema.json` | Schema for the public JSON catalog. |
 | `site/build.py` / `tests/test_site.py` | Static build and checks for links, language, navigation and reproducibility. |
 
 ## From the repository to Pages, then to agents
 
-![Available: repository → verified build → GitHub Pages. Planned: catalog search → MCP or RAG.](assets/casebook-flow-en.svg)
+![Available: repository → verified build → GitHub Pages. Catalog search is available; MCP and RAG are planned.](assets/casebook-flow-en.svg)
 
-Available: repository → verified build → GitHub Pages. Planned: catalog search → MCP or RAG.
+Available: repository → verified build → GitHub Pages. Catalog search is available; MCP and RAG are planned.
 
 ### Search, MCP and RAG: planned path
 
-- **Catalog (#6):** Start with exact search by ID, type, API name, language, version and verification level. Return a source, immutable revision and link. An index is derived data, not the source of truth.
+- **Catalog and CLI:** [JSON catalog](https://maikho.github.io/Maiks-UI-Casebook/catalog/index-v1.json) · [Offline search and filters](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/catalog).
 - **MCP (#11):** An optional read-only adapter can expose search and retrieval. An agent could look up `Button` and `Command`, then fetch the relevant section. It needs no GitHub write permissions or arbitrary URL access.
 - **RAG:** If keyword search misses free-form questions, retrieve semantically relevant sections and provide them with provenance. Keep language, case ID, Avalonia version, Git revision and URL. Index the source text, not navigation or duplicate HTML. Treat unsupported answers as unverified.
 
-Browser search is available. The machine-readable catalog and CLI search, an MCP server and a RAG index are not available yet.
+Browser search and the catalog are available. MCP and RAG are not included yet.
 
 [Issue #6](https://github.com/MaikHo/Maiks-UI-Casebook/issues/6) · [Issue #11](https://github.com/MaikHo/Maiks-UI-Casebook/issues/11) · [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
 

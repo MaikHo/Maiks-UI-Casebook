@@ -5,6 +5,7 @@ namespace ControlBasics;
 
 public sealed class StatusBadge : TemplatedControl
 {
+    // casebook:begin property-declarations
     public static readonly StyledProperty<string> CaptionProperty =
         AvaloniaProperty.Register<StatusBadge, string>(nameof(Caption), "Ready");
 
@@ -20,6 +21,7 @@ public sealed class StatusBadge : TemplatedControl
 
     private int _captionLength = "Ready".Length;
     public int CaptionLength => _captionLength;
+    // casebook:end property-declarations
 
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {

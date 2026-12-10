@@ -1,0 +1,65 @@
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "site"))
+import build
+from catalog_export import catalog_fields, render_catalog
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.out = Path(temp.name) / "dist"
+        self.revision = "a" * 40
+        build.build(self.out, revision=self.revision)
+        self.catalog = self.out / "catalog/index-v1.json"
+
+    def run_search(self, *args):
+        return subprocess.run([sys.executable, str(ROOT / "catalog/search.py"), "--catalog", str(self.catalog), *args],
+                              encoding="utf-8", capture_output=True, check=True).stdout
+
+    def test_artifact_has_every_language_path_source_digest_and_pinned_link(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        schema = json.loads((ROOT / "catalog/entry-v1.schema.json").read_text(encoding="utf-8"))
+        expected = sorted(f.stem for f in (ROOT / "catalog/articles").glob("*.json"))
+        self.assertEqual([e["id"] for e in rows], expected)
+        for e in rows:
+            self.assertRegex(e["id"], schema["properties"]["id"]["pattern"])
+            for lang in ("de", "en"):
+                t = e["translations"][lang]
+                self.assertTrue(t["publicPath"].startswith(lang + "/"))
+                self.assertTrue((self.out / t["publicPath"] / "index.html").is_file())
+                self.assertEqual(t["sourceSha256"], sha256((ROOT / t["path"]).read_bytes()).hexdigest())
+                self.assertEqual(t["sourceUrl"], f"{build.REPO}/blob/{self.revision}/{t['path']}")
+            self.assertTrue(all((ROOT / f).is_file() for f in e["files"]))
+
+    def test_search_filters_intersect_and_text_uses_active_language(self):
+        args = ("--kind", "control-reference", "--base", "contentcontrol", "--namespace", "Avalonia.Controls",
+                "--avalonia", "12.2.1", "--dotnet", "10.0", "--license", "MIT", "--verification", "test-verified")
+        rows = json.loads(self.run_search("SaveCommand", *args, "--format", "json"))
+        self.assertEqual([e["id"] for e in rows], ["button"])
+        self.assertIn("de/controls/button/", self.run_search("--id", "button", "--lang", "de"))
+        self.assertEqual(self.run_search("--base", "unknown", "--format", "json").strip(), "[]")
+        self.assertEqual(self.run_search("erwartetes nicht vorhandenes Ergebnis", "--lang", "de").strip(), "Keine Treffer.")
+
+    def test_unknown_revision_and_unproven_status_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "full lowercase"):
+            render_catalog(build.CATALOGS, ROOT, build.REPO, "main")
+        row = json.loads((ROOT / "catalog/articles/button.json").read_text(encoding="utf-8"))
+        row["catalog"]["verification"]["evidence"] = []
+        with self.assertRaisesRegex(ValueError, "missing evidence"):
+            catalog_fields(row)
+
+    def test_missing_catalog_reports_clear_error(self):
+        self.catalog.unlink()
+        with self.assertRaises(subprocess.CalledProcessError) as error:
+            self.run_search("--id", "button")
+        self.assertEqual(error.exception.returncode, 2)
+        self.assertIn("index-v1.json", error.exception.stderr)

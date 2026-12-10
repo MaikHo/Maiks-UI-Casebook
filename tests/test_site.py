@@ -18,8 +18,13 @@ from content import load_catalogs
 def editorial_entries(lang):
     # Erwartung aus den eingecheckten Dateien, nicht aus load_catalogs oder dem Build.
     folder = ROOT / "docs" / lang / "articles"
-    return [json.loads((ROOT / "catalog" / "articles" / f"{path.stem}.json").read_text(encoding="utf-8"))
-            for path in sorted(folder.glob("*.md"))]
+    entries = []
+    for path in sorted(folder.glob("*.md")):
+        entry = json.loads((ROOT / "catalog" / "articles" / f"{path.stem}.json").read_text(encoding="utf-8"))
+        entry["references"] = re.findall(r'^\{\{code path="([^"]+)"(?: region="([^"]+)")?\}\}$',
+                                         path.read_text(encoding="utf-8"), re.M)
+        entries.append(entry)
+    return entries
 
 
 class Page(HTMLParser):
@@ -59,7 +64,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         expected = {Path(p) for p in ("index.html", "LICENSE", "schema/entry-v1.json",
-                                       "style.css", "share.js", "search.js", "code-copy.js")}
+                                       "style.css", "share.js", "search.js", "code-copy.js", "catalog/index-v1.json")}
         for lang in ("de", "en"):
             expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html",
                                                   f"project/assets/casebook-flow-{lang}.svg")}
@@ -202,15 +207,22 @@ class BuildTests(unittest.TestCase):
                     code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
                     names = [unescape(caption) for caption in re.findall(r"<figcaption>(.*?)</figcaption>", html)]
                     self.assertEqual(len(code), len(names))
-                    self.assertEqual(names, entry["files"])
+                    refs = entry["references"]
+                    self.assertEqual(names, [f"{name} · {region}" if region else name for name, region in refs])
                     self.assertEqual(len(names), len(set(names)))
                     self.assertIn('id="expected-result"', html)
-                    for block, name in zip(code, names):
-                        self.assertIn(f"<figcaption>{name}</figcaption>", html)
+                    for block, name, (file, region) in zip(code, names, refs):
                         self.assertRegex(html, re.escape(f"<figcaption>{name}</figcaption>") + r"<p>[^<]+</p>")
                         self.assertIn('class="tok-', block)
-                        self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
-                                         (ROOT / "examples" / project / name).read_text(encoding="utf-8"))
+                        source = (ROOT / "examples" / project / file).read_text(encoding="utf-8")
+                        if region:
+                            lines = source.splitlines(keepends=True)
+                            start = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:begin {region}")
+                            end = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:end {region}")
+                            source = "".join(lines[start + 1:end])
+                            self.assertNotIn("casebook:", block)
+                            self.assertNotIn("namespace", block)
+                        self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)), source)
                     guide = "README.de.md" if lang == "de" else "README.md"
                     self.assertIn(f'/blob/main/examples/{project}/{guide}', html)
                     self.assertTrue((ROOT / "examples" / project / guide).is_file())
@@ -316,21 +328,44 @@ class EditorialSourceTests(unittest.TestCase):
 
     def test_rejects_missing_example_file(self):
         data = json.loads(self.button.read_text(encoding="utf-8"))
-        (self.root / "examples" / data["project"] / data["files"][0]).unlink()
-        with self.assertRaisesRegex(ValueError, "Missing file"):
+        (self.root / "examples" / data["project"] / "SaveViewModel.cs").unlink()
+        with self.assertRaisesRegex(ValueError, "missing file"):
+            self.load()
+
+    def test_language_pair_must_share_exact_code_includes(self):
+        old = self.en.read_text(encoding="utf-8")
+        self.en.write_text(old.replace('path="SaveViewModel.cs"', 'path="NameViewModel.cs"', 1), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "include the same code"):
             self.load()
 
     def test_requires_matching_unique_section_anchors(self):
         text = self.en.read_text(encoding="utf-8")
         for new, error in (("alternative", "same section anchors"), ("event-order", "duplicate section anchor")):
             with self.subTest(new=new):
-                self.en.write_text(text.replace("{#type-and-api}", "{#" + new + "}"), encoding="utf-8")
+                self.en.write_text(text.replace("<!-- casebook:type-and-api -->", "<!-- casebook:" + new + " -->"), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, error):
                     self.load()
 
+    def test_editorial_anchors_are_not_visible_in_markdown_preview(self):
+        from markdown_it import MarkdownIt
+
+        class Preview(HTMLParser):
+            def handle_data(self, data):
+                self.seen.append(data)
+
+        parser = Preview()
+        parser.seen = []
+        preview = MarkdownIt("commonmark", {"html": True})
+        files = sorted(self.root.glob("docs/*/articles/*.md"))
+        self.assertTrue(files)
+        for file in files:
+            parser.feed(preview.render(file.read_text(encoding="utf-8")))
+        self.assertNotIn("casebook:", "".join(parser.seen))
+        self.assertNotIn("{#", "".join(parser.seen))
+
     def test_renders_article_markdown_without_enabling_raw_html(self):
         text = self.en.read_text(encoding="utf-8")
-        self.en.write_text(text.replace("{#type-and-api}\n", "{#type-and-api}\n\n- **Retained** `inline` text.\n\n<script>demo</script>\n"), encoding="utf-8")
+        self.en.write_text(text.replace("<!-- casebook:type-and-api -->\n", "<!-- casebook:type-and-api -->\n\n- **Retained** `inline` text.\n\n<script>demo</script>\n"), encoding="utf-8")
         entry = next(x for x in self.load()["en"]["entries"] if x["id"] == "button")
         self.assertIn("<strong>Retained</strong> <code>inline</code>", entry["html"])
         self.assertIn("Retained inline", entry["search_detail"])
