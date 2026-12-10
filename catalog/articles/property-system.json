@@ -4,11 +4,6 @@
   "group": null,
   "order": 20,
   "project": "control-basics",
-  "files": [
-    "StatusBadge.cs",
-    "PropertiesView.axaml.cs",
-    "PropertiesView.axaml"
-  ],
   "catalog": {
     "kind": "article",
     "tags": [

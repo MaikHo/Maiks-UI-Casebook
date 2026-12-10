@@ -4,12 +4,6 @@
   "group": "interaction",
   "order": 50,
   "project": "listbox-selection",
-  "files": [
-    "Option.cs",
-    "MainWindowViewModel.cs",
-    "MainWindow.axaml.cs",
-    "MainWindow.axaml"
-  ],
   "catalog": {
     "kind": "control-reference",
     "tags": [

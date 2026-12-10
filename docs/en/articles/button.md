@@ -20,17 +20,17 @@ Open the Button tab. It starts with “Not saved”. Click Save once and the tex
 
 ## Example: follow SaveCommand from the ViewModel to the button <!-- casebook:example -->
 
-### SaveViewModel.cs
-
 ViewModel: SaveCommand is the public object that the button binds to. Its Execute invokes Save, which increments the count and reports that Status changed.
 
-### SaveView.axaml.cs
+{{code path="SaveViewModel.cs"}}
 
 View code: Create the SaveViewModel and assign it to DataContext. The XAML x:DataType checks bindings; it does not create the object.
 
-### SaveView.axaml
+{{code path="SaveView.axaml.cs"}}
 
 View: Command binds to SaveCommand and the TextBlock binds to Status. No extra Click handler is needed because the button invokes the command.
+
+{{code path="SaveView.axaml"}}
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 

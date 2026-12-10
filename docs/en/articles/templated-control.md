@@ -20,17 +20,17 @@ In the TemplatedControl tab, the initial text is “Not activated”. Click Acti
 
 ## Example: connect a control to its replaceable template <!-- casebook:example -->
 
-### ActionBadge.cs
-
 Control: OnApplyTemplate looks up PART\_Action within the template’s namescope. The old handler is detached when the template changes. A template may omit the part, leaving no internal button to trigger the action.
 
-### TemplateView.axaml.cs
+{{code path="ActionBadge.cs"}}
 
 View code: Loads the XAML. No ViewModel is needed because the count and status belong to the control.
 
-### TemplateView.axaml
+{{code path="TemplateView.axaml.cs"}}
 
 View and template: The view creates ActionBadge. Its template supplies PART\_Action and displays the control’s Status through TemplateBinding.
+
+{{code path="TemplateView.axaml"}}
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 

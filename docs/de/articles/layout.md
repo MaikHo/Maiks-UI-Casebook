@@ -20,13 +20,13 @@ Grid.Row und Grid.Column stehen am Kind im Grid. Die Zählung beginnt bei null; 
 
 ## Beispiel: Formular mit zwei Spalten <!-- casebook:example -->
 
-### LayoutView.axaml.cs
-
 Code der View: Lädt die XAML-Datei. Der Reiter Layout erstellt diese View in Program.cs. Für das Layout wird kein DataContext benötigt.
 
-### LayoutView.axaml
+{{code path="LayoutView.axaml.cs"}}
 
 View: Das äußere Grid ordnet Felder nach Zeilen und Spalten. Grid.Column=1 setzt das Textfeld rechts neben das Label. Der StackPanel in der zweiten rechten Zelle stapelt die Hinweise; er übernimmt nicht die Ausrichtung des gesamten Formulars.
+
+{{code path="LayoutView.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 

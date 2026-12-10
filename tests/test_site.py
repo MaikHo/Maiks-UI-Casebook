@@ -18,8 +18,13 @@ from content import load_catalogs
 def editorial_entries(lang):
     # Erwartung aus den eingecheckten Dateien, nicht aus load_catalogs oder dem Build.
     folder = ROOT / "docs" / lang / "articles"
-    return [json.loads((ROOT / "catalog" / "articles" / f"{path.stem}.json").read_text(encoding="utf-8"))
-            for path in sorted(folder.glob("*.md"))]
+    entries = []
+    for path in sorted(folder.glob("*.md")):
+        entry = json.loads((ROOT / "catalog" / "articles" / f"{path.stem}.json").read_text(encoding="utf-8"))
+        entry["references"] = re.findall(r'^\{\{code path="([^"]+)"(?: region="([^"]+)")?\}\}$',
+                                         path.read_text(encoding="utf-8"), re.M)
+        entries.append(entry)
+    return entries
 
 
 class Page(HTMLParser):
@@ -202,15 +207,22 @@ class BuildTests(unittest.TestCase):
                     code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
                     names = [unescape(caption) for caption in re.findall(r"<figcaption>(.*?)</figcaption>", html)]
                     self.assertEqual(len(code), len(names))
-                    self.assertEqual(names, entry["files"])
+                    refs = entry["references"]
+                    self.assertEqual(names, [f"{name} · {region}" if region else name for name, region in refs])
                     self.assertEqual(len(names), len(set(names)))
                     self.assertIn('id="expected-result"', html)
-                    for block, name in zip(code, names):
-                        self.assertIn(f"<figcaption>{name}</figcaption>", html)
+                    for block, name, (file, region) in zip(code, names, refs):
                         self.assertRegex(html, re.escape(f"<figcaption>{name}</figcaption>") + r"<p>[^<]+</p>")
                         self.assertIn('class="tok-', block)
-                        self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
-                                         (ROOT / "examples" / project / name).read_text(encoding="utf-8"))
+                        source = (ROOT / "examples" / project / file).read_text(encoding="utf-8")
+                        if region:
+                            lines = source.splitlines(keepends=True)
+                            start = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:begin {region}")
+                            end = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:end {region}")
+                            source = "".join(lines[start + 1:end])
+                            self.assertNotIn("casebook:", block)
+                            self.assertNotIn("namespace", block)
+                        self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)), source)
                     guide = "README.de.md" if lang == "de" else "README.md"
                     self.assertIn(f'/blob/main/examples/{project}/{guide}', html)
                     self.assertTrue((ROOT / "examples" / project / guide).is_file())
@@ -316,8 +328,14 @@ class EditorialSourceTests(unittest.TestCase):
 
     def test_rejects_missing_example_file(self):
         data = json.loads(self.button.read_text(encoding="utf-8"))
-        (self.root / "examples" / data["project"] / data["files"][0]).unlink()
-        with self.assertRaisesRegex(ValueError, "Missing file"):
+        (self.root / "examples" / data["project"] / "SaveViewModel.cs").unlink()
+        with self.assertRaisesRegex(ValueError, "missing file"):
+            self.load()
+
+    def test_language_pair_must_share_exact_code_includes(self):
+        old = self.en.read_text(encoding="utf-8")
+        self.en.write_text(old.replace('path="SaveViewModel.cs"', 'path="NameViewModel.cs"', 1), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "include the same code"):
             self.load()
 
     def test_requires_matching_unique_section_anchors(self):

@@ -20,17 +20,17 @@ The Binding tab starts with Guest in the field and Hello, Guest! below it. Repla
 
 ## Example: wire the text field and greeting <!-- casebook:example -->
 
-### NameViewModel.cs
-
 ViewModel: Name is editable state and Greeting is derived from it. The setter notifies both bindings. This example does not need a separate data model.
 
-### NameView.axaml.cs
+{{code path="NameViewModel.cs"}}
 
 View code: Loads the XAML and creates the object that the controls bind to.
 
-### NameView.axaml
+{{code path="NameView.axaml.cs"}}
 
 View: The text field edits Name and the greeting reads Greeting. The two binding modes are deliberately explicit.
+
+{{code path="NameView.axaml"}}
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 

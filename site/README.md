@@ -26,11 +26,13 @@ Für einen Entwurf genügt [eine Sprache und normales Markdown](../CONTRIBUTING.
    Titel dürfen sich ändern; Anker und Reihenfolge bleiben zwischen Sprachen
    gleich. Der Anker steht in einem Markdown-Kommentar und erscheint nicht als Überschriftentext. `expected-result`, `example`,
    `verification` und `sources` sind Pflicht.
-3. Verwende im Abschnitt `example` je Originaldatei eine H3 mit ihrem Dateinamen
-   und einen erklärenden Absatz. Beende ihn mit einem relativen Link zur
-   passenden Projekt-README. `project` und `files` in den Metadaten bestimmen,
-   welche Dateien im Artikel einzeln und unverändert kopierbar erscheinen.
-   Lege keine Kopien des C#- oder XAML-Codes im Markdown ab.
+3. Schreibe im Beispielabschnitt zu jedem Codeblock einen kurzen Absatz und
+   darunter den passenden Platzhalter in einem eigenen Absatz. Der zugehörige
+   Beispielordner steht einmal in `project`. Die Dateiliste und die Reihenfolge
+   entstehen aus dem Artikel; sie müssen in DE und EN gleich sein. Beende den
+   Abschnitt mit einem Link zur passenden Projekt-README. Die
+   [Anleitung mit Platzhalterliste](../CONTRIBUTING.md#code-aus-einem-beispiel-einbinden)
+   zeigt beide Formen und wie man den zugehörigen Quelltext markiert.
 4. Führe die Tests und den Website-Build aus. Navigation und Browser-Suche
    entdecken das Sprachpaar automatisch. Fehlen eine Übersetzung, eine
    Beispieldatei oder ein stabiler Anker, bricht der Build ab. Ein vollständiger

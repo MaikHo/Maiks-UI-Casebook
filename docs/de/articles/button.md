@@ -20,17 +20,17 @@ Im Reiter Button steht zuerst „Not saved“. Klicke einmal auf Save: Der Text 
 
 ## Beispiel: SaveCommand vom ViewModel bis zum Button <!-- casebook:example -->
 
-### SaveViewModel.cs
-
 ViewModel: Der öffentliche SaveCommand ist das Objekt, an das sich der Button bindet. Sein Execute ruft die Methode Save auf. Save erhöht den Zähler und meldet, dass sich Status geändert hat.
 
-### SaveView.axaml.cs
+{{code path="SaveViewModel.cs"}}
 
 Code der View: Hier entsteht das SaveViewModel und wird als DataContext gesetzt. x:DataType im XAML prüft die Bindings; es erstellt das Objekt nicht.
 
-### SaveView.axaml
+{{code path="SaveView.axaml.cs"}}
 
 View: Command bindet an SaveCommand und der TextBlock an Status. Kein zusätzlicher Click-Handler nötig: Der Button ruft den Command auf.
+
+{{code path="SaveView.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 

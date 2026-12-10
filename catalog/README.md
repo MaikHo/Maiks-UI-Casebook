@@ -23,7 +23,7 @@ Prüfstatus. Alle Filter gelten gemeinsam. `--lang` wählt die Sprache der
 Titel in der Stichwortsuche und in der Textausgabe. JSON enthält immer beide
 Sprachpfade. `test-verified` mit Headless-Nachweis bedeutet keinen nativen Test.
 
-[Artikelmetadaten](articles/) sind der gemeinsame Eingabebestand, nicht der
+[Artikelmetadaten](articles/) sind der gemeinsame Eingabebestand. Die Dateiliste wird aus den Einbindungen im Markdown abgeleitet. Die Eingabemetadaten sind nicht der
 öffentliche Export und keine weitere Quelle für Artikeltexte. Die Browser-Suche
 auf Pages bleibt separat benutzbar. Ein MCP-Server und ein RAG-Index sind noch
 nicht enthalten.

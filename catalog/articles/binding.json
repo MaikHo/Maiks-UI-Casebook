@@ -4,11 +4,6 @@
   "group": null,
   "order": 30,
   "project": "control-basics",
-  "files": [
-    "NameViewModel.cs",
-    "NameView.axaml.cs",
-    "NameView.axaml"
-  ],
   "catalog": {
     "kind": "article",
     "tags": [

@@ -20,17 +20,17 @@ Im Reiter Property System steht in der ersten Zeile „From style“, in der zwe
 
 ## Beispiel: Styled und Direct Property im selben Control <!-- casebook:example -->
 
-### StatusBadge.cs
-
 Control: Caption ist ein von außen setzbarer Text mit dem Standardwert Ready. CaptionLength ist eine schreibgeschützte Direct Property und wird bei Änderungen im Control neu berechnet.
 
-### PropertiesView.axaml.cs
+{{code path="StatusBadge.cs" region="property-declarations"}}
 
 Code der View: Lädt das XAML. Ein ViewModel würde hier nichts beitragen: Das Badge besitzt seinen Zustand selbst.
 
-### PropertiesView.axaml
+{{code path="PropertiesView.axaml.cs"}}
 
 View: Der Style setzt Caption und liefert das Template. Eine Instanz übernimmt den Style, die andere setzt Caption direkt. TemplateBinding liest Eigenschaften des jeweiligen Badge, nicht den DataContext.
+
+{{code path="PropertiesView.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 

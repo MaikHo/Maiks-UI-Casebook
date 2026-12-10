@@ -20,17 +20,17 @@ Im Reiter TemplatedControl steht zuerst „Not activated“. Klicke auf Activate
 
 ## Beispiel: Control und austauschbares Template verbinden <!-- casebook:example -->
 
-### ActionBadge.cs
-
 Control: OnApplyTemplate sucht den Button PART\_Action im Namensbereich des Templates. Beim Wechsel wird der alte Handler entfernt. Ein Template ohne diesen Part ist erlaubt; dann gibt es keinen internen Button zum Auslösen.
 
-### TemplateView.axaml.cs
+{{code path="ActionBadge.cs"}}
 
 Code der View: Lädt das XAML. Für dieses Control ist kein ViewModel nötig, da Zähler und Status im Control liegen.
 
-### TemplateView.axaml
+{{code path="TemplateView.axaml.cs"}}
 
 View und Template: Die View erstellt das ActionBadge. Das Template liefert den Button PART\_Action und bindet seinen Ausgabetext über TemplateBinding an die Status-Property des Control.
+
+{{code path="TemplateView.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 

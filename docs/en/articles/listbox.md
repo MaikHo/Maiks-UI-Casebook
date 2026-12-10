@@ -20,21 +20,21 @@ The sample shows three sizes: Small, Medium, and Large. Select Medium and the te
 
 ## Example: bind the selection <!-- casebook:example -->
 
-### Option.cs
-
 Model: Each Option object is one row in the list. This sample needs only its Label, for example “Medium”.
 
-### MainWindowViewModel.cs
+{{code path="Option.cs"}}
 
 ViewModel: Options contains three Option objects. SelectedOption holds just the current selection. SelectedLabel returns the name or “No selection”. PropertyChanged updates the text when the selection changes.
 
-### MainWindow.axaml.cs
+{{code path="MainWindowViewModel.cs"}}
 
 View code: Create the ViewModel and assign it to the window’s DataContext. That is where the ListBox reads its bindings. The XAML x:DataType checks types; it doesn't create an object.
 
-### MainWindow.axaml
+{{code path="MainWindow.axaml.cs"}}
 
 View: ItemsSource supplies the list. Each DataTemplate has one Option as its data context, so it binds directly to Label. SelectedItem writes back to the ViewModel. The text below shows the current selection.
+
+{{code path="MainWindow.axaml"}}
 
 [Complete project and run command](../../../examples/listbox-selection/README.md)
 

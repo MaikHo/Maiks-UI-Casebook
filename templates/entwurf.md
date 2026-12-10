@@ -19,3 +19,7 @@ Version. Schreibe, was du selbst ausprobiert hast und was noch offen ist.
 
 Fehlt noch etwas? Markiere es im Entwurf, zum Beispiel mit `[Quelle fehlt]`.
 Veröffentliche keine echten Zugangsdaten.
+
+Optional: Wenn das Beispiel bereits im Casebook liegt, kannst du die
+[Datei- und Ausschnitt-Platzhalter](../CONTRIBUTING.md#code-aus-einem-beispiel-einbinden)
+angeben. Für einen ersten Entwurf reicht auch ein Link zur Datei.

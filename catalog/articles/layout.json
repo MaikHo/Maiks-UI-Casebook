@@ -4,10 +4,6 @@
   "group": null,
   "order": 40,
   "project": "control-basics",
-  "files": [
-    "LayoutView.axaml.cs",
-    "LayoutView.axaml"
-  ],
   "catalog": {
     "kind": "article",
     "tags": [

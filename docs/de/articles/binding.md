@@ -20,17 +20,17 @@ Im Reiter Binding steht zuerst Guest im Feld und Hello, Guest! darunter. Ersetze
 
 ## Beispiel: Textfeld und Gruß verdrahten <!-- casebook:example -->
 
-### NameViewModel.cs
-
 ViewModel: Name ist der bearbeitbare Zustand. Greeting wird daraus berechnet. Der Setter informiert beide Bindings über Änderungen; ein eigenes Datenmodell ist für dieses Beispiel nicht nötig.
 
-### NameView.axaml.cs
+{{code path="NameViewModel.cs"}}
 
 Code der View: Lädt das XAML und erzeugt das Objekt, an das sich die Steuerelemente binden.
 
-### NameView.axaml
+{{code path="NameView.axaml.cs"}}
 
 View: Das Textfeld bearbeitet Name. Die Grußzeile liest Greeting. Die unterschiedlichen Binding-Modi sind bewusst ausgeschrieben.
+
+{{code path="NameView.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 

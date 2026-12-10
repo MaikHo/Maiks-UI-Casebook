@@ -4,11 +4,6 @@
   "group": "templates",
   "order": 60,
   "project": "control-basics",
-  "files": [
-    "ActionBadge.cs",
-    "TemplateView.axaml.cs",
-    "TemplateView.axaml"
-  ],
   "catalog": {
     "kind": "control-reference",
     "tags": [

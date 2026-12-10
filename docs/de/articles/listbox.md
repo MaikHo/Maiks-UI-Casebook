@@ -20,21 +20,21 @@ Im Beispiel stehen drei Größen zur Auswahl: Small, Medium und Large. Klickst d
 
 ## Beispiel: eine Auswahl binden <!-- casebook:example -->
 
-### Option.cs
-
 Modell: Jedes Option-Objekt ist genau ein Listeneintrag. Für dieses Beispiel reicht die Eigenschaft Label, etwa „Medium“.
 
-### MainWindowViewModel.cs
+{{code path="Option.cs"}}
 
 ViewModel: Hier entsteht die Liste Options mit drei Option-Objekten. SelectedOption enthält nur das aktuell ausgewählte Objekt. SelectedLabel liefert den Namen oder „No selection“. PropertyChanged aktualisiert die Anzeige, sobald die Auswahl wechselt.
 
-### MainWindow.axaml.cs
+{{code path="MainWindowViewModel.cs"}}
 
 Code der View: Hier wird das ViewModel instanziiert und als DataContext des Fensters gesetzt. Von dort liest die ListBox ihre Bindings. x:DataType im XAML prüft die Typen, erzeugt aber kein Objekt.
 
-### MainWindow.axaml
+{{code path="MainWindow.axaml.cs"}}
 
 View: ItemsSource bindet die Liste. Im DataTemplate ist jeweils ein einzelnes Option-Objekt der Datenkontext, deshalb bindet Label direkt. SelectedItem schreibt die Auswahl zurück ins ViewModel. Die Zeile darunter zeigt den Namen der aktuellen Auswahl.
+
+{{code path="MainWindow.axaml"}}
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/listbox-selection/README.de.md)
 

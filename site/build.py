@@ -43,7 +43,7 @@ LABELS = json.loads((HERE / "strings.json").read_text(encoding="utf-8"))
 CATALOGS, ARTICLE_INPUTS = load_catalogs(HERE.parent, LABELS, MARKDOWN, code_example, REPO)
 VERSION_INPUTS = (*ARTICLE_INPUTS, HERE / "strings.json", HERE / "style.css", HERE / "share.js",
                   HERE / "search.js", HERE / "code-copy.js", HERE / "requirements.txt", Path(__file__),
-                  HERE / "content.py", *(HERE.parent / name for name in PROJECT_READMES.values()),
+                  HERE / "content.py", HERE / "code_includes.py", *(HERE.parent / name for name in PROJECT_READMES.values()),
                   *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 

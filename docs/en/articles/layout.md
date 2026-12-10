@@ -20,13 +20,13 @@ Open the Layout tab. Name and Notes share a column on the left. Widen the window
 
 ## Example: a form with two columns <!-- casebook:example -->
 
-### LayoutView.axaml.cs
-
 View code: Loads the XAML. Program.cs creates this view for the Layout tab. The layout needs no DataContext.
 
-### LayoutView.axaml
+{{code path="LayoutView.axaml.cs"}}
 
 View: The outer Grid aligns fields by row and column. Grid.Column=1 places the editor beside the label. The StackPanel in the second right-hand cell stacks the notes; it does not align the whole form.
+
+{{code path="LayoutView.axaml"}}
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 
