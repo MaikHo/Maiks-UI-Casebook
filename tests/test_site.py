@@ -38,7 +38,7 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 19)
+        self.assertEqual(len(contents(self.out)), 22)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -50,6 +50,20 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('<details class="language-switch"', html)
         self.assertIn(">Deutsch</a>", html)
         self.assertIn(("a", {"href": f"de/?v={builder.SITE_VERSION}", "lang": "de", "hreflang": "de"}), page.tags)
+
+    def test_search_entry_and_index_for_both_languages(self):
+        for relative, link in (("index.html", "en/search/"), ("de/index.html", "search/"),
+                               ("de/controls/button/index.html", "../../search/")):
+            with self.subTest(relative=relative):
+                self.assertIn(("a", {"class": "search-link", "href": builder.current_release(link)}),
+                              Page(self.out / relative).tags)
+        for lang in ("de", "en"):
+            page = Page(self.out / lang / "search/index.html")
+            rows = [attrs["data-search-text"] for tag, attrs in page.tags if tag == "li" and "data-search-text" in attrs]
+            self.assertEqual(len(rows), 5)
+            self.assertTrue(any("StyledProperty" in text for text in rows))
+            self.assertTrue(any("SaveCommand" in text for text in rows))
+            self.assertIn(("script", {"src": f"../../search.js?v={builder.SEARCH_VERSION}", "defer": None}), page.tags)
 
     def test_reciprocal_switches_and_languages(self):
         for lang, other, url, label in (("en", "de", "../de/", "Deutsch"), ("de", "en", "../", "English")):
@@ -120,7 +134,7 @@ class BuildTests(unittest.TestCase):
     def test_share_is_present_in_static_html_with_clean_page_url(self):
         for path in self.out.rglob("*.html"):
             tags = Page(path).tags
-            self.assertEqual(sum(tag == "script" for tag, _ in tags), 1)
+            self.assertEqual(sum(tag == "script" and "share.js" in attrs.get("src", "") for tag, attrs in tags), 1)
             summaries = [attrs for tag, attrs in tags if tag == "summary" and attrs.get("class") == "share-button"]
             self.assertEqual(summaries, [{"class": "share-button"}])
             fields = [attrs for tag, attrs in tags if tag == "input" and attrs.get("class") == "share-url"]
@@ -150,7 +164,7 @@ class BuildTests(unittest.TestCase):
         for file in self.out.rglob("*.html"):
             for tag, attrs in Page(file).tags:
                 if tag == "script":
-                    self.assertRegex(attrs["src"], r"^(?:\.\./)*share\.js\?v=[0-9a-f]{12}$")
+                    self.assertRegex(attrs["src"], r"^(?:\.\./)*(?:share|search)\.js\?v=[0-9a-f]{12}$")
                     self.assertIn("defer", attrs)
                 if "href" not in attrs:
                     continue
