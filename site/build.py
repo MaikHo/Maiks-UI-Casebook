@@ -60,6 +60,31 @@ def language_page(lang, labels, catalog, *, at_root=False):
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
+def reference_navigation(catalog, entry, relative_home, outline):
+    def group(title, links):
+        active_attr = ' aria-current="page"'
+        items = "".join(
+            f'<li><a href="{href}"{active_attr if current else ""}>{escape(text)}</a></li>'
+            for href, text, current in links
+        )
+        return f'<h2>{escape(title)}</h2><ul>{items}</ul>' if items else ""
+
+    nav = catalog["navigation"]
+    topics = "".join(
+        group(title, [
+            (f'{relative_home}{other["path"]}/', other["title"], other["id"] == entry["id"])
+            for other in catalog["entries"] if other["path"].split("/")[0] == category
+        ])
+        for category, title in nav["categories"].items()
+    )
+    examples = group(nav["examples"], [
+        (f'{relative_home}{other["path"]}/#example', other["title"], False)
+        for other in catalog["entries"]
+    ])
+    contents = group(nav["on_page"], [(f"#{anchor}", title, False) for anchor, title in outline])
+    return f'<nav aria-label="{escape(nav["label"])}">{topics}{examples}{contents}</nav>'
+
+
 def case_page(lang, labels, catalog, entry):
     other = "de" if lang == "en" else "en"
     path = entry["path"]
@@ -67,21 +92,24 @@ def case_page(lang, labels, catalog, entry):
     parallel = f"../../../{other}/{path}/"
     english = "./" if lang == "en" else parallel
     german = "./" if lang == "de" else parallel
-    cases = "".join(
-        f'<li><a href="{relative_home}{other_entry["path"]}/">{escape(other_entry["title"])}</a></li>'
-        for other_entry in catalog["entries"] if other_entry["id"] != entry["id"]
+    outline = [(anchor, title) for anchor, title, _ in entry["sections"]]
+    outline.extend([("example", entry["sample"]), ("verification", catalog["verification"]), ("sources", catalog["sources"])])
+    navigation = reference_navigation(catalog, entry, relative_home, outline)
+    sections = "".join(
+        f'<h2 id="{anchor}">{escape(title)}</h2><p>{escape(copy)}</p>'
+        for anchor, title, copy in entry["sections"]
     )
-    sections = "".join(f"<h2>{escape(title)}</h2><p>{escape(copy)}</p>" for title, copy in entry["sections"])
     sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
     snippet = escape((HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8"))
     body = (
         header(lang, labels, relative_home, english, german)
-        + f'<main class="reference"><p><a href="{relative_home}">{escape(catalog["back"])}</a></p>'
+        + f'<div class="reference-layout"><aside class="article-sidebar">{navigation}</aside>'
+        f'<details class="article-menu"><summary>{escape(catalog["navigation"]["label"])}</summary>{navigation}</details>'
+        f'<main class="reference"><p><a href="{relative_home}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
-        f'<h2>{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
-        f'<h2>{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
-        f'<h2>{escape(catalog["sources"])}</h2><ul>{sources}</ul>'
-        f'<h2>{escape(catalog["related"])}</h2><ul>{cases}</ul></main>'
+        f'<h2 id="example">{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
+        f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
+        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main></div>'
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{entry["title"]} | {BRAND}', "../../../style.css", body)

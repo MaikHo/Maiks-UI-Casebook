@@ -7,14 +7,17 @@
       "intro": "Use Click for behaviour local to the view. Use Command when the action belongs to a ViewModel and the interface should reflect whether it can run.",
       "sections": [
         [
+          "type-and-api",
           "Type and API",
           "Avalonia.Controls.Button derives from ContentControl and implements ICommandSource and IClickableControl. Command and CommandParameter are styled properties. IsPressed is a read-only direct property; it reports state rather than firing an action."
         ],
         [
+          "event-order",
           "Click before Command",
           "Click bubbles to parent controls. In Avalonia 12.2.1, the button raises Click first. If a handler marks it handled, the command is skipped. Otherwise the button checks CanExecute with the supplied parameter before Execute. A false CanExecute also affects the button’s effective enabled state."
         ],
         [
+          "one-action",
           "Put the action in one place",
           "In the sample, SaveCommand is a public ICommand on the current DataContext. Put validation and availability in that command, and raise CanExecuteChanged when eligibility changes. Do not bind a command and separately run the same save in a Click handler."
         ]
@@ -47,14 +50,17 @@
       "intro": "When a control needs theme or style values, start with a styled property. When it exposes state held in a field, consider a direct property.",
       "sections": [
         [
+          "styled-properties",
           "A styled property participates in styling",
           "Register the styled property on its owner type. The CLR wrapper goes through GetValue and SetValue. A normal local setting can outrank style setters, so avoid writing a local value just to supply a default; use registration metadata instead."
         ],
         [
+          "direct-properties",
           "A direct property reads the control’s state",
           "A direct property registers an accessor to a CLR value. SetAndRaise updates a backing field and raises Avalonia’s change notification. The Button class offers a paired example: Command uses the styled value system; IsPressed is registered as a direct, read-only property."
         ],
         [
+          "using-the-example",
           "Read the example as a fragment",
           "Place this member in a class derived from Control and import Avalonia. The Caption property gets a default of Ready. The class declaration and template are not included."
         ]
@@ -83,7 +89,15 @@
   ],
   "browse": "Start with these cases",
   "back": "Back to the Casebook",
-  "related": "Related case",
   "sources": "Sources",
-  "verification": "Verification"
+  "verification": "Verification",
+  "navigation": {
+    "label": "Article navigation",
+    "categories": {
+      "foundations": "Foundations",
+      "controls": "Controls"
+    },
+    "examples": "Examples",
+    "on_page": "On this page"
+  }
 }

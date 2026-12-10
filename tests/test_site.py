@@ -70,6 +70,18 @@ class BuildTests(unittest.TestCase):
         root = Page(self.out / "index.html")
         self.assertIn(("a", {"href": "en/controls/button/"}), root.tags)
 
+    def test_article_navigation_has_active_entry_and_section_targets(self):
+        for lang in ("en", "de"):
+            for path in ("controls/button", "foundations/property-system"):
+                page = Page(self.out / lang / path / "index.html")
+                self.assertIn(("aside", {"class": "article-sidebar"}), page.tags)
+                self.assertIn(("details", {"class": "article-menu"}), page.tags)
+                active = [data for tag, data in page.tags if tag == "a" and data.get("aria-current") == "page"]
+                self.assertEqual([link["href"] for link in active], [f"../../{path}/"] * 2)
+                for section in ("example", "verification", "sources"):
+                    self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
+                    self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 2)
+
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):
             for tag, attrs in Page(file).tags:
@@ -84,9 +96,12 @@ class BuildTests(unittest.TestCase):
                     self.assertEqual(tag, "a")
                     continue
                 self.assertFalse(href.startswith("/"))
-                path = (file.parent / url.path).resolve()
+                path = (file.parent / url.path).resolve() if url.path else file
                 self.assertTrue(path.is_relative_to(self.out))
-                self.assertTrue((path / "index.html" if path.is_dir() else path).is_file(), href)
+                target = path / "index.html" if path.is_dir() else path
+                self.assertTrue(target.is_file(), href)
+                if url.fragment:
+                    self.assertTrue(any(data.get("id") == url.fragment for _, data in Page(target).tags), href)
 
     def test_nonempty_output_is_never_overwritten(self):
         with self.assertRaises(ValueError):
