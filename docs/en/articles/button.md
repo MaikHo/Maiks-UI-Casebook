@@ -42,6 +42,15 @@ View: Command binds to SaveCommand and the TextBlock binds to Status. No extra C
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 
+## When the button does nothing <!-- casebook:command-checks -->
+
+| What you see | Where to look first |
+| --- | --- |
+| The button responds, but `Save` is never called. | In `SaveView.axaml.cs`, check that the displayed view gets the right ViewModel as its `DataContext`. In `SaveView.axaml`, `Command` must bind to `SaveCommand`. `x:DataType` alone does not create a ViewModel. |
+| The button is disabled or stays disabled after an input change. | First check whether the button or a parent control is disabled. Then check `CanExecute` with the actual bound `CommandParameter`. If the condition changes, the command must raise `CanExecuteChanged`. The Save example takes no parameter and always returns `true`. |
+| A `Click` handler runs, but the command does not. | Check whether a handler on the button or a parent sets `e.Handled = true`. A handled event skips the command in this Avalonia version. Do not duplicate the action in the handler. |
+| `Save` runs, but “Not saved” remains on screen. | Check that `Save` increments the count and raises `PropertyChanged` for `Status`. The TextBlock binds to `Status`, not the private counter. |
+
 ## Verification <!-- casebook:verification -->
 
 Avalonia 12.2.1: Linux headless tests exercise the normal command and show that a handled Click does not execute it again. Flyouts, focus, themes and native windows are not covered.
@@ -55,3 +64,4 @@ Avalonia 12.2.1: Linux headless tests exercise the normal command and show that 
 - [Button: pseudoclasses](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L32-L52>)
 - [Button: UpdatePseudoClasses](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L723-L729>)
 - [ContentControl: default template](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L18-L59>)
+- [Avalonia: command state on CanExecuteChanged](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L606-L631)
