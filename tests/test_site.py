@@ -45,29 +45,28 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Avalonia, one UI case at a time.", html)
         self.assertEqual(html.count("<article>"), 4)
         self.assertIn(("link", {"rel": "stylesheet", "href": f"style.css?v={builder.STYLESHEET_VERSION}"}), page.tags)
-        self.assertIn('<details class="language-switch"><summary>English</summary>', html)
-        self.assertIn(">English</a> <a", html)
+        self.assertNotIn("<details", html)
         self.assertIn(">Deutsch</a>", html)
-        self.assertIn(("a", {"href": "de/", "lang": "de", "hreflang": "de", "aria-label": "Deutsch"}), page.tags)
+        self.assertIn(("a", {"href": "de/", "lang": "de", "hreflang": "de"}), page.tags)
 
     def test_reciprocal_switches_and_languages(self):
         for lang, other, url, label in (("en", "de", "../de/", "Deutsch"), ("de", "en", "../", "English")):
             with self.subTest(lang=lang):
                 page = Page(self.out / lang / "index.html")
                 self.assertIn(("html", {"lang": lang}), page.tags)
-                self.assertIn(("a", {"href": url, "lang": other, "hreflang": other, "aria-label": label}), page.tags)
-                current = [attrs for tag, attrs in page.tags if tag == "a" and attrs.get("aria-current") == "page"]
-                self.assertEqual([x.get("lang") for x in current], [lang])
-                self.assertIn(("nav", {"aria-label": "Language" if lang == "en" else "Sprache"}), page.tags)
+                switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
+                self.assertEqual(switches, [{"href": url, "lang": other, "hreflang": other}])
+                self.assertIn(f">{label}</a>", (self.out / lang / "index.html").read_text(encoding="utf-8"))
+                self.assertIn(("nav", {"class": "language-switch", "aria-label": "Language" if lang == "en" else "Sprache"}), page.tags)
                 self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
 
     def test_first_cases_are_linked_and_have_localized_counterparts(self):
         for lang, other in (("en", "de"), ("de", "en")):
-            path = "controls/button"
-            page = Page(self.out / lang / path / "index.html")
-            self.assertTrue(any(tag == "a" and data.get("href") == f"../../../{other}/{path}/" for tag, data in page.tags))
-            self.assertTrue(any(tag == "pre" for tag, _ in page.tags))
-            self.assertTrue((self.out / lang / "foundations/property-system/index.html").is_file())
+            for path in ("controls/button", "foundations/property-system"):
+                page = Page(self.out / lang / path / "index.html")
+                switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
+                self.assertEqual(switches, [{"href": f"../../../{other}/{path}/", "lang": other, "hreflang": other}])
+                self.assertTrue(any(tag == "pre" for tag, _ in page.tags))
         root = Page(self.out / "index.html")
         self.assertIn(("a", {"href": "en/controls/button/"}), root.tags)
 

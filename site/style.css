@@ -4,12 +4,9 @@ body { margin: 0; }
 header, main, footer { max-width: 62rem; margin-inline: auto; padding: 1rem clamp(1rem, 5vw, 3rem); }
 header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: .75rem; }
 .brand { align-self: center; justify-self: start; font-weight: 700; }
-.language-switch { position: relative; justify-self: end; }
-.language-switch summary { cursor: pointer; min-block-size: 2.45rem; padding: .3rem .65rem; border: 1px solid #9aaba1; border-radius: .55rem; background: #fff; font-weight: 650; }
-.language-switch summary:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
-.language-switch nav { position: absolute; z-index: 1; inset-inline-end: 0; min-inline-size: 8rem; margin-block-start: .25rem; padding: .2rem; background: #fff; border: 1px solid #9aaba1; border-radius: .55rem; }
-.language-switch nav a { display: block; padding: .4rem .63rem; border-radius: .35rem; }
-.language-switch nav a[aria-current] { color: #fff; background: #075a51; text-decoration: none; }
+.language-switch { justify-self: end; }
+.language-switch a { display: grid; place-items: center; min-block-size: 2.75rem; padding-inline: .75rem; border: 1px solid #9aaba1; border-radius: .55rem; background: #fff; font-weight: 650; }
+
 a { color: #075a51; text-decoration-thickness: .12em; text-underline-offset: .15em; }
 a:focus-visible { outline: .18rem solid #693716; outline-offset: .2rem; }
 h1 { font-size: clamp(2.15rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -.035em; max-width: 16ch; margin: .5em 0; }
