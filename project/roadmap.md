@@ -28,3 +28,5 @@ Weiterer Praxisfall: [#48](https://github.com/MaikHo/Maiks-UI-Casebook/issues/48
 Weiterer Praxisfall: [#50](https://github.com/MaikHo/Maiks-UI-Casebook/issues/50) erklärt Modellauswahl und Detailanzeige mit einer ComboBox.
 
 Fehlerhilfe zum ComboBox-Beispiel: [#52](https://github.com/MaikHo/Maiks-UI-Casebook/issues/52) ergänzt die konkrete Prüfung von Liste, Auswahl und Detailtext.
+
+Control-Referenz: [#64](https://github.com/MaikHo/Maiks-UI-Casebook/issues/64) ergänzt einen ToggleSwitch mit beidseitiger Bindung. Der Schalter zeigt einen Zustand an und speichert keine Einstellung.

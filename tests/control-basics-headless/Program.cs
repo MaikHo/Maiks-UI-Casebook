@@ -188,7 +188,30 @@ Assert(picker.SelectedItem is null && profileDetail.Text == "No output profile s
     "Clearing the ViewModel clears both the UI selection and the details");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, and ComboBox selection");
+var preview = new PreviewSwitchView();
+window = Show(preview);
+var switchModel = (PreviewSwitchViewModel)preview.DataContext!;
+var switchControl = preview.FindControl<ToggleSwitch>("PreviewSwitch")!;
+var switchStatus = preview.FindControl<TextBlock>("PreviewStatus")!;
+Assert(switchControl.IsChecked == false && !switchModel.PreviewEnabled &&
+       switchStatus.Text == "Preview disabled in this window", "ToggleSwitch starts off");
+Click(window, switchControl);
+Assert(switchControl.IsChecked == true && switchModel.PreviewEnabled &&
+       switchStatus.Text == "Preview enabled in this window", "Turning on updates the view model and text");
+Click(window, switchControl);
+Assert(switchControl.IsChecked == false && !switchModel.PreviewEnabled &&
+       switchStatus.Text == "Preview disabled in this window", "Turning off updates the view model and text again");
+switchModel.PreviewEnabled = true;
+Dispatcher.UIThread.RunJobs();
+Assert(switchControl.IsChecked == true && switchStatus.Text == "Preview enabled in this window",
+    "View model can turn the switch on");
+switchModel.PreviewEnabled = false;
+Dispatcher.UIThread.RunJobs();
+Assert(switchControl.IsChecked == false && switchStatus.Text == "Preview disabled in this window",
+    "View model can turn the switch off");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, and ToggleSwitch state");
 
 static Window Show(Control content, double width = 480)
 {
