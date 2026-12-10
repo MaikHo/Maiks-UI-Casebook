@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.NameView"
+             x:DataType="local:NameViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #NameInput}">Name</Label>
+        <TextBox x:Name="NameInput"
+                 Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        <TextBlock x:Name="GreetingText" Text="{Binding Greeting, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>

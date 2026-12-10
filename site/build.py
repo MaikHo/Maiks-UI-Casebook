@@ -20,6 +20,7 @@ PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
 LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
 CONTROL_GROUPS = {"button": "interaction", "listbox": "interaction", "templated-control": "templates"}
 SAMPLES = {
+    "binding": ("control-basics", ("NameViewModel.cs", "NameView.axaml.cs", "NameView.axaml")),
     "listbox": ("listbox-selection", ("Option.cs", "MainWindowViewModel.cs", "MainWindow.axaml.cs", "MainWindow.axaml")),
     "button": ("control-basics", ("SaveViewModel.cs", "SaveView.axaml.cs", "SaveView.axaml")),
     "property-system": ("control-basics", ("StatusBadge.cs", "PropertiesView.axaml.cs", "PropertiesView.axaml")),

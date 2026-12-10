@@ -10,9 +10,10 @@ dotnet run --project examples/control-basics --no-restore
 ```
 
 - **Button:** Click Save. The status changes to “Saved 1 time(s)”. No file is written.
+- **Binding:** Type a name and watch the greeting while the field keeps focus.
 - **Property System:** Compare “From style” with “Local”. The Direct Property displays the length of each caption.
 - **TemplatedControl:** Click Activate. The named button in the template triggers the control’s behavior.
 
-`Program.cs` starts the window and wires the three views as tabs.
+`Program.cs` starts the window and wires the four views as tabs.
 The example source is MIT. Avalonia 12.2.1 packages are restored from NuGet;
 GitHub Pages does not distribute sample binaries.

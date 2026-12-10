@@ -109,6 +109,52 @@
       "sample_project": "Vollständiges Projekt mit Startbefehl"
     },
     {
+      "path": "foundations/binding",
+      "id": "binding",
+      "title": "Binding: Vom Textfeld ins ViewModel und zurück",
+      "intro": "Beim Tippen soll sich ein Gruß ändern. Das Beispiel zeigt, wo Avalonia den Namen sucht, wann er im ViewModel ankommt und warum sich auch der zweite Text aktualisiert.",
+      "sections": [
+        [
+          "source-target",
+          "Wer liest und wer schreibt?",
+          "Das Textfeld ist das Binding-Ziel, Name im ViewModel ist die Quelle. TwoWay lässt Änderungen in beide Richtungen laufen. Die Grußzeile liest Greeting mit OneWay, weil sie nichts zurückschreibt."
+        ],
+        [
+          "data-context",
+          "DataContext und x:DataType sind nicht dasselbe",
+          "Der DataContext ist das Objekt zur Laufzeit. Hier erzeugt NameView.axaml.cs ein NameViewModel und setzt es als DataContext der View. x:DataType teilt dem Compiler nur mit, auf welchem Typ er die Property-Namen prüfen soll."
+        ],
+        [
+          "notify",
+          "Warum sich der zweite Text ändert",
+          "PropertyChanged als UpdateSourceTrigger schreibt beim Ändern des Textfelds in Name, nicht erst beim Verlassen des Felds. Der Setter meldet Name und Greeting getrennt. Würde er nur Name melden, wüsste die Grußzeile nicht, dass ihr abgeleiteter Text neu gelesen werden muss."
+        ],
+        [
+          "expected-result",
+          "Erwartetes Ergebnis",
+          "Im Reiter Binding steht zuerst Guest im Feld und Hello, Guest! darunter. Ersetze Guest durch Ada: Noch während das Feld den Fokus hat, steht darunter Hello, Ada!. Wenn das Feld leer ist, erscheint Enter a name. Es werden keine Daten gespeichert."
+        ]
+      ],
+      "sample": "Beispiel: Textfeld und Gruß verdrahten",
+      "verification": "Geprüft mit Avalonia 12.2.1: .NET-Build und Linux-Headless-Eingabe ohne Fokuswechsel, Update aus dem ViewModel und leeres Feld. Kein nativer Fenstertest.",
+      "sample_project": "Vollständiges Projekt mit Startbefehl",
+      "part_notes": {
+        "NameViewModel.cs": "ViewModel: Name ist der bearbeitbare Zustand. Greeting wird daraus berechnet. Der Setter informiert beide Bindings über Änderungen; ein eigenes Datenmodell ist für dieses Beispiel nicht nötig.",
+        "NameView.axaml.cs": "Code der View: Lädt das XAML und erzeugt das Objekt, an das sich die Steuerelemente binden.",
+        "NameView.axaml": "View: Das Textfeld bearbeitet Name. Die Grußzeile liest Greeting. Die unterschiedlichen Binding-Modi sind bewusst ausgeschrieben."
+      },
+      "sources": [
+        [
+          "Avalonia: Data binding syntax",
+          "https://docs.avaloniaui.net/docs/data-binding/data-binding-syntax"
+        ],
+        [
+          "Avalonia: Compiled bindings",
+          "https://docs.avaloniaui.net/docs/data-binding/compiled-bindings"
+        ]
+      ]
+    },
+    {
       "path": "controls/listbox",
       "id": "listbox",
       "title": "ListBox: Einträge anzeigen und auswählen",
