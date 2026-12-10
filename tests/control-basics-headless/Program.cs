@@ -20,6 +20,15 @@ var status = save.FindControl<TextBlock>("StatusText")!;
 Assert(status.Text == "Not saved", "Initial command status");
 Click(window, saveButton);
 Assert(status.Text == "Saved 1 time(s)", "Button executes the command exactly once");
+var handledClicks = 0;
+saveButton.Click += (_, e) =>
+{
+    handledClicks++;
+    e.Handled = true;
+};
+Click(window, saveButton);
+Assert(handledClicks == 1 && status.Text == "Saved 1 time(s)",
+    "A handled Click reaches the handler but suppresses the button command");
 window.Close();
 
 var name = new NameView();

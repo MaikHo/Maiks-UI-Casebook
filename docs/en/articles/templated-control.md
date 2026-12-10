@@ -6,6 +6,14 @@ Use a TemplatedControl when a reusable control has defined behaviour but a theme
 
 TemplatedControl derives from Control. The Template property supplies the visual template. The control builds the visual elements and calls OnApplyTemplate. For fixed composition inside one view, a UserControl will often suffice.
 
+## What the framework owns <!-- casebook:template-contract -->
+
+Template is a styled property. The framework owns template creation and replacement through the sealed ApplyTemplate method. The extension point is OnApplyTemplate, where it supplies the new name scope. Setting Template to null does not in general cause another OnApplyTemplate call. If old resources must be released immediately, also consider the timing of template changes or detachment.
+
+## Theme, composition or subclass? <!-- casebook:extension -->
+
+TemplatedControl itself declares no new pseudoclasses in this version. The visible status in the example comes from a direct property and TemplateBinding. Use a theme for an appearance change. Use a UserControl when the fixed composition is part of the view. Subclass TemplatedControl when different themes need to support the same behavior contract.
+
 ## Locate template parts <!-- casebook:template-parts -->
 
 Find a named template element through e.NameScope in OnApplyTemplate. Its name is a contract with the template, not a guarantee: a customised theme can omit it.
@@ -43,3 +51,4 @@ Avalonia 12.2.1: .NET build and Linux headless test. No native window test.
 - [TemplatedControl.cs](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L14-L40>)
 - [ApplyTemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L320-L367>)
 - [OnApplyTemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L412-L445>)
+- [TemplatedControl: properties](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/TemplatedControl.cs#L14-L95>)
