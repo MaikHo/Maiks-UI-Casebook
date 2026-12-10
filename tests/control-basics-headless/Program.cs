@@ -49,6 +49,14 @@ local.ClearValue(StatusBadge.CaptionProperty);
 Assert(local.Caption == "From style" && local.CaptionLength == 10 && Texts(local).Contains("10"), "Clearing local value restores the style and updates the template");
 window.Close();
 
+var narrow = ReadLayout(320);
+var wide = ReadLayout(560);
+Assert(narrow.LabelColumn > 0 && Math.Abs(narrow.LabelColumn - wide.LabelColumn) < 0.1,
+    "Auto label column stays the same");
+Assert(wide.Editor > narrow.Editor && Math.Abs(wide.Editor - narrow.Editor - 240) < 2,
+    "Star editor column receives the additional width");
+Assert(narrow.Stacked && wide.Stacked, "Notes remain stacked in the right cell");
+
 var template = new TemplateView();
 window = Show(template);
 var badge = template.FindControl<ActionBadge>("Badge")!;
@@ -74,15 +82,31 @@ otherButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 Assert(badge.Status == "Activated 2 time(s)", "New part connected exactly once");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths");
 
-static Window Show(Control content)
+static Window Show(Control content, double width = 480)
 {
-    var window = new Window { Width = 480, Height = 220, Content = content };
+    var window = new Window { Width = width, Height = 220, Content = content };
     window.Show();
     window.UpdateLayout();
     Dispatcher.UIThread.RunJobs();
     return window;
+}
+
+static (double LabelColumn, double Editor, bool Stacked) ReadLayout(double width)
+{
+    var view = new LayoutView();
+    var window = Show(view, width);
+    var grid = view.FindControl<Grid>("FormGrid")!;
+    var editor = view.FindControl<TextBox>("NameField")!;
+    var notes = view.FindControl<StackPanel>("NotesPanel")!;
+    var result = (
+        grid.ColumnDefinitions[0].ActualWidth,
+        editor.Bounds.Width,
+        notes.Bounds.X == editor.Bounds.X
+            && notes.Children[1].Bounds.Top > notes.Children[0].Bounds.Bottom);
+    window.Close();
+    return result;
 }
 
 static void Click(Window window, Button button)
