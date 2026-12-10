@@ -18,3 +18,5 @@ dotnet run --project examples/control-basics --no-restore
 `Program.cs` starts the window and wires the five views as tabs.
 The example source is MIT. Avalonia 12.2.1 packages are restored from NuGet;
 GitHub Pages does not distribute sample binaries.
+
+`Work Queue` shows filtering, selection and details in a small standalone case. Its data is synthetic; switching the filter clears the old selection.

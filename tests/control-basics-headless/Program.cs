@@ -110,7 +110,24 @@ otherButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 Assert(badge.Status == "Activated 2 time(s)", "New part connected exactly once");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column and UI-thread dispatch");
+var queue = new WorkQueueView();
+window = Show(queue);
+var filter = queue.FindControl<CheckBox>("OnlyOpenFilter")!;
+var workItems = queue.FindControl<ListBox>("QueueItems")!;
+var details = queue.FindControl<TextBlock>("QueueDetail")!;
+Assert(workItems.ItemCount == 2 && details.Text == "No item selected.", "Work queue initial state");
+workItems.SelectedIndex = 1;
+Assert(details.Text?.StartsWith("Done:") == true, "Selected work item drives detail");
+Click(window, filter);
+Assert(workItems.ItemCount == 1 && workItems.SelectedIndex == -1 && details.Text == "No item selected.",
+    "Filtering removes completed entries and clears stale detail");
+workItems.SelectedIndex = 0;
+Assert(details.Text?.StartsWith("Open:") == true, "Filtered list still updates detail");
+Click(window, filter);
+Assert(workItems.ItemCount == 2 && workItems.SelectedIndex == -1, "Disabling filter restores the list and clears selection");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch and work queue filter");
 
 static Window Show(Control content, double width = 480)
 {

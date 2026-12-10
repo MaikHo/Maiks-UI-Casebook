@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.WorkQueueView"
+             x:DataType="local:WorkQueueViewModel"
+             x:CompileBindings="True">
+    <Grid Margin="12" RowDefinitions="Auto,*" ColumnDefinitions="*,*"
+          RowSpacing="8" ColumnSpacing="10">
+        <CheckBox x:Name="OnlyOpenFilter" Grid.ColumnSpan="2"
+                  Content="Open items only" IsChecked="{Binding OnlyOpen, Mode=TwoWay}" />
+        <ListBox x:Name="QueueItems" Grid.Row="1" ItemsSource="{Binding VisibleItems}"
+                 SelectedItem="{Binding Selected, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:QueueItem">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="QueueDetail" Grid.Row="1" Grid.Column="1"
+                   Text="{Binding Detail}" TextWrapping="Wrap" />
+    </Grid>
+</UserControl>
