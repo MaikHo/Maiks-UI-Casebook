@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 /site/dist/
+
+# .NET sample build outputs
+**/bin/
+**/obj/

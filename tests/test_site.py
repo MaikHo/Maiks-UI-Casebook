@@ -38,7 +38,7 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 22)
+        self.assertEqual(len(contents(self.out)), 23)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -153,6 +153,22 @@ class BuildTests(unittest.TestCase):
         self.assertIn("&lt;script&gt;", builder.color_code("<script>", "unknown"))
         self.assertIn('class="tok-', (self.out / "de/project/index.html").read_text(encoding="utf-8"))
 
+    def test_listbox_blocks_match_real_source_and_use_search_and_copy_assets(self):
+        for lang in ("de", "en"):
+            page = self.out / lang / "controls/listbox/index.html"
+            html = page.read_text(encoding="utf-8")
+            code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
+            self.assertEqual(len(code), 4)
+            for block, (name, _) in zip(code, builder.LISTBOX_PARTS):
+                self.assertIn(f"<figcaption>{name}</figcaption>", html)
+                self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
+                                 (builder.SAMPLE_DIR / name).read_text(encoding="utf-8"))
+            guide = "README.de.md" if lang == "de" else "README.md"
+            self.assertIn(f'href="https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/examples/listbox-selection/{guide}"', html)
+            self.assertIn(("script", {"src": f"../../../code-copy.js?v={builder.COPY_VERSION}", "defer": None}), Page(page).tags)
+            self.assertIn('<a class="search-link"', html)
+            self.assertIn('<svg aria-hidden="true"', html)
+
     def test_article_layout_has_one_reading_surface_and_collapsible_topic_groups(self):
         page = Page(self.out / "de/controls/button/index.html")
         self.assertEqual(sum(attrs.get("class") == "reading-surface has-outline" for _, attrs in page.tags), 1)
@@ -174,7 +190,7 @@ class BuildTests(unittest.TestCase):
         for file in self.out.rglob("*.html"):
             for tag, attrs in Page(file).tags:
                 if tag == "script":
-                    self.assertRegex(attrs["src"], r"^(?:\.\./)*(?:share|search)\.js\?v=[0-9a-f]{12}$")
+                    self.assertRegex(attrs["src"], r"^(?:\.\./)*(?:share|search|code-copy)\.js\?v=[0-9a-f]{12}$")
                     self.assertIn("defer", attrs)
                 if "href" not in attrs:
                     continue

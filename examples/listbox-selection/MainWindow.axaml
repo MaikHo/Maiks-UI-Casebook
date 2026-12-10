@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ListBoxSelection"
+        x:Class="ListBoxSelection.MainWindow"
+        x:DataType="local:MainWindowViewModel"
+        x:CompileBindings="True"
+        Title="ListBox Selection" Width="320" Height="240">
+    <StackPanel Margin="16" Spacing="8">
+        <ListBox ItemsSource="{Binding Options}"
+                 SelectedItem="{Binding SelectedOption, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:Option">
+                    <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Text="{Binding SelectedOption.Label, TargetNullValue='No selection'}" />
+    </StackPanel>
+</Window>

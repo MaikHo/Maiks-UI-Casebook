@@ -1,3 +1,8 @@
 # Beispiele
 
-Beispiele liegen unter stabilen IDs und teilen sich den Code. Die Grundstruktur enthält noch kein lauffähiges Avalonia-Beispiel.
+Beispiele liegen unter stabilen IDs und teilen sich ihren Quellcode zwischen
+den Sprachfassungen. Der Code steht unter der MIT-Lizenz dieses Repositories.
+
+- [ListBox: Auswahl binden](listbox-selection/): Optionsdaten, ViewModel,
+  DataContext und XAML in einem kleinen Avalonia-Projekt.
+  Start aus dem Repository: `dotnet run --project examples/listbox-selection`.

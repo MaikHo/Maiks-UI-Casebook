@@ -1,2 +1,0 @@
-<ListBox ItemsSource="{Binding Options}"
-         SelectedItem="{Binding SelectedOption, Mode=TwoWay}" />
