@@ -64,9 +64,9 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         expected = {Path(p) for p in ("index.html", "LICENSE", "schema/entry-v1.json",
-                                       "style.css", "share.js", "search.js", "code-copy.js", "catalog/index-v1.json")}
+                                       "style.css", "share.js", "search.js", "code-copy.js", "catalog/index-v1.json", "catalog/controls-12.2.1.json")}
         for lang in ("de", "en"):
-            expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html",
+            expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html", "inventory/index.html",
                                                   f"project/assets/casebook-flow-{lang}.svg")}
             expected |= {Path(lang, entry["path"], "index.html") for entry in editorial_entries(lang)}
         self.assertEqual(set(contents(self.out)), expected)

@@ -1,0 +1,8 @@
+{
+  "base": ["Control", "TemplatedControl", "ContentControl", "UserControl", "TopLevel", "Window"],
+  "input": ["Button", "RepeatButton", "ToggleButton", "CheckBox", "RadioButton", "ToggleSwitch", "SplitButton", "TextBox", "MaskedTextBox", "AutoCompleteBox", "NumericUpDown", "Slider", "Calendar", "DatePicker", "TimePicker"],
+  "data": ["ComboBox", "ListBox", "ListBoxItem", "ItemsControl", "TreeView", "TreeViewItem", "TableView", "TabControl", "TabStrip"],
+  "display": ["TextBlock", "SelectableTextBlock", "Label", "Image", "PathIcon", "ProgressBar"],
+  "layout": ["Grid", "GridSplitter", "Panel", "StackPanel", "DockPanel", "WrapPanel", "UniformGrid", "Canvas", "RelativePanel", "Viewbox", "Border", "ScrollViewer", "SplitView", "Expander"],
+  "overlay": ["Menu", "MenuItem", "NativeMenu", "ContextMenu", "ToolTip", "Flyout", "MenuFlyout", "Popup"]
+}

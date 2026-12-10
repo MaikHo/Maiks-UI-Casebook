@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "site"))
+import build
+from control_inventory import EXPORT, INPUT, VERSION
+
+
+class InventoryTests(unittest.TestCase):
+    def test_inventory_matches_curated_selection_and_keeps_real_test_boundaries(self):
+        with TemporaryDirectory() as temp:
+            out = Path(temp) / "build"
+            build.build(out)
+            static = json.loads((ROOT / INPUT).read_text(encoding="utf-8"))
+            curated = json.loads((ROOT / "inventory" / f"selection-{VERSION}.json").read_text(encoding="utf-8"))
+            published = json.loads((out / "catalog" / EXPORT).read_text(encoding="utf-8"))
+            types = {x["name"]: x for x in published["types"]}
+            self.assertEqual(len(types), len(published["types"]))
+            self.assertEqual(types.keys(), {name for names in curated.values() for name in names})
+            for row in static["types"]:
+                actual = types[row["name"]]
+                self.assertEqual(row, {k: actual[k] for k in row})
+                self.assertTrue(actual["sourceUrl"].endswith(f'{row["sourcePath"]}#L{row["declarationLine"]}'))
+                self.assertIn(static["sourceCommit"], actual["sourceUrl"])
+                if actual["status"] == "inventoried":
+                    self.assertNotIn("articles", actual)
+                    self.assertNotIn("evidence", actual)
+                else:
+                    for path in actual["articles"].values():
+                        self.assertTrue((out / path / "index.html").is_file())
+            self.assertEqual(types["Button"]["status"], "tested")
+            self.assertTrue(types["Button"]["evidence"])
+            self.assertEqual(types["TableView"]["status"], "inventoried")
+            self.assertEqual(types["TableView"]["baseType"], "ListBox")
+            self.assertNotIn("DataGrid", types)
+            self.assertNotIn("TreeDataGrid", types)
+            for lang, other in (("en", "de"), ("de", "en")):
+                html = (out / lang / "inventory/index.html").read_text(encoding="utf-8")
+                self.assertIn(f'../../{other}/inventory/?v=', html)
+                self.assertIn(f'../../catalog/{EXPORT}', html)
+                for name in types:
+                    self.assertEqual(html.count(f"<code>{name}</code></th>") +
+                                     html.count(f"<code>{name}</code> <small>"), 1)
