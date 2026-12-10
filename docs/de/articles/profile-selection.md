@@ -10,6 +10,8 @@ Du zeigst zwei Ausgabeprofile an. Intern braucht jedes Profil eine ID und eine B
 
 `Profiles` enthält die verfügbaren Objekte. `SelectedProfile` speichert das ausgewählte Objekt oder `null`. `Detail` leitet den Anzeigetext daraus ab. Deshalb meldet der Setter Änderungen sowohl für `SelectedProfile` als auch für `Detail`.
 
+Die ComboBox zeigt geschlossen nur die aktuelle Auswahl oder den Platzhalter. Sollen die Optionen ständig sichtbar bleiben, nimm das [ListBox-Beispiel](https://maikho.github.io/Maiks-UI-Casebook/de/controls/listbox/#items-and-selection). Beide Beispiele binden die Liste über `ItemsSource` und das ausgewählte Objekt über `SelectedItem`. Nur die Darstellung der Auswahl ist hier anders; Mehrfachauswahl ist in keinem der beiden Beispiele umgesetzt.
+
 ## Beispiel: Modell, ViewModel und View anbinden <!-- casebook:example -->
 
 **Modell (`OutputProfile.cs`):** Die ID ist für die Anwendung gedacht, der Name für die Auswahl und die Beschreibung für die Detailanzeige.

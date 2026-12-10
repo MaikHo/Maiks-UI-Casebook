@@ -18,6 +18,8 @@ Change ItemTemplate for content, the container style for selection or focus, and
 
 ItemsSource is the list, not the chosen item. Bind that choice separately. For multiple selection, plan for multiple selected values rather than a single SelectedItem property.
 
+Use a ListBox when the choices should stay visible. If the list should appear only when opened, see the [ComboBox example](https://maikho.github.io/Maiks-UI-Casebook/en/examples/profile-selection/#state). For single selection, the binding pattern still uses `ItemsSource` and `SelectedItem`. For multiple selections, the ViewModel needs a collection rather than just a `SelectedItem` property.
+
 ## Layout and large lists <!-- casebook:layout -->
 
 Avalonia 12.2.1 uses a VirtualizingStackPanel by default. If replacing ItemsPanel or the control template, recheck scrolling and virtualization with realistic data.

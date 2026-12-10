@@ -10,6 +10,8 @@ Open the **Output Profile** tab in the sample app. The box initially shows “Ch
 
 `Profiles` holds the available objects. `SelectedProfile` holds the selected object or `null`. `Detail` derives the display text from that selection, so the setter raises notifications for both `SelectedProfile` and `Detail`.
 
+When closed, the ComboBox shows the current selection or the placeholder. If the choices should stay visible, see the [ListBox example](https://maikho.github.io/Maiks-UI-Casebook/en/controls/listbox/#items-and-selection). Both examples bind the list through `ItemsSource` and the selected object through `SelectedItem`. The controls present the choices differently; neither example implements multiple selection.
+
 ## Example: Wire up the model, ViewModel and view <!-- casebook:example -->
 
 **Model (`OutputProfile.cs`):** The ID is for the application, the name is for picking an option, and the description is for the details.
