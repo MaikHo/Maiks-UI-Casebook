@@ -36,7 +36,7 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 10)
+        self.assertEqual(len(contents(self.out)), 15)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -94,17 +94,49 @@ class BuildTests(unittest.TestCase):
                     self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
                     self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
 
+    def test_project_page_uses_readme_and_language_paths(self):
+        for lang, other, source in (("en", "de", "README.en.md"), ("de", "en", "README.md")):
+            path = self.out / lang / "project" / "index.html"
+            html = path.read_text(encoding="utf-8")
+            readme = (ROOT / source).read_text(encoding="utf-8")
+            rendered, anchors = builder.render_readme(lang, readme)
+            self.assertIn(rendered, html)
+            self.assertGreaterEqual(len(anchors), 5)
+            self.assertIn(f'href="../../{other}/project/?v={builder.SITE_VERSION}"', html)
+            self.assertIn("git clone ", html)
+            path_svg = f"assets/casebook-flow-{lang}.svg"
+            self.assertIn(f'src="{path_svg}"', html)
+            self.assertEqual((path.parent / path_svg).read_bytes(), (ROOT / path_svg).read_bytes())
+            self.assertIn(("a", {"href": "project/"}), Page(self.out / lang / "index.html").tags)
+
+    def test_readme_raw_html_is_escaped(self):
+        html, anchors = builder.render_readme("en", "## Repeat\n\n## Repeat\n\n<script>alert(1)</script>")
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertEqual([anchor for anchor, _ in anchors], ["repeat", "repeat-2"])
+
+    def test_share_action_has_no_unusable_button_without_script(self):
+        for path in self.out.rglob("*.html"):
+            tags = Page(path).tags
+            self.assertEqual(sum(tag == "script" for tag, _ in tags), 1)
+            buttons = [attrs for tag, attrs in tags if tag == "button" and attrs.get("class") == "share-button"]
+            self.assertEqual(len(buttons), 1)
+            self.assertIn("hidden", buttons[0])
+            self.assertTrue(any(attrs.get("role") == "status" for _, attrs in tags))
+
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):
             for tag, attrs in Page(file).tags:
-                self.assertNotEqual(tag, "script")
+                if tag == "script":
+                    self.assertRegex(attrs["src"], r"^(?:\.\./)*share\.js\?v=[0-9a-f]{12}$")
+                    self.assertIn("defer", attrs)
                 if "href" not in attrs:
                     continue
                 href = attrs["href"]
                 url = urlsplit(href)
                 if url.netloc:
                     self.assertEqual(url.scheme, "https")
-                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net"})
+                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io"})
                     self.assertEqual(tag, "a")
                     continue
                 self.assertFalse(href.startswith("/"))

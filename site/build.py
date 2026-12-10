@@ -4,23 +4,30 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+import re
+
+from markdown_it import MarkdownIt
 
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/MaikHo/Maiks-UI-Casebook"
 BRAND = "Maik’s UI Casebook"
 LANGUAGES = ("en", "de")
+PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
+MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
+SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
-VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", Path(__file__))
+VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
 def document(lang, title, stylesheet, body):
+    script = stylesheet.removesuffix("style.css") + "share.js"
     return (
         '<!doctype html>\n'
         f'<html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)}</title><link rel="stylesheet" href="{stylesheet}?v={STYLESHEET_VERSION}"></head>'
-        f'<body>{body}</body></html>\n'
+        f'<body>{body}<script src="{script}?v={SHARE_VERSION}" defer></script></body></html>\n'
     )
 
 
@@ -28,8 +35,12 @@ def header(lang, labels, home, english_url, german_url):
     code, target, title = ("de", german_url, "Deutsch") if lang == "en" else ("en", english_url, "English")
     return (
         f'<header><a class="brand" href="{home}">{BRAND}</a>'
-        f'<nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
-        f'<a href="{target}?v={SITE_VERSION}" lang="{code}" hreflang="{code}">{title}</a></nav></header>'
+        f'<div class="header-actions"><nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
+        f'<a href="{target}?v={SITE_VERSION}" lang="{code}" hreflang="{code}">{title}</a></nav>'
+        f'<div class="share"><button type="button" class="share-button" hidden'
+        f' data-copied="{escape(labels["share_copied"])}" data-manual="{escape(labels["share_manual"])}">'
+        f'{escape(labels["share"])}</button><input class="share-url" aria-label="{escape(labels["share_url"])}" readonly hidden>'
+        f'<span class="share-status" role="status"></span></div></div></header>'
     )
 
 
@@ -51,6 +62,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
+        f'<li><a href="{entry_prefix}project/">{label["project"]}</a></li>'
         f'<li><a href="{REPO}/blob/main/project/roadmap.md">{label["roadmap"]}</a></li>'
         f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div>'
         f'<footer>{label["notice"]}</footer>'
@@ -127,6 +139,45 @@ def case_page(lang, labels, catalog, entry):
     return document(lang, f'{entry["title"]} | {BRAND}', "../../../style.css", body)
 
 
+def render_readme(lang, text):
+    other = "de" if lang == "en" else "en"
+    tokens = MARKDOWN.parse(text)
+    seen = set()
+    outline = []
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open" and token.tag in ("h2", "h3"):
+            title = tokens[index + 1].content
+            slug = re.sub(r"[^\w-]+", "-", title.lower()).strip("-") or "section"
+            base, count = slug, 2
+            while slug in seen:
+                slug = f"{base}-{count}"
+                count += 1
+            seen.add(slug)
+            token.attrSet("id", slug)
+            outline.append((slug, title))
+        for child in token.children or ():
+            if child.type == "link_open" and child.attrGet("href") == PROJECT_READMES[other]:
+                child.attrSet("href", f"../../{other}/project/")
+    return MARKDOWN.renderer.render(tokens, MARKDOWN.options, {}), outline
+
+
+def project_page(lang, labels, catalog):
+    other = "de" if lang == "en" else "en"
+    text = (HERE.parent / PROJECT_READMES[lang]).read_text(encoding="utf-8")
+    main, outline = render_readme(lang, text)
+    parallel = f"../../{other}/project/"
+    english, german = ("./", parallel) if lang == "en" else (parallel, "./")
+    nav = catalog_navigation(catalog, "../")
+    body = (
+        header(lang, labels, "../", english, german)
+        + f'<div class="reference-layout has-outline">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
+        f'<main class="reference project-guide">{main}</main>'
+        f'{article_outline(catalog["navigation"]["on_page"], outline)}</div>'
+        f'<footer>{escape(labels["notice"])}</footer>'
+    )
+    return document(lang, f'{labels["project"]} | {BRAND}', "../../style.css", body)
+
+
 def build(output):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Output directory must be empty: {output}")
@@ -138,6 +189,11 @@ def build(output):
         target = output / lang
         target.mkdir()
         (target / "index.html").write_text(language_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
+        project = target / "project"
+        (project / "assets").mkdir(parents=True)
+        (project / "index.html").write_text(project_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
+        asset = f"casebook-flow-{lang}.svg"
+        shutil.copyfile(HERE.parent / "assets" / asset, project / "assets" / asset)
         for entry in catalogs[lang]["entries"]:
             page = target / entry["path"] / "index.html"
             page.parent.mkdir(parents=True)
@@ -146,6 +202,7 @@ def build(output):
     shutil.copyfile(HERE.parent / "catalog/entry-v1.schema.json", output / "schema/entry-v1.json")
     shutil.copyfile(HERE.parent / "LICENSE", output / "LICENSE")
     shutil.copyfile(HERE / "style.css", output / "style.css")
+    shutil.copyfile(HERE / "share.js", output / "share.js")
 
 
 if __name__ == "__main__":
