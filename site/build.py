@@ -20,16 +20,27 @@ def document(lang, title, stylesheet, body):
     )
 
 
-def language_page(lang, labels):
-    other = "de" if lang == "en" else "en"
+def language_page(lang, labels, *, at_root=False):
+    prefix = "" if at_root else "../"
+    english_url = "./" if at_root else "../"
+    german_url = "./" if lang == "de" else f"{prefix}de/"
+    home_url = english_url if lang == "en" else german_url
     label = {key: escape(value) for key, value in labels.items() if isinstance(value, str)}
     topics = "".join(
         f"<article><h3>{escape(title)}</h3><p>{escape(body)}</p></article>"
         for title, body in labels["topics"]
     )
+    def language_link(code, url, title):
+        current = ' aria-current="page"' if code == lang else ""
+        return (
+            f'<a href="{url}" lang="{code}" hreflang="{code}" '
+            f'aria-label="{title}"{current}>{code.upper()}</a>'
+        )
+
+    switch = language_link("en", english_url, "English") + language_link("de", german_url, "Deutsch")
     body = (
-        f'<header><a href="../">{BRAND}</a>'
-        f'<a href="../{other}/" lang="{other}" hreflang="{other}">{label["other"]}</a></header>'
+        f'<header><a class="brand" href="{home_url}">{BRAND}</a>'
+        f'<nav class="language-switch" aria-label="{label["language_nav"]}">{switch}</nav></header>'
         f'<main><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
@@ -37,7 +48,7 @@ def language_page(lang, labels):
         f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main>'
         f'<footer>{label["notice"]}</footer>'
     )
-    return document(lang, f"{labels['title']} | {BRAND}", "../style.css", body)
+    return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
 def build(output):
@@ -45,13 +56,7 @@ def build(output):
         raise ValueError(f"Output directory must be empty: {output}")
     labels = json.loads((HERE / "strings.json").read_text(encoding="utf-8"))
     output.mkdir(parents=True, exist_ok=True)
-    (output / "index.html").write_text(document(
-        "en", BRAND, "style.css",
-        f'<main><h1>{BRAND}</h1><ul class="links">'
-        '<li><a href="en/" lang="en" hreflang="en">English</a></li>'
-        '<li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>'
-        '</ul></main>'
-    ), encoding="utf-8")
+    (output / "index.html").write_text(language_page("en", labels["en"], at_root=True), encoding="utf-8")
     for lang in LANGUAGES:
         target = output / lang
         target.mkdir()

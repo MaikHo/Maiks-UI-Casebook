@@ -38,12 +38,24 @@ class BuildTests(unittest.TestCase):
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertEqual(len(contents(self.out)), 6)
 
+    def test_root_is_the_full_english_homepage(self):
+        html = (self.out / "index.html").read_text(encoding="utf-8")
+        page = Page(self.out / "index.html")
+        self.assertIn(("html", {"lang": "en"}), page.tags)
+        self.assertIn("Avalonia, one UI case at a time.", html)
+        self.assertEqual(html.count("<article>"), 4)
+        self.assertIn(("link", {"rel": "stylesheet", "href": "style.css"}), page.tags)
+        self.assertIn(("a", {"href": "de/", "lang": "de", "hreflang": "de", "aria-label": "Deutsch"}), page.tags)
+
     def test_reciprocal_switches_and_languages(self):
-        for lang, other in (("en", "de"), ("de", "en")):
+        for lang, other, url, label in (("en", "de", "../de/", "Deutsch"), ("de", "en", "../", "English")):
             with self.subTest(lang=lang):
                 page = Page(self.out / lang / "index.html")
                 self.assertIn(("html", {"lang": lang}), page.tags)
-                self.assertIn(("a", {"href": f"../{other}/", "lang": other, "hreflang": other}), page.tags)
+                self.assertIn(("a", {"href": url, "lang": other, "hreflang": other, "aria-label": label}), page.tags)
+                current = [attrs for tag, attrs in page.tags if tag == "a" and attrs.get("aria-current") == "page"]
+                self.assertEqual([x.get("lang") for x in current], [lang])
+                self.assertIn(("nav", {"class": "language-switch", "aria-label": "Language" if lang == "en" else "Sprache"}), page.tags)
                 self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
 
     def test_links_resolve_under_a_project_subdirectory(self):
