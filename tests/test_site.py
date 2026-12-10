@@ -1,5 +1,7 @@
 import importlib.util
 from html.parser import HTMLParser
+from html import unescape
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -103,7 +105,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn(rendered, html)
             self.assertGreaterEqual(len(anchors), 5)
             self.assertIn(f'href="../../{other}/project/?v={builder.SITE_VERSION}"', html)
-            self.assertIn("git clone ", html)
+            self.assertIn("git clone ", unescape(re.sub(r"<[^>]+>", "", html)))
             path_svg = f"assets/casebook-flow-{lang}.svg"
             self.assertIn(f'src="{path_svg}"', html)
             self.assertEqual((path.parent / path_svg).read_bytes(), (ROOT / path_svg).read_bytes())
@@ -127,6 +129,22 @@ class BuildTests(unittest.TestCase):
             self.assertIn("readonly", fields[0])
             self.assertNotIn("hidden", fields[0])
             self.assertTrue(any(attrs.get("role") == "status" for _, attrs in tags))
+
+    def test_syntax_colors_preserve_snippet_text_and_escape_markup(self):
+        for path, snippet in (("controls/button", "button"), ("foundations/property-system", "property-system")):
+            page = (self.out / "de" / path / "index.html").read_text(encoding="utf-8")
+            code = re.search(r"<pre><code>(.*?)</code></pre>", page, re.S).group(1)
+            self.assertIn('class="tok-', code)
+            self.assertEqual(unescape(re.sub(r"<[^>]+>", "", code)), (ROOT / "site/content" / f"{snippet}.txt").read_text(encoding="utf-8"))
+        self.assertIn("&lt;script&gt;", builder.color_code("<script>", "unknown"))
+        self.assertIn('class="tok-', (self.out / "de/project/index.html").read_text(encoding="utf-8"))
+
+    def test_article_layout_has_one_reading_surface_and_collapsible_topic_groups(self):
+        page = Page(self.out / "de/controls/button/index.html")
+        self.assertEqual(sum(attrs.get("class") == "reading-surface has-outline" for _, attrs in page.tags), 1)
+        groups = [attrs for tag, attrs in page.tags if tag == "details" and attrs.get("class") == "topic-group"]
+        self.assertGreaterEqual(len(groups), 6)
+        self.assertTrue(all("open" in attrs for attrs in groups))
 
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):
