@@ -172,9 +172,9 @@
     "label": "Artikelnavigation",
     "categories": {
       "foundations": "Grundlagen",
-      "controls": "Controls"
+      "controls": "Controls", "examples": "Praxisbeispiele"
     },
-    "examples": "Beispiele",
+    "control_groups": {"interaction": "Eingabe & Auswahl", "templates": "Eigene Controls & Templates", "other": "Weitere Controls"},
     "on_page": "Auf dieser Seite",
     "site_label": "Casebook durchsuchen"
   }

@@ -18,6 +18,7 @@ PUBLIC_BASE = "https://maikho.github.io/Maiks-UI-Casebook/"
 LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
 LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
+CONTROL_GROUPS = {"button": "interaction", "listbox": "interaction", "templated-control": "templates"}
 CASE_CODE = {"button": ("xml", "XAML"), "listbox": ("xml", "XAML"), "property-system": ("csharp", "C#"), "templated-control": ("csharp", "C#")}
 
 
@@ -96,30 +97,37 @@ def language_page(lang, labels, catalog, *, at_root=False):
 
 
 def catalog_navigation(catalog, relative_home, project_label, *, current_id=None, in_project=False):
-    def group(title, links):
-        active_attr = ' aria-current="page"'
-        items = "".join(
-            f'<li><a href="{current_release(href)}"{active_attr if current else ""}>{escape(text)}</a></li>'
-            for href, text, current in links
-        )
-        return f'<details class="topic-group" open><summary>{escape(title)}</summary><ul>{items}</ul></details>' if items else ""
+    def item_link(entry):
+        href = current_release(f'{relative_home}{entry["path"]}/')
+        active = ' aria-current="page"' if entry["id"] == current_id else ""
+        return f'<li><a href="{href}"{active}>{escape(entry["title"])}</a></li>'
+
+    def group(title, items, *, active, css="topic-group"):
+        if not items:
+            return ""
+        opened = " open" if active else ""
+        return f'<details class="{css}"{opened}><summary>{escape(title)}</summary><ul>{items}</ul></details>'
 
     nav = catalog["navigation"]
-    topics = "".join(
-        group(title, [
-            (f'{relative_home}{other["path"]}/', other["title"], other["id"] == current_id)
-            for other in catalog["entries"] if other["path"].split("/")[0] == category
-        ])
-        for category, title in nav["categories"].items()
-    )
-    examples = group(nav["examples"], [
-        (f'{relative_home}{other["path"]}/#example', other["title"], False)
-        for other in catalog["entries"]
-    ])
+    topics = []
+    for category, title in nav["categories"].items():
+        entries = [entry for entry in catalog["entries"] if entry["path"].split("/")[0] == category]
+        if category == "controls":
+            buckets = {group_id: [] for group_id in nav["control_groups"]}
+            for entry in entries:
+                group_id = CONTROL_GROUPS.get(entry["id"], "other")
+                buckets[group_id].append(entry)
+            links = "".join(
+                f'<li>{group(nav["control_groups"][group_id], "".join(map(item_link, bucket)), active=any(e["id"] == current_id for e in bucket), css="topic-subgroup")}</li>'
+                for group_id, bucket in buckets.items() if bucket
+            )
+        else:
+            links = "".join(map(item_link, entries))
+        topics.append(group(title, links, active=any(e["id"] == current_id for e in entries)))
     project_link = f'{relative_home}project/'
     current = ' aria-current="page"' if in_project else ""
     project = f'<p class="project-link"><a href="{current_release(project_link)}"{current}>{escape(project_label)}</a></p>'
-    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{topics}{examples}</nav>'
+    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{"".join(topics)}</nav>'
 
 
 def navigation_panel(navigation, label):

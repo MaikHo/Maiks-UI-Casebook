@@ -32,6 +32,7 @@ footer { border-block-start: 1px solid var(--case-line); color: #385453; }
 .topic-group { margin: .5rem 0; }
 .topic-group summary, .article-menu > summary, .article-outline summary { cursor: pointer; font-weight: 730; }
 .topic-group summary { padding: .3rem .45rem; }
+.topic-subgroup > summary { font-size: .94rem; }
 .topic-group ul { border-inline-start: 1px solid var(--case-line); margin-inline-start: .55rem; padding-inline-start: .35rem; }
 :is(.article-sidebar, .article-menu, .article-outline) a { display: block; padding: .24rem .45rem; border-radius: .25rem; text-decoration: none; overflow-wrap: anywhere; }
 :is(.article-sidebar, .article-menu, .article-outline) a:hover, :is(.article-sidebar, .article-menu) [aria-current="page"] { background: var(--case-tint); }

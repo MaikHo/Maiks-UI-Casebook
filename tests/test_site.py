@@ -157,8 +157,18 @@ class BuildTests(unittest.TestCase):
         page = Page(self.out / "de/controls/button/index.html")
         self.assertEqual(sum(attrs.get("class") == "reading-surface has-outline" for _, attrs in page.tags), 1)
         groups = [attrs for tag, attrs in page.tags if tag == "details" and attrs.get("class") == "topic-group"]
-        self.assertGreaterEqual(len(groups), 6)
-        self.assertTrue(all("open" in attrs for attrs in groups))
+        subgroups = [attrs for tag, attrs in page.tags if tag == "details" and attrs.get("class") == "topic-subgroup"]
+        self.assertEqual(len(groups), 4)
+        self.assertEqual(sum("open" in attrs for attrs in groups), 2)
+        self.assertEqual(len(subgroups), 4)
+        self.assertEqual(sum("open" in attrs for attrs in subgroups), 2)
+        html = (self.out / "de/controls/button/index.html").read_text(encoding="utf-8")
+        self.assertIn('open><summary>Eingabe &amp; Auswahl</summary>', html)
+        self.assertNotIn('<summary>Praxisbeispiele</summary>', html)
+        self.assertEqual(html.count('aria-current="page"'), 2)
+        english = (self.out / "en/controls/templated-control/index.html").read_text(encoding="utf-8")
+        self.assertIn('open><summary>Custom controls &amp; templates</summary>', english)
+        self.assertNotIn('<summary>Practical examples</summary>', english)
 
     def test_links_resolve_under_a_project_subdirectory(self):
         for file in self.out.rglob("*.html"):

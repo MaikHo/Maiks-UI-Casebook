@@ -172,9 +172,9 @@
     "label": "Article navigation",
     "categories": {
       "foundations": "Foundations",
-      "controls": "Controls"
+      "controls": "Controls", "examples": "Practical examples"
     },
-    "examples": "Examples",
+    "control_groups": {"interaction": "Input & selection", "templates": "Custom controls & templates", "other": "Other controls"},
     "on_page": "On this page",
     "site_label": "Browse Casebook"
   }
