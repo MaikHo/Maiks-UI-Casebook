@@ -6,7 +6,7 @@ Eine unabhängige Avalonia-Referenz für Entwickler, die ein Control verstehen, 
 
 ## Heute veröffentlicht
 
-[Button: Click oder Command?](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/) und [Styled und Direct Properties](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/property-system/) sind jeweils auf Deutsch und Englisch verfügbar. Die Codeausschnitte sind anhand des Avalonia-Quellcodes überprüft, aber keine eigenständig gebauten Avalonia-Apps. Eine lokale Site-Vorschau ist kein nativer Avalonia-Test. [ListBox](https://maikho.github.io/Maiks-UI-Casebook/de/controls/listbox/) und [TemplatedControl](https://maikho.github.io/Maiks-UI-Casebook/de/controls/templated-control/) sind ebenfalls verfügbar.
+Die [Browser-Suche](https://maikho.github.io/Maiks-UI-Casebook/de/search/) findet Fachartikel, Controls und Code. Die Artikel erklären die zusammengehörigen Dateien; die Beispiele verlinken auf [ausführbare Avalonia-Projekte](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/examples). Ein erfolgreicher Site-Build ist kein nativer Avalonia-Test. Welche Prüfungen das jeweilige Beispiel bestanden hat, steht im Artikel.
 
 ## Lokal bauen und prüfen
 
@@ -57,7 +57,7 @@ Aktuell: Repo → geprüfter Build → GitHub Pages. Geplant: Katalogsuche → M
 - **MCP (#11):** Ein optionaler lesender Adapter kann Such- und Abruffunktionen anbieten. Ein Agent könnte nach `Button` und `Command` suchen und den passenden Abschnitt abrufen. Dafür braucht er keine GitHub-Schreibrechte und keine Rechte, fremde URLs aufzurufen.
 - **RAG:** Falls Stichwortsuche bei freien Fragen nicht reicht, werden Abschnitte semantisch gesucht und der Antwort mit Herkunft beigegeben. Pro Abschnitt Sprache, Fall-ID, Avalonia-Version, Git-Revision und URL erhalten. Keine Navigation oder HTML-Kopien als Wissensquelle indizieren. Antworten ohne passenden Nachweis als unbelegt behandeln.
 
-Katalogsuche, MCP-Server und RAG-Index sind noch nicht verfügbar. Die Website funktioniert unabhängig davon.
+Die Browser-Suche ist verfügbar. Der maschinenlesbare Katalog samt CLI-Suche, ein MCP-Server und ein RAG-Index sind noch nicht verfügbar.
 
 [Issue #6](https://github.com/MaikHo/Maiks-UI-Casebook/issues/6) · [Issue #11](https://github.com/MaikHo/Maiks-UI-Casebook/issues/11) · [MCP-Spezifikation](https://modelcontextprotocol.io/specification/2026-07-28)
 

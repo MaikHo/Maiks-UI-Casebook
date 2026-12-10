@@ -14,14 +14,30 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
+def editorial_entries(lang):
+    # Erwartung aus dem Autorenbestand, nicht aus load/build oder erzeugten Dateien.
+    return json.loads((ROOT / "site" / "content" / f"{lang}.json").read_text(encoding="utf-8"))["entries"]
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.tags = []
+        self.search_links = []
+        self._search_row = False
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
-        self.tags.append((tag, dict(attrs)))
+        data = dict(attrs)
+        self.tags.append((tag, data))
+        if tag == "li":
+            self._search_row = "data-search-text" in data
+        elif tag == "a" and self._search_row:
+            self.search_links.append(data["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "li":
+            self._search_row = False
 
 
 class BuildTests(unittest.TestCase):
@@ -39,7 +55,13 @@ class BuildTests(unittest.TestCase):
             return {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(contents(self.out), contents(second))
         self.assertEqual((self.out / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
-        self.assertEqual(len(contents(self.out)), 27)
+        expected = {Path(p) for p in ("index.html", "LICENSE", "schema/entry-v1.json",
+                                       "style.css", "share.js", "search.js", "code-copy.js")}
+        for lang in ("de", "en"):
+            expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html",
+                                                  f"project/assets/casebook-flow-{lang}.svg")}
+            expected |= {Path(lang, entry["path"], "index.html") for entry in editorial_entries(lang)}
+        self.assertEqual(set(contents(self.out)), expected)
 
     def test_root_is_the_full_english_homepage(self):
         html = (self.out / "index.html").read_text(encoding="utf-8")
@@ -52,6 +74,13 @@ class BuildTests(unittest.TestCase):
         self.assertIn(">Deutsch</a>", html)
         self.assertIn(("a", {"href": f"de/?v={builder.SITE_VERSION}", "lang": "de", "hreflang": "de"}), page.tags)
 
+    def test_homepage_reports_article_count_without_claiming_test_status(self):
+        for lang, phrase in (("de", "Artikel in dieser Sprache"), ("en", "Articles in this language")):
+            html = (self.out / lang / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f"{phrase}: {len(editorial_entries(lang))}.", html)
+            self.assertNotIn("Four cases", html)
+            self.assertNotIn("Vier Fälle", html)
+
     def test_search_entry_and_index_for_both_languages(self):
         for relative, link in (("index.html", "en/search/"), ("de/index.html", "search/"),
                                ("de/controls/button/index.html", "../../search/")):
@@ -61,7 +90,11 @@ class BuildTests(unittest.TestCase):
         for lang in ("de", "en"):
             page = Page(self.out / lang / "search/index.html")
             rows = [attrs["data-search-text"] for tag, attrs in page.tags if tag == "li" and "data-search-text" in attrs]
-            self.assertEqual(len(rows), 7)
+            expected = {e["path"] for e in editorial_entries(lang)} | {"project"}
+            targets = page.search_links
+            self.assertEqual(len(targets), len(expected))
+            self.assertEqual({urlsplit(link).path.removeprefix("../").rstrip("/") for link in targets}, expected)
+            self.assertEqual(len(rows), len(expected))
             self.assertTrue(any("StyledProperty" in text for text in rows))
             self.assertTrue(any("SaveCommand" in text for text in rows))
             self.assertTrue(any("UpdateSourceTrigger" in text and "NameViewModel" in text for text in rows))
@@ -81,7 +114,11 @@ class BuildTests(unittest.TestCase):
 
     def test_first_cases_are_linked_and_have_localized_counterparts(self):
         for lang, other in (("en", "de"), ("de", "en")):
-            for path in ("controls/button", "foundations/property-system", "controls/listbox", "controls/templated-control", "foundations/binding", "foundations/layout"):
+            one = {(e["id"], e["path"]) for e in editorial_entries(lang)}
+            another = {(e["id"], e["path"]) for e in editorial_entries(other)}
+            self.assertEqual(one, another)
+            self.assertEqual(len(one), len(editorial_entries(lang)))
+            for _, path in sorted(one):
                 page = Page(self.out / lang / path / "index.html")
                 switches = [attrs for tag, attrs in page.tags if tag == "a" and "hreflang" in attrs]
                 self.assertEqual(switches, [{"href": f"../../../{other}/{path}/?v={builder.SITE_VERSION}", "lang": other, "hreflang": other}])
@@ -96,7 +133,8 @@ class BuildTests(unittest.TestCase):
                 self.assertIn(("aside", {"class": "article-sidebar"}), page.tags)
                 self.assertIn(("details", {"class": "article-menu", "open": None}), page.tags)
                 self.assertIn(("nav", {"aria-label": label}), page.tags)
-                for path in ("controls/button", "foundations/property-system"):
+                for entry in editorial_entries(folder or "en"):
+                    path = entry["path"]
                     self.assertIn(("a", {"href": f"{prefix}{path}/?v={builder.SITE_VERSION}"}), page.tags)
                 self.assertFalse(any("aria-current" in attrs or attrs.get("href", "").startswith("#") for _, attrs in page.tags))
 
@@ -149,15 +187,20 @@ class BuildTests(unittest.TestCase):
 
     def test_examples_are_explained_and_render_the_exact_project_files(self):
         for lang in ("de", "en"):
-            for relative in ("controls/button", "controls/listbox", "foundations/property-system", "controls/templated-control", "foundations/binding", "foundations/layout"):
+            for entry in editorial_entries(lang):
+                relative = entry["path"]
                 with self.subTest(lang=lang, relative=relative):
-                    pages = json.loads((builder.HERE / "content" / f"{lang}.json").read_text(encoding="utf-8"))
-                    entry = next(entry for entry in pages["entries"] if entry["path"] == relative)
-                    project, names = builder.SAMPLES[entry["id"]]
                     page = self.out / lang / relative / "index.html"
                     html = page.read_text(encoding="utf-8")
+                    guide = "README.de.md" if lang == "de" else "README.md"
+                    link = re.search(r'/blob/main/examples/([a-z0-9-]+)/'+re.escape(guide)+r'"', html)
+                    self.assertIsNotNone(link, "Vollständiges Beispielprojekt muss verlinkt sein")
+                    project = link.group(1)
                     code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
+                    names = [unescape(caption) for caption in re.findall(r"<figcaption>(.*?)</figcaption>", html)]
                     self.assertEqual(len(code), len(names))
+                    self.assertEqual(set(names), set(entry["part_notes"]))
+                    self.assertEqual(len(names), len(set(names)))
                     self.assertIn('id="expected-result"', html)
                     for block, name in zip(code, names):
                         self.assertIn(f"<figcaption>{name}</figcaption>", html)
@@ -181,9 +224,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(sum(attrs.get("class") == "reading-surface has-outline" for _, attrs in page.tags), 1)
         groups = [attrs for tag, attrs in page.tags if tag == "details" and attrs.get("class") == "topic-group"]
         subgroups = [attrs for tag, attrs in page.tags if tag == "details" and attrs.get("class") == "topic-subgroup"]
-        self.assertEqual(len(groups), 4)
+        # Jeweils die aktive Gruppe in Desktop- und Mobilnavigation, unabhängig von weiteren Gruppen.
         self.assertEqual(sum("open" in attrs for attrs in groups), 2)
-        self.assertEqual(len(subgroups), 4)
         self.assertEqual(sum("open" in attrs for attrs in subgroups), 2)
         html = (self.out / "de/controls/button/index.html").read_text(encoding="utf-8")
         self.assertIn('open><summary>Eingabe &amp; Auswahl</summary>', html)

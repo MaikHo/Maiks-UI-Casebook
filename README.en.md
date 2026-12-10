@@ -6,7 +6,7 @@ An independent Avalonia reference for developers who want to understand controls
 
 ## Available today
 
-[Button: Click or Command?](https://maikho.github.io/Maiks-UI-Casebook/en/controls/button/) and [Styled and direct properties](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/property-system/) are available in English and German. The snippets are checked against Avalonia source; they are not standalone, built Avalonia apps. A website preview does not count as a native UI test. [ListBox](https://maikho.github.io/Maiks-UI-Casebook/en/controls/listbox/) and [TemplatedControl](https://maikho.github.io/Maiks-UI-Casebook/en/controls/templated-control/) are also available.
+[Browser search](https://maikho.github.io/Maiks-UI-Casebook/en/search/) finds articles, controls and code. Articles explain how the source files fit together, and the examples link to [runnable Avalonia projects](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/examples). A website build is not a native Avalonia test. Each article records which checks its example passed.
 
 ## Build and verify locally
 
@@ -57,7 +57,7 @@ Available: repository → verified build → GitHub Pages. Planned: catalog sear
 - **MCP (#11):** An optional read-only adapter can expose search and retrieval. An agent could look up `Button` and `Command`, then fetch the relevant section. It needs no GitHub write permissions or arbitrary URL access.
 - **RAG:** If keyword search misses free-form questions, retrieve semantically relevant sections and provide them with provenance. Keep language, case ID, Avalonia version, Git revision and URL. Index the source text, not navigation or duplicate HTML. Treat unsupported answers as unverified.
 
-Catalog search, an MCP server and a RAG index are not available today. The website works independently of them.
+Browser search is available. The machine-readable catalog and CLI search, an MCP server and a RAG index are not available yet.
 
 [Issue #6](https://github.com/MaikHo/Maiks-UI-Casebook/issues/6) · [Issue #11](https://github.com/MaikHo/Maiks-UI-Casebook/issues/11) · [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28)
 
