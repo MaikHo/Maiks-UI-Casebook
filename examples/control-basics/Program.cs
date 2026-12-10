@@ -40,7 +40,8 @@ public sealed class SampleApp : Application
                         new() { Header = "Output Profile", Content = new ProfileSelectionView() },
                         new() { Header = "ToggleSwitch", Content = new PreviewSwitchView() },
                         new() { Header = "Display Name", Content = new DisplayNameView() },
-                        new() { Header = "Slider", Content = new SliderPreviewView() }
+                        new() { Header = "Slider", Content = new SliderPreviewView() },
+                        new() { Header = "Async Preview", Content = new AsyncPreviewView() }
                     }
                 }
             };

@@ -30,3 +30,5 @@ Threshold keeps the draft separate from the confirmed value. Change 40 to 65, cl
 Display Name shows validation errors while you type. An invalid draft never changes the last applied name.
 
 Slider shows a preview level as a percentage. Focus the control and use the arrow keys. Nothing is saved.
+
+Async Preview separates requesting cancellation from deciding whether a result may update the display. Start A, cancel, then start B.

@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.AsyncPreviewView"
+             x:DataType="local:AsyncPreviewViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="PreviewA" Content="Preview A" Click="StartA" />
+            <Button x:Name="PreviewB" Content="Preview B" Click="StartB" />
+            <Button x:Name="CancelPreviewButton" Content="Cancel preview" Click="CancelPreview" />
+        </StackPanel>
+        <TextBlock x:Name="PreviewStatusText" Text="{Binding Status}" />
+        <TextBlock x:Name="PreviewResultText" Text="{Binding Preview}" />
+    </StackPanel>
+</UserControl>

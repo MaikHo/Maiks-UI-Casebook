@@ -34,3 +34,5 @@ Control-Referenz: [#64](https://github.com/MaikHo/Maiks-UI-Casebook/issues/64) e
 Praxisfall [#66](https://github.com/MaikHo/Maiks-UI-Casebook/issues/66): Textentwurf, Binding-Fehler und bestätigten Anzeigenamen getrennt erklären. Abnahme erst mit exakter CI und beiden öffentlichen Artikeln.
 
 Control-Referenz [#67](https://github.com/MaikHo/Maiks-UI-Casebook/issues/67): Slider mit Tastaturbedienung und Wert zwischen zwei Rastermarken; Headless, GitHub-CI und öffentliche Fassungen getrennt prüfen.
+
+Praxisbeispiel [#70](https://github.com/MaikHo/Maiks-UI-Casebook/issues/70): Abbruchsignal und Freigabe zur Anzeige einer asynchronen Vorschau getrennt erklären.
