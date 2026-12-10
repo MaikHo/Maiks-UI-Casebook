@@ -20,3 +20,5 @@ Erstes Paket: #1–#5. Weitere Arbeit folgt den Abhängigkeiten der Issues. Der 
 Die [Inhaltsstruktur](entscheidungen/001-inhaltsstruktur.md) (#37) verwendet einzelne Markdown-Artikel und gemeinsame Metadaten. Der deterministische Katalog und die Agentensuche folgen daraus als getrennte Ausgaben (#6/#11). Die bestehende Browser-Suche bleibt verfügbar. Fachliche Vertiefung (#7–#9) kann auf stabilen URLs weitergehen.
 
 Das Casebook ist weder eine Avalonia-Distribution noch ein Katalog kommerzieller Controls.
+
+[Veröffentlichungsabnahme und wiederholbarer Pflegeablauf](veroeffentlichungsabnahme.md) dokumentiert den geprüften öffentlichen Stand (#12/#18).
