@@ -61,6 +61,8 @@ Dateien und fehlende Ausschnitte stoppen den Build.
 
 ### Ein fertiges Beispiel nachvollziehen
 
+Der Platzhalter im Markdown nennt nur `StatusBadge.cs` und `property-declarations`. Der Builder liest `"project": "control-basics"` aus den [Artikelmetadaten](catalog/articles/property-system.json). Damit sucht er unter `examples/control-basics/`, nicht neben der Markdown-Datei. In `StatusBadge.cs` nimmt er den Code zwischen den beiden Marken für `property-declarations`. Genau diesen Text bekommst du über **Kopieren** auf der veröffentlichten Seite.
+
 Im Artikel [Styled und Direct Properties](docs/de/articles/property-system.md)
 bindet der erste Platzhalter den Abschnitt mit den Property-Deklarationen ein.
 Die beiden folgenden Platzhalter zeigen die Dateien der View vollständig.
@@ -68,3 +70,14 @@ Die beiden folgenden Platzhalter zeigen die Dateien der View vollständig.
 Markierungen und [die veröffentlichte Beispielseite](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/property-system/#example).
 Der Abschnitt verlinkt auch das vollständige Projekt. Für eine lokale Vorschau:
 [Build- und Prüfanleitung](site/README.md).
+
+### Wenn der Build einen Fehler meldet
+
+| Meldung (Auszug) | Was du prüfst |
+| --- | --- |
+| `Invalid code include` | Schreibe den Platzhalter ohne Backticks in einen eigenen Absatz. Verwende gerade doppelte Anführungszeichen. Für `path` sind relative `.cs`- und `.axaml`-Dateien erlaubt, zum Beispiel `Controls/StatusBadge.cs`. |
+| `missing file or path outside owned example files` | Prüfe zuerst `project` in den Metadaten und dann den Pfad ab diesem Beispielordner. Gib Ordner und Dateiname genau wie im Repo an. |
+| `unknown region` | Vergleiche `region` im Artikel mit beiden Markierungen im Quellcode. Verwende denselben Namen in Kleinbuchstaben, etwa `property-declarations`, und lasse zwischen den Marken mindestens eine Codezeile. |
+| `language versions must include the same code in the same order` | Vergleiche für jeden Block `path` und, falls vorhanden, `region` in beiden Fassungen. Die Erklärung darf sich unterscheiden, Reihenfolge und Ausschnitte nicht. |
+
+Diese Regeln gelten für Artikel im Repository. Für einen ersten Entwurf in einem Issue reichen weiterhin eine Sprache, ein Dateilink und der Hinweis, welchen Teil du zeigen möchtest.
