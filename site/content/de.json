@@ -87,7 +87,6 @@
       ]
     }
   ],
-  "browse": "Erste Fälle zum Nachschlagen",
   "back": "Zurück zum Casebook",
   "sources": "Quellen",
   "verification": "Prüfnachweis",
@@ -98,6 +97,7 @@
       "controls": "Controls"
     },
     "examples": "Beispiele",
-    "on_page": "Auf dieser Seite"
+    "on_page": "Auf dieser Seite",
+    "site_label": "Casebook durchsuchen"
   }
 }

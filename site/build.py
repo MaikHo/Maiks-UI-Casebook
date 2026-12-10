@@ -42,25 +42,21 @@ def language_page(lang, labels, catalog, *, at_root=False):
         f"<article><h3>{escape(title)}</h3><p>{escape(body)}</p></article>"
         for title, body in labels["topics"]
     )
-    case_links = "".join(
-        f'<li><a href="{entry_prefix}{entry["path"]}/">{escape(entry["title"])}</a></li>'
-        for entry in catalog["entries"]
-    )
-    case_list = f'<h2>{escape(catalog["browse"])}</h2><ul class="links">{case_links}</ul>'
+    navigation = catalog_navigation(catalog, entry_prefix)
     body = (
         header(lang, labels, home_url, english_url, german_url)
-        + f'<main><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
-        f'{case_list}'
+        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"], expanded=True)}'
+        f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
         f'<li><a href="{REPO}/blob/main/project/roadmap.md">{label["roadmap"]}</a></li>'
-        f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main>'
+        f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div>'
         f'<footer>{label["notice"]}</footer>'
     )
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
-def reference_navigation(catalog, entry, relative_home, outline):
+def catalog_navigation(catalog, relative_home, *, current_id=None, outline=()):
     def group(title, links):
         active_attr = ' aria-current="page"'
         items = "".join(
@@ -72,7 +68,7 @@ def reference_navigation(catalog, entry, relative_home, outline):
     nav = catalog["navigation"]
     topics = "".join(
         group(title, [
-            (f'{relative_home}{other["path"]}/', other["title"], other["id"] == entry["id"])
+            (f'{relative_home}{other["path"]}/', other["title"], other["id"] == current_id)
             for other in catalog["entries"] if other["path"].split("/")[0] == category
         ])
         for category, title in nav["categories"].items()
@@ -82,7 +78,16 @@ def reference_navigation(catalog, entry, relative_home, outline):
         for other in catalog["entries"]
     ])
     contents = group(nav["on_page"], [(f"#{anchor}", title, False) for anchor, title in outline])
-    return f'<nav aria-label="{escape(nav["label"])}">{topics}{examples}{contents}</nav>'
+    label = nav["label"] if outline else nav["site_label"]
+    return f'<nav aria-label="{escape(label)}">{topics}{examples}{contents}</nav>'
+
+
+def navigation_panel(navigation, label, *, expanded=False):
+    expanded_attr = " open" if expanded else ""
+    return (
+        f'<aside class="article-sidebar">{navigation}</aside>'
+        f'<details class="article-menu"{expanded_attr}><summary>{escape(label)}</summary>{navigation}</details>'
+    )
 
 
 def case_page(lang, labels, catalog, entry):
@@ -94,7 +99,7 @@ def case_page(lang, labels, catalog, entry):
     german = "./" if lang == "de" else parallel
     outline = [(anchor, title) for anchor, title, _ in entry["sections"]]
     outline.extend([("example", entry["sample"]), ("verification", catalog["verification"]), ("sources", catalog["sources"])])
-    navigation = reference_navigation(catalog, entry, relative_home, outline)
+    navigation = catalog_navigation(catalog, relative_home, current_id=entry["id"], outline=outline)
     sections = "".join(
         f'<h2 id="{anchor}">{escape(title)}</h2><p>{escape(copy)}</p>'
         for anchor, title, copy in entry["sections"]
@@ -103,8 +108,7 @@ def case_page(lang, labels, catalog, entry):
     snippet = escape((HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8"))
     body = (
         header(lang, labels, relative_home, english, german)
-        + f'<div class="reference-layout"><aside class="article-sidebar">{navigation}</aside>'
-        f'<details class="article-menu"><summary>{escape(catalog["navigation"]["label"])}</summary>{navigation}</details>'
+        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["label"])}'
         f'<main class="reference"><p><a href="{relative_home}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
         f'<h2 id="example">{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
