@@ -135,7 +135,11 @@ var hint = threshold.FindControl<TextBlock>("DraftHint")!;
 var apply = threshold.FindControl<Button>("ApplyButton")!;
 var applied = threshold.FindControl<TextBlock>("AppliedValue")!;
 Assert(draft.Value == 40 && model.Applied == 40 && apply.IsEffectivelyEnabled, "Initial threshold state");
-draft.Value = 65;
+var editor = draft.GetVisualDescendants().OfType<TextBox>().Single();
+Assert(editor.Focus(), "Numeric text editor receives keyboard focus");
+editor.SelectAll();
+window.KeyTextInput("65");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
 Dispatcher.UIThread.RunJobs();
 Assert(model.Draft == 65 && model.Applied == 40 && applied.Text == "Applied: 40 %",
     "A valid draft updates the ViewModel without applying itself");

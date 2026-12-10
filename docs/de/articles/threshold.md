@@ -4,7 +4,7 @@ Das Eingabefeld darf sich ändern, ohne dass der verwendete Grenzwert sofort mit
 
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
-Der Reiter startet mit 40 %. Stelle das Zahlenfeld auf 65 %. Die Zeile Applied bleibt bei 40 %, bis du auf Apply klickst. Bei 95 % bleibt der übernommene Wert bei 65 %, die Erklärung zeigt den erlaubten Bereich und der Button ist deaktiviert. Ein leerer Entwurf wird ebenfalls abgelehnt. Die Anwendungsregel erlaubt 10 bis 90 % einschließlich der Grenzen.
+Der Reiter startet mit 40 %. Gib 65 ein und bestätige die Eingabe mit Enter. Die Zeile Applied bleibt bei 40 %, bis du auf Apply klickst. Bei 95 % bleibt der übernommene Wert bei 65 %, die Erklärung zeigt den erlaubten Bereich und der Button ist deaktiviert. Ein leerer Entwurf wird ebenfalls abgelehnt. Die Anwendungsregel erlaubt 10 bis 90 % einschließlich der Grenzen.
 
 ## Wo der Zustand liegt <!-- casebook:state -->
 
@@ -28,7 +28,7 @@ Der Reiter startet mit 40 %. Stelle das Zahlenfeld auf 65 %. Die Zeile Applied b
 
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
-Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Projekt: Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft den Datenfluss über die Value-Eigenschaft und den echten Apply-Button, einschließlich leerem Entwurf und direktem Aufruf bei ungültigem Wert. Es prüft nicht die Eingabe per Tastatur, die Interpretation von Dezimaltrennzeichen oder ein natives Fenster.
+Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Projekt: Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft einen getippten Wert mit Enter, den Datenfluss über die Value-Eigenschaft und den echten Apply-Button. Es prüft auch den leeren Entwurf und die direkte Command-Ausführung bei ungültigem Wert. Dezimaltrennzeichen und ein natives Fenster wurden nicht geprüft.
 
 ## Quellen <!-- casebook:sources -->
 

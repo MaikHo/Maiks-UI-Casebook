@@ -4,7 +4,7 @@ Changing an input should not immediately change the threshold in use. In the Thr
 
 ## Expected result <!-- casebook:expected-result -->
 
-The tab starts at 40%. Set the numeric field to 65%. The Applied line stays at 40% until you click Apply. At 95%, the applied value stays at 65%, the hint explains the allowed range and the button is disabled. An empty draft is also rejected. The application allows 10% to 90%, inclusive.
+The tab starts at 40%. Type 65 and press Enter to confirm the input. The Applied line stays at 40% until you click Apply. At 95%, the applied value stays at 65%, the hint explains the allowed range and the button is disabled. An empty draft is also rejected. The application allows 10% to 90%, inclusive.
 
 ## Where the state lives <!-- casebook:state -->
 
@@ -28,7 +28,7 @@ The tab starts at 40%. Set the numeric field to 65%. The Applied line stays at 4
 
 ## Origin and verification <!-- casebook:verification -->
 
-Original MIT sample code, no copied assets and no new packages. Project: Avalonia 12.2.1 and .NET 10. The headless test exercises the Value property and the real Apply button, including an empty draft and an invalid direct command invocation. It does not cover keyboard input, decimal separator parsing or a native window.
+Original MIT sample code, no copied assets and no new packages. Project: Avalonia 12.2.1 and .NET 10. The headless test exercises typed input with Enter, the Value property and the real Apply button. It also checks an empty draft and an invalid direct command invocation. Decimal separator parsing and a native window were not tested.
 
 ## Sources <!-- casebook:sources -->
 

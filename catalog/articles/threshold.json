@@ -6,8 +6,16 @@
   "project": "control-basics",
   "catalog": {
     "kind": "snippet",
-    "tags": ["numericupdown", "validation", "command", "mvvm"],
-    "versions": {"avalonia": "12.2.1", "dotnet": "10.0"},
+    "tags": [
+      "numericupdown",
+      "validation",
+      "command",
+      "mvvm"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
     "symbols": [],
     "license": "MIT",
     "provenance": {
@@ -21,6 +29,12 @@
       ],
       "notices": []
     },
-    "verification": {"status": "documented", "evidence": []}
+    "verification": {
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48586980485",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/pull/49"
+      ]
+    }
   }
 }
