@@ -6,8 +6,17 @@
   "project": "control-basics",
   "catalog": {
     "kind": "snippet",
-    "tags": ["filter", "master-detail", "listbox", "checkbox", "mvvm"],
-    "versions": {"avalonia": "12.2.1", "dotnet": "10.0"},
+    "tags": [
+      "filter",
+      "master-detail",
+      "listbox",
+      "checkbox",
+      "mvvm"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
     "symbols": [],
     "license": "MIT",
     "provenance": {
@@ -21,6 +30,12 @@
       ],
       "notices": []
     },
-    "verification": {"status": "documented", "evidence": []}
+    "verification": {
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48575837160",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/da7891fa512a855b5213f86d491f0fd6b2352c07/tests/control-basics-headless/Program.cs"
+      ]
+    }
   }
 }
