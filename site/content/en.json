@@ -114,11 +114,11 @@
         ]
       ],
       "sample": "Example: bind the selection",
-      "verification": "The standalone sample pins Avalonia 12.2.1. The build checks compiled bindings; no native window test was run.",
+      "verification": "The standalone sample pins Avalonia 12.2.1. The build and Linux headless test check the initial state, selection in both directions, and clearing the selection. No native window test was run.",
             "sample_project": "Complete project and run command",
       "part_notes": {
         "Option.cs": "Model: Each Option object is one row in the list. This sample needs only its Label, for example “Medium”.",
-        "MainWindowViewModel.cs": "ViewModel: Options contains three Option objects. SelectedOption holds just the current selection. PropertyChanged lets the text below the list update.",
+        "MainWindowViewModel.cs": "ViewModel: Options contains three Option objects. SelectedOption holds just the current selection. SelectedLabel returns the name or “No selection”. PropertyChanged updates the text when the selection changes.",
         "MainWindow.axaml.cs": "View code: Create the ViewModel and assign it to the window’s DataContext. That is where the ListBox reads its bindings. The XAML x:DataType checks types; it doesn't create an object.",
         "MainWindow.axaml": "View: ItemsSource supplies the list. Each DataTemplate has one Option as its data context, so it binds directly to Label. SelectedItem writes back to the ViewModel. The text below shows the current selection."
       },
