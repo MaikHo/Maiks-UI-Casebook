@@ -162,7 +162,33 @@ Click(window, apply);
 Assert(model.Applied == 10, "Lower boundary is inclusive");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, and threshold draft/apply");
+var profiles = new ProfileSelectionView();
+window = Show(profiles);
+var profileModel = (ProfileSelectionViewModel)profiles.DataContext!;
+var picker = profiles.FindControl<ComboBox>("ProfilePicker")!;
+var profileDetail = profiles.FindControl<TextBlock>("ProfileDetail")!;
+Assert(picker.ItemCount == 2 && picker.SelectedItem is null && profileDetail.Text == "No output profile selected.",
+    "Both profiles are available without an initial selection");
+Assert(picker.Focus(), "Profile picker receives focus");
+window.KeyPressQwerty(PhysicalKey.F4, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(picker.IsDropDownOpen, "F4 opens the ComboBox");
+window.KeyPressQwerty(PhysicalKey.ArrowDown, Avalonia.Input.RawInputModifiers.None);
+window.KeyPressQwerty(PhysicalKey.ArrowDown, Avalonia.Input.RawInputModifiers.None);
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(!picker.IsDropDownOpen && profileModel.SelectedProfile is { } selected
+    && ReferenceEquals(profileModel.Profiles[1], selected)
+    && profileDetail.Text == "print: Full-resolution output for printing."
+    && Texts(picker).Contains(selected.Name),
+    "Keyboard selection updates the actual model object and shows its label and details");
+profileModel.SelectedProfile = null;
+Dispatcher.UIThread.RunJobs();
+Assert(picker.SelectedItem is null && profileDetail.Text == "No output profile selected.",
+    "Clearing the ViewModel clears both the UI selection and the details");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, and ComboBox selection");
 
 static Window Show(Control content, double width = 480)
 {
