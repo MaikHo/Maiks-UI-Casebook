@@ -12,8 +12,29 @@ python3 -m http.server 8080 --directory site/dist
 Öffne `http://localhost:8080/`. Der Builder erwartet einen neuen oder leeren Ausgabeordner. PRs prüfen, aber veröffentlichen nicht. Main veröffentlicht erst, wenn GitHub Actions als Pages-Quelle eingerichtet ist. Die Browser-Suche ist bereits verfügbar. Der maschinenlesbare Katalog und die CLI-Suche gehören zu #6; weitergehende Darstellungsprüfungen zu #12.
 Die Seiten `/de/project/` und `/en/project/` entstehen aus den jeweiligen READMEs. HTML aus Markdown wird nicht als HTML übernommen.
 
-Die linke Navigation nutzt dieselben Artikelpfade wie die Suche. Ordne neue
-Controls nach Bedarf in `CONTROL_GROUPS` ein und verwende dieselben IDs in
-beiden Sprachfassungen. Ein vollständiger Praxisfall gehört in die Kategorie
-`examples`; diese erscheint erst, wenn es einen Eintrag gibt. Ein Verweis auf
-einen Codeabschnitt macht aus einer Control-Referenz noch keinen Praxisfall.
+## Einen Artikel hinzufügen oder übersetzen
+
+1. Lege `catalog/articles/<id>.json` an. Bestehende IDs und Pfade nie für eine
+   Umbenennung ändern. `path` hat genau zwei Teile: Kategorie und Artikelname.
+   `group` ist für Controls ein Schlüssel aus `site/strings.json`, sonst `null`.
+   `order` legt die Reihenfolge fest (bei Gleichstand sortiert die ID).
+2. Schreibe je eine Datei `docs/de/articles/<id>.md` und
+   `docs/en/articles/<id>.md`. Beginne mit Titel und Einleitung. Schreibe
+   Abschnittsüberschriften als `## Titel {#dauerhafter-anker}`. Die sichtbaren
+   Titel dürfen sich ändern; Anker und Reihenfolge bleiben zwischen Sprachen
+   gleich. Die Website blendet den Ankerzusatz aus. `expected-result`, `example`,
+   `verification` und `sources` sind Pflicht.
+3. Verwende im Abschnitt `example` je Originaldatei eine H3 mit ihrem Dateinamen
+   und einen erklärenden Absatz. Beende ihn mit einem relativen Link zur
+   passenden Projekt-README. `project` und `files` in den Metadaten bestimmen,
+   welche Dateien im Artikel einzeln und unverändert kopierbar erscheinen.
+   Lege keine Kopien des C#- oder XAML-Codes im Markdown ab.
+4. Führe die Tests und den Website-Build aus. Navigation und Browser-Suche
+   entdecken das Sprachpaar automatisch. Fehlen eine Übersetzung, eine
+   Beispieldatei oder ein stabiler Anker, bricht der Build ab. Ein vollständiger
+   Praxisfall gehört in `examples`, nicht automatisch in dieselbe Kategorie wie
+   eine Control-Referenz mit Anwendungsbeispiel.
+
+Die Dateien unter `catalog/articles` und `docs/*/articles` bilden den einzigen
+Autorenbestand. Das [öffentliche Katalogschema](../catalog/README.md) beschreibt
+die geplante maschinenlesbare Ausgabe, nicht dieses Eingabeformat.

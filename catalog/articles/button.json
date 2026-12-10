@@ -1,0 +1,12 @@
+{
+  "id": "button",
+  "path": "controls/button",
+  "group": "interaction",
+  "order": 10,
+  "project": "control-basics",
+  "files": [
+    "SaveViewModel.cs",
+    "SaveView.axaml.cs",
+    "SaveView.axaml"
+  ]
+}

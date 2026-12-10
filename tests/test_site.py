@@ -1,4 +1,5 @@
-import importlib.util
+import shutil
+import sys
 import json
 from html.parser import HTMLParser
 from html import unescape
@@ -9,14 +10,16 @@ import unittest
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("casebook_builder", ROOT / "site/build.py")
-builder = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(builder)
+sys.path.insert(0, str(ROOT / "site"))
+import build as builder
+from content import load_catalogs
 
 
 def editorial_entries(lang):
-    # Erwartung aus dem Autorenbestand, nicht aus load/build oder erzeugten Dateien.
-    return json.loads((ROOT / "site" / "content" / f"{lang}.json").read_text(encoding="utf-8"))["entries"]
+    # Erwartung aus den eingecheckten Dateien, nicht aus load_catalogs oder dem Build.
+    folder = ROOT / "docs" / lang / "articles"
+    return [json.loads((ROOT / "catalog" / "articles" / f"{path.stem}.json").read_text(encoding="utf-8"))
+            for path in sorted(folder.glob("*.md"))]
 
 
 class Page(HTMLParser):
@@ -199,12 +202,12 @@ class BuildTests(unittest.TestCase):
                     code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
                     names = [unescape(caption) for caption in re.findall(r"<figcaption>(.*?)</figcaption>", html)]
                     self.assertEqual(len(code), len(names))
-                    self.assertEqual(set(names), set(entry["part_notes"]))
+                    self.assertEqual(names, entry["files"])
                     self.assertEqual(len(names), len(set(names)))
                     self.assertIn('id="expected-result"', html)
                     for block, name in zip(code, names):
                         self.assertIn(f"<figcaption>{name}</figcaption>", html)
-                        self.assertIn(builder.escape(entry["part_notes"][name]), html)
+                        self.assertRegex(html, re.escape(f"<figcaption>{name}</figcaption>") + r"<p>[^<]+</p>")
                         self.assertIn('class="tok-', block)
                         self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
                                          (ROOT / "examples" / project / name).read_text(encoding="utf-8"))
@@ -261,6 +264,77 @@ class BuildTests(unittest.TestCase):
     def test_nonempty_output_is_never_overwritten(self):
         with self.assertRaises(ValueError):
             builder.build(self.out)
+
+
+
+class EditorialSourceTests(unittest.TestCase):
+    def setUp(self):
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        for folder in ("catalog", "docs", "examples"):
+            shutil.copytree(ROOT / folder, self.root / folder)
+        self.button = self.root / "catalog/articles/button.json"
+        self.en = self.root / "docs/en/articles/button.md"
+
+    def load(self):
+        return load_catalogs(self.root, builder.LABELS, builder.MARKDOWN, builder.code_example, builder.REPO)[0]
+
+    def append_article(self, meta_change):
+        data = json.loads(self.button.read_text(encoding="utf-8"))
+        data.update(meta_change)
+        (self.button.parent / f'{data["id"]}.json').write_text(json.dumps(data), encoding="utf-8")
+        for lang in ("de", "en"):
+            origin = self.root / "docs" / lang / "articles" / "button.md"
+            (origin.parent / f'{data["id"]}.md').write_text(origin.read_text(encoding="utf-8"), encoding="utf-8")
+
+    def test_discovers_new_language_pair_without_changing_builder(self):
+        self.append_article(dict(id="new-button", path="controls/new-button", order=1))
+        catalogs = self.load()
+        for lang in ("de", "en"):
+            entries = catalogs[lang]["entries"]
+            self.assertEqual(entries[0]["id"], "new-button")
+            self.assertIn("controls/new-button/", builder.catalog_navigation(catalogs[lang], "", "Project"))
+            self.assertIn("../controls/new-button/", builder.search_page(lang, builder.LABELS[lang], catalogs[lang]))
+
+    def test_rejects_missing_partner_and_orphan_translation(self):
+        original = self.en.read_text(encoding="utf-8")
+        self.en.unlink()
+        with self.assertRaisesRegex(ValueError, "article pair mismatch; missing.*button"):
+            self.load()
+        self.en.write_text(original, encoding="utf-8")
+        self.en.with_name("orphan.md").write_text(original, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "article pair mismatch; missing.*extra.*orphan"):
+            self.load()
+
+    def test_rejects_duplicate_and_unsafe_routes(self):
+        for route in ("controls/button", "../button"):
+            with self.subTest(route=route):
+                self.append_article(dict(id="new-button", path=route))
+                with self.assertRaisesRegex(ValueError, "Duplicate or invalid article path"):
+                    self.load()
+
+    def test_rejects_missing_example_file(self):
+        data = json.loads(self.button.read_text(encoding="utf-8"))
+        (self.root / "examples" / data["project"] / data["files"][0]).unlink()
+        with self.assertRaisesRegex(ValueError, "Missing file"):
+            self.load()
+
+    def test_requires_matching_unique_section_anchors(self):
+        text = self.en.read_text(encoding="utf-8")
+        for new, error in (("alternative", "same section anchors"), ("event-order", "duplicate section anchor")):
+            with self.subTest(new=new):
+                self.en.write_text(text.replace("{#type-and-api}", "{#" + new + "}"), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, error):
+                    self.load()
+
+    def test_renders_article_markdown_without_enabling_raw_html(self):
+        text = self.en.read_text(encoding="utf-8")
+        self.en.write_text(text.replace("{#type-and-api}\n", "{#type-and-api}\n\n- **Retained** `inline` text.\n\n<script>demo</script>\n"), encoding="utf-8")
+        entry = next(x for x in self.load()["en"]["entries"] if x["id"] == "button")
+        self.assertIn("<strong>Retained</strong> <code>inline</code>", entry["html"])
+        self.assertIn("Retained inline", entry["search_detail"])
+        self.assertNotIn("<script>", entry["html"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,12 @@
+{
+  "id": "binding",
+  "path": "foundations/binding",
+  "group": null,
+  "order": 30,
+  "project": "control-basics",
+  "files": [
+    "NameViewModel.cs",
+    "NameView.axaml.cs",
+    "NameView.axaml"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "templated-control",
+  "path": "controls/templated-control",
+  "group": "templates",
+  "order": 60,
+  "project": "control-basics",
+  "files": [
+    "ActionBadge.cs",
+    "TemplateView.axaml.cs",
+    "TemplateView.axaml"
+  ]
+}

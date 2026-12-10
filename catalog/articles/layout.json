@@ -1,0 +1,11 @@
+{
+  "id": "layout",
+  "path": "foundations/layout",
+  "group": null,
+  "order": 40,
+  "project": "control-basics",
+  "files": [
+    "LayoutView.axaml.cs",
+    "LayoutView.axaml"
+  ]
+}

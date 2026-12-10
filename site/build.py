@@ -7,6 +7,7 @@ import shutil
 import re
 
 from markdown_it import MarkdownIt
+from content import load_catalogs
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import BashLexer, CSharpLexer, XmlLexer
@@ -18,25 +19,6 @@ PUBLIC_BASE = "https://maikho.github.io/Maiks-UI-Casebook/"
 LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
 LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
-CONTROL_GROUPS = {"button": "interaction", "listbox": "interaction", "templated-control": "templates"}
-SAMPLES = {
-    "layout": ("control-basics", ("LayoutView.axaml.cs", "LayoutView.axaml")),
-    "binding": ("control-basics", ("NameViewModel.cs", "NameView.axaml.cs", "NameView.axaml")),
-    "listbox": ("listbox-selection", ("Option.cs", "MainWindowViewModel.cs", "MainWindow.axaml.cs", "MainWindow.axaml")),
-    "button": ("control-basics", ("SaveViewModel.cs", "SaveView.axaml.cs", "SaveView.axaml")),
-    "property-system": ("control-basics", ("StatusBadge.cs", "PropertiesView.axaml.cs", "PropertiesView.axaml")),
-    "templated-control": ("control-basics", ("ActionBadge.cs", "TemplateView.axaml.cs", "TemplateView.axaml")),
-}
-
-
-def example_sources(entry):
-    project, files = SAMPLES[entry["id"]]
-    if set(entry["part_notes"]) != set(files) or not all(note.strip() for note in entry["part_notes"].values()):
-        raise ValueError(f'Every source block needs an explanation: {entry["id"]}')
-    return [(name, "xml" if name.endswith(".axaml") else "csharp",
-             (HERE.parent / "examples" / project / name).read_text(encoding="utf-8")) for name in files]
-
-
 def code_example(label, syntax, code, explanation=""):
     note = f'<p>{escape(explanation)}</p>' if explanation else ""
     return (f'<figure class="code-example"><figcaption>{escape(label)}</figcaption>{note}'
@@ -55,7 +37,12 @@ SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
 COPY_VERSION = sha256((HERE / "code-copy.js").read_bytes()).hexdigest()[:12]
 SEARCH_VERSION = sha256((HERE / "search.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
-VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "code-copy.js", *(HERE.parent / "examples" / project / name for project, files in SAMPLES.values() for name in files), HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
+LABELS = json.loads((HERE / "strings.json").read_text(encoding="utf-8"))
+CATALOGS, ARTICLE_INPUTS = load_catalogs(HERE.parent, LABELS, MARKDOWN, code_example, REPO)
+VERSION_INPUTS = (*ARTICLE_INPUTS, HERE / "strings.json", HERE / "style.css", HERE / "share.js",
+                  HERE / "search.js", HERE / "code-copy.js", HERE / "requirements.txt", Path(__file__),
+                  HERE / "content.py", *(HERE.parent / name for name in PROJECT_READMES.values()),
+                  *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
@@ -141,7 +128,7 @@ def catalog_navigation(catalog, relative_home, project_label, *, current_id=None
         if category == "controls":
             buckets = {group_id: [] for group_id in nav["control_groups"]}
             for entry in entries:
-                group_id = CONTROL_GROUPS.get(entry["id"], "other")
+                group_id = entry["group"]
                 buckets[group_id].append(entry)
             links = "".join(
                 f'<li>{group(nav["control_groups"][group_id], "".join(map(item_link, bucket)), active=any(e["id"] == current_id for e in bucket), css="topic-subgroup")}</li>'
@@ -178,29 +165,13 @@ def case_page(lang, labels, catalog, entry):
     parallel = f"../../../{other}/{path}/"
     english = "./" if lang == "en" else parallel
     german = "./" if lang == "de" else parallel
-    outline = [(anchor, title) for anchor, title, _ in entry["sections"]]
-    outline.extend([("example", entry["sample"]), ("verification", catalog["verification"]), ("sources", catalog["sources"])])
     navigation = catalog_navigation(catalog, relative_home, labels["project"], current_id=entry["id"])
-    outline_panel = article_outline(catalog["navigation"]["on_page"], outline)
-    sections = "".join(
-        f'<h2 id="{anchor}">{escape(title)}</h2><p>{escape(copy)}</p>'
-        for anchor, title, copy in entry["sections"]
-    )
-    sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
-    sample = "".join(code_example(name, syntax, code, entry.get("part_notes", {}).get(name, ""))
-                     for name, syntax, code in example_sources(entry))
-    project, _ = SAMPLES[entry["id"]]
-    guide = "README.de.md" if lang == "de" else "README.md"
-    sample += (f'<p><a href="{REPO}/blob/main/examples/{project}/{guide}">'
-               f'{escape(entry["sample_project"])}</a></p>')
+    outline_panel = article_outline(catalog["navigation"]["on_page"], entry["outline"])
     body = (
         header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
         f'<main class="reference"><p><a href="{current_release(relative_home)}">{escape(catalog["back"])}</a></p>'
-        f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
-        f'<h2 id="example">{escape(entry["sample"])}</h2>{sample}'
-        f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
-        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main>{outline_panel}</div></div>'
+        f'{entry["html"]}</main>{outline_panel}</div></div>'
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{entry["title"]} | {BRAND}', "../../../style.css", body)
@@ -251,8 +222,8 @@ def search_page(lang, labels, catalog):
     english, german = ("./", alternate) if lang == "en" else (alternate, "./")
     rows = []
     for entry in catalog["entries"]:
-        snippet = " ".join(code for _, _, code in example_sources(entry))
-        detail = " ".join(text for _, title, copy in entry["sections"] for text in (title, copy))
+        snippet = " ".join(code for _, _, code in entry["snippets"])
+        detail = entry["search_detail"]
         content = " ".join((entry["id"], entry["intro"], detail, snippet))
         rows.append((entry["title"], entry["intro"], f'../{entry["path"]}/', content))
     readme = (HERE.parent / PROJECT_READMES[lang]).read_text(encoding="utf-8")
@@ -278,8 +249,7 @@ def search_page(lang, labels, catalog):
 def build(output):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Output directory must be empty: {output}")
-    labels = json.loads((HERE / "strings.json").read_text(encoding="utf-8"))
-    catalogs = {lang: json.loads((HERE / "content" / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGUAGES}
+    labels, catalogs = LABELS, CATALOGS
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(language_page("en", labels["en"], catalogs["en"], at_root=True), encoding="utf-8")
     for lang in LANGUAGES:
