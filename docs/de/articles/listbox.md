@@ -18,6 +18,8 @@ Die Vererbung läuft von ListBox über SelectingItemsControl und ItemsControl zu
 
 ItemsSource ist die Liste, nicht der ausgewählte Eintrag. Binde den gewählten Eintrag separat. Für Mehrfachauswahl plane mehrere ausgewählte Werte statt einer einzelnen SelectedItem-Property ein.
 
+Wenn die Auswahl die ganze Zeit sichtbar bleiben soll, passt eine ListBox. Wenn die Liste erst beim Aufklappen erscheinen soll, nimm das [ComboBox-Beispiel](https://maikho.github.io/Maiks-UI-Casebook/de/examples/profile-selection/#state). Bei Einfachauswahl bleiben `ItemsSource` und `SelectedItem` das Bindungsmuster. Für mehrere ausgewählte Werte brauchst du im ViewModel eine Sammlung statt nur einer `SelectedItem`-Property.
+
 ## Layout und große Listen <!-- casebook:layout -->
 
 Avalonia 12.2.1 setzt standardmäßig ein VirtualizingStackPanel ein. Wer ItemsPanel oder das ControlTemplate ersetzt, sollte Scrollen und Virtualisierung mit realistischen Daten erneut prüfen.
