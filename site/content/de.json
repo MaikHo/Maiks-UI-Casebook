@@ -1,0 +1,89 @@
+{
+  "entries": [
+    {
+      "path": "controls/button",
+      "id": "button",
+      "title": "Button: Click oder Command?",
+      "intro": "Nutze Click für Verhalten, das zur View gehört. Nutze Command, wenn die Aktion im ViewModel liegt und die Oberfläche anzeigen soll, ob sie gerade möglich ist.",
+      "sections": [
+        [
+          "Typ und API",
+          "Avalonia.Controls.Button erbt von ContentControl und implementiert ICommandSource und IClickableControl. Command und CommandParameter sind Styled Properties. IsPressed ist eine schreibgeschützte Direct Property: Sie zeigt einen Zustand an und löst selbst keine Aktion aus."
+        ],
+        [
+          "Click kommt vor dem Command",
+          "Click wird an übergeordnete Controls weitergereicht. In Avalonia 12.2.1 löst der Button zunächst Click aus. Markiert ein Handler das Ereignis als behandelt, wird der Command übersprungen. Andernfalls prüft der Button CanExecute mit dem übergebenen Parameter, bevor Execute aufgerufen wird. Ein negatives CanExecute wirkt sich auch darauf aus, ob der Button bedienbar ist."
+        ],
+        [
+          "Die Aktion nur einmal auslösen",
+          "Im Beispiel ist SaveCommand ein öffentlicher ICommand im aktuellen DataContext. Der Command prüft, ob gespeichert werden darf. Wenn sich das ändert, signalisiert er es per CanExecuteChanged. Vermeide es, neben dem gebundenen Command dieselbe Speicheraktion noch einmal im Click-Handler auszuführen."
+        ]
+      ],
+      "sample": "Beispiel: Speichern an einen Command binden",
+      "verification": "Mit dem Quellcode von Avalonia 12.2.1 abgeglichen. Der XAML-Ausschnitt setzt ein vorhandenes ViewModel voraus; keine eigenständige oder zur Laufzeit getestete App.",
+      "sources": [
+        [
+          "Button.cs: Typ und Properties",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L36-L96"
+        ],
+        [
+          "Effektiver Aktivierungszustand",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L192-L207"
+        ],
+        [
+          "OnClick: Ereignis und Command",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L352-L379"
+        ],
+        [
+          "Avalonia-Dokumentation: Button",
+          "https://docs.avaloniaui.net/controls/input/buttons/button"
+        ]
+      ]
+    },
+    {
+      "path": "foundations/property-system",
+      "id": "property-system",
+      "title": "Styled und Direct Properties",
+      "intro": "Soll ein Style oder Theme den Wert eines Controls bestimmen können, ist eine Styled Property der erste Kandidat. Für Zustand, den das Control in einem Feld hält, kommt eine Direct Property infrage.",
+      "sections": [
+        [
+          "Styled Properties lassen sich stylen",
+          "Registriere die Property auf dem besitzenden Typ. Der CLR-Wrapper ruft GetValue und SetValue auf. Ein normal gesetzter lokaler Wert kann Vorrang vor einem Style-Setter haben. Hinterlege einen bloßen Standardwert deshalb in den Metadaten der Property."
+        ],
+        [
+          "Direct Properties legen Control-Zustand offen",
+          "Eine Direct Property registriert einen Zugriff auf einen CLR-Wert. SetAndRaise aktualisiert das Backing Field und meldet die Änderung über Avalonia. Am Button sieht man beides: Command nutzt das Styled-Property-System, IsPressed ist direkt und von außen schreibgeschützt."
+        ],
+        [
+          "So liest du das Beispiel",
+          "Füge das Member in eine von Control abgeleitete Klasse ein und importiere Avalonia. Caption erhält Ready als Standardwert. Klassendeklaration und Template sind nicht Teil des Ausschnitts."
+        ]
+      ],
+      "sample": "Beispiel: Styled Property registrieren",
+      "verification": "Mit dem Quellcode von Avalonia 12.2.1 abgeglichen. Für diesen Ausschnitt wurde keine vollständige Anwendung gebaut oder nativ gestartet.",
+      "sources": [
+        [
+          "StyledProperty.cs",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledProperty.cs"
+        ],
+        [
+          "DirectProperty.cs",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/DirectProperty.cs"
+        ],
+        [
+          "AvaloniaObject.SetAndRaise",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L749-L774"
+        ],
+        [
+          "Button: Registrierung von IsPressed",
+          "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L83-L96"
+        ]
+      ]
+    }
+  ],
+  "browse": "Erste Fälle zum Nachschlagen",
+  "back": "Zurück zum Casebook",
+  "related": "Passender Artikel",
+  "sources": "Quellen",
+  "verification": "Prüfnachweis"
+}

@@ -1,0 +1,9 @@
+public static readonly StyledProperty<string> CaptionProperty =
+    AvaloniaProperty.Register<StatusBadge, string>(
+        nameof(Caption), defaultValue: "Ready");
+
+public string Caption
+{
+    get => GetValue(CaptionProperty);
+    set => SetValue(CaptionProperty, value);
+}
