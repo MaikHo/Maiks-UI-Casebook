@@ -28,7 +28,20 @@ excerpt, without its markers. The full-file form preserves the original
 source. External URLs, paths outside the project and line-number selectors
 are not supported. Missing files or regions stop the build.
 
+The Markdown placeholder names only `StatusBadge.cs` and `property-declarations`. The builder reads `"project": "control-basics"` from the [article metadata](catalog/articles/property-system.json), so it looks under `examples/control-basics/`, not next to the Markdown file. In `StatusBadge.cs`, it takes the lines between the two markers for `property-declarations`. That is what **Copy** returns on the published page.
+
 Follow the [article source](docs/en/articles/property-system.md) to
 [StatusBadge.cs](examples/control-basics/StatusBadge.cs) and
 [the rendered example](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/property-system/#example).
 The page also links to the complete example project.
+
+### If the build reports an error
+
+| Message excerpt | What to check |
+| --- | --- |
+| `Invalid code include` | Put the placeholder on its own line with blank lines around it and no backticks. Use straight double quotes. The path must point to a relative `.cs` or `.axaml` file, such as `Controls/StatusBadge.cs`. |
+| `missing file or path outside owned example files` | Check `project` in the metadata first, then the path from that example directory. Match the directory and file names in the repository. |
+| `unknown region` | Compare the article’s `region` with both source markers. Use the same lowercase name, such as `property-declarations`, and leave at least one line of code between the markers. |
+| `language versions must include the same code in the same order` | Compare each block’s `path` and optional `region` in both versions. The explanations can differ; the excerpts and their order must match. |
+
+These rules are for articles in the repository. A first draft in an issue still needs only one language, a link to the file, and a note on which part to show.
