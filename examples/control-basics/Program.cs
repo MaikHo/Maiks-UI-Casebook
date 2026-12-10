@@ -35,7 +35,8 @@ public sealed class SampleApp : Application
                         new() { Header = "Layout", Content = new LayoutView() },
                         new() { Header = "Property System", Content = new PropertiesView() },
                         new() { Header = "TemplatedControl", Content = new TemplateView() },
-                        new() { Header = "Work Queue", Content = new WorkQueueView() }
+                        new() { Header = "Work Queue", Content = new WorkQueueView() },
+                        new() { Header = "Threshold", Content = new ThresholdView() }
                     }
                 }
             };
