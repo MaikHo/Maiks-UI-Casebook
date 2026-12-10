@@ -14,6 +14,6 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <TextBlock Text="{Binding SelectedOption.Label, TargetNullValue='No selection'}" />
+        <TextBlock Text="{Binding SelectedLabel}" />
     </StackPanel>
 </Window>

@@ -19,8 +19,11 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged
 
             _selectedOption = value;
             PropertyChanged?.Invoke(this, new(nameof(SelectedOption)));
+            PropertyChanged?.Invoke(this, new(nameof(SelectedLabel)));
         }
     }
+
+    public string SelectedLabel => SelectedOption?.Label ?? "No selection";
 
     public event PropertyChangedEventHandler? PropertyChanged;
 }
