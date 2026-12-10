@@ -10,6 +10,8 @@ REPO = "https://github.com/MaikHo/Maiks-UI-Casebook"
 BRAND = "Maik’s UI Casebook"
 LANGUAGES = ("en", "de")
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
+VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", Path(__file__))
+SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
 def document(lang, title, stylesheet, body):
@@ -27,7 +29,7 @@ def header(lang, labels, home, english_url, german_url):
     return (
         f'<header><a class="brand" href="{home}">{BRAND}</a>'
         f'<nav class="language-switch" aria-label="{escape(labels["language_nav"])}">'
-        f'<a href="{target}" lang="{code}" hreflang="{code}">{title}</a></nav></header>'
+        f'<a href="{target}?v={SITE_VERSION}" lang="{code}" hreflang="{code}">{title}</a></nav></header>'
     )
 
 
@@ -45,7 +47,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
     navigation = catalog_navigation(catalog, entry_prefix)
     body = (
         header(lang, labels, home_url, english_url, german_url)
-        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"], expanded=True)}'
+        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="grid">{topics}</section>'
         f'<p>{label["state"]}</p><ul class="links">'
@@ -56,7 +58,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
-def catalog_navigation(catalog, relative_home, *, current_id=None, outline=()):
+def catalog_navigation(catalog, relative_home, *, current_id=None):
     def group(title, links):
         active_attr = ' aria-current="page"'
         items = "".join(
@@ -77,16 +79,21 @@ def catalog_navigation(catalog, relative_home, *, current_id=None, outline=()):
         (f'{relative_home}{other["path"]}/#example', other["title"], False)
         for other in catalog["entries"]
     ])
-    contents = group(nav["on_page"], [(f"#{anchor}", title, False) for anchor, title in outline])
-    label = nav["label"] if outline else nav["site_label"]
-    return f'<nav aria-label="{escape(label)}">{topics}{examples}{contents}</nav>'
+    return f'<nav aria-label="{escape(nav["site_label"])}">{topics}{examples}</nav>'
 
 
-def navigation_panel(navigation, label, *, expanded=False):
-    expanded_attr = " open" if expanded else ""
+def navigation_panel(navigation, label):
     return (
         f'<aside class="article-sidebar">{navigation}</aside>'
-        f'<details class="article-menu"{expanded_attr}><summary>{escape(label)}</summary>{navigation}</details>'
+        f'<details class="article-menu" open><summary>{escape(label)}</summary>{navigation}</details>'
+    )
+
+
+def article_outline(title, outline):
+    items = "".join(f'<li><a href="#{anchor}">{escape(text)}</a></li>' for anchor, text in outline)
+    return (
+        f'<aside class="article-outline"><details open><summary>{escape(title)}</summary>'
+        f'<nav aria-label="{escape(title)}"><ol>{items}</ol></nav></details></aside>'
     )
 
 
@@ -99,7 +106,8 @@ def case_page(lang, labels, catalog, entry):
     german = "./" if lang == "de" else parallel
     outline = [(anchor, title) for anchor, title, _ in entry["sections"]]
     outline.extend([("example", entry["sample"]), ("verification", catalog["verification"]), ("sources", catalog["sources"])])
-    navigation = catalog_navigation(catalog, relative_home, current_id=entry["id"], outline=outline)
+    navigation = catalog_navigation(catalog, relative_home, current_id=entry["id"])
+    outline_panel = article_outline(catalog["navigation"]["on_page"], outline)
     sections = "".join(
         f'<h2 id="{anchor}">{escape(title)}</h2><p>{escape(copy)}</p>'
         for anchor, title, copy in entry["sections"]
@@ -108,12 +116,12 @@ def case_page(lang, labels, catalog, entry):
     snippet = escape((HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8"))
     body = (
         header(lang, labels, relative_home, english, german)
-        + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["label"])}'
+        + f'<div class="reference-layout has-outline">{navigation_panel(navigation, catalog["navigation"]["site_label"])}'
         f'<main class="reference"><p><a href="{relative_home}">{escape(catalog["back"])}</a></p>'
         f'<h1>{escape(entry["title"])}</h1><p class="lead">{escape(entry["intro"])}</p>{sections}'
         f'<h2 id="example">{escape(entry["sample"])}</h2><pre><code>{snippet}</code></pre>'
         f'<h2 id="verification">{escape(catalog["verification"])}</h2><p>{escape(entry["verification"])}</p>'
-        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main></div>'
+        f'<h2 id="sources">{escape(catalog["sources"])}</h2><ul>{sources}</ul></main>{outline_panel}</div>'
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{entry["title"]} | {BRAND}', "../../../style.css", body)
