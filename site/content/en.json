@@ -87,7 +87,6 @@
       ]
     }
   ],
-  "browse": "Start with these cases",
   "back": "Back to the Casebook",
   "sources": "Sources",
   "verification": "Verification",
@@ -98,6 +97,7 @@
       "controls": "Controls"
     },
     "examples": "Examples",
-    "on_page": "On this page"
+    "on_page": "On this page",
+    "site_label": "Browse Casebook"
   }
 }

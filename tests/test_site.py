@@ -45,7 +45,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Avalonia, one UI case at a time.", html)
         self.assertEqual(html.count("<article>"), 4)
         self.assertIn(("link", {"rel": "stylesheet", "href": f"style.css?v={builder.STYLESHEET_VERSION}"}), page.tags)
-        self.assertNotIn("<details", html)
+        self.assertNotIn('<details class="language-switch"', html)
         self.assertIn(">Deutsch</a>", html)
         self.assertIn(("a", {"href": "de/", "lang": "de", "hreflang": "de"}), page.tags)
 
@@ -69,6 +69,17 @@ class BuildTests(unittest.TestCase):
                 self.assertTrue(any(tag == "pre" for tag, _ in page.tags))
         root = Page(self.out / "index.html")
         self.assertIn(("a", {"href": "en/controls/button/"}), root.tags)
+
+    def test_category_navigation_is_available_directly_on_each_homepage(self):
+        for folder, label, prefix in (("", "Browse Casebook", "en/"), ("en", "Browse Casebook", ""), ("de", "Casebook durchsuchen", "")):
+            with self.subTest(folder=folder):
+                page = Page(self.out / folder / "index.html")
+                self.assertIn(("aside", {"class": "article-sidebar"}), page.tags)
+                self.assertIn(("details", {"class": "article-menu", "open": None}), page.tags)
+                self.assertIn(("nav", {"aria-label": label}), page.tags)
+                for path in ("controls/button", "foundations/property-system"):
+                    self.assertIn(("a", {"href": f"{prefix}{path}/"}), page.tags)
+                self.assertFalse(any("aria-current" in attrs or attrs.get("href", "").startswith("#") for _, attrs in page.tags))
 
     def test_article_navigation_has_active_entry_and_section_targets(self):
         for lang in ("en", "de"):
