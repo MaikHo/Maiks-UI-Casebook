@@ -21,6 +21,23 @@ Click(window, saveButton);
 Assert(status.Text == "Saved 1 time(s)", "Button executes the command exactly once");
 window.Close();
 
+var name = new NameView();
+window = Show(name);
+var nameModel = (NameViewModel)name.DataContext!;
+var input = name.FindControl<TextBox>("NameInput")!;
+var greeting = name.FindControl<TextBlock>("GreetingText")!;
+Assert(input.Text == "Guest" && greeting.Text == "Hello, Guest!", "Binding initial state");
+Assert(input.Focus(), "Text field receives focus");
+input.SelectAll();
+window.KeyTextInput("Ada");
+Dispatcher.UIThread.RunJobs();
+Assert(input.IsFocused && nameModel.Name == "Ada" && greeting.Text == "Hello, Ada!", "Typing updates both bindings without losing focus");
+nameModel.Name = "Lin";
+Assert(input.Text == "Lin" && greeting.Text == "Hello, Lin!", "ViewModel updates field and greeting");
+nameModel.Name = "";
+Assert(string.IsNullOrEmpty(input.Text) && greeting.Text == "Enter a name", "Empty input shows a prompt");
+window.Close();
+
 var properties = new PropertiesView();
 window = Show(properties);
 var fromStyle = properties.FindControl<StatusBadge>("FromStyle")!;
@@ -57,7 +74,7 @@ otherButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 Assert(badge.Status == "Activated 2 time(s)", "New part connected exactly once");
 window.Close();
 
-Console.WriteLine("OK: Button command, styled/direct values and rendered template, replaced and absent template parts");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts");
 
 static Window Show(Control content)
 {

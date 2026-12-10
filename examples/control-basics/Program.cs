@@ -31,6 +31,7 @@ public sealed class SampleApp : Application
                     ItemsSource = new TabItem[]
                     {
                         new() { Header = "Button", Content = new SaveView() },
+                        new() { Header = "Binding", Content = new NameView() },
                         new() { Header = "Property System", Content = new PropertiesView() },
                         new() { Header = "TemplatedControl", Content = new TemplateView() }
                     }
