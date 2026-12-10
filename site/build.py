@@ -10,6 +10,8 @@ import re
 from markdown_it import MarkdownIt
 from content import load_catalogs
 from catalog_export import render_catalog
+from control_inventory import EXPORT as INVENTORY_EXPORT, INPUT as INVENTORY_INPUT, LABELS as INVENTORY_LABELS
+from control_inventory import read_inventory, render_inventory
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import BashLexer, CSharpLexer, XmlLexer
@@ -43,7 +45,7 @@ LABELS = json.loads((HERE / "strings.json").read_text(encoding="utf-8"))
 CATALOGS, ARTICLE_INPUTS = load_catalogs(HERE.parent, LABELS, MARKDOWN, code_example, REPO)
 VERSION_INPUTS = (*ARTICLE_INPUTS, HERE / "strings.json", HERE / "style.css", HERE / "share.js",
                   HERE / "search.js", HERE / "code-copy.js", HERE / "requirements.txt", Path(__file__),
-                  HERE / "content.py", HERE / "code_includes.py", *(HERE.parent / name for name in PROJECT_READMES.values()),
+                  HERE / "content.py", HERE / "code_includes.py", HERE / "control_inventory.py", HERE.parent / INVENTORY_INPUT, *(HERE.parent / name for name in PROJECT_READMES.values()),
                   *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
@@ -111,7 +113,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
-def catalog_navigation(catalog, relative_home, project_label, *, current_id=None, in_project=False):
+def catalog_navigation(catalog, relative_home, project_label, *, current_id=None, in_project=False, in_inventory=False):
     def item_link(entry):
         href = current_release(f'{relative_home}{entry["path"]}/')
         active = ' aria-current="page"' if entry["id"] == current_id else ""
@@ -142,7 +144,10 @@ def catalog_navigation(catalog, relative_home, project_label, *, current_id=None
     project_link = f'{relative_home}project/'
     current = ' aria-current="page"' if in_project else ""
     project = f'<p class="project-link"><a href="{current_release(project_link)}"{current}>{escape(project_label)}</a></p>'
-    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{"".join(topics)}</nav>'
+    inventory_href = current_release(f"{relative_home}inventory/")
+    inventory_active = ' aria-current="page"' if in_inventory else ""
+    inventory = f'<p class="project-link"><a href="{inventory_href}"{inventory_active}>{escape(nav["inventory"])}</a></p>'
+    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{inventory}{"".join(topics)}</nav>'
 
 
 def navigation_panel(navigation, label):
@@ -248,19 +253,37 @@ def search_page(lang, labels, catalog):
     return document(lang, f'{labels["search"]} | {BRAND}', "../../style.css", body, search=True)
 
 
+
+def inventory_page(lang, labels, catalog, data):
+    other = "de" if lang == "en" else "en"
+    alternate = f"../../{other}/inventory/"
+    english, german = ("./", alternate) if lang == "en" else (alternate, "./")
+    nav = catalog_navigation(catalog, "../", labels["project"], in_inventory=True)
+    body = (header(lang, labels, "../", english, german, f"{lang}/inventory/")
+            + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
+            f'<div class="reading-surface"><main class="reference project-guide">{render_inventory(data, lang)}</main>'
+            f'</div></div><footer>{escape(labels["notice"])}</footer>')
+    return document(lang, f'{INVENTORY_LABELS[lang]["title"]} | {BRAND}', "../../style.css", body)
+
+
 def build(output, *, revision=None):
     if output.exists() and (not output.is_dir() or any(output.iterdir())):
         raise ValueError(f"Output directory must be empty: {output}")
     labels, catalogs = LABELS, CATALOGS
     published_index = render_catalog(catalogs, HERE.parent, REPO, revision)
+    inventory = read_inventory(HERE.parent, catalogs)
     output.mkdir(parents=True, exist_ok=True)
     (output / "catalog").mkdir()
     (output / "catalog/index-v1.json").write_text(published_index, encoding="utf-8")
+    (output / "catalog" / INVENTORY_EXPORT).write_text(json.dumps(inventory, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     (output / "index.html").write_text(language_page("en", labels["en"], catalogs["en"], at_root=True), encoding="utf-8")
     for lang in LANGUAGES:
         target = output / lang
         target.mkdir()
         (target / "index.html").write_text(language_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
+        inventory_dir = target / "inventory"
+        inventory_dir.mkdir()
+        (inventory_dir / "index.html").write_text(inventory_page(lang, labels[lang], catalogs[lang], inventory), encoding="utf-8")
         search = target / "search"
         search.mkdir()
         (search / "index.html").write_text(search_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")

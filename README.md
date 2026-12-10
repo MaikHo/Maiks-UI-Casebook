@@ -1,6 +1,6 @@
 # Maik’s UI Casebook
 
-[Artikelentwurf einreichen](https://github.com/MaikHo/Maiks-UI-Casebook/issues/new?template=article.md) · [So funktioniert die Mitarbeit](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/CONTRIBUTING.md)
+[Artikelentwurf einreichen](https://github.com/MaikHo/Maiks-UI-Casebook/issues/new?template=article.md) · [So funktioniert die Mitarbeit](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/CONTRIBUTING.md) · [Control-Inventar für Avalonia 12.2.1](https://maikho.github.io/Maiks-UI-Casebook/de/inventory/)
 
 [English README](README.en.md) · [Website ansehen](https://maikho.github.io/Maiks-UI-Casebook/de/) · [Issues](https://github.com/MaikHo/Maiks-UI-Casebook/issues)
 
