@@ -42,6 +42,15 @@ View: Command bindet an SaveCommand und der TextBlock an Status. Kein zusätzlic
 
 [Vollständiges Projekt mit Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Wenn der Button nichts tut <!-- casebook:command-checks -->
+
+| Was du siehst | Wo du zuerst nachsiehst |
+| --- | --- |
+| Der Button reagiert, aber `Save` wird nie aufgerufen. | Prüfe in `SaveView.axaml.cs`, ob die angezeigte View das richtige ViewModel als `DataContext` erhält. In `SaveView.axaml` muss `Command` an `SaveCommand` gebunden sein. `x:DataType` allein erzeugt kein ViewModel. |
+| Der Button ist deaktiviert oder bleibt nach einer Eingabe deaktiviert. | Prüfe zuerst, ob der Button oder ein übergeordnetes Element deaktiviert ist. Prüfe dann `CanExecute` mit dem tatsächlich gebundenen `CommandParameter`. Wenn sich die Bedingung ändert, muss der Command `CanExecuteChanged` melden. Das Save-Beispiel hat keinen Parameter und liefert immer `true`. |
+| Ein `Click`-Handler läuft, der Command aber nicht. | Prüfe, ob ein Handler am Button oder weiter oben `e.Handled = true` setzt. Ein behandeltes Ereignis überspringt in dieser Avalonia-Version den Command. Verschiebe die eigentliche Aktion nicht zusätzlich in den Handler. |
+| `Save` läuft, aber „Not saved“ bleibt stehen. | Prüfe, ob `Save` den Zähler erhöht und `PropertyChanged` für `Status` meldet. Der TextBlock bindet `Status`, nicht das private Zählerfeld. |
+
 ## Prüfnachweis <!-- casebook:verification -->
 
 Avalonia 12.2.1: Linux-Headless-Test prüft regulären Command und dass ein behandeltes Click-Ereignis ihn nicht nochmals ausführt. Flyout, Fokus, Themes und native Fenster wurden dabei nicht geprüft.
@@ -55,3 +64,4 @@ Avalonia 12.2.1: Linux-Headless-Test prüft regulären Command und dass ein beha
 - [Button: Pseudoklassen](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L32-L52>)
 - [Button: UpdatePseudoClasses](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L723-L729>)
 - [ContentControl: Standardtemplate](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L18-L59>)
+- [Avalonia: Command-Status bei CanExecuteChanged](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs#L606-L631)
