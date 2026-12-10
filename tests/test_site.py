@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from html.parser import HTMLParser
 from html import unescape
 import re
@@ -144,30 +145,34 @@ class BuildTests(unittest.TestCase):
             self.assertNotIn("hidden", fields[0])
             self.assertTrue(any(attrs.get("role") == "status" for _, attrs in tags))
 
-    def test_syntax_colors_preserve_snippet_text_and_escape_markup(self):
-        for path, snippet in (("controls/button", "button"), ("foundations/property-system", "property-system")):
-            page = (self.out / "de" / path / "index.html").read_text(encoding="utf-8")
-            code = re.search(r"<pre><code>(.*?)</code></pre>", page, re.S).group(1)
-            self.assertIn('class="tok-', code)
-            self.assertEqual(unescape(re.sub(r"<[^>]+>", "", code)), (ROOT / "site/content" / f"{snippet}.txt").read_text(encoding="utf-8"))
+    def test_examples_are_explained_and_render_the_exact_project_files(self):
+        for lang in ("de", "en"):
+            for relative in ("controls/button", "controls/listbox", "foundations/property-system", "controls/templated-control"):
+                with self.subTest(lang=lang, relative=relative):
+                    pages = json.loads((builder.HERE / "content" / f"{lang}.json").read_text(encoding="utf-8"))
+                    entry = next(entry for entry in pages["entries"] if entry["path"] == relative)
+                    project, names = builder.SAMPLES[entry["id"]]
+                    page = self.out / lang / relative / "index.html"
+                    html = page.read_text(encoding="utf-8")
+                    code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
+                    self.assertEqual(len(code), len(names))
+                    self.assertIn('id="expected-result"', html)
+                    for block, name in zip(code, names):
+                        self.assertIn(f"<figcaption>{name}</figcaption>", html)
+                        self.assertIn(builder.escape(entry["part_notes"][name]), html)
+                        self.assertIn('class="tok-', block)
+                        self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
+                                         (ROOT / "examples" / project / name).read_text(encoding="utf-8"))
+                    guide = "README.de.md" if lang == "de" else "README.md"
+                    self.assertIn(f'/blob/main/examples/{project}/{guide}', html)
+                    self.assertTrue((ROOT / "examples" / project / guide).is_file())
+                    self.assertIn(("script", {"src": f"../../../code-copy.js?v={builder.COPY_VERSION}", "defer": None}), Page(page).tags)
+                    self.assertIn('<a class="search-link"', html)
+                    self.assertIn('<svg aria-hidden="true"', html)
+
+    def test_unknown_syntax_escapes_markup_and_project_guide_stays_colored(self):
         self.assertIn("&lt;script&gt;", builder.color_code("<script>", "unknown"))
         self.assertIn('class="tok-', (self.out / "de/project/index.html").read_text(encoding="utf-8"))
-
-    def test_listbox_blocks_match_real_source_and_use_search_and_copy_assets(self):
-        for lang in ("de", "en"):
-            page = self.out / lang / "controls/listbox/index.html"
-            html = page.read_text(encoding="utf-8")
-            code = re.findall(r"<pre><code>(.*?)</code></pre>", html, re.S)
-            self.assertEqual(len(code), 4)
-            for block, (name, _) in zip(code, builder.LISTBOX_PARTS):
-                self.assertIn(f"<figcaption>{name}</figcaption>", html)
-                self.assertEqual(unescape(re.sub(r"<[^>]+>", "", block)),
-                                 (builder.SAMPLE_DIR / name).read_text(encoding="utf-8"))
-            guide = "README.de.md" if lang == "de" else "README.md"
-            self.assertIn(f'href="https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/examples/listbox-selection/{guide}"', html)
-            self.assertIn(("script", {"src": f"../../../code-copy.js?v={builder.COPY_VERSION}", "defer": None}), Page(page).tags)
-            self.assertIn('<a class="search-link"', html)
-            self.assertIn('<svg aria-hidden="true"', html)
 
     def test_article_layout_has_one_reading_surface_and_collapsible_topic_groups(self):
         page = Page(self.out / "de/controls/button/index.html")

@@ -37,6 +37,12 @@ jobs:
           dotnet build examples/listbox-selection --no-restore --configuration Release
           dotnet restore tests/listbox-headless --locked-mode
           dotnet run --project tests/listbox-headless --no-restore --configuration Release
+      - name: Run the Control Basics examples headless
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+        run: |
+          dotnet restore tests/control-basics-headless --locked-mode
+          dotnet run --project tests/control-basics-headless --no-restore --configuration Release
       - run: python site/build.py --output site/dist
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.repository == 'MaikHo/Maiks-UI-Casebook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

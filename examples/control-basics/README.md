@@ -1,0 +1,18 @@
+# Avalonia Control Basics
+
+[Deutsch](README.de.md)
+
+From the repository root, with the .NET 10 SDK and a desktop session:
+
+```sh
+dotnet restore examples/control-basics --locked-mode
+dotnet run --project examples/control-basics --no-restore
+```
+
+- **Button:** Click Save. The status changes to “Saved 1 time(s)”. No file is written.
+- **Property System:** Compare “From style” with “Local”. The Direct Property displays the length of each caption.
+- **TemplatedControl:** Click Activate. The named button in the template triggers the control’s behavior.
+
+`Program.cs` starts the window and wires the three views as tabs.
+The example source is MIT. Avalonia 12.2.1 packages are restored from NuGet;
+GitHub Pages does not distribute sample binaries.

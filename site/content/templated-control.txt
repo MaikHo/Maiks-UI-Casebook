@@ -1,7 +1,0 @@
-private Button? _actionButton;
-
-protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
-{
-    base.OnApplyTemplate(e);
-    _actionButton = e.NameScope.Find<Button>("PART_Action");
-}

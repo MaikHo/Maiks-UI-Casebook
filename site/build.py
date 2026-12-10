@@ -19,24 +19,20 @@ LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
 LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
 CONTROL_GROUPS = {"button": "interaction", "listbox": "interaction", "templated-control": "templates"}
-CASE_CODE = {"button": ("xml", "XAML"), "listbox": ("xml", "XAML"), "property-system": ("csharp", "C#"), "templated-control": ("csharp", "C#")}
-
-
-SAMPLE_DIR = HERE.parent / "examples" / "listbox-selection"
-LISTBOX_PARTS = (
-    ("Option.cs", "csharp"),
-    ("MainWindowViewModel.cs", "csharp"),
-    ("MainWindow.axaml.cs", "csharp"),
-    ("MainWindow.axaml", "xml"),
-)
+SAMPLES = {
+    "listbox": ("listbox-selection", ("Option.cs", "MainWindowViewModel.cs", "MainWindow.axaml.cs", "MainWindow.axaml")),
+    "button": ("control-basics", ("SaveViewModel.cs", "SaveView.axaml.cs", "SaveView.axaml")),
+    "property-system": ("control-basics", ("StatusBadge.cs", "PropertiesView.axaml.cs", "PropertiesView.axaml")),
+    "templated-control": ("control-basics", ("ActionBadge.cs", "TemplateView.axaml.cs", "TemplateView.axaml")),
+}
 
 
 def example_sources(entry):
-    if entry["id"] == "listbox":
-        return [(name, syntax, (SAMPLE_DIR / name).read_text(encoding="utf-8")) for name, syntax in LISTBOX_PARTS]
-    syntax, label = CASE_CODE.get(entry["id"], ("", "Code"))
-    snippet = (HERE / "content" / f'{entry["id"]}.txt').read_text(encoding="utf-8")
-    return [(label, syntax, snippet)]
+    project, files = SAMPLES[entry["id"]]
+    if set(entry["part_notes"]) != set(files) or not all(note.strip() for note in entry["part_notes"].values()):
+        raise ValueError(f'Every source block needs an explanation: {entry["id"]}')
+    return [(name, "xml" if name.endswith(".axaml") else "csharp",
+             (HERE.parent / "examples" / project / name).read_text(encoding="utf-8")) for name in files]
 
 
 def code_example(label, syntax, code, explanation=""):
@@ -57,7 +53,7 @@ SHARE_VERSION = sha256((HERE / "share.js").read_bytes()).hexdigest()[:12]
 COPY_VERSION = sha256((HERE / "code-copy.js").read_bytes()).hexdigest()[:12]
 SEARCH_VERSION = sha256((HERE / "search.js").read_bytes()).hexdigest()[:12]
 STYLESHEET_VERSION = sha256((HERE / "style.css").read_bytes()).hexdigest()[:12]
-VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "code-copy.js", *(SAMPLE_DIR / name for name, _ in LISTBOX_PARTS), HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
+VERSION_INPUTS = (*sorted(path for path in (HERE / "content").iterdir() if path.is_file()), HERE / "strings.json", HERE / "style.css", HERE / "share.js", HERE / "search.js", HERE / "code-copy.js", *(HERE.parent / "examples" / project / name for project, files in SAMPLES.values() for name in files), HERE / "requirements.txt", Path(__file__), *(HERE.parent / name for name in PROJECT_READMES.values()), *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
 
@@ -189,10 +185,10 @@ def case_page(lang, labels, catalog, entry):
     sources = "".join(f'<li><a href="{escape(url)}">{escape(name)}</a></li>' for name, url in entry["sources"])
     sample = "".join(code_example(name, syntax, code, entry.get("part_notes", {}).get(name, ""))
                      for name, syntax, code in example_sources(entry))
-    if entry["id"] == "listbox":
-        guide = "README.de.md" if lang == "de" else "README.md"
-        sample += (f'<p><a href="{REPO}/blob/main/examples/listbox-selection/{guide}">'
-                   f'{escape(entry["sample_project"])}</a></p>')
+    project, _ = SAMPLES[entry["id"]]
+    guide = "README.de.md" if lang == "de" else "README.md"
+    sample += (f'<p><a href="{REPO}/blob/main/examples/{project}/{guide}">'
+               f'{escape(entry["sample_project"])}</a></p>')
     body = (
         header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'

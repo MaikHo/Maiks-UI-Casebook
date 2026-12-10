@@ -1,0 +1,18 @@
+# Avalonia Control Basics
+
+[English](README.md)
+
+Starte aus dem Hauptordner mit .NET 10 SDK und einer Desktop-Sitzung:
+
+```sh
+dotnet restore examples/control-basics --locked-mode
+dotnet run --project examples/control-basics --no-restore
+```
+
+- **Button:** Klicke auf Save. Der Status wechselt zu „Saved 1 time(s)“. Es wird keine Datei gespeichert.
+- **Property System:** Vergleiche „From style“ und „Local“. Die Direct Property zeigt die Länge der jeweiligen Beschriftung.
+- **TemplatedControl:** Klicke auf Activate. Der benannte Button im Template ruft das Verhalten des Controls auf.
+
+`Program.cs` startet das Fenster und verbindet die drei Ansichten als Reiter.
+Den Beispielcode stellt das Casebook unter MIT bereit. Die Avalonia-Pakete
+(12.2.1) werden per NuGet bezogen, nicht von GitHub Pages als Binärdateien ausgeliefert.
