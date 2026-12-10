@@ -17,4 +17,6 @@ Maßgeblich für Prioritäten und Abnahme sind die GitHub-Issues.
 
 Erstes Paket: #1–#5. Weitere Arbeit folgt den Abhängigkeiten der Issues. Der öffentliche Einstieg und fachliche Inhalte haben je eine getrennte DE- und EN-Datei. Native Ausführung, CI und öffentliche Website werden getrennt geprüft.
 
+Vor der breiten Erweiterung der Referenzen: [Inhaltsstruktur und Migrationsfolge](entscheidungen/001-inhaltsstruktur.md) (#37). Der Datenbestand trägt danach den deterministischen Katalog und die Agentensuche (#6/#11). Die bestehende Browser-Suche bleibt verfügbar. Fachliche Vertiefung (#7–#9) kann auf stabilen URLs weitergehen.
+
 Das Casebook ist weder eine Avalonia-Distribution noch ein Katalog kommerzieller Controls.

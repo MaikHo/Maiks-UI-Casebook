@@ -21,7 +21,7 @@
         "MVVM, testability and decisions from practice."
       ]
     ],
-    "state": "Four cases are ready to read. Search and runnable Avalonia projects will follow.",
+    "state": "Articles in this language: {count}. Use Search to find articles, controls, or code. Runnable projects are linked from the examples.",
     "roadmap": "Project roadmap",
     "issues": "GitHub issues",
     "notice": "Independent project; not affiliated with Avalonia UI.",
@@ -57,7 +57,7 @@
         "MVVM, Testbarkeit und Entscheidungen aus der Praxis."
       ]
     ],
-    "state": "Vier Fälle sind veröffentlicht. Suche und lauffähige Avalonia-Projekte folgen.",
+    "state": "Artikel in dieser Sprache: {count}. Über die Suche findest du Artikel, Controls und Code. Die Beispiele verlinken auf die lauffähigen Projekte.",
     "roadmap": "Projektplan",
     "issues": "GitHub-Issues",
     "notice": "Unabhängiges Projekt; gehört nicht zum Avalonia-Hersteller.",

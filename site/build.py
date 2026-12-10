@@ -102,6 +102,8 @@ def language_page(lang, labels, catalog, *, at_root=False):
     home_url = english_url if lang == "en" else german_url
     entry_prefix = "en/" if at_root else ""
     label = {key: escape(value) for key, value in labels.items() if isinstance(value, str)}
+    count = len(catalog["entries"])
+    state = label["state"].format(count=count)
     topics = "".join(
         f"<article><h3>{escape(title)}</h3><p>{escape(body)}</p></article>"
         for title, body in labels["topics"]
@@ -112,7 +114,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface">'
         f'<main class="reference"><h1>{label["title"]}</h1><p class="lead">{label["lead"]}</p>'
         f'<h2>{label["scope"]}</h2><section class="topic-list">{topics}</section>'
-        f'<p>{label["state"]}</p><ul class="links">'
+        f'<p>{state}</p><ul class="links">'
         f'<li><a href="{REPO}/blob/main/project/roadmap.md">{label["roadmap"]}</a></li>'
         f'<li><a href="{REPO}/issues">{label["issues"]}</a></li></ul></main></div></div>'
         f'<footer>{label["notice"]}</footer>'
