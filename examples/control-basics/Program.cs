@@ -46,7 +46,8 @@ public sealed class SampleApp : Application
                         new() { Header = "CheckBox", Content = new ReviewChoiceView() },
                         new() { Header = "RadioButton", Content = new RadioChoiceView() },
                         new() { Header = "Expander", Content = new DetailsView() },
-                        new() { Header = "DatePicker", Content = new InspectionDateView() }
+                        new() { Header = "DatePicker", Content = new InspectionDateView() },
+                        new() { Header = "TimePicker", Content = new InspectionTimeView() }
                     }
                 }
             };
