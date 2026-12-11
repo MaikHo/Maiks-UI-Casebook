@@ -51,3 +51,5 @@ Control-Referenz [#83](https://github.com/MaikHo/Maiks-UI-Casebook/issues/83): T
 Control-Referenz [#87](https://github.com/MaikHo/Maiks-UI-Casebook/issues/87): TabControl mit getrenntem Kopf- und Inhaltstemplate; Objektbindung, sichtbaren Inhaltswechsel und Rückweg aus dem ViewModel prüfen.
 
 Control-Referenz [#89](https://github.com/MaikHo/Maiks-UI-Casebook/issues/89): TreeView mit gebundener Kindliste, Objektbindung und getrenntem Detailbereich.
+
+Control-Referenz [#91](https://github.com/MaikHo/Maiks-UI-Casebook/issues/91): AutoCompleteBox für lokale Vorschläge; Eingabetext, Anzeige und ausgewähltes Objekt trennen.

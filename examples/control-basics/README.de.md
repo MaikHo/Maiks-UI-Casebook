@@ -47,3 +47,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **TabControl:** Öffne im Beispiel-Reiter zuerst General, dann Display. Reiterkopf und Inhalt stammen aus demselben ausgewählten Datenobjekt, verwenden aber verschiedene Templates.
 
 **TreeView:** Klappe Guides auf und wähle Setup oder Appearance. Die Auswahl ist ein Datenobjekt, nicht die Nummer einer sichtbaren Zeile.
+
+**AutoCompleteBox:** Tippe einen Teil eines Titels, wähle einen Vorschlag und prüfe die ID des ausgewählten Themenobjekts.
