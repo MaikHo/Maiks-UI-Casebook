@@ -43,3 +43,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 
 **TimePicker:** Choose an optional time, cancel an edit, or clear the time.
 **MaskedTextBox:** Enter required and optional digits, then check a separate business rule.
+
+**TabControl:** In the sample tab, switch from General to Display. The header and page content use different templates and come from the same selected data object.

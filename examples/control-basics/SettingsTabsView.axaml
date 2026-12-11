@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.SettingsTabsView"
+             x:DataType="local:SettingsTabsViewModel"
+             x:CompileBindings="True">
+    <TabControl x:Name="SettingsTabs"
+                Margin="12"
+                ItemsSource="{Binding Pages}"
+                SelectedItem="{Binding SelectedPage, Mode=TwoWay}">
+        <TabControl.ItemTemplate>
+            <DataTemplate x:DataType="local:SettingsPage">
+                <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+        </TabControl.ItemTemplate>
+        <TabControl.ContentTemplate>
+            <DataTemplate x:DataType="local:SettingsPage">
+                <TextBlock Margin="8" Text="{Binding Detail}" />
+            </DataTemplate>
+        </TabControl.ContentTemplate>
+    </TabControl>
+</UserControl>
