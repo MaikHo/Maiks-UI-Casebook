@@ -51,7 +51,8 @@ public sealed class SampleApp : Application
                         new() { Header = "MaskedTextBox", Content = new InspectionCodeView() },
                         new() { Header = "TabControl", Content = new SettingsTabsView() },
                         new() { Header = "TreeView", Content = new TopicTreeView() },
-                        new() { Header = "AutoCompleteBox", Content = new TopicSearchView() }
+                        new() { Header = "AutoCompleteBox", Content = new TopicSearchView() },
+                        new() { Header = "SplitButton", Content = new ExportActionsView() }
                     }
                 }
             };

@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ExportActionsView"
+             x:DataType="local:ExportActionsViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="12" Spacing="8">
+        <SplitButton x:Name="PreviewSplit" Content="{Binding DefaultFormat.Label}"
+                     Command="{Binding DefaultCommand}">
+            <SplitButton.Flyout>
+                <Flyout>
+                    <Button Content="{Binding AlternateFormat.Label}"
+                            Command="{Binding AlternateCommand}" />
+                </Flyout>
+            </SplitButton.Flyout>
+        </SplitButton>
+        <TextBlock x:Name="PreviewStatus" Text="{Binding Status}" />
+    </StackPanel>
+</UserControl>
