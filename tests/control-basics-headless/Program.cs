@@ -527,7 +527,51 @@ Click(window, resetTime);
 Assert(timePicker.SelectedTime is null && timeModel.InspectionTime is null, "The reset button keeps null rather than midnight");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, and async preview cancellation/publication");
+var codeView = new InspectionCodeView();
+window = Show(codeView);
+var codeModel = (InspectionCodeViewModel)codeView.DataContext!;
+var codeInput = codeView.FindControl<MaskedTextBox>("CodeInput")!;
+var applyCode = codeView.FindControl<Button>("ApplyCodeButton")!;
+Assert(codeInput.MaskCompleted == false && codeModel.AcceptedCode is null, "Mask starts incomplete");
+codeInput.Focus();
+codeInput.CaretIndex = 0;
+window.KeyTextInput("A");
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.Text?.Contains('A') != true && codeInput.MaskCompleted == false,
+    "The first mandatory digit does not accept a letter");
+window.KeyTextInput("1");
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.MaskCompleted == false && codeModel.Draft == codeInput.Text,
+    "Partial keyboard input is reflected in the ViewModel");
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode is null, "Partial input is not applied");
+codeInput.Focus();
+codeInput.CaretIndex = 1;
+window.KeyTextInput("2");
+window.KeyTextInput("3");
+window.KeyTextInput("4");
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.MaskCompleted == true && codeInput.MaskFull == false && codeInput.Text == "12-34_" && codeModel.Draft == "12-34_",
+    "Required positions suffice even if the optional digit is blank");
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode == "12-34", "Applying stores the code, not the blank optional slot");
+codeInput.Focus();
+codeInput.CaretIndex = 5;
+window.KeyTextInput("5");
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.MaskCompleted == true && codeInput.MaskFull == true && codeModel.Draft == "12-345",
+    "The optional digit fills the mask");
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode == "12-345", "The optional digit is stored if given");
+codeModel.Draft = "00-123";
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.MaskCompleted == true && codeInput.MaskFull == true,
+    "A reserved prefix still passes the mask");
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode == "12-345", "A reserved prefix cannot replace the accepted code");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

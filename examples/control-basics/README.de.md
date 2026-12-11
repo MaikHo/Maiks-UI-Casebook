@@ -42,3 +42,4 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **DatePicker:** Optionales Prüfdatum wählen, bestätigen und löschen. Eine leere Auswahl ist kein heutiges Datum.
 
 **TimePicker:** Eine optionale Uhrzeit wählen, eine Änderung verwerfen oder die Uhrzeit zurücksetzen.
+**MaskedTextBox:** Pflicht- und optionale Ziffern eingeben und eine davon unabhängige Fachregel prüfen.
