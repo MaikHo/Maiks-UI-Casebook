@@ -6,6 +6,8 @@ Nutze RadioButtons für wenige sichtbare Alternativen, von denen höchstens eine
 
 Ein nichtleerer `GroupName` gilt in Avalonia 12.2.1 innerhalb derselben Presentation Source, etwa in einem Fenster. Zwei verschiedene Container trennen diese Gruppe also nicht. Ohne Namen vergleicht Avalonia dagegen logische Geschwister unter demselben Elternobjekt. Eine neue Gruppe darf ohne Auswahl beginnen. Der erneute Klick auf eine ausgewählte Option wählt sie nicht ab.
 
+Wie die Auswahl zum ViewModel und zurück zum Control gelangt, zeigt der Grundlagenartikel [Binding: DataContext und TwoWay](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/).
+
 ## Ausprobieren <!-- casebook:expected-result -->
 
 Starte `dotnet run --project examples/control-basics` und öffne **RadioButton**. Wähle **Detailed** rechts: **Compact** links wird abgewählt. Klicke **Detailed** erneut: Die Wahl bleibt. **Export preview** ändert sie nicht. Die beiden A/B-Zeilen arbeiten auch ohne Gruppennamen unabhängig voneinander.

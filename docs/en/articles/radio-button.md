@@ -6,6 +6,8 @@ Use radio buttons for a short visible list where at most one option can be selec
 
 In Avalonia 12.2.1, a nonempty `GroupName` applies within the same presentation source, such as a window. Separate containers do not separate that named group. Without a name, Avalonia compares logical siblings under the same parent. A group can start without a selection. Clicking the selected option again does not clear it.
 
+If you want to understand how the selection reaches the view model and comes back to the control, see [Binding: DataContext and TwoWay](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/binding/).
+
 ## Try it <!-- casebook:expected-result -->
 
 Run `dotnet run --project examples/control-basics` and open **RadioButton**. Select **Detailed** on the right to deselect **Compact** on the left. Click **Detailed** again and it stays selected. **Export preview** is independent. The two A/B rows work independently without a group name.
