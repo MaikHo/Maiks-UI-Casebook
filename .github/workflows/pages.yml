@@ -32,6 +32,7 @@ jobs:
       - name: Build the ListBox example
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          AVALONIA_TELEMETRY_OPTOUT: '1'
         run: |
           dotnet restore examples/listbox-selection --locked-mode
           dotnet build examples/listbox-selection --no-restore --configuration Release
@@ -40,6 +41,7 @@ jobs:
       - name: Run the Control Basics examples headless
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          AVALONIA_TELEMETRY_OPTOUT: '1'
         run: |
           dotnet restore tests/control-basics-headless --locked-mode
           dotnet run --project tests/control-basics-headless --no-restore --configuration Release

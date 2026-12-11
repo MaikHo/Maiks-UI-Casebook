@@ -1,5 +1,7 @@
 using System;
 using System.Linq;
+using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -268,7 +270,67 @@ Dispatcher.UIThread.RunJobs();
 Assert(slider.Value == 100, "RangeBase still clamps a bound value outside the range");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, and Slider keyboard/model updates");
+var pendingPreviews = new List<(string Option, CancellationToken Token, TaskCompletionSource<string> Result)>();
+var asyncPreview = new AsyncPreviewView((option, token) =>
+{
+    var result = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+    pendingPreviews.Add((option, token, result));
+    // Deliberately ignores cancellation: the late result must reach the publication gate.
+    return result.Task;
+});
+window = Show(asyncPreview);
+var startA = asyncPreview.FindControl<Button>("PreviewA")!;
+var startB = asyncPreview.FindControl<Button>("PreviewB")!;
+var cancel = asyncPreview.FindControl<Button>("CancelPreviewButton")!;
+var previewStatus = asyncPreview.FindControl<TextBlock>("PreviewStatusText")!;
+var previewResult = asyncPreview.FindControl<TextBlock>("PreviewResultText")!;
+Click(window, startA);
+var a = asyncPreview.LastRequest;
+Assert(pendingPreviews.Count == 1 && pendingPreviews[0].Option == "A"
+    && previewStatus.Text == "Loading A" && previewResult.Text == "", "A starts from the actual view");
+Click(window, cancel);
+Assert(pendingPreviews[0].Token.IsCancellationRequested && previewStatus.Text == "Canceled"
+    && previewResult.Text == "", "Cancel invalidates A and never presents it as ready");
+Click(window, startB);
+var b = asyncPreview.LastRequest;
+Assert(pendingPreviews.Count == 2 && pendingPreviews[1].Option == "B"
+    && previewStatus.Text == "Loading B", "B is the new active request");
+pendingPreviews[1].Result.SetResult("Preview B");
+FinishOnUi(b);
+Assert(previewStatus.Text == "Ready" && previewResult.Text == "Preview B", "B publishes successfully");
+pendingPreviews[0].Result.SetResult("Preview A");
+FinishOnUi(a);
+Assert(previewStatus.Text == "Ready" && previewResult.Text == "Preview B", "Completed late A cannot overwrite B");
+
+Click(window, startA);
+var failed = asyncPreview.LastRequest;
+pendingPreviews[2].Result.SetException(new InvalidOperationException("Synthetic failure"));
+FinishOnUi(failed);
+Assert(previewStatus.Text == "Preview failed" && previewResult.Text == "", "Failure is not a ready preview");
+
+Click(window, startB);
+var canceled = asyncPreview.LastRequest;
+Click(window, cancel);
+pendingPreviews[3].Result.SetCanceled();
+FinishOnUi(canceled);
+Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, and async preview cancellation/publication");
+
+static void FinishOnUi(Task request)
+{
+    if (!request.IsCompleted)
+    {
+        using var watchdog = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        _ = request.ContinueWith(_ => Dispatcher.UIThread.Post(watchdog.Cancel),
+            CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+        Dispatcher.UIThread.MainLoop(watchdog.Token);
+        Assert(request.IsCompleted, "UI dispatcher failed to finish a controlled request");
+    }
+    request.GetAwaiter().GetResult();
+    Dispatcher.UIThread.RunJobs();
+}
 
 static Window Show(Control content, double width = 480)
 {

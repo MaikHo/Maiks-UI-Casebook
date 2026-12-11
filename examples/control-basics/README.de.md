@@ -30,3 +30,5 @@ Threshold trennt Entwurf und bestätigten Grenzwert. Ändere 40 auf 65, übernim
 Display Name zeigt Fehler beim Tippen. Ein ungültiger Entwurf ändert den zuletzt übernommenen Anzeigenamen nicht.
 
 Slider zeigt den Vorschauwert in Prozent. Fokussiere den Regler und benutze die Pfeiltasten. Es wird nichts gespeichert.
+
+Async Preview zeigt den Unterschied zwischen einem Abbruchsignal und der Entscheidung, welches Ergebnis angezeigt werden darf. Starte A, brich ab und starte anschließend B.
