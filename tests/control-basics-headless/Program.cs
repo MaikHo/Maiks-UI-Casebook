@@ -571,7 +571,35 @@ Click(window, applyCode);
 Assert(codeModel.AcceptedCode == "12-345", "A reserved prefix cannot replace the accepted code");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, and async preview cancellation/publication");
+var settingsView = new SettingsTabsView();
+window = Show(settingsView);
+var settingsModel = (SettingsTabsViewModel)settingsView.DataContext!;
+var settingsTabs = settingsView.FindControl<TabControl>("SettingsTabs")!;
+bool ShowsSettingsDetail(string detail) => settingsTabs.GetVisualDescendants()
+    .OfType<TextBlock>().Any(x => x.IsEffectivelyVisible && x.Text == detail);
+
+Assert(ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[0]) &&
+       ReferenceEquals(settingsTabs.SelectedContent, settingsModel.Pages[0]) &&
+       ShowsSettingsDetail("Default workspace: Demo") && !ShowsSettingsDetail("Theme: System"),
+    "TabControl starts with the selected object and the General detail, not the Display detail");
+var displayTab = settingsTabs.GetVisualDescendants().OfType<TabItem>()
+    .Single(x => x.GetVisualDescendants().OfType<TextBlock>().Any(y => y.Text == "Display"));
+var displayCenter = displayTab.TranslatePoint(new Point(displayTab.Bounds.Width / 2, displayTab.Bounds.Height / 2), window)!.Value;
+window.MouseDown(displayCenter, MouseButton.Left);
+window.MouseUp(displayCenter, MouseButton.Left);
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(settingsModel.SelectedPage, settingsModel.Pages[1]) &&
+       ReferenceEquals(settingsTabs.SelectedContent, settingsModel.Pages[1]) &&
+       ShowsSettingsDetail("Theme: System") && !ShowsSettingsDetail("Default workspace: Demo"),
+    "Clicking the Display header updates the TwoWay binding and shows only the Display detail");
+settingsModel.SelectedPage = settingsModel.Pages[0];
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[0]) &&
+       ShowsSettingsDetail("Default workspace: Demo") && !ShowsSettingsDetail("Theme: System"),
+    "Changing SelectedPage in the ViewModel returns to the General detail");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

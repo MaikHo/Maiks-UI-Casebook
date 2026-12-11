@@ -43,3 +43,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 
 **TimePicker:** Eine optionale Uhrzeit wählen, eine Änderung verwerfen oder die Uhrzeit zurücksetzen.
 **MaskedTextBox:** Pflicht- und optionale Ziffern eingeben und eine davon unabhängige Fachregel prüfen.
+
+**TabControl:** Öffne im Beispiel-Reiter zuerst General, dann Display. Reiterkopf und Inhalt stammen aus demselben ausgewählten Datenobjekt, verwenden aber verschiedene Templates.

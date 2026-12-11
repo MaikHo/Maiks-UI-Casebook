@@ -47,3 +47,5 @@ Control-Referenz [#79](https://github.com/MaikHo/Maiks-UI-Casebook/issues/79): E
 Control-Referenz [#81](https://github.com/MaikHo/Maiks-UI-Casebook/issues/81): DatePicker für ein optionales Prüfdatum; leer, Auswahl und Rücksetzen getrennt prüfen.
 
 Control-Referenz [#83](https://github.com/MaikHo/Maiks-UI-Casebook/issues/83): TimePicker für eine optionale Uhrzeit; Popup-Bestätigung, Abbruch, Minutenraster und Rücksetzen getrennt prüfen.
+
+Control-Referenz [#87](https://github.com/MaikHo/Maiks-UI-Casebook/issues/87): TabControl mit getrenntem Kopf- und Inhaltstemplate; Objektbindung, sichtbaren Inhaltswechsel und Rückweg aus dem ViewModel prüfen.
