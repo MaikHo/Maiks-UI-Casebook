@@ -447,7 +447,39 @@ Assert(expander.IsExpanded && detailsModel.ShowDetails && (window.GetVisualDesce
     "Space opens the focused Expander header");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, and async preview cancellation/publication");
+var dateView = new InspectionDateView();
+window = Show(dateView);
+var dateModel = (InspectionDateViewModel)dateView.DataContext!;
+var datePicker = dateView.FindControl<DatePicker>("DateInput")!;
+var resetDate = dateView.FindControl<Button>("ResetDate")!;
+Assert(dateModel.InspectionDate is null && datePicker.SelectedDate is null,
+    "The optional date starts empty");
+var fromModel = new DateTimeOffset(2026, 12, 14, 0, 0, 0, TimeSpan.FromHours(2));
+dateModel.InspectionDate = fromModel;
+Dispatcher.UIThread.RunJobs();
+Assert(datePicker.SelectedDate?.Date == fromModel.Date && datePicker.SelectedDate?.Offset == fromModel.Offset,
+    "The picker displays the model's date without a UTC conversion");
+
+var flyout = datePicker.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_FlyoutButton");
+var popup = datePicker.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Single();
+Click(window, flyout);
+Assert(popup.IsOpen && popup.Child is DatePickerPresenter, "The date selection popup opens");
+var presenter = (DatePickerPresenter)popup.Child!;
+var nextDay = presenter.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_DayDownButton");
+var confirmDate = presenter.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_AcceptButton");
+nextDay.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+confirmDate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+Assert(!popup.IsOpen && dateModel.InspectionDate?.Date == fromModel.AddDays(1).Date
+    && datePicker.SelectedDate?.Date == dateModel.InspectionDate?.Date,
+    "Selecting and confirming the next calendar day updates the ViewModel");
+
+Click(window, resetDate);
+Assert(datePicker.SelectedDate is null && dateModel.InspectionDate is null,
+    "The reset button keeps null rather than substituting today");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
