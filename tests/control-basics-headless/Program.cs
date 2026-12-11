@@ -599,7 +599,49 @@ Assert(ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[0]) &&
     "Changing SelectedPage in the ViewModel returns to the General detail");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, and async preview cancellation/publication");
+var topicView = new TopicTreeView();
+window = Show(topicView);
+var topicTree = topicView.FindControl<TreeView>("TopicTree")!;
+var topicDetail = topicView.FindControl<TextBlock>("TopicDetail")!;
+var topicModel = (TopicTreeViewModel)topicView.DataContext!;
+TextBlock? VisibleLabel(string text) => topicTree.GetVisualDescendants().OfType<TextBlock>()
+    .FirstOrDefault(x => x.IsEffectivelyVisible && x.Text == text);
+
+Assert(topicModel.SelectedNode is null && topicDetail.Text == "Select a topic." &&
+       VisibleLabel("Guides") is not null && VisibleLabel("Setup") is null,
+    "TreeView shows roots, not collapsed children, and no selected detail");
+var guides = VisibleLabel("Guides")!.FindAncestorOfType<TreeViewItem>()!;
+guides.IsExpanded = true;
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+var setup = VisibleLabel("Setup");
+Assert(setup is not null && topicModel.SelectedNode is null,
+    "Expanding Guides reveals its child without selecting anything");
+void ClickTopic(TextBlock label)
+{
+    var center = label.TranslatePoint(new Point(label.Bounds.Width / 2, label.Bounds.Height / 2), window)!.Value;
+    window.MouseDown(center, MouseButton.Left);
+    window.MouseUp(center, MouseButton.Left);
+    Dispatcher.UIThread.RunJobs();
+}
+ClickTopic(setup!);
+Assert(ReferenceEquals(topicModel.SelectedNode, topicModel.Roots[0].Children[0]) &&
+       topicDetail.Text == "Start with a local workspace.",
+    "Selecting Setup binds the child object and shows its detail");
+ClickTopic(VisibleLabel("Appearance")!);
+Assert(ReferenceEquals(topicTree.SelectedItem, topicModel.Roots[0].Children[1]) &&
+       topicDetail.Text == "Change how the example looks.",
+    "Selecting Appearance replaces the previous detail");
+guides.IsExpanded = false;
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(VisibleLabel("Appearance") is null &&
+       ReferenceEquals(topicModel.SelectedNode, topicModel.Roots[0].Children[1]) &&
+       topicDetail.Text == "Change how the example looks.",
+    "Collapsing Guides hides children but keeps selected data and detail in this example");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

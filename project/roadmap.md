@@ -49,3 +49,5 @@ Control-Referenz [#81](https://github.com/MaikHo/Maiks-UI-Casebook/issues/81): D
 Control-Referenz [#83](https://github.com/MaikHo/Maiks-UI-Casebook/issues/83): TimePicker für eine optionale Uhrzeit; Popup-Bestätigung, Abbruch, Minutenraster und Rücksetzen getrennt prüfen.
 
 Control-Referenz [#87](https://github.com/MaikHo/Maiks-UI-Casebook/issues/87): TabControl mit getrenntem Kopf- und Inhaltstemplate; Objektbindung, sichtbaren Inhaltswechsel und Rückweg aus dem ViewModel prüfen.
+
+Control-Referenz [#89](https://github.com/MaikHo/Maiks-UI-Casebook/issues/89): TreeView mit gebundener Kindliste, Objektbindung und getrenntem Detailbereich.

@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.TopicTreeView"
+             x:DataType="local:TopicTreeViewModel"
+             x:CompileBindings="True">
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="12">
+        <TreeView x:Name="TopicTree" ItemsSource="{Binding Roots}"
+                  SelectedItem="{Binding SelectedNode, Mode=TwoWay}">
+            <TreeView.ItemTemplate>
+                <TreeDataTemplate DataType="local:TopicNode" ItemsSource="{Binding Children}">
+                    <TextBlock Text="{Binding Title}" />
+                </TreeDataTemplate>
+            </TreeView.ItemTemplate>
+        </TreeView>
+        <TextBlock x:Name="TopicDetail" Grid.Column="1"
+                   Text="{Binding SelectedDetail}" TextWrapping="Wrap" />
+    </Grid>
+</UserControl>
