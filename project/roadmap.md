@@ -36,3 +36,5 @@ Praxisfall [#66](https://github.com/MaikHo/Maiks-UI-Casebook/issues/66): Textent
 Control-Referenz [#67](https://github.com/MaikHo/Maiks-UI-Casebook/issues/67): Slider mit Tastaturbedienung und Wert zwischen zwei Rastermarken; Headless, GitHub-CI und öffentliche Fassungen getrennt prüfen.
 
 Praxisbeispiel [#70](https://github.com/MaikHo/Maiks-UI-Casebook/issues/70): Abbruchsignal und Freigabe zur Anzeige einer asynchronen Vorschau getrennt erklären.
+
+Control-Referenz [#74](https://github.com/MaikHo/Maiks-UI-Casebook/issues/74): CheckBox mit drei Zuständen und TwoWay-Binding; Klickfolge und Rückweg vom ViewModel getrennt vom binären Modus prüfen.

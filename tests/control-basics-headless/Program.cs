@@ -288,6 +288,36 @@ Assert(!itemProgress.IsIndeterminate && itemProgress.Value == itemProgress.Maxim
     && !progressNext.IsEffectivelyEnabled, "Completion is displayed and stops the demo");
 window.Close();
 
+var reviewChoice = new ReviewChoiceView();
+window = Show(reviewChoice);
+var reviewChoiceModel = (ReviewChoiceViewModel)reviewChoice.DataContext!;
+var draftChoice = reviewChoice.FindControl<CheckBox>("DraftChoice")!;
+var draftDecision = reviewChoice.FindControl<TextBlock>("DraftDecision")!;
+var onlyUnread = reviewChoice.FindControl<CheckBox>("OnlyUnread")!;
+Assert(draftChoice.IsChecked == false && draftDecision.Text == "No: leave the draft out.",
+    "The draft check box starts with an explicit no");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked == true && reviewChoiceModel.IncludeDraft == true
+    && draftDecision.Text == "Yes: include the draft.", "First click writes true to the model");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked is null && reviewChoiceModel.IncludeDraft is null
+    && draftDecision.Text == "Not decided yet.", "Second click writes null and reports uncertainty");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked == false && reviewChoiceModel.IncludeDraft == false
+    && draftDecision.Text == "No: leave the draft out.", "Third click writes false");
+reviewChoiceModel.IncludeDraft = null;
+Dispatcher.UIThread.RunJobs();
+Assert(draftChoice.IsChecked is null && draftDecision.Text == "Not decided yet.",
+    "A model update returns through the bindings to the rendered view");
+Assert(!onlyUnread.IsThreeState && onlyUnread.IsChecked == false, "Binary check box starts unchecked");
+Click(window, onlyUnread);
+Assert(onlyUnread.IsChecked == true && reviewChoiceModel.IncludeDraft is null,
+    "The binary check box checks without affecting the draft choice");
+Click(window, onlyUnread);
+Assert(onlyUnread.IsChecked == false && reviewChoiceModel.IncludeDraft is null,
+    "The binary click cycle returns straight to false");
+window.Close();
+
 var pendingPreviews = new List<(string Option, CancellationToken Token, TaskCompletionSource<string> Result)>();
 var asyncPreview = new AsyncPreviewView((option, token) =>
 {
@@ -334,7 +364,7 @@ FinishOnUi(canceled);
 Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, and async preview cancellation/publication");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
