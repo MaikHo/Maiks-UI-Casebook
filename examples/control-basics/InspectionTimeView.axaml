@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.InspectionTimeView"
+             x:DataType="local:InspectionTimeViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="12" Spacing="8">
+        <TextBlock Text="Inspection time (optional)" />
+        <TimePicker x:Name="TimeInput" ClockIdentifier="24HourClock" MinuteIncrement="15"
+                    SelectedTime="{Binding InspectionTime, Mode=TwoWay}" />
+        <Button x:Name="ResetTime" Content="Clear time" Click="ClearTime" />
+    </StackPanel>
+</UserControl>

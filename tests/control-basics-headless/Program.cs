@@ -479,7 +479,55 @@ Assert(datePicker.SelectedDate is null && dateModel.InspectionDate is null,
     "The reset button keeps null rather than substituting today");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, and async preview cancellation/publication");
+var timeView = new InspectionTimeView();
+window = Show(timeView);
+var timeModel = (InspectionTimeViewModel)timeView.DataContext!;
+var timePicker = timeView.FindControl<TimePicker>("TimeInput")!;
+var resetTime = timeView.FindControl<Button>("ResetTime")!;
+Assert(timePicker.SelectedTime is null && timeModel.InspectionTime is null, "The optional time starts empty");
+var timeFlyout = timePicker.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_FlyoutButton");
+var timePopup = timePicker.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.Popup>().Single();
+Click(window, timeFlyout);
+Assert(timePopup.IsOpen && timeModel.InspectionTime is null, "Opening an empty picker does not set a time");
+var timePresenter = (TimePickerPresenter)timePopup.Child!;
+timePresenter.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Escape });
+Dispatcher.UIThread.RunJobs();
+Assert(!timePopup.IsOpen && timeModel.InspectionTime is null, "Escaping the empty picker keeps null");
+
+var initialTime = new TimeSpan(9, 0, 0);
+timeModel.InspectionTime = initialTime;
+Dispatcher.UIThread.RunJobs();
+Assert(timePicker.SelectedTime == initialTime, "The model sets the selected time");
+Click(window, timeFlyout);
+Assert(timePopup.IsOpen, "The existing time can be edited");
+timePresenter = (TimePickerPresenter)timePopup.Child!;
+var minutes = timePresenter.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.DateTimePickerPanel>().Single(b => b.Name == "PART_MinuteSelector");
+minutes.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Down });
+Dispatcher.UIThread.RunJobs();
+Assert(minutes.SelectedValue == 15 && timeModel.InspectionTime == initialTime,
+    "The minute selector advances by 15 without immediately changing the model");
+var confirmTime = timePresenter.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_AcceptButton");
+confirmTime.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+var confirmedTime = initialTime.Add(TimeSpan.FromMinutes(15));
+Assert(!timePopup.IsOpen && timePicker.SelectedTime == confirmedTime && timeModel.InspectionTime == confirmedTime,
+    "Confirmation publishes the selected quarter hour to the model");
+
+Click(window, timeFlyout);
+timePresenter = (TimePickerPresenter)timePopup.Child!;
+minutes = timePresenter.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.DateTimePickerPanel>().Single(b => b.Name == "PART_MinuteSelector");
+minutes.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Down });
+Dispatcher.UIThread.RunJobs();
+Assert(minutes.SelectedValue == 30, "The second edit changes the popup's minute");
+timePresenter.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Escape });
+Dispatcher.UIThread.RunJobs();
+Assert(!timePopup.IsOpen && timePicker.SelectedTime == confirmedTime && timeModel.InspectionTime == confirmedTime,
+    "Escape closes the popup without publishing the second edit");
+Click(window, resetTime);
+Assert(timePicker.SelectedTime is null && timeModel.InspectionTime is null, "The reset button keeps null rather than midnight");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
