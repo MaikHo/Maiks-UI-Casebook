@@ -32,3 +32,5 @@ Display Name shows validation errors while you type. An invalid draft never chan
 Slider shows a preview level as a percentage. Focus the control and use the arrow keys. Nothing is saved.
 
 Async Preview separates requesting cancellation from deciding whether a result may update the display. Start A, cancel, then start B.
+
+ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next demo step** twice.

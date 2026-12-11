@@ -270,6 +270,24 @@ Dispatcher.UIThread.RunJobs();
 Assert(slider.Value == 100, "RangeBase still clamps a bound value outside the range");
 window.Close();
 
+var progressView = new ProgressView();
+window = Show(progressView);
+var itemProgress = progressView.FindControl<ProgressBar>("ItemProgress")!;
+var progressStatus = progressView.FindControl<TextBlock>("ProgressStatus")!;
+var progressNext = progressView.FindControl<Button>("AdvanceProgress")!;
+Assert(itemProgress.IsIndeterminate && itemProgress.ShowProgressText
+    && progressStatus.IsEffectivelyVisible && progressStatus.Text == "Finding items; total unknown.",
+    "Unknown total has indeterminate mode and a visible status");
+Click(window, progressNext);
+Assert(!itemProgress.IsIndeterminate && itemProgress.Minimum == 0 && itemProgress.Maximum == 4
+    && itemProgress.Value == 1 && progressStatus.Text == "Processed 1 of 4 items.",
+    "The first step switches to determinate progress and shows a count");
+Click(window, progressNext);
+Assert(!itemProgress.IsIndeterminate && itemProgress.Value == itemProgress.Maximum
+    && progressStatus.IsEffectivelyVisible && progressStatus.Text == "Finished: 4 of 4 items."
+    && !progressNext.IsEffectivelyEnabled, "Completion is displayed and stops the demo");
+window.Close();
+
 var pendingPreviews = new List<(string Option, CancellationToken Token, TaskCompletionSource<string> Result)>();
 var asyncPreview = new AsyncPreviewView((option, token) =>
 {
@@ -316,7 +334,7 @@ FinishOnUi(canceled);
 Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, and async preview cancellation/publication");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

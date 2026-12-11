@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ProgressView"
+             x:DataType="local:ProgressViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <ProgressBar x:Name="ItemProgress" Minimum="0" Maximum="4"
+                     Value="{Binding CompletedItems, Mode=OneWay}"
+                     IsIndeterminate="{Binding IsIndeterminate}"
+                     ShowProgressText="True" />
+        <TextBlock x:Name="ProgressStatus" Text="{Binding Status}" />
+        <Button x:Name="AdvanceProgress" Content="Next demo step"
+                IsEnabled="{Binding CanAdvance}" Click="AdvanceDemo" />
+    </StackPanel>
+</UserControl>
