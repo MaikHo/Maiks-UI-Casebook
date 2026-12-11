@@ -2,11 +2,11 @@
 
 Nutze RadioButtons für wenige sichtbare Alternativen, von denen höchstens eine gewählt wird. Für mehrere unabhängige Häkchen passt eine [CheckBox](https://maikho.github.io/Maiks-UI-Casebook/de/controls/checkbox/) besser.
 
-Wie die Auswahl zum ViewModel und zurück zum Control gelangt, zeigt der Grundlagenartikel [Binding: DataContext und TwoWay](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/).
-
 ## Was gehört zur Gruppe? <!-- casebook:type-and-api -->
 
 Ein nichtleerer `GroupName` gilt in Avalonia 12.2.1 innerhalb derselben Presentation Source, etwa in einem Fenster. Zwei verschiedene Container trennen diese Gruppe also nicht. Ohne Namen vergleicht Avalonia dagegen logische Geschwister unter demselben Elternobjekt. Eine neue Gruppe darf ohne Auswahl beginnen. Der erneute Klick auf eine ausgewählte Option wählt sie nicht ab.
+
+Wie die Auswahl zum ViewModel und zurück zum Control gelangt, zeigt der Grundlagenartikel [Binding: DataContext und TwoWay](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/).
 
 ## Ausprobieren <!-- casebook:expected-result -->
 
