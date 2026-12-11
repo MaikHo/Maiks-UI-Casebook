@@ -705,6 +705,17 @@ Dispatcher.UIThread.RunJobs();
 Assert(exportModel.PreviewCount == 2 && ReferenceEquals(exportModel.LastFormat, exportModel.AlternateFormat) &&
        exportStatus.Text == "Preview txt: 2", "The flyout entry runs only the separate text command");
 alternatives.Hide();
+Dispatcher.UIThread.RunJobs();
+Assert(split.Focus(), "SplitButton accepts focus");
+window.KeyPressQwerty(PhysicalKey.F4, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.F4, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(alternatives.IsOpen && exportModel.PreviewCount == 2, "F4 opens the flyout without running a command");
+alternatives.Hide();
+split.Command = new DisabledPreviewCommand();
+Dispatcher.UIThread.RunJobs();
+Assert(!split.IsEffectivelyEnabled && !secondaryPreview.IsEffectivelyEnabled,
+    "Disabling the primary command disables the entire SplitButton");
 window.Close();
 
 Console.WriteLine("OK: SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
