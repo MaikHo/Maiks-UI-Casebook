@@ -45,3 +45,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **MaskedTextBox:** Pflicht- und optionale Ziffern eingeben und eine davon unabhängige Fachregel prüfen.
 
 **TabControl:** Öffne im Beispiel-Reiter zuerst General, dann Display. Reiterkopf und Inhalt stammen aus demselben ausgewählten Datenobjekt, verwenden aber verschiedene Templates.
+
+**TreeView:** Klappe Guides auf und wähle Setup oder Appearance. Die Auswahl ist ein Datenobjekt, nicht die Nummer einer sichtbaren Zeile.
