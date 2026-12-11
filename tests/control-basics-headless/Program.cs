@@ -641,7 +641,46 @@ Assert(VisibleLabel("Appearance") is null &&
     "Collapsing Guides hides children but keeps selected data and detail in this example");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, and async preview cancellation/publication");
+var topicSearchView = new TopicSearchView();
+window = Show(topicSearchView);
+var topicSearch = topicSearchView.FindControl<AutoCompleteBox>("TopicSearch")!;
+var topicSearchStatus = topicSearchView.FindControl<TextBlock>("SelectedTopicInfo")!;
+var searchModel = (TopicSearchViewModel)topicSearchView.DataContext!;
+TopicChoice[] observedSuggestions = [];
+topicSearch.Populated += (_, e) => observedSuggestions = e.Data.Cast<TopicChoice>().ToArray();
+var searchInput = topicSearch.GetVisualDescendants().OfType<TextBox>().Single();
+Assert(searchModel.SelectedTopic is null && topicSearchStatus.Text == "No topic selected" &&
+       !topicSearch.IsDropDownOpen, "AutoCompleteBox starts without a selection or open list");
+Assert(searchInput.Focus(), "AutoCompleteBox inner text field receives focus");
+window.KeyTextInput("S");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "S" && !topicSearch.IsDropDownOpen && searchModel.SelectedTopic is null,
+    "One character updates the editable text but does not open suggestions");
+window.KeyTextInput("e");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "Se" && topicSearch.IsDropDownOpen && searchModel.SelectedTopic is null &&
+       observedSuggestions.SequenceEqual(searchModel.Topics.Take(2)),
+    "A matching prefix opens suggestions without selecting a topic");
+searchInput.SelectAll();
+window.KeyTextInput("ZZ");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "ZZ" && !topicSearch.IsDropDownOpen && searchModel.SelectedTopic is null &&
+       observedSuggestions.Length == 0,
+    "A non-matching prefix does not create or select a topic");
+searchInput.SelectAll();
+window.KeyTextInput("Sett");
+Dispatcher.UIThread.RunJobs();
+Assert(topicSearch.IsDropDownOpen && searchModel.SelectedTopic is null,
+    "Unique non-exact prefix offers a suggestion without a selection");
+window.KeyPressQwerty(PhysicalKey.ArrowDown, Avalonia.Input.RawInputModifiers.None);
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(searchModel.SelectedTopic, searchModel.Topics[1]) &&
+       topicSearchStatus.Text == "Selected ID: doc:settings" && !topicSearch.IsDropDownOpen,
+    "Accepting Settings binds the object and closes the suggestions");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

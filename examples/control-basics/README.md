@@ -47,3 +47,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **TabControl:** In the sample tab, switch from General to Display. The header and page content use different templates and come from the same selected data object.
 
 **TreeView:** Expand Guides and select Setup or Appearance. The selection is a data object, not the position of a visible row.
+
+**AutoCompleteBox:** Type part of a title, choose a suggestion, and check the selected topic object's ID.

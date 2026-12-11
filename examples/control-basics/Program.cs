@@ -50,7 +50,8 @@ public sealed class SampleApp : Application
                         new() { Header = "TimePicker", Content = new InspectionTimeView() },
                         new() { Header = "MaskedTextBox", Content = new InspectionCodeView() },
                         new() { Header = "TabControl", Content = new SettingsTabsView() },
-                        new() { Header = "TreeView", Content = new TopicTreeView() }
+                        new() { Header = "TreeView", Content = new TopicTreeView() },
+                        new() { Header = "AutoCompleteBox", Content = new TopicSearchView() }
                     }
                 }
             };
