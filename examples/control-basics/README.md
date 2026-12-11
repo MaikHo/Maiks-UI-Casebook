@@ -36,3 +36,5 @@ Async Preview separates requesting cancellation from deciding whether a result m
 ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next demo step** twice.
 
 **CheckBox:** Click the draft choice three times to see no → yes → undecided → no. The second check box is an independent two-state control; it does not filter real data.
+
+**RadioButton:** Choose Compact or Detailed across the two columns. Export preview is independent. The unnamed A/B pairs apply only within their own row.
