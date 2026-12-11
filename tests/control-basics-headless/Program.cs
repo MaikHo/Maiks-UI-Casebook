@@ -318,6 +318,63 @@ Assert(onlyUnread.IsChecked == false && reviewChoiceModel.IncludeDraft is null,
     "The binary click cycle returns straight to false");
 window.Close();
 
+var radio = new RadioChoiceView();
+window = Show(radio);
+var density = (RadioChoiceViewModel)radio.DataContext!;
+var compact = radio.FindControl<RadioButton>("Compact")!;
+var detailed = radio.FindControl<RadioButton>("Detailed")!;
+var export = radio.FindControl<RadioButton>("Export")!;
+var leftA = radio.FindControl<RadioButton>("LeftA")!;
+var leftB = radio.FindControl<RadioButton>("LeftB")!;
+var rightA = radio.FindControl<RadioButton>("RightA")!;
+var rightB = radio.FindControl<RadioButton>("RightB")!;
+Assert(compact.IsChecked == true && detailed.IsChecked == false
+    && density.Density == PreviewDensity.Compact, "Bound selection starts with Compact");
+Click(window, export);
+Click(window, detailed);
+Assert(detailed.IsChecked == true && compact.IsChecked == false
+    && density.Density == PreviewDensity.Detailed && export.IsChecked == true,
+    "Same name spans containers while a different named group stays selected");
+Click(window, detailed);
+Assert(detailed.IsChecked == true && density.Density == PreviewDensity.Detailed,
+    "Clicking the same selected option does not clear it");
+density.Density = PreviewDensity.Compact;
+Dispatcher.UIThread.RunJobs();
+Assert(compact.IsChecked == true && detailed.IsChecked == false,
+    "Model updates both projections back into the view");
+Click(window, leftA);
+Click(window, rightA);
+Click(window, leftB);
+Assert(leftA.IsChecked == false && leftB.IsChecked == true
+    && rightA.IsChecked == true && rightB.IsChecked == false,
+    "Unnamed groups use logical siblings, not the whole window");
+Click(window, rightB);
+Assert(rightB.IsChecked == true && rightA.IsChecked == false
+    && leftB.IsChecked == true && compact.IsChecked == true && export.IsChecked == true,
+    "Other unnamed siblings form a separate group without touching named groups");
+window.Close();
+
+// Independent oracle: bindings can deselect the other item without a working GroupName.
+var namedLeft = new RadioButton { GroupName = "Standalone", Content = "Left" };
+var namedRight = new RadioButton { GroupName = "Standalone", Content = "Right" };
+var namedOther = new RadioButton { GroupName = "Independent", Content = "Other" };
+window = Show(new StackPanel
+{
+    Children =
+    {
+        new StackPanel { Children = { namedLeft, namedOther } },
+        new StackPanel { Children = { namedRight } }
+    }
+});
+Click(window, namedLeft);
+Click(window, namedOther);
+Assert(namedLeft.IsChecked == true && namedOther.IsChecked == true,
+    "Different names may both remain selected");
+Click(window, namedRight);
+Assert(namedLeft.IsChecked == false && namedRight.IsChecked == true && namedOther.IsChecked == true,
+    "Same named group deselects across containers even without bindings");
+window.Close();
+
 var pendingPreviews = new List<(string Option, CancellationToken Token, TaskCompletionSource<string> Result)>();
 var asyncPreview = new AsyncPreviewView((option, token) =>
 {
@@ -364,7 +421,7 @@ FinishOnUi(canceled);
 Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, and async preview cancellation/publication");
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

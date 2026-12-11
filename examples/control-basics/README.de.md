@@ -36,3 +36,5 @@ Async Preview zeigt den Unterschied zwischen einem Abbruchsignal und der Entsche
 ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4. Klicke zweimal auf **Next demo step**.
 
 **CheckBox:** Klicke dreimal auf die Entwurfsauswahl: Nein → Ja → Unentschieden → Nein. Die zweite CheckBox bleibt zweistufig und filtert keine echten Daten.
+
+**RadioButton:** Wähle Compact oder Detailed über beide Spalten hinweg. Export preview bleibt unabhängig. Die unbenannten A/B-Paare gelten jeweils nur in ihrer Zeile.

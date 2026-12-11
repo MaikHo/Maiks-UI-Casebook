@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.RadioChoiceView"
+             x:DataType="local:RadioChoiceViewModel"
+             x:CompileBindings="True">
+    <Grid Margin="12" ColumnDefinitions="*,*" ColumnSpacing="12">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Preview" />
+            <RadioButton x:Name="Compact" GroupName="Density" Content="Compact"
+                         IsChecked="{Binding IsCompact, Mode=TwoWay}" />
+            <RadioButton x:Name="Export" GroupName="Export" Content="Export preview" />
+            <TextBlock Text="Unnamed left" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <RadioButton x:Name="LeftA" Content="A" />
+                <RadioButton x:Name="LeftB" Content="B" />
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="4">
+            <TextBlock Text="Preview continued" />
+            <RadioButton x:Name="Detailed" GroupName="Density" Content="Detailed"
+                         IsChecked="{Binding IsDetailed, Mode=TwoWay}" />
+            <TextBlock Text="Unnamed right" />
+            <StackPanel Orientation="Horizontal" Spacing="4">
+                <RadioButton x:Name="RightA" Content="A" />
+                <RadioButton x:Name="RightB" Content="B" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
