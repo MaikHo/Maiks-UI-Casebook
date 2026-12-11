@@ -680,7 +680,34 @@ Assert(ReferenceEquals(searchModel.SelectedTopic, searchModel.Topics[1]) &&
     "Accepting Settings binds the object and closes the suggestions");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var exportView = new ExportActionsView();
+window = Show(exportView);
+var split = exportView.FindControl<SplitButton>("PreviewSplit")!;
+var exportModel = (ExportActionsViewModel)exportView.DataContext!;
+var exportStatus = exportView.FindControl<TextBlock>("PreviewStatus")!;
+var primaryPreview = split.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_PrimaryButton");
+var secondaryPreview = split.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_SecondaryButton");
+var alternatives = (Flyout)split.Flyout!;
+var textPreview = (Button)alternatives.Content!;
+Assert(exportModel.PreviewCount == 0 && exportStatus.Text == "No preview", "SplitButton starts without a preview");
+Click(window, primaryPreview);
+Assert(exportModel.PreviewCount == 1 && ReferenceEquals(exportModel.LastFormat, exportModel.DefaultFormat) &&
+       exportStatus.Text == "Preview pdf: 1" && !alternatives.IsOpen,
+    "The primary part runs the PDF command once without opening the flyout");
+Click(window, secondaryPreview);
+Assert(alternatives.IsOpen && exportModel.PreviewCount == 1 && exportStatus.Text == "Preview pdf: 1",
+    "Opening the alternatives does not run either command");
+var overlayHost = TopLevel.GetTopLevel(textPreview)!;
+var midpoint = textPreview.TranslatePoint(new Point(textPreview.Bounds.Width / 2, textPreview.Bounds.Height / 2), overlayHost)!.Value;
+overlayHost.MouseDown(midpoint, MouseButton.Left);
+overlayHost.MouseUp(midpoint, MouseButton.Left);
+Dispatcher.UIThread.RunJobs();
+Assert(exportModel.PreviewCount == 2 && ReferenceEquals(exportModel.LastFormat, exportModel.AlternateFormat) &&
+       exportStatus.Text == "Preview txt: 2", "The flyout entry runs only the separate text command");
+alternatives.Hide();
+window.Close();
+
+Console.WriteLine("OK: SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
@@ -738,4 +765,11 @@ static void Assert(bool condition, string message)
 {
     if (!condition)
         throw new Exception(message);
+}
+
+sealed class DisabledPreviewCommand : System.Windows.Input.ICommand
+{
+    public bool CanExecute(object? parameter) => false;
+    public void Execute(object? parameter) => throw new InvalidOperationException("Disabled command must not run");
+    public event EventHandler? CanExecuteChanged { add { } remove { } }
 }

@@ -49,3 +49,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **TreeView:** Expand Guides and select Setup or Appearance. The selection is a data object, not the position of a visible row.
 
 **AutoCompleteBox:** Type part of a title, choose a suggestion, and check the selected topic object's ID.
+
+**SplitButton:** Run the PDF preview with the primary button. Open the menu and choose the text preview; opening alone does not change the result. No file is written.
