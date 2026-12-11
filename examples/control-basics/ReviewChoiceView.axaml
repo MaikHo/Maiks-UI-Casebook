@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ReviewChoiceView"
+             x:DataType="local:ReviewChoiceViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <CheckBox x:Name="DraftChoice" Content="Include the draft in the review"
+                  IsThreeState="True" IsChecked="{Binding IncludeDraft, Mode=TwoWay}" />
+        <TextBlock x:Name="DraftDecision" Text="{Binding DecisionText}" />
+        <CheckBox x:Name="OnlyUnread" Content="Show unread items only"
+                  IsThreeState="False" />
+    </StackPanel>
+</UserControl>

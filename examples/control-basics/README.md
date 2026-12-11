@@ -34,3 +34,5 @@ Slider shows a preview level as a percentage. Focus the control and use the arro
 Async Preview separates requesting cancellation from deciding whether a result may update the display. Start A, cancel, then start B.
 
 ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next demo step** twice.
+
+**CheckBox:** Click the draft choice three times to see no → yes → undecided → no. The second check box is an independent two-state control; it does not filter real data.

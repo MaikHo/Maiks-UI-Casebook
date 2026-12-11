@@ -42,7 +42,8 @@ public sealed class SampleApp : Application
                         new() { Header = "Display Name", Content = new DisplayNameView() },
                         new() { Header = "Slider", Content = new SliderPreviewView() },
                         new() { Header = "Async Preview", Content = new AsyncPreviewView() },
-                        new() { Header = "ProgressBar", Content = new ProgressView() }
+                        new() { Header = "ProgressBar", Content = new ProgressView() },
+                        new() { Header = "CheckBox", Content = new ReviewChoiceView() }
                     }
                 }
             };
