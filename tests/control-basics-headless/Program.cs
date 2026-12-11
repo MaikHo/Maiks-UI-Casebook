@@ -421,7 +421,33 @@ FinishOnUi(canceled);
 Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
 window.Close();
 
-Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, and async preview cancellation/publication");
+var detailsView = new DetailsView();
+window = Show(detailsView);
+var detailsModel = (DetailsViewModel)detailsView.DataContext!;
+var expander = detailsView.FindControl<Expander>("Details")!;
+var detailText = detailsView.FindControl<TextBlock>("DetailText")!;
+var detailsHeader = expander.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.ToggleButton>().Single();
+Assert(!expander.IsExpanded && !detailsModel.ShowDetails && !(window.GetVisualDescendants().Contains(detailText) && detailText.IsEffectivelyVisible),
+    "Expander starts closed and the detail is not effectively visible");
+Click(window, detailsHeader);
+window.UpdateLayout();
+Assert(expander.IsExpanded && detailsModel.ShowDetails && (window.GetVisualDescendants().Contains(detailText) && detailText.IsEffectivelyVisible),
+    "Expander header click opens content and updates the ViewModel");
+detailsModel.ShowDetails = false;
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(!expander.IsExpanded && !(window.GetVisualDescendants().Contains(detailText) && detailText.IsEffectivelyVisible),
+    "ViewModel closes Expander and hides the detail");
+Assert(detailsHeader.Focus(), "Expander header receives keyboard focus");
+window.KeyPressQwerty(PhysicalKey.Space, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Space, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(expander.IsExpanded && detailsModel.ShowDetails && (window.GetVisualDescendants().Contains(detailText) && detailText.IsEffectivelyVisible),
+    "Space opens the focused Expander header");
+window.Close();
+
+Console.WriteLine("OK: Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

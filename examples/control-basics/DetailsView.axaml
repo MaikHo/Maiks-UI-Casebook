@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.DetailsView"
+             x:DataType="local:DetailsViewModel"
+             x:CompileBindings="True">
+    <!-- casebook:begin details-markup -->
+    <Expander x:Name="Details" Header="Connection details" Margin="12"
+              ExpandDirection="Down" IsExpanded="{Binding ShowDetails, Mode=TwoWay}">
+        <TextBlock x:Name="DetailText" Text="Mode: offline" />
+    </Expander>
+    <!-- casebook:end details-markup -->
+</UserControl>

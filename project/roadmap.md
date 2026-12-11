@@ -40,3 +40,5 @@ Praxisbeispiel [#70](https://github.com/MaikHo/Maiks-UI-Casebook/issues/70): Abb
 Control-Referenz [#74](https://github.com/MaikHo/Maiks-UI-Casebook/issues/74): CheckBox mit drei Zuständen und TwoWay-Binding; Klickfolge und Rückweg vom ViewModel getrennt vom binären Modus prüfen.
 
 Control-Referenz [#76](https://github.com/MaikHo/Maiks-UI-Casebook/issues/76): RadioButton mit benannten Gruppen über Containergrenzen, unbenannten logischen Geschwistern und eindeutigem Auswahlwert.
+
+Control-Referenz [#79](https://github.com/MaikHo/Maiks-UI-Casebook/issues/79): Expander mit gebundenem UI-Zustand, sichtbarem Inhalt und Tastaturpfad.

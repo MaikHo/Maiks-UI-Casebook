@@ -44,7 +44,8 @@ public sealed class SampleApp : Application
                         new() { Header = "Async Preview", Content = new AsyncPreviewView() },
                         new() { Header = "ProgressBar", Content = new ProgressView() },
                         new() { Header = "CheckBox", Content = new ReviewChoiceView() },
-                        new() { Header = "RadioButton", Content = new RadioChoiceView() }
+                        new() { Header = "RadioButton", Content = new RadioChoiceView() },
+                        new() { Header = "Expander", Content = new DetailsView() }
                     }
                 }
             };
