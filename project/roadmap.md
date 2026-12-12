@@ -73,3 +73,5 @@ Control-Referenz [#108](https://github.com/MaikHo/Maiks-UI-Casebook/issues/108):
 Controls: [#110](https://github.com/MaikHo/Maiks-UI-Casebook/issues/110) erklärt die getrennte Reiterwahl und Inhaltsanzeige mit TabStrip.
 
 Controls: [#112](https://github.com/MaikHo/Maiks-UI-Casebook/issues/112) erklärt Skalierung und Zuschnitt mit Viewbox.
+
+Controls: [#114](https://github.com/MaikHo/Maiks-UI-Casebook/issues/114) erklärt templatisierte Daten und direkt eingebettete Controls im selben Beispiel. Native und öffentliche Abnahme bleiben getrennt.
