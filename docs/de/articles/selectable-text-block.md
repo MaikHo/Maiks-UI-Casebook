@@ -1,6 +1,6 @@
 # SelectableTextBlock: Diagnosetext markieren und kopieren
 
-Eine Diagnose soll sich kopieren lassen, ohne dass jemand den angezeigten Text im Fenster versehentlich überschreibt. Dafür reicht ein `SelectableTextBlock`: Anders als ein normales `TextBlock` unterstützt er die Textauswahl. Er ist aber kein Eingabefeld wie eine `TextBox`.
+Eine Diagnose soll sich kopieren lassen, ohne dass jemand den angezeigten Text im Fenster versehentlich überschreibt. Dafür reicht ein `SelectableTextBlock`: Anders als ein einfacher `TextBlock` unterstützt er die Textauswahl. Er ist aber kein Eingabefeld wie eine `TextBox`.
 
 ## Ausprobieren <!-- casebook:expected-result -->
 
@@ -12,13 +12,15 @@ Starte `dotnet run --project examples/control-basics` und öffne **SelectableTex
 
 {{code path="DiagnosticTextView.axaml" region="diagnostic-text"}}
 
-Der zweite Ausschnitt steht im selben `StackPanel`. Sein Binding liest `SelectedText` direkt vom Element `DiagnosticLine`; es schreibt nichts zurück und braucht deshalb weder ein Model noch ein ViewModel. Werden die Ausschnitte übernommen, muss der Elementname in beiden übereinstimmen. Für allgemeine Binding-Grundlagen siehe [Binding](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/).
+Der zweite Ausschnitt steht im selben `StackPanel`. Sein Binding liest `SelectedText` direkt vom Element `DiagnosticLine`; es schreibt nichts zurück und braucht deshalb weder ein Model noch ein ViewModel. Werden die Ausschnitte übernommen, muss der Elementname in beiden übereinstimmen.
 
 {{code path="DiagnosticTextView.axaml" region="selected-text"}}
 
 [Vollständiges Beispielprojekt](../../../examples/control-basics/README.de.md)
 
 ## Prüfung und Grenzen <!-- casebook:verification -->
+
+[Binding-Grundlagen](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/)
 
 Linux Headless prüft Fokus, Strg+A, die sichtbare Rückmeldung zur Teilauswahl, genau eine Kopieranforderung für die Auswahl und keine weitere bei leerer Auswahl. Dabei bleibt die Originalzeile unverändert. Der Test fängt das Kopierereignis ab; er prüft nicht die native Zwischenablage. Zeigerauswahl, plattformspezifische Kürzel und Screenreader sind nicht nativ getestet.
 
