@@ -976,7 +976,30 @@ Assert(ReferenceEquals(sectionsStrip.SelectedItem, stripModel.Sections[0]) &&
     "ViewModel selection updates both the TabStrip and separate content");
 window.Close();
 
-Console.WriteLine("OK: TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var badgeView = new BadgeScaleView();
+window = Show(badgeView, 560);
+void VerifyBadge(string prefix, double expectedWidth, double expectedHeight)
+{
+    var child = badgeView.FindControl<Border>(prefix + "Badge")!;
+    Assert(child.Bounds.Size == new Size(100, 50), $"{prefix}: authored child size stays 100 x 50");
+    var origin = child.TranslatePoint(new Point(0, 0), window)!.Value;
+    var corner = child.TranslatePoint(new Point(100, 50), window)!.Value;
+    var size = corner - origin;
+    Assert(Math.Abs(size.X - expectedWidth) < 0.1 && Math.Abs(size.Y - expectedHeight) < 0.1,
+        $"{prefix}: transformed bounds are {expectedWidth} x {expectedHeight}; got {size.X} x {size.Y}");
+}
+Assert(new Viewbox().Stretch == Avalonia.Media.Stretch.Uniform &&
+       new Viewbox().StretchDirection == Avalonia.Media.StretchDirection.Both,
+    "Viewbox defaults preserve ratio and scale in both directions");
+VerifyBadge("Fit", 120, 60);
+VerifyBadge("Cover", 200, 100);
+VerifyBadge("Fill", 120, 100);
+VerifyBadge("Down", 100, 50);
+var coverBox = badgeView.FindControl<Viewbox>("CoverBox")!;
+Assert(coverBox.ClipToBounds, "UniformToFill Viewbox enables clipping");
+window.Close();
+
+Console.WriteLine("OK: Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

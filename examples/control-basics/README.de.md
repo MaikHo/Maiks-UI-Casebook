@@ -67,3 +67,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **SplitView:** Schalte **Tools** ein und aus. Die Vorschau bleibt sichtbar.
 
 **TabStrip:** Reiterwahl als Objekt und separat gebundener Inhaltsbereich.
+
+**Viewbox:** Dasselbe Kind einpassen, zuschneiden, verzerren oder nicht vergrößern.
