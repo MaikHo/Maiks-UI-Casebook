@@ -53,7 +53,8 @@ public sealed class SampleApp : Application
                         new() { Header = "TreeView", Content = new TopicTreeView() },
                         new() { Header = "AutoCompleteBox", Content = new TopicSearchView() },
                         new() { Header = "SplitButton", Content = new ExportActionsView() },
-                        new() { Header = "ScrollViewer", Content = new ScrollAreaView() }
+                        new() { Header = "ScrollViewer", Content = new ScrollAreaView() },
+                        new() { Header = "MenuItem", Content = new MenuPreviewView() }
                     }
                 }
             };
