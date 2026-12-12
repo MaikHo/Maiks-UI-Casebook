@@ -59,3 +59,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **GridSplitter:** Ziehe den Teiler zwischen Quellen und Vorschau. Bewege ihn auch mit den Pfeiltasten und probiere die Mindestbreite aus.
 
 **Calendar:** Wähle im Juni 2027 den 14. und 16. für einen zusammenhängenden Bereich. Ein Klick auf den gesperrten 18. ändert die Auswahl nicht.
+
+**RepeatButton:** Halte die Taste, bis die Vorschau weiterschaltet. Lassen sich die Schritte nach dem Loslassen noch ändern? Bei 8 ist Schluss.

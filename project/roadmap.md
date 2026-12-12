@@ -63,3 +63,5 @@ Control-Referenz [#97](https://github.com/MaikHo/Maiks-UI-Casebook/issues/97): M
 Control-Referenz [#99](https://github.com/MaikHo/Maiks-UI-Casebook/issues/99): GridSplitter mit eigener Trennspalte. Headless prüft Ziehen, Tastatur und Mindestbreite.
 
 Control-Referenz [#101](https://github.com/MaikHo/Maiks-UI-Casebook/issues/101): Calendar trennt Anzeigemonat, ausgewählten Zeitraum und gesperrte Tage.
+
+Control-Referenz [#103](https://github.com/MaikHo/Maiks-UI-Casebook/issues/103): RepeatButton trennt ersten Klick, Wiederholung und begrenzte Fachaktion.

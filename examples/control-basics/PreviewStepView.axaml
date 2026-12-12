@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PreviewStepView">
+    <!-- casebook:begin step-view -->
+    <StackPanel Margin="12" Spacing="8">
+        <TextBlock Text="Preview step" />
+        <RepeatButton x:Name="NextStep"
+                      Content="Hold to advance"
+                      ClickMode="Press"
+                      Delay="450"
+                      Interval="125"
+                      Click="Advance" />
+        <TextBlock x:Name="StepSummary" Text="Step 0 / 8" />
+    </StackPanel>
+    <!-- casebook:end step-view -->
+</UserControl>

@@ -59,3 +59,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **GridSplitter:** Drag the divider between Sources and Preview. Use the arrow keys as well and check the minimum width.
 
 **Calendar:** In June 2027, click the 14th and 16th for a continuous range. Clicking the unavailable 18th leaves the selection unchanged.
+
+**RepeatButton:** Hold to advance the preview, then release to stop repeating. The preview stops at step 8.
