@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.BookingCalendarView">
+    <!-- casebook:begin calendar-view -->
+    <StackPanel Margin="12" Spacing="8">
+        <TextBlock Text="Booking period (example)" />
+        <Calendar x:Name="BookingCalendar"
+                  SelectionMode="SingleRange"
+                  AllowTapRangeSelection="True"
+                  HorizontalAlignment="Left" />
+        <TextBlock Text="18 June 2027 is unavailable." />
+        <TextBlock x:Name="SelectionSummary" />
+    </StackPanel>
+    <!-- casebook:end calendar-view -->
+</UserControl>

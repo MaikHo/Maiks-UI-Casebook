@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -833,7 +834,29 @@ SplitRight();
 Assert(Widths() == atMinimum, "The same key cannot shrink the right panel below its minimum");
 window.Close();
 
-Console.WriteLine("OK: GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var bookingView = new BookingCalendarView();
+window = Show(bookingView);
+var booking = bookingView.FindControl<Calendar>("BookingCalendar")!;
+var bookingSummary = bookingView.FindControl<TextBlock>("SelectionSummary")!;
+DateTime June(int day) => new(2027, 6, day);
+CalendarDayButton BookingDay(int day) => booking.GetVisualDescendants().OfType<CalendarDayButton>()
+    .Single(b => b.IsVisible && b.DataContext is DateTime date && date == June(day));
+Assert(booking.DisplayDate.Month == 6 && booking.DisplayDate.Year == 2027
+    && booking.SelectedDates.Count == 0 && bookingSummary.Text == "No dates selected",
+    "The configured month is visible without preselecting a date");
+Click(window, BookingDay(14));
+Click(window, BookingDay(16));
+var expectedBookingDays = new[] { June(14), June(15), June(16) };
+Assert(booking.SelectedDates.OrderBy(d => d).SequenceEqual(expectedBookingDays)
+    && bookingSummary.Text == "2027-06-14 to 2027-06-16",
+    "Two pointer clicks select the inclusive range and update the visible summary");
+Click(window, BookingDay(18));
+Assert(booking.SelectedDates.OrderBy(d => d).SequenceEqual(expectedBookingDays)
+    && !booking.SelectedDates.Contains(June(18)) && bookingSummary.Text == "2027-06-14 to 2027-06-16",
+    "Clicking the unavailable date does not change the selection or the summary");
+window.Close();
+
+Console.WriteLine("OK: Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
