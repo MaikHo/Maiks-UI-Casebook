@@ -875,7 +875,38 @@ for (var index = 0; index < 12; index++)
 Assert(stepSummary.Text == "Step 8 / 8", "Repeated input cannot advance past the last preview step");
 window.Close();
 
-Console.WriteLine("OK: RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var diagnostic = new DiagnosticTextView();
+window = Show(diagnostic);
+var diagnosticLine = diagnostic.FindControl<SelectableTextBlock>("DiagnosticLine")!;
+const string originalDiagnostic = "Preview abc-017: Ready";
+var copyRequests = 0;
+diagnosticLine.CopyingToClipboard += (_, args) =>
+{
+    copyRequests++;
+    args.Handled = true;
+};
+Assert(diagnosticLine.Focus(), "The selectable diagnostic has keyboard focus");
+window.KeyPressQwerty(PhysicalKey.A, Avalonia.Input.RawInputModifiers.Control);
+Dispatcher.UIThread.RunJobs();
+Assert(diagnosticLine.CanCopy && diagnosticLine.SelectedText == originalDiagnostic,
+    "Select-all selects the original diagnostic");
+diagnosticLine.SelectionStart = 8;
+diagnosticLine.SelectionEnd = 15;
+Dispatcher.UIThread.RunJobs();
+Assert(diagnosticLine.SelectedText == "abc-017" && Texts(diagnostic).Contains("Selected: abc-017"),
+    "The selected substring is displayed by the element binding");
+window.KeyPressQwerty(PhysicalKey.C, Avalonia.Input.RawInputModifiers.Control);
+Dispatcher.UIThread.RunJobs();
+Assert(copyRequests == 1 && diagnosticLine.Text == originalDiagnostic,
+    "Copy raises one request without changing diagnostic text");
+diagnosticLine.ClearSelection();
+window.KeyPressQwerty(PhysicalKey.C, Avalonia.Input.RawInputModifiers.Control);
+Dispatcher.UIThread.RunJobs();
+Assert(!diagnosticLine.CanCopy && diagnosticLine.SelectedText == "" && copyRequests == 1 &&
+    diagnosticLine.Text == originalDiagnostic, "Copy with empty selection has no effect");
+window.Close();
+
+Console.WriteLine("OK: SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

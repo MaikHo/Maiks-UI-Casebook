@@ -49,6 +49,7 @@ public sealed class SampleApp : Application
                         new() { Header = "DatePicker", Content = new InspectionDateView() },
                         new() { Header = "Calendar", Content = new BookingCalendarView() },
                         new() { Header = "RepeatButton", Content = new PreviewStepView() },
+                        new() { Header = "SelectableTextBlock", Content = new DiagnosticTextView() },
                         new() { Header = "TimePicker", Content = new InspectionTimeView() },
                         new() { Header = "MaskedTextBox", Content = new InspectionCodeView() },
                         new() { Header = "TabControl", Content = new SettingsTabsView() },

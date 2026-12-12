@@ -65,3 +65,5 @@ Control-Referenz [#99](https://github.com/MaikHo/Maiks-UI-Casebook/issues/99): G
 Control-Referenz [#101](https://github.com/MaikHo/Maiks-UI-Casebook/issues/101): Calendar trennt Anzeigemonat, ausgewählten Zeitraum und gesperrte Tage.
 
 Control-Referenz [#103](https://github.com/MaikHo/Maiks-UI-Casebook/issues/103): RepeatButton trennt ersten Klick, Wiederholung und begrenzte Fachaktion.
+
+Control-Referenz [#105](https://github.com/MaikHo/Maiks-UI-Casebook/issues/105): SelectableTextBlock trennt schreibgeschützte Anzeige, Auswahl und Kopieranforderung.
