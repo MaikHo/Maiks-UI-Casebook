@@ -217,8 +217,11 @@ class BuildTests(unittest.TestCase):
                         source = (ROOT / "examples" / project / file).read_text(encoding="utf-8")
                         if region:
                             lines = source.splitlines(keepends=True)
-                            start = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:begin {region}")
-                            end = next(i for i, line in enumerate(lines) if line.strip() == f"// casebook:end {region}")
+                            def marker(kind):
+                                body = f"casebook:{kind} {region}"
+                                return f"<!-- {body} -->" if file.endswith(".axaml") else f"// {body}"
+                            start = next(i for i, line in enumerate(lines) if line.strip() == marker("begin"))
+                            end = next(i for i, line in enumerate(lines) if line.strip() == marker("end"))
                             source = "".join(lines[start + 1:end])
                             self.assertNotIn("casebook:", block)
                             self.assertNotIn("namespace", block)

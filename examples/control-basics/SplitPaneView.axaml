@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="ControlBasics.SplitPaneView">
+  <!-- casebook:begin split-pane -->
   <Grid Name="SplitPane">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="*" MinWidth="120" />
@@ -20,4 +21,5 @@
       <TextBlock Text="Preview" />
     </Border>
   </Grid>
+  <!-- casebook:end split-pane -->
 </UserControl>

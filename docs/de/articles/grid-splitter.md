@@ -10,7 +10,7 @@ Starte `dotnet run --project examples/control-basics` und öffne **GridSplitter*
 
 `Program.cs` fügt `SplitPaneView` als Reiter ein. `SplitPaneView.axaml.cs` lädt die Ansicht. Das eigentliche Layout steht in `SplitPaneView.axaml`: zwei flexible Sternspalten und eine feste Trennspalte. `ResizeDirection="Columns"` wählt Spalten; `PreviousAndNext` ändert die beiden Nachbarspalten und lässt die eigene Spalte unverändert. `MinWidth` gehört an beide **ColumnDefinitions**, nicht an den Teiler. `KeyboardIncrement` legt den Tastaturschritt fest; `DragIncrement` betrifft das Ziehen. Der Zustand ist Teil des Layouts. Das Beispiel braucht deshalb kein Model oder ViewModel und speichert die Breiten nicht über einen Neustart hinweg.
 
-{{code path="SplitPaneView.axaml"}}
+{{code path="SplitPaneView.axaml" region="split-pane"}}
 
 [Beispielprojekt](../../../examples/control-basics/README.de.md)
 

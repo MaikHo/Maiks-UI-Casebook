@@ -10,7 +10,7 @@ Run `dotnet run --project examples/control-basics` and open **GridSplitter**. Dr
 
 `Program.cs` puts `SplitPaneView` on a tab. `SplitPaneView.axaml.cs` loads the view; `SplitPaneView.axaml` defines two flexible star columns and a fixed divider column. `ResizeDirection="Columns"` selects columns; `PreviousAndNext` changes the neighbors and leaves the divider column alone. Set `MinWidth` on each content **ColumnDefinition**, not on the divider. `KeyboardIncrement` sets the keyboard step; `DragIncrement` applies to dragging. The widths are layout state. This example does not need a model or view model and does not persist the widths across restarts.
 
-{{code path="SplitPaneView.axaml"}}
+{{code path="SplitPaneView.axaml" region="split-pane"}}
 
 [Example project](../../../examples/control-basics/README.md)
 
