@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.SplitPaneView">
+  <Grid Name="SplitPane">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="*" MinWidth="120" />
+      <ColumnDefinition Width="12" />
+      <ColumnDefinition Width="*" MinWidth="120" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Padding="12">
+      <TextBlock Text="Sources" />
+    </Border>
+    <GridSplitter Name="PaneDivider" Grid.Column="1"
+                  HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                  Background="#5086A1"
+                  ResizeDirection="Columns" ResizeBehavior="PreviousAndNext"
+                  KeyboardIncrement="10" DragIncrement="1"
+                  AutomationProperties.Name="Resize sources and preview" />
+    <Border Grid.Column="2" Padding="12">
+      <TextBlock Text="Preview" />
+    </Border>
+  </Grid>
+</UserControl>

@@ -55,3 +55,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **ScrollViewer:** Jump to the last review step and back. Increase the window height to see when scrolling is no longer needed.
 
 **MenuItem:** Open the preview from the menu or with Ctrl+P. Turn off permission and compare both paths.
+
+**GridSplitter:** Drag the divider between Sources and Preview. Use the arrow keys as well and check the minimum width.

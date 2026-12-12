@@ -54,7 +54,8 @@ public sealed class SampleApp : Application
                         new() { Header = "AutoCompleteBox", Content = new TopicSearchView() },
                         new() { Header = "SplitButton", Content = new ExportActionsView() },
                         new() { Header = "ScrollViewer", Content = new ScrollAreaView() },
-                        new() { Header = "MenuItem", Content = new MenuPreviewView() }
+                        new() { Header = "MenuItem", Content = new MenuPreviewView() },
+                        new() { Header = "GridSplitter", Content = new SplitPaneView() }
                     }
                 }
             };
