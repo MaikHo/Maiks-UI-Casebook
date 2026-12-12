@@ -60,7 +60,8 @@ public sealed class SampleApp : Application
                         new() { Header = "MenuItem", Content = new MenuPreviewView() },
                         new() { Header = "GridSplitter", Content = new SplitPaneView() },
                         new() { Header = "SplitView", Content = new ToolPaneView() },
-                        new() { Header = "TabStrip", Content = new SectionStripView() }
+                        new() { Header = "TabStrip", Content = new SectionStripView() },
+                        new() { Header = "Viewbox", Content = new BadgeScaleView() }
                     }
                 }
             };

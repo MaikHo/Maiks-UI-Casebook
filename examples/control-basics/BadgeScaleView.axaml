@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.BadgeScaleView">
+    <WrapPanel Margin="12" ItemWidth="132" ItemHeight="124">
+        <!-- casebook:begin fit-and-cover -->
+        <StackPanel Spacing="4">
+            <TextBlock Text="Uniform" />
+            <Border Width="120" Height="100" Background="#263447">
+                <Viewbox x:Name="FitBox" Stretch="Uniform">
+                    <Border x:Name="FitBadge" Width="100" Height="50"
+                            Background="#91DCCC" BorderBrush="#172530" BorderThickness="4" />
+                </Viewbox>
+            </Border>
+        </StackPanel>
+        <StackPanel Spacing="4">
+            <TextBlock Text="UniformToFill" />
+            <Border Width="120" Height="100" Background="#263447">
+                <Viewbox x:Name="CoverBox" Stretch="UniformToFill">
+                    <Border x:Name="CoverBadge" Width="100" Height="50"
+                            Background="#91DCCC" BorderBrush="#172530" BorderThickness="4" />
+                </Viewbox>
+            </Border>
+        </StackPanel>
+        <!-- casebook:end fit-and-cover -->
+        <!-- casebook:begin distortion-and-no-upscale -->
+        <StackPanel Spacing="4">
+            <TextBlock Text="Fill" />
+            <Border Width="120" Height="100" Background="#263447">
+                <Viewbox x:Name="FillBox" Stretch="Fill">
+                    <Border x:Name="FillBadge" Width="100" Height="50"
+                            Background="#91DCCC" BorderBrush="#172530" BorderThickness="4" />
+                </Viewbox>
+            </Border>
+        </StackPanel>
+        <StackPanel Spacing="4">
+            <TextBlock Text="Uniform / DownOnly" />
+            <Border Width="120" Height="100" Background="#263447">
+                <Viewbox x:Name="DownBox" Stretch="Uniform" StretchDirection="DownOnly">
+                    <Border x:Name="DownBadge" Width="100" Height="50"
+                            Background="#91DCCC" BorderBrush="#172530" BorderThickness="4" />
+                </Viewbox>
+            </Border>
+        </StackPanel>
+        <!-- casebook:end distortion-and-no-upscale -->
+    </WrapPanel>
+</UserControl>

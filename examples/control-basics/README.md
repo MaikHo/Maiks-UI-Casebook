@@ -67,3 +67,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **SplitView:** Switch **Tools** on and off. Check that the preview remains visible.
 
 **TabStrip:** object selection and a separately bound content area.
+
+**Viewbox:** Fit, clip, stretch or keep the same child at its original size.
