@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.DiagnosticTextView">
+    <StackPanel Margin="12" Spacing="8">
+        <!-- casebook:begin diagnostic-text -->
+        <SelectableTextBlock x:Name="DiagnosticLine"
+                             Text="Preview abc-017: Ready"
+                             TextWrapping="Wrap" />
+        <!-- casebook:end diagnostic-text -->
+        <!-- casebook:begin selected-text -->
+        <TextBlock Text="{Binding SelectedText, ElementName=DiagnosticLine, StringFormat='Selected: {0}'}"
+                   TextWrapping="Wrap" />
+        <!-- casebook:end selected-text -->
+    </StackPanel>
+</UserControl>
