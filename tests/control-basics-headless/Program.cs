@@ -739,7 +739,57 @@ Click(window, goToEnd);
 Assert(scroller.Offset.Y == 0, "Content without overflow does not scroll");
 window.Close();
 
-Console.WriteLine("OK: ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var menuView = new MenuPreviewView();
+window = Show(menuView);
+var menu = menuView.FindControl<MenuItem>("FileMenu")!;
+var menuPreview = menuView.FindControl<MenuItem>("PreviewEntry")!;
+var permitPreview = menuView.FindControl<CheckBox>("AllowPreview")!;
+var menuStatus = menuView.FindControl<TextBlock>("MenuPreviewStatus")!;
+var menuModel = (MenuPreviewViewModel)menuView.DataContext!;
+Assert(menuStatus.Text == "No preview" && permitPreview.IsChecked == true,
+    "The menu sample starts without a preview and allows the command");
+ClickAt(window, menu);
+Assert(menu.IsSubMenuOpen && menuModel.PreviewCount == 0, "Opening File does not execute Preview");
+ClickAt(TopLevel.GetTopLevel(menuPreview)!, menuPreview);
+Assert(!menu.IsSubMenuOpen && menuStatus.Text == "Preview opened: 1",
+    "A pointer click on the real menu entry runs its command once and closes the menu");
+Assert(permitPreview.Focus(), "A control in the preview view accepts focus");
+PressPreviewShortcut(window);
+Assert(!menu.IsSubMenuOpen && menuStatus.Text == "Preview opened: 2",
+    "Ctrl+P runs the same command with the menu closed");
+var previewKeyBinding = menuView.KeyBindings.Single();
+menuView.KeyBindings.Remove(previewKeyBinding);
+PressPreviewShortcut(window);
+Assert(menuPreview.InputGesture is not null && menuStatus.Text == "Preview opened: 2",
+    "InputGesture alone displays the shortcut but does not execute the command");
+menuView.KeyBindings.Add(previewKeyBinding);
+Click(window, permitPreview);
+Assert(!menuModel.PreviewAllowed && !menuModel.OpenPreview.CanExecute(null),
+    "Turning off the checkbox makes the same command unavailable");
+PressPreviewShortcut(window);
+Assert(menuStatus.Text == "Preview opened: 2", "The disabled command cannot run from Ctrl+P");
+ClickAt(window, menu);
+Assert(menu.IsSubMenuOpen && !menuPreview.IsEffectivelyEnabled,
+    "The leaf is disabled when it becomes visible and the command cannot execute");
+window.Close();
+
+static void PressPreviewShortcut(Window window)
+{
+    window.KeyPressQwerty(PhysicalKey.P, Avalonia.Input.RawInputModifiers.Control);
+    window.KeyReleaseQwerty(PhysicalKey.P, Avalonia.Input.RawInputModifiers.Control);
+    Dispatcher.UIThread.RunJobs();
+}
+
+static void ClickAt(TopLevel root, Control target)
+{
+    var midpoint = target.TranslatePoint(new Point(target.Bounds.Width / 2, target.Bounds.Height / 2), root)
+        ?? throw new Exception("Target not in the root");
+    root.MouseDown(midpoint, MouseButton.Left);
+    root.MouseUp(midpoint, MouseButton.Left);
+    Dispatcher.UIThread.RunJobs();
+}
+
+Console.WriteLine("OK: MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

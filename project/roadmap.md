@@ -57,3 +57,5 @@ Control-Referenz [#91](https://github.com/MaikHo/Maiks-UI-Casebook/issues/91): A
 Control-Referenz [#93](https://github.com/MaikHo/Maiks-UI-Casebook/issues/93): SplitButton mit Haupt-Command und separater Aktion im Flyout; Öffnen allein darf keine Vorschau auslösen.
 
 Control-Referenz [#95](https://github.com/MaikHo/Maiks-UI-Casebook/issues/95): ScrollViewer mit begrenztem Viewport; Headless prüft Sprung, Rückkehr und Inhalt ohne Überlauf. Native Touch- und Screenreader-Prüfung nicht enthalten.
+
+Control-Referenz [#97](https://github.com/MaikHo/Maiks-UI-Casebook/issues/97): MenuItem trennt sichtbaren Tastaturhinweis und registriertes Kürzel. Linux Headless prüft beide Auslösewege und den gesperrten Command; native Menüs sind nicht geprüft.
