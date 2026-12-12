@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.SectionStripView"
+             x:DataType="local:SectionStripViewModel"
+             x:CompileBindings="True">
+    <!-- casebook:begin strip-and-content -->
+    <StackPanel Margin="12" Spacing="8">
+        <TabStrip x:Name="SectionsStrip"
+                  ItemsSource="{Binding Sections}"
+                  SelectedItem="{Binding ActiveSection, Mode=TwoWay}">
+            <TabStrip.ItemTemplate>
+                <DataTemplate x:DataType="local:StripSection">
+                    <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+            </TabStrip.ItemTemplate>
+        </TabStrip>
+        <ContentControl x:Name="SectionContent" Content="{Binding ActiveSection}">
+            <ContentControl.ContentTemplate>
+                <DataTemplate x:DataType="local:StripSection">
+                    <TextBlock Text="{Binding Summary}" />
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+    </StackPanel>
+    <!-- casebook:end strip-and-content -->
+</UserControl>

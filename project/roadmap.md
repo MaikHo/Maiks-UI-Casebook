@@ -69,3 +69,5 @@ Control-Referenz [#103](https://github.com/MaikHo/Maiks-UI-Casebook/issues/103):
 Control-Referenz [#105](https://github.com/MaikHo/Maiks-UI-Casebook/issues/105): SelectableTextBlock trennt schreibgeschützte Anzeige, Auswahl und Kopieranforderung.
 
 Control-Referenz [#108](https://github.com/MaikHo/Maiks-UI-Casebook/issues/108): SplitView trennt die Vorschau vom ein- und ausklappbaren Werkzeugbereich. Das Beispiel nutzt Inline und einen ausdrücklich gebundenen Startzustand.
+
+Controls: [#110](https://github.com/MaikHo/Maiks-UI-Casebook/issues/110) erklärt die getrennte Reiterwahl und Inhaltsanzeige mit TabStrip.

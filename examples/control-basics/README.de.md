@@ -65,3 +65,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **SelectableTextBlock:** Markiere `abc-017` im Diagnosetext. Prüfe die zweite Zeile und kopiere die Auswahl mit dem Kürzel deiner Plattform.
 
 **SplitView:** Schalte **Tools** ein und aus. Die Vorschau bleibt sichtbar.
+
+**TabStrip:** Reiterwahl als Objekt und separat gebundener Inhaltsbereich.

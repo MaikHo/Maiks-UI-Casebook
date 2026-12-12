@@ -944,7 +944,39 @@ Assert(toolPane.IsPaneOpen && toggleTools.IsChecked == true,
     "ViewModel reopens SplitView after the close");
 window.Close();
 
-Console.WriteLine("OK: SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var stripView = new SectionStripView();
+window = Show(stripView);
+var stripModel = (SectionStripViewModel)stripView.DataContext!;
+var sectionsStrip = stripView.FindControl<Avalonia.Controls.Primitives.TabStrip>("SectionsStrip")!;
+var sectionContent = stripView.FindControl<ContentControl>("SectionContent")!;
+Assert(ReferenceEquals(sectionsStrip.SelectedItem, stripModel.Sections[0]) &&
+       ReferenceEquals(sectionContent.Content, stripModel.Sections[0]) &&
+       Texts(sectionContent).Contains("Workspace: Demo"),
+    "TabStrip starts with the first object and shows its separate content");
+var checksHeader = sectionsStrip.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.TabStripItem>()
+    .Single(item => ReferenceEquals(item.DataContext, stripModel.Sections[1]));
+var checksCenter = checksHeader.TranslatePoint(
+    new Point(checksHeader.Bounds.Width / 2, checksHeader.Bounds.Height / 2), window)!.Value;
+window.MouseDown(checksCenter, MouseButton.Left);
+window.MouseUp(checksCenter, MouseButton.Left);
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(ReferenceEquals(sectionsStrip.SelectedItem, stripModel.Sections[1]) &&
+       ReferenceEquals(stripModel.ActiveSection, stripModel.Sections[1]),
+    "Selecting the Checks header updates the ViewModel object");
+Assert(ReferenceEquals(sectionContent.Content, stripModel.Sections[1]) &&
+       Texts(sectionContent).Contains("Pending checks: 2") &&
+       !Texts(sectionContent).Contains("Workspace: Demo"),
+    "TabStrip selection drives separate content");
+stripModel.ActiveSection = stripModel.Sections[0];
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(ReferenceEquals(sectionsStrip.SelectedItem, stripModel.Sections[0]) &&
+       Texts(sectionContent).Contains("Workspace: Demo"),
+    "ViewModel selection updates both the TabStrip and separate content");
+window.Close();
+
+Console.WriteLine("OK: TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
