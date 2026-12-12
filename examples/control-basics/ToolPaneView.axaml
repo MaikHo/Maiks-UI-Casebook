@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ToolPaneView"
+             x:DataType="local:ToolPaneViewModel"
+             x:CompileBindings="True">
+    <!-- casebook:begin split-view -->
+    <DockPanel Margin="12">
+        <ToggleButton x:Name="ToggleTools" DockPanel.Dock="Top"
+                      Content="Tools" IsChecked="{Binding ToolsOpen, Mode=TwoWay}" />
+        <SplitView x:Name="ToolPane" PanePlacement="Left" DisplayMode="Inline"
+                   OpenPaneLength="160" IsPaneOpen="{Binding ToolsOpen, Mode=TwoWay}">
+            <SplitView.Pane>
+                <Border Padding="12">
+                    <TextBlock x:Name="ToolText" Text="Preview tools" />
+                </Border>
+            </SplitView.Pane>
+            <Border Padding="12">
+                <TextBlock x:Name="MainPreview" Text="Preview abc-017" />
+            </Border>
+        </SplitView>
+    </DockPanel>
+    <!-- casebook:end split-view -->
+</UserControl>

@@ -63,3 +63,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **RepeatButton:** Halte die Taste, bis die Vorschau weiterschaltet. Lassen sich die Schritte nach dem Loslassen noch ändern? Bei 8 ist Schluss.
 
 **SelectableTextBlock:** Markiere `abc-017` im Diagnosetext. Prüfe die zweite Zeile und kopiere die Auswahl mit dem Kürzel deiner Plattform.
+
+**SplitView:** Schalte **Tools** ein und aus. Die Vorschau bleibt sichtbar.

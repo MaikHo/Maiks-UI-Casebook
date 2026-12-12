@@ -58,7 +58,8 @@ public sealed class SampleApp : Application
                         new() { Header = "SplitButton", Content = new ExportActionsView() },
                         new() { Header = "ScrollViewer", Content = new ScrollAreaView() },
                         new() { Header = "MenuItem", Content = new MenuPreviewView() },
-                        new() { Header = "GridSplitter", Content = new SplitPaneView() }
+                        new() { Header = "GridSplitter", Content = new SplitPaneView() },
+                        new() { Header = "SplitView", Content = new ToolPaneView() }
                     }
                 }
             };
