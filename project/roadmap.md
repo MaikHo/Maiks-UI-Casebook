@@ -61,3 +61,5 @@ Control-Referenz [#95](https://github.com/MaikHo/Maiks-UI-Casebook/issues/95): S
 Control-Referenz [#97](https://github.com/MaikHo/Maiks-UI-Casebook/issues/97): MenuItem trennt sichtbaren Tastaturhinweis und registriertes Kürzel. Linux Headless prüft beide Auslösewege und den gesperrten Command; native Menüs sind nicht geprüft.
 
 Control-Referenz [#99](https://github.com/MaikHo/Maiks-UI-Casebook/issues/99): GridSplitter mit eigener Trennspalte. Headless prüft Ziehen, Tastatur und Mindestbreite.
+
+Control-Referenz [#101](https://github.com/MaikHo/Maiks-UI-Casebook/issues/101): Calendar trennt Anzeigemonat, ausgewählten Zeitraum und gesperrte Tage.
