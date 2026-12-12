@@ -52,7 +52,8 @@ public sealed class SampleApp : Application
                         new() { Header = "TabControl", Content = new SettingsTabsView() },
                         new() { Header = "TreeView", Content = new TopicTreeView() },
                         new() { Header = "AutoCompleteBox", Content = new TopicSearchView() },
-                        new() { Header = "SplitButton", Content = new ExportActionsView() }
+                        new() { Header = "SplitButton", Content = new ExportActionsView() },
+                        new() { Header = "ScrollViewer", Content = new ScrollAreaView() }
                     }
                 }
             };

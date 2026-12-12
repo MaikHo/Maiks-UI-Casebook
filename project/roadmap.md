@@ -55,3 +55,5 @@ Control-Referenz [#89](https://github.com/MaikHo/Maiks-UI-Casebook/issues/89): T
 Control-Referenz [#91](https://github.com/MaikHo/Maiks-UI-Casebook/issues/91): AutoCompleteBox für lokale Vorschläge; Eingabetext, Anzeige und ausgewähltes Objekt trennen.
 
 Control-Referenz [#93](https://github.com/MaikHo/Maiks-UI-Casebook/issues/93): SplitButton mit Haupt-Command und separater Aktion im Flyout; Öffnen allein darf keine Vorschau auslösen.
+
+Control-Referenz [#95](https://github.com/MaikHo/Maiks-UI-Casebook/issues/95): ScrollViewer mit begrenztem Viewport; Headless prüft Sprung, Rückkehr und Inhalt ohne Überlauf. Native Touch- und Screenreader-Prüfung nicht enthalten.

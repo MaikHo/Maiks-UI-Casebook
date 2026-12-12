@@ -718,7 +718,28 @@ Assert(!split.IsEffectivelyEnabled && !secondaryPreview.IsEffectivelyEnabled,
     "Disabling the primary command disables the entire SplitButton");
 window.Close();
 
-Console.WriteLine("OK: SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var scrollView = new ScrollAreaView();
+window = Show(scrollView);
+var scroller = scrollView.FindControl<ScrollViewer>("NotesScroller")!;
+var goToEnd = scrollView.FindControl<Button>("GoToEnd")!;
+var goToStart = scrollView.FindControl<Button>("GoToStart")!;
+Assert(scroller.Viewport.Height > 0 && scroller.Extent.Height > scroller.Viewport.Height
+    && scroller.Offset.Y == 0, "ScrollViewer starts at the top with visible overflow");
+Click(window, goToEnd);
+Assert(scroller.Offset.Y > 0 && Math.Abs(scroller.Offset.Y -
+    (scroller.Extent.Height - scroller.Viewport.Height)) < 0.01,
+    "The end command reaches the bottom of the real viewport");
+Click(window, goToStart);
+Assert(scroller.Offset.Y == 0, "The start command restores the top");
+scroller.Content = new Border { Height = 40 };
+window.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+Assert(scroller.Extent.Height <= scroller.Viewport.Height, "Short content fits the viewport");
+Click(window, goToEnd);
+Assert(scroller.Offset.Y == 0, "Content without overflow does not scroll");
+window.Close();
+
+Console.WriteLine("OK: ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
