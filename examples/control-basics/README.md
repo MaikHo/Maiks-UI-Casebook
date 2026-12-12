@@ -63,3 +63,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **RepeatButton:** Hold to advance the preview, then release to stop repeating. The preview stops at step 8.
 
 **SelectableTextBlock:** Select `abc-017` in the diagnostic line, check the selection preview, then copy with the platform shortcut.
+
+**SplitView:** Switch **Tools** on and off. Check that the preview remains visible.

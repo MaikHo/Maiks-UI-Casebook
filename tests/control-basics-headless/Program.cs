@@ -906,7 +906,45 @@ Assert(!diagnosticLine.CanCopy && diagnosticLine.SelectedText == "" && copyReque
     diagnosticLine.Text == originalDiagnostic, "Copy with empty selection has no effect");
 window.Close();
 
-Console.WriteLine("OK: SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var toolView = new ToolPaneView();
+window = Show(toolView);
+var toolModel = (ToolPaneViewModel)toolView.DataContext!;
+var toolPane = toolView.FindControl<SplitView>("ToolPane")!;
+var toggleTools = toolView.FindControl<Avalonia.Controls.Primitives.ToggleButton>("ToggleTools")!;
+var toolText = toolView.FindControl<TextBlock>("ToolText")!;
+var mainPreview = toolView.FindControl<TextBlock>("MainPreview")!;
+// Disable Fluent template animation only in this test so layout assertions do not depend on frame time.
+var paneRoot = toolPane.GetVisualDescendants().OfType<Panel>().Single(x => x.Name == "PART_PaneRoot");
+paneRoot.Transitions = null;
+bool VisibleInWindow(Control control) =>
+    window.GetVisualDescendants().Contains(control) && control.IsEffectivelyVisible &&
+    control.Bounds.Width > 0 && control.Bounds.Height > 0;
+
+Assert(!new SplitView().IsPaneOpen && !toolModel.ToolsOpen && !toolPane.IsPaneOpen &&
+       !VisibleInWindow(toolText) && VisibleInWindow(mainPreview),
+    "SplitView starts closed and its preview remains visible");
+Click(window, toggleTools);
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(toolModel.ToolsOpen && toolPane.IsPaneOpen && VisibleInWindow(toolText) &&
+       VisibleInWindow(mainPreview) && mainPreview.Text == "Preview abc-017",
+    "Tools toggle opens the side pane without replacing the preview");
+
+toolPane.SetCurrentValue(SplitView.IsPaneOpenProperty, false);
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(!toolModel.ToolsOpen && !toolPane.IsPaneOpen && toggleTools.IsChecked == false &&
+       !VisibleInWindow(toolText) && VisibleInWindow(mainPreview),
+    "SplitView close propagates to the ViewModel and toggle");
+
+toolModel.ToolsOpen = true;
+Dispatcher.UIThread.RunJobs();
+window.UpdateLayout();
+Assert(toolPane.IsPaneOpen && toggleTools.IsChecked == true,
+    "ViewModel reopens SplitView after the close");
+window.Close();
+
+Console.WriteLine("OK: SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
