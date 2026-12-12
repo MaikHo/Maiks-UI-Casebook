@@ -12,13 +12,15 @@ Run `dotnet run --project examples/control-basics` and open **SelectableTextBloc
 
 {{code path="DiagnosticTextView.axaml" region="diagnostic-text"}}
 
-The second excerpt belongs in the same `StackPanel`. Its binding reads `SelectedText` directly from `DiagnosticLine`. It never writes back and needs no model or view model. Keep the element name consistent across both excerpts. See [Binding](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/binding/) for the basics.
+The second excerpt belongs in the same `StackPanel`. Its binding reads `SelectedText` directly from `DiagnosticLine`. It never writes back and needs no model or view model. Keep the element name consistent across both excerpts.
 
 {{code path="DiagnosticTextView.axaml" region="selected-text"}}
 
 [Complete example project](../../../examples/control-basics/README.md)
 
 ## Verification and limits <!-- casebook:verification -->
+
+[Binding fundamentals](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/binding/)
 
 Linux headless checks focus, Ctrl+A, visible feedback for a partial selection, exactly one copy request with selected text, and no new request with an empty selection. The original line remains unchanged. The test intercepts the copy event, so it does not exercise the native clipboard. Native pointer selection, platform-specific shortcuts, and screen readers were not tested.
 
