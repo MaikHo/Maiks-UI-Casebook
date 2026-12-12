@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.NoticeListView"
+             x:DataType="local:NoticeListViewModel"
+             x:CompileBindings="True">
+    <Border Padding="12">
+        <!-- casebook:begin items-template -->
+        <ItemsControl x:Name="NoticeItems" ItemsSource="{Binding Notices}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="local:Notice">
+                    <Border Margin="0,0,8,8" Padding="8" BorderThickness="1" BorderBrush="Gray">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding Detail}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <!-- casebook:end items-template -->
+    </Border>
+</UserControl>

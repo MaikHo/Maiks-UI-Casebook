@@ -69,3 +69,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **TabStrip:** Reiterwahl als Objekt und separat gebundener Inhaltsbereich.
 
 **Viewbox:** Dasselbe Kind einpassen, zuschneiden, verzerren oder nicht vergrößern.
+
+**ItemsControl:** Zwei Statuskarten nutzen dieselbe Vorlage, ohne Auswahl.
