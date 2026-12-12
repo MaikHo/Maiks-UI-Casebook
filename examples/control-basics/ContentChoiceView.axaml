@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ContentChoiceView"
+             x:DataType="local:ContentChoiceViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="12" Spacing="8">
+        <!-- casebook:begin bound-content -->
+        <Button x:Name="NextNote" Click="ShowNextNote">Next note</Button>
+        <ContentControl x:Name="BoundNote" Content="{Binding Current}">
+            <ContentControl.ContentTemplate>
+                <DataTemplate x:DataType="local:ContentNote">
+                    <TextBlock Text="{Binding Message}" />
+                </DataTemplate>
+            </ContentControl.ContentTemplate>
+        </ContentControl>
+        <!-- casebook:end bound-content -->
+
+        <!-- casebook:begin direct-content -->
+        <ContentControl x:Name="DirectNote">
+            <Border x:Name="FixedBadge" Padding="8" BorderThickness="1" BorderBrush="Gray">
+                <TextBlock Text="Local example" />
+            </Border>
+        </ContentControl>
+        <!-- casebook:end direct-content -->
+    </StackPanel>
+</UserControl>
