@@ -62,7 +62,8 @@ public sealed class SampleApp : Application
                         new() { Header = "SplitView", Content = new ToolPaneView() },
                         new() { Header = "TabStrip", Content = new SectionStripView() },
                         new() { Header = "Viewbox", Content = new BadgeScaleView() },
-                        new() { Header = "ContentControl", Content = new ContentChoiceView() }
+                        new() { Header = "ContentControl", Content = new ContentChoiceView() },
+                        new() { Header = "ItemsControl", Content = new NoticeListView() }
                     }
                 }
             };

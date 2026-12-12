@@ -75,3 +75,5 @@ Controls: [#110](https://github.com/MaikHo/Maiks-UI-Casebook/issues/110) erklär
 Controls: [#112](https://github.com/MaikHo/Maiks-UI-Casebook/issues/112) erklärt Skalierung und Zuschnitt mit Viewbox.
 
 Controls: [#114](https://github.com/MaikHo/Maiks-UI-Casebook/issues/114) erklärt templatisierte Daten und direkt eingebettete Controls im selben Beispiel. Native und öffentliche Abnahme bleiben getrennt.
+
+Controls: [#116](https://github.com/MaikHo/Maiks-UI-Casebook/issues/116) zeigt eine Sammlung ohne Auswahl. ItemsSource, ItemTemplate und ItemsPanel sind getrennt. Headless, native und öffentliche Abnahme getrennt belegen.
