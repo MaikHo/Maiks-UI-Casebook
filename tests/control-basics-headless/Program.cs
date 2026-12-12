@@ -789,7 +789,51 @@ static void ClickAt(TopLevel root, Control target)
     Dispatcher.UIThread.RunJobs();
 }
 
-Console.WriteLine("OK: MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var splitPane = new SplitPaneView();
+window = Show(splitPane);
+var paneGrid = splitPane.FindControl<Grid>("SplitPane")!;
+var paneDivider = splitPane.FindControl<GridSplitter>("PaneDivider")!;
+(double Left, double Divider, double Right) Widths() =>
+    (paneGrid.ColumnDefinitions[0].ActualWidth, paneGrid.ColumnDefinitions[1].ActualWidth,
+        paneGrid.ColumnDefinitions[2].ActualWidth);
+var initialPanes = Widths();
+Assert(initialPanes.Left > 120 && initialPanes.Right > 120 && initialPanes.Divider == 12,
+    "The splitter starts between two resizable panels");
+var grip = paneDivider.TranslatePoint(new Point(paneDivider.Bounds.Width / 2, 20), window)!.Value;
+window.MouseMove(grip);
+window.MouseDown(grip, MouseButton.Left);
+var dragged = new Point(grip.X + 32, grip.Y);
+window.MouseMove(dragged);
+window.MouseUp(dragged, MouseButton.Left);
+window.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+var afterPointer = Widths();
+Assert(Math.Abs(afterPointer.Left - initialPanes.Left - 32) < 0.01 &&
+    Math.Abs(initialPanes.Right - afterPointer.Right - 32) < 0.01 && afterPointer.Divider == 12,
+    "Dragging increases one panel and shrinks the other without changing the splitter");
+Assert(paneDivider.Focus(), "The splitter can receive keyboard focus");
+void SplitRight()
+{
+    window.KeyPressQwerty(PhysicalKey.ArrowRight, Avalonia.Input.RawInputModifiers.None);
+    window.KeyReleaseQwerty(PhysicalKey.ArrowRight, Avalonia.Input.RawInputModifiers.None);
+    window.UpdateLayout();
+    Dispatcher.UIThread.RunJobs();
+}
+SplitRight();
+var afterKey = Widths();
+Assert(Math.Abs(afterKey.Left - afterPointer.Left - 10) < 0.01 &&
+    Math.Abs(afterPointer.Right - afterKey.Right - 10) < 0.01 && afterKey.Divider == 12,
+    "The focused splitter moves by the configured keyboard increment");
+for (var step = 0; step < 60 && Widths().Right > 120.01; step++)
+    SplitRight();
+var atMinimum = Widths();
+Assert(Math.Abs(atMinimum.Right - 120) < 0.01 && atMinimum.Divider == 12,
+    "The right panel reaches, but does not cross, its minimum");
+SplitRight();
+Assert(Widths() == atMinimum, "The same key cannot shrink the right panel below its minimum");
+window.Close();
+
+Console.WriteLine("OK: GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
