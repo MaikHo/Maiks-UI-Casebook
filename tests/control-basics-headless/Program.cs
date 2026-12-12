@@ -856,7 +856,26 @@ Assert(booking.SelectedDates.OrderBy(d => d).SequenceEqual(expectedBookingDays)
     "Clicking the unavailable date does not change the selection or the summary");
 window.Close();
 
-Console.WriteLine("OK: Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var stepView = new PreviewStepView();
+window = Show(stepView);
+var nextStep = stepView.FindControl<RepeatButton>("NextStep")!;
+var stepSummary = stepView.FindControl<TextBlock>("StepSummary")!;
+var stepCenter = nextStep.TranslatePoint(new Point(nextStep.Bounds.Width / 2, nextStep.Bounds.Height / 2), window)!.Value;
+Assert(stepSummary.Text == "Step 0 / 8" && nextStep.Delay == 450 && nextStep.Interval == 125,
+    "The preview starts at zero with the prescribed delay and interval");
+window.MouseMove(stepCenter);
+window.MouseDown(stepCenter, MouseButton.Left);
+Dispatcher.UIThread.RunJobs();
+Assert(nextStep.IsPressed && stepSummary.Text == "Step 1 / 8", "Press advances a step before release");
+window.MouseUp(stepCenter, MouseButton.Left);
+Dispatcher.UIThread.RunJobs();
+Assert(!nextStep.IsPressed && stepSummary.Text == "Step 1 / 8", "Release resets pressed state without another step");
+for (var index = 0; index < 12; index++)
+    Click(window, nextStep);
+Assert(stepSummary.Text == "Step 8 / 8", "Repeated input cannot advance past the last preview step");
+window.Close();
+
+Console.WriteLine("OK: RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
