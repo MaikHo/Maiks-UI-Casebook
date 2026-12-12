@@ -51,3 +51,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **AutoCompleteBox:** Tippe einen Teil eines Titels, wähle einen Vorschlag und prüfe die ID des ausgewählten Themenobjekts.
 
 **SplitButton:** Starte die PDF-Vorschau mit dem Hauptbutton. Öffne dann das Menü: Erst der Eintrag für Text ändert den Status. Keine Datei wird erzeugt.
+
+**ScrollViewer:** Springe zum letzten Prüfschritt und zurück. Erhöhe die Fensterhöhe und beobachte, wann kein Scrollen mehr nötig ist.
