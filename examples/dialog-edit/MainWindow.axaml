@@ -1,0 +1,13 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DialogEdit"
+        x:Class="DialogEdit.MainWindow" x:DataType="vm:MainWindowModel"
+        Width="360" Height="160" Title="Profile">
+    <!-- casebook:begin owner-view -->
+    <StackPanel Margin="16" Spacing="8">
+        <TextBlock Text="Confirmed display name" />
+        <TextBlock x:Name="ConfirmedNameText" Text="{Binding ConfirmedName}" />
+        <Button Content="Edit display name" Click="OnEdit" />
+    </StackPanel>
+    <!-- casebook:end owner-view -->
+</Window>

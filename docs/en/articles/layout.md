@@ -38,6 +38,8 @@ View: The outer Grid aligns fields by row and column. Grid.Column=1 places the e
 
 Checked with Avalonia 12.2.1: .NET build and Linux headless layout at two window widths. No native window test.
 
+[Canvas: fixed coordinates and edge offsets](https://maikho.github.io/Maiks-UI-Casebook/en/controls/canvas/) is useful when the position deliberately refers to a fixed drawing area.
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia: Work with Grid layouts](<https://docs.avaloniaui.net/docs/how-to/grid-how-to>)
