@@ -73,7 +73,8 @@ public sealed class SampleApp : Application
                         new() { Header = "RelativePanel", Content = new RelativeStatusView() },
                         new() { Header = "WrapPanel", Content = new WrapCardsView() },
                         new() { Header = "Canvas", Content = new CanvasAnchorsView() },
-                        new() { Header = "ContextMenu", Content = new ContextPreviewView() }
+                        new() { Header = "ContextMenu", Content = new ContextPreviewView() },
+                        new() { Header = "ToolTip", Content = new PreviewTipView() }
                     }
                 }
             };

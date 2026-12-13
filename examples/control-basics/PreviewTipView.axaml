@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PreviewTipView">
+    <!-- casebook:begin preview-tip-view -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <TextBlock x:Name="PreviewStatus" Text="Preview format: text only" />
+        <Button x:Name="PreviewHost" Content="Open preview" Click="OnPreview"
+                ToolTip.Placement="Bottom" ToolTip.ShowDelay="400"
+                ToolTip.ShouldUseOverlayLayer="True">
+            <ToolTip.Tip>
+                <TextBlock Text="Opens a temporary preview; no file is written." />
+            </ToolTip.Tip>
+        </Button>
+        <TextBlock x:Name="PreviewResult" Text="Preview not opened" />
+    </StackPanel>
+    <!-- casebook:end preview-tip-view -->
+</UserControl>
