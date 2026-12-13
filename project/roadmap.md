@@ -89,3 +89,5 @@ Controls: [#124](https://github.com/MaikHo/Maiks-UI-Casebook/issues/124) trennt 
 Controls: [#126](https://github.com/MaikHo/Maiks-UI-Casebook/issues/126) erklärt Dock-Reihenfolge und Restfläche. Headless vergleicht drei Rechtecke; öffentliche und native Abnahme bleiben getrennt.
 
 Controls: [#128](https://github.com/MaikHo/Maiks-UI-Casebook/issues/128) erklärt gleich große Zellen, Startspalte und ausgeblendete Kinder in UniformGrid. Headless prüft Zellgrenzen; öffentliche und native Abnahme bleiben getrennt.
+
+Controls: [#130](https://github.com/MaikHo/Maiks-UI-Casebook/issues/130) ergänzt RelativePanel und vergleicht benannte Beziehungen mit festen Zeilen und Spalten. Headless, native Darstellung und öffentliches Verhalten getrennt abnehmen.

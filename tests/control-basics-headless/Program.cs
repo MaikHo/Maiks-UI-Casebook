@@ -1121,6 +1121,21 @@ Assert(secondTile.Bounds == new Rect(0, 70, 100, 60), "Hidden tile must not cons
 Assert(thirdTile.Bounds == new Rect(120, 70, 100, 60), "Third tile stays in row 2");
 window.Close();
 
+var relativeView = new RelativeStatusView();
+window = Show(relativeView);
+var relativeHeader = relativeView.FindControl<Border>("HeaderBlock")!;
+var relativeStatus = relativeView.FindControl<Border>("StatusBlock")!;
+var relativeAction = relativeView.FindControl<Button>("ActionButton")!;
+Assert(relativeHeader.Bounds == new Rect(0, 0, 140, 30),
+    $"RelativePanel heading starts at the top left, got {relativeHeader.Bounds}");
+Assert(relativeStatus.Bounds == new Rect(0, 30, 100, 34),
+    $"RelativePanel status is below the heading, got {relativeStatus.Bounds}");
+Assert(relativeAction.Bounds == new Rect(100, 30, 80, 34),
+    $"RelativePanel action is right of the status and top-aligned, got {relativeAction.Bounds}");
+window.Close();
+
+Console.WriteLine("OK: RelativePanel named sibling relationships");
+
 Console.WriteLine("OK: UniformGrid equal cells, offsets and hidden child");
 Console.WriteLine("OK: DockPanel docking order and last-child fill");
 Console.WriteLine("OK: Border child bounds, ToggleButton pointer states, TextBox keyboard input and read-only state, Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
