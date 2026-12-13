@@ -12,25 +12,31 @@ Starte `dotnet run --project examples/dialog-edit`. Wähle **Edit display name**
 
 ## Dateien in Lesereihenfolge <!-- casebook:example -->
 
-1. `DisplayProfile.cs` enthält Datenobjekt und die zwei kleinen ViewModels.
+`DisplayProfile.cs` enthält Datenobjekt und die zwei kleinen ViewModels.
 
 {{code path="DisplayProfile.cs" region="dialog-model"}}
 
-2. `MainWindow.axaml` zeigt den bestätigten Wert. `MainWindow.axaml.cs` ist die schmale Verbindung zur Fenster-API: Es startet den Dialog mit Owner und wartet auf ein optionales Ergebnis.
+`MainWindow.axaml` zeigt den bestätigten Wert.
 
 {{code path="MainWindow.axaml" region="owner-view"}}
 
+`MainWindow.axaml.cs` öffnet den Dialog mit dem Hauptfenster als Owner. Erst wenn ein Ergebnis zurückkommt, übernimmt `Apply` den bestätigten Wert.
+
 {{code path="MainWindow.axaml.cs" region="dialog-invocation"}}
 
-3. `EditNameWindow.axaml` bindet das Textfeld an den Entwurf. Die Ereignisse in `EditNameWindow.axaml.cs` schließen nur mit gültigem Ergebnis oder ohne Ergebnis. Der akzeptierte Wert gelangt erst nach Rückkehr über `Apply` ins Hauptfenster.
+`EditNameWindow.axaml` bindet das Textfeld an den getrennten Entwurf.
 
 {{code path="EditNameWindow.axaml" region="dialog-view"}}
 
+`EditNameWindow.axaml.cs` schließt mit einem gültigen Ergebnis oder beim Abbrechen ohne Ergebnis. Bei ungültiger Eingabe bleibt der Dialog geöffnet.
+
 {{code path="EditNameWindow.axaml.cs" region="dialog-buttons"}}
 
-[Vollständiges Beispielprojekt](../../../examples/dialog-edit/README.de.md) · [Validierung und Entwurf innerhalb einer View](https://maikho.github.io/Maiks-UI-Casebook/de/examples/display-name-validation/)
+[Vollständiges Beispielprojekt](../../../examples/dialog-edit/README.de.md)
 
 ## Prüfung und Grenzen <!-- casebook:verification -->
+
+In [Validierung und Entwurf innerhalb einer View](https://maikho.github.io/Maiks-UI-Casebook/de/examples/display-name-validation/) bleibt der Entwurf in derselben Ansicht; hier hat der Dialog einen eigenen `DataContext`.
 
 Der Headless-Test prüft Binding, Abbrechen, Schließen ohne Ergebnis, leere Eingabe, Bestätigung und einen frisch geöffneten Entwurf. CI-Nachweis im PR. Native Modalität, Fokus, Fenstertasten und Screenreader sind nicht Gegenstand dieses Tests.
 

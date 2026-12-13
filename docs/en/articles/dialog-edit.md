@@ -12,25 +12,31 @@ Run `dotnet run --project examples/dialog-edit` and choose **Edit display name**
 
 ## Files in reading order <!-- casebook:example -->
 
-1. `DisplayProfile.cs` contains the data object and two small view models.
+`DisplayProfile.cs` contains the data object and two small view models.
 
 {{code path="DisplayProfile.cs" region="dialog-model"}}
 
-2. `MainWindow.axaml` shows the confirmed value. `MainWindow.axaml.cs` is the thin windowing adapter: it opens the dialog with an owner and awaits an optional result.
+`MainWindow.axaml` shows the confirmed value.
 
 {{code path="MainWindow.axaml" region="owner-view"}}
 
+`MainWindow.axaml.cs` opens the dialog with the main window as owner. `Apply` updates the confirmed value only when a result comes back.
+
 {{code path="MainWindow.axaml.cs" region="dialog-invocation"}}
 
-3. `EditNameWindow.axaml` binds the text field to the draft. The handlers in `EditNameWindow.axaml.cs` close with a valid result or without a result. Only after the dialog returns does `Apply` update the main window.
+`EditNameWindow.axaml` binds the text field to the separate draft.
 
 {{code path="EditNameWindow.axaml" region="dialog-view"}}
 
+`EditNameWindow.axaml.cs` closes with a valid result, or without one on cancel. An invalid draft leaves the dialog open.
+
 {{code path="EditNameWindow.axaml.cs" region="dialog-buttons"}}
 
-[Complete example project](../../../examples/dialog-edit/README.md) · [Validation and drafts within a single view](https://maikho.github.io/Maiks-UI-Casebook/en/examples/display-name-validation/)
+[Complete example project](../../../examples/dialog-edit/README.md)
 
 ## Verification and limits <!-- casebook:verification -->
+
+In [Validation and drafts within a single view](https://maikho.github.io/Maiks-UI-Casebook/en/examples/display-name-validation/), the draft stays in the same view. Here the dialog has its own `DataContext`.
 
 The headless test checks binding, cancel, close without result, blank input, confirmation and opening a fresh draft. See the pull request for CI. Native modality, focus, window buttons and screen readers are outside this test.
 
