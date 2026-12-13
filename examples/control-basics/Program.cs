@@ -71,7 +71,8 @@ public sealed class SampleApp : Application
                         new() { Header = "DockPanel", Content = new DockLayoutView() },
                         new() { Header = "UniformGrid", Content = new UniformTilesView() },
                         new() { Header = "RelativePanel", Content = new RelativeStatusView() },
-                        new() { Header = "WrapPanel", Content = new WrapCardsView() }
+                        new() { Header = "WrapPanel", Content = new WrapCardsView() },
+                        new() { Header = "Canvas", Content = new CanvasAnchorsView() }
                     }
                 }
             };
