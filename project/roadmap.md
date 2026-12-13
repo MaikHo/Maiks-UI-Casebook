@@ -83,3 +83,5 @@ Controls: [#118](https://github.com/MaikHo/Maiks-UI-Casebook/issues/118) trennt 
 Controls: [#120](https://github.com/MaikHo/Maiks-UI-Casebook/issues/120) trennt gespeicherten Zeilenwechsel, sichtbaren Umbruch und Nur-Lesen. Headless prüft Eingaben; native und öffentliche Abnahme separat.
 
 Controls: [#122](https://github.com/MaikHo/Maiks-UI-Casebook/issues/122) dokumentiert ToggleButton-Zustände in DE/EN. Headless-Verhalten und öffentliche Darstellung werden getrennt geprüft.
+
+Controls: [#124](https://github.com/MaikHo/Maiks-UI-Casebook/issues/124) trennt Rahmenstärke, Innen- und Außenabstand. Headless prüft die tatsächliche Lage des Kindes; öffentliche und native Abnahme bleiben getrennt.
