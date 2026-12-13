@@ -87,3 +87,7 @@ Open **Border** and compare the frame thickness, inner padding, and outer margin
 ## DockPanel: header, tools, and content
 
 Open **DockPanel**. The first child takes the top strip, the second takes a left strip, and the last fills the rest. See the [control reference](../../docs/en/articles/dock-panel.md).
+
+## UniformGrid: Equal-sized tiles
+
+Open **UniformGrid**. A sits at the top right, with B and C below. The hidden tile takes no slot. See the [control reference](../../docs/en/articles/uniform-grid.md).

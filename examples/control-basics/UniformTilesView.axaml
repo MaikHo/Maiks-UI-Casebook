@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.UniformTilesView">
+    <!-- casebook:begin uniform-tiles -->
+    <UniformGrid x:Name="Tiles" Width="220" Height="130"
+                 HorizontalAlignment="Left" VerticalAlignment="Top"
+                 Columns="2" Rows="0" FirstColumn="1"
+                 ColumnSpacing="20" RowSpacing="10">
+        <Border x:Name="FirstTile" Background="SteelBlue"><TextBlock Text="A" /></Border>
+        <Border x:Name="HiddenTile" IsVisible="False"><TextBlock Text="Hidden" /></Border>
+        <Border x:Name="SecondTile" Background="SteelBlue"><TextBlock Text="B" /></Border>
+        <Border x:Name="ThirdTile" Background="SteelBlue"><TextBlock Text="C" /></Border>
+    </UniformGrid>
+    <!-- casebook:end uniform-tiles -->
+</UserControl>

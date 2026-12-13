@@ -87,3 +87,5 @@ Controls: [#122](https://github.com/MaikHo/Maiks-UI-Casebook/issues/122) dokumen
 Controls: [#124](https://github.com/MaikHo/Maiks-UI-Casebook/issues/124) trennt Rahmenstärke, Innen- und Außenabstand. Headless prüft die tatsächliche Lage des Kindes; öffentliche und native Abnahme bleiben getrennt.
 
 Controls: [#126](https://github.com/MaikHo/Maiks-UI-Casebook/issues/126) erklärt Dock-Reihenfolge und Restfläche. Headless vergleicht drei Rechtecke; öffentliche und native Abnahme bleiben getrennt.
+
+Controls: [#128](https://github.com/MaikHo/Maiks-UI-Casebook/issues/128) erklärt gleich große Zellen, Startspalte und ausgeblendete Kinder in UniformGrid. Headless prüft Zellgrenzen; öffentliche und native Abnahme bleiben getrennt.
