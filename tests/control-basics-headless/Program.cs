@@ -1066,7 +1066,25 @@ Dispatcher.UIThread.RunJobs();
 Assert(referenceBox.Text == "CASE-120", "Read-only TextBox rejects keyboard text");
 window.Close();
 
-Console.WriteLine("OK: TextBox keyboard input and read-only state, Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var toggleStates = new ToggleStatesView();
+window = Show(toggleStates);
+var binaryToggle = toggleStates.FindControl<Avalonia.Controls.Primitives.ToggleButton>("BinaryToggle")!;
+var ternaryToggle = toggleStates.FindControl<Avalonia.Controls.Primitives.ToggleButton>("TernaryToggle")!;
+Assert(binaryToggle.IsChecked == false && ternaryToggle.IsChecked == false, "Both ToggleButtons start unchecked");
+foreach (bool expected in new[] { true, false, true, false })
+{
+    ClickAt(window, binaryToggle);
+    Assert(binaryToggle.IsChecked == expected, "Two-state ToggleButton alternates without null");
+}
+
+foreach (bool? expected in new bool?[] { true, null, false })
+{
+    ClickAt(window, ternaryToggle);
+    Assert(ternaryToggle.IsChecked == expected, "Three-state ToggleButton cycles through null");
+}
+window.Close();
+
+Console.WriteLine("OK: ToggleButton pointer states, TextBox keyboard input and read-only state, Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {

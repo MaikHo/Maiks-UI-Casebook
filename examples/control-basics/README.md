@@ -75,3 +75,7 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **Label:** Press Alt+T or click the Group label to move focus.
 
 **TextBox:** Enter adds a newline in Notes but not in Title. Reference cannot be edited.
+
+## ToggleButton: two states and three states
+
+Open the **ToggleButton** tab and click both buttons. The first alternates between on and off; the second also visits the indeterminate state. Compare the XAML and view constructor in the [control reference](../../docs/en/articles/toggle-button.md).

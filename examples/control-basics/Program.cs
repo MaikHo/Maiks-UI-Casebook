@@ -65,7 +65,8 @@ public sealed class SampleApp : Application
                         new() { Header = "ContentControl", Content = new ContentChoiceView() },
                         new() { Header = "ItemsControl", Content = new NoticeListView() },
                         new() { Header = "Label", Content = new TicketFormView() },
-                        new() { Header = "TextBox", Content = new TextEntryView() }
+                        new() { Header = "TextBox", Content = new TextEntryView() },
+                        new() { Header = "ToggleButton", Content = new ToggleStatesView() }
                     }
                 }
             };
