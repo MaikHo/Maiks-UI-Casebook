@@ -23,6 +23,12 @@ Zunächst steht in beiden Anzeigen **Guest**. Gib **Al** ein: Das Eingabefeld me
 
 [Start: dotnet run --project examples/control-basics](../../../examples/control-basics/README.de.md)
 
+## Wer meldet den Fehler? <!-- casebook:validation-paths -->
+
+Hier meldet das ViewModel seine Fehler über `INotifyDataErrorInfo`. Deshalb braucht das Beispiel keine zusätzliche Aktivierung für `DataAnnotations`. Die [offizielle Vergleichsdemo](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/README.adoc) zeigt drei Wege nebeneinander: Attribute am ViewModel, die Meldung über `INotifyDataErrorInfo` und Ausnahmen beim Setzen einer Property. Damit die Attribut-Variante direkt durch Avalonia geprüft wird, aktiviert die Demo in [`Program.cs`](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/Program.cs) ausdrücklich `WithDataAnnotationsValidation()`. Seit Avalonia 12 ist diese direkte Attributprüfung standardmäßig aus. Aus demselben Grund musst du sie nicht einschalten, wenn dein ViewModel die Fehler bereits selbst meldet.
+
+Praktische Kontrolle: Tippe erst einen ungültigen und dann einen gültigen Namen. Die Fehlermeldung muss verschwinden, aber der bestätigte Name darf sich erst durch **Apply** ändern. Die Fehleranzeige und das Übernehmen des Werts sind zwei verschiedene Aufgaben.
+
 ## Herkunft und Prüfumfang <!-- casebook:verification -->
 
 Eigenes MIT-Beispiel mit Avalonia 12.2.1 und .NET 10; keine neuen Pakete oder Assets. Der Headless-Test tippt einen zu kurzen Namen, prüft sichtbaren Fehler und deaktivierten Button, korrigiert die Eingabe, klickt auf Apply und prüft das Verhalten bei erneut ungültigem Entwurf. Native Darstellung und Screenreader sind nicht Teil dieses Tests.
@@ -31,3 +37,4 @@ Eigenes MIT-Beispiel mit Avalonia 12.2.1 und .NET 10; keine neuen Pakete oder As
 
 - [Avalonia: Binding-Validierung](https://docs.avaloniaui.net/docs/data-binding/binding-validation)
 - [Avalonia 12.2.1: Plugin für INotifyDataErrorInfo](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia: direkte DataAnnotations-Prüfung ab Version 12](https://docs.avaloniaui.net/docs/app-development/data-validation#enable-dataannotationsvalidationplugin)
