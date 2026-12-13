@@ -23,7 +23,7 @@ Both values start at **Guest**. Type **Al**: the input shows the minimum-length 
 
 [Run: dotnet run --project examples/control-basics](../../../examples/control-basics/README.md)
 
-### Who reports the error?
+## Who reports the error? <!-- casebook:validation-paths -->
 
 Here the view model reports errors through `INotifyDataErrorInfo`, so the example does not need to enable direct `DataAnnotations` validation. The [official comparison sample](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/README.adoc) shows three paths: attributes on the view model, errors reported through `INotifyDataErrorInfo`, and exceptions thrown by a property setter. The sample explicitly enables `WithDataAnnotationsValidation()` in [`Program.cs`](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/Program.cs) so Avalonia validates attributes directly for that variant. Direct attribute validation is disabled by default in Avalonia 12. You do not need to enable it when your view model already reports its own errors.
 

@@ -23,7 +23,7 @@ Zunächst steht in beiden Anzeigen **Guest**. Gib **Al** ein: Das Eingabefeld me
 
 [Start: dotnet run --project examples/control-basics](../../../examples/control-basics/README.de.md)
 
-### Wer meldet den Fehler?
+## Wer meldet den Fehler? <!-- casebook:validation-paths -->
 
 Hier meldet das ViewModel seine Fehler über `INotifyDataErrorInfo`. Deshalb braucht das Beispiel keine zusätzliche Aktivierung für `DataAnnotations`. Die [offizielle Vergleichsdemo](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/README.adoc) zeigt drei Wege nebeneinander: Attribute am ViewModel, die Meldung über `INotifyDataErrorInfo` und Ausnahmen beim Setzen einer Property. Damit die Attribut-Variante direkt durch Avalonia geprüft wird, aktiviert die Demo in [`Program.cs`](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/Program.cs) ausdrücklich `WithDataAnnotationsValidation()`. Seit Avalonia 12 ist diese direkte Attributprüfung standardmäßig aus. Aus demselben Grund musst du sie nicht einschalten, wenn dein ViewModel die Fehler bereits selbst meldet.
 
