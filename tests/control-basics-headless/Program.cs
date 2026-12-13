@@ -1197,6 +1197,28 @@ Assert(contextStatus.Text == "Preview opened: 2", "The visible button runs the s
 contextWindow.Close();
 Console.WriteLine("OK: ContextMenu opening, cancellation and shared preview action");
 
+var previewTipView = new PreviewTipView();
+var tipWindow = Show(previewTipView);
+var tipButton = previewTipView.FindControl<Button>("PreviewHost")!;
+var tipStatus = previewTipView.FindControl<TextBlock>("PreviewStatus")!;
+var tipResult = previewTipView.FindControl<TextBlock>("PreviewResult")!;
+Assert(tipStatus.IsVisible && tipStatus.Text == "Preview format: text only" && !ToolTip.GetIsOpen(tipButton),
+    "Preview format remains visible without an open tooltip");
+var tipContent = ToolTip.GetTip(tipButton) as TextBlock;
+Assert(tipContent?.Text == "Opens a temporary preview; no file is written.", "Tooltip carries the supplemental text");
+ToolTip.SetIsOpen(tipButton, true);
+Dispatcher.UIThread.RunJobs();
+Assert(ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == true &&
+    tipResult.Text == "Preview not opened", "Explicit open attaches the tooltip without executing the action");
+ToolTip.SetIsOpen(tipButton, false);
+Dispatcher.UIThread.RunJobs();
+Assert(!ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == false && tipStatus.IsVisible,
+    "Closing detaches the tooltip but leaves the preview format visible");
+Click(tipWindow, tipButton);
+Assert(tipResult.Text == "Temporary text preview opened", "The button still works with the tooltip closed");
+tipWindow.Close();
+Console.WriteLine("OK: ToolTip supplemental hint, explicit open/close and independent action");
+
 Console.WriteLine("OK: UniformGrid equal cells, offsets and hidden child");
 Console.WriteLine("OK: DockPanel docking order and last-child fill");
 Console.WriteLine("OK: Border child bounds, ToggleButton pointer states, TextBox keyboard input and read-only state, Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
