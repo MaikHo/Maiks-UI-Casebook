@@ -105,3 +105,83 @@ Connects Avalonia’s headless platform to xUnit and NUnit. The platform itself 
 Renders supported HTML content but does not replace a modern web view. The README identifies included BSD-3-Clause code; this directory links to the package only.
 
 [Avalonia.HtmlRenderer on NuGet](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Reviewed source](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/README.md)
+
+## ControlCatalog.Avalonia.Standalone
+
+**Example application · not a NuGet package**
+
+Standalone control gallery. The project files target .NET 10 for Browser, Desktop, Android, and iOS. The deployment workflow targets the browser project; this catalog does not verify that the application runs on those platforms.
+
+[Reviewed source or release](https://github.com/timunie/ControlCatalog.Avalonia.Standalone/tree/dd3ce1e18e3a68901b4a0485ed99585ef6ba8120)
+
+## AdvancedTodoList
+
+**Example application · demonstration project**
+
+This repository deploys an Avalonia to-do list. Avalonia.Samples remains the learning source; this repository is neither a separate tutorial nor a NuGet package.
+
+[Reviewed source or release](https://github.com/timunie/AdvancedTodoList/tree/43c22cf1c13b1f777704dbfd9bc69b33edfffe86)
+
+## IconPacks.Avalonia
+
+**NuGet package · icons**
+
+Icon controls, markup extensions, and converters for Avalonia. Check each icon set's license before reuse rather than relying on the project license.
+
+[NuGet package](https://www.nuget.org/packages/IconPacks.Avalonia/2.0.0) · [Reviewed source or release](https://github.com/MahApps/IconPacks.Avalonia/tree/44ee23acd22e33da887df383e9b2a53293b7cee6)
+
+## FluentAvaloniaUI
+
+**NuGet package · WinUI-inspired controls**
+
+Package 3.1.0 targets .NET 10 and lists Avalonia 12.1.0 or later. The reviewed README describes an older version; use the chosen package metadata to check dependencies.
+
+[NuGet package](https://www.nuget.org/packages/FluentAvaloniaUI/3.1.0) · [Reviewed source or release](https://github.com/amwx/FluentAvalonia/tree/e6def96e6281b79cb859e7984c7807e911e90878)
+
+## LiveMarkdown.Avalonia
+
+**NuGet package · link only, Apache-2.0**
+
+Renders Markdown as it arrives incrementally. The Casebook does not include this library, its source, or assets.
+
+[NuGet package](https://www.nuget.org/packages/LiveMarkdown.Avalonia/3.1.0) · [Reviewed source or release](https://github.com/DearVa/LiveMarkdown.Avalonia/tree/7e1af727ced7d5ee2623501432124b003965527e)
+
+## AvaloniaGraphControl
+
+**NuGet package · graph visualization**
+
+Displays graphs via `GraphPanel` and bundles a modified version of MSAGL. Check the bundled components and fit for your target Avalonia version separately.
+
+[NuGet package](https://www.nuget.org/packages/AvaloniaGraphControl/0.7.0) · [Reviewed source or release](https://github.com/Oaz/AvaloniaGraphControl/tree/8e076840dd332610580e1c6d68935cc7889bd724)
+
+## CSharpEditor
+
+**NuGet package · link only, GPL-3.0**
+
+C# editor with code completion and compiler diagnostics. The Casebook does not bundle it or verify current Avalonia compatibility.
+
+[NuGet package](https://www.nuget.org/packages/CSharpEditor/1.1.6) · [Reviewed source or release](https://github.com/arklumpus/CSharpEditor/tree/41c1941c8878d1b46f8ebd349fa285e7b3ecdfe3)
+
+## NP.Ava.Visuals
+
+**NuGet package · controls and helpers**
+
+Visual controls and behaviors. NuGet lists .NET 10 and Avalonia 12.1.0 or later for package 1.0.55; the reviewed project file lists an older version.
+
+[NuGet package](https://www.nuget.org/packages/NP.Ava.Visuals/1.0.55) · [Reviewed source or release](https://github.com/npolyak/NP.Ava.Visuals/tree/018fd5502f92abad95b3f78fe3bab53516aabe14)
+
+## Deadpikle.AvaloniaProgressRing
+
+**NuGet package · progress indicator**
+
+Circular progress indicator. The reviewed stable package is 0.11.0. Do not equate prereleases on NuGet with GitHub release tags.
+
+[NuGet package](https://www.nuget.org/packages/Deadpikle.AvaloniaProgressRing/0.11.0) · [Reviewed source or release](https://github.com/Deadpikle/AvaloniaProgressRing/tree/ee9704480d3e1d435a60534420bbe76dcd69341c)
+
+## MayShow
+
+**Software · link only, custom license**
+
+Avalonia desktop app that combines images and PDFs into a PDF report. Its `MIT NON-AI License` adds restrictions and is not the standard MIT license.
+
+[Reviewed source or release](https://github.com/Deadpikle/MayShow/releases/tag/1.5.2b) · [License terms](https://github.com/Deadpikle/MayShow/blob/7d1b11696b248ae727506e7e4a9c765d8082e7e9/LICENSE.md)
