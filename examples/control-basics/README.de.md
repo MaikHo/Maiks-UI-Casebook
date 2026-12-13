@@ -87,3 +87,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 ## DockPanel: Kopfzeile, Werkzeuge und Inhalt
 
 Öffne **DockPanel**. Zuerst wird oben eine Zeile abgeteilt, dann links die Werkzeugleiste. Der letzte Bereich füllt den Rest. Siehe [Control-Referenz](../../docs/de/articles/dock-panel.md).
+
+## UniformGrid: Gleich große Kacheln
+
+Öffne **UniformGrid**. A steht rechts oben, B und C darunter. Die ausgeblendete Kachel verbraucht keinen Platz. Siehe [Control-Referenz](../../docs/de/articles/uniform-grid.md).
