@@ -75,3 +75,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **Label:** Alt+T oder ein Klick auf Group setzt den Fokus ins jeweilige Feld.
 
 **TextBox:** Enter fügt in Notes, aber nicht in Title einen Zeilenwechsel ein. Reference lässt sich nicht bearbeiten.
+
+## ToggleButton: Zwei- und Dreizustand
+
+Öffne den Reiter **ToggleButton** und klicke beide Schaltflächen. Die erste wechselt zwischen ein und aus, die zweite durchläuft auch den unbestimmten Zustand. XAML und View-Konstruktor stehen in der [Control-Referenz](../../docs/de/articles/toggle-button.md).

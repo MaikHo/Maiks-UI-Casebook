@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.ToggleStatesView">
+    <StackPanel Margin="16" Spacing="8">
+        <!-- casebook:begin toggle-states -->
+        <ToggleButton x:Name="BinaryToggle" IsChecked="False" Content="Two states" />
+        <ToggleButton x:Name="TernaryToggle" IsChecked="False" IsThreeState="True" Content="Three states" />
+        <!-- casebook:end toggle-states -->
+    </StackPanel>
+</UserControl>

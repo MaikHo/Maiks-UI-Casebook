@@ -81,3 +81,5 @@ Controls: [#116](https://github.com/MaikHo/Maiks-UI-Casebook/issues/116) zeigt e
 Controls: [#118](https://github.com/MaikHo/Maiks-UI-Casebook/issues/118) trennt Beschriftung, Zugriffstaste und Fokusziel. Headless-, native und öffentliche Abnahme getrennt belegen.
 
 Controls: [#120](https://github.com/MaikHo/Maiks-UI-Casebook/issues/120) trennt gespeicherten Zeilenwechsel, sichtbaren Umbruch und Nur-Lesen. Headless prüft Eingaben; native und öffentliche Abnahme separat.
+
+Controls: [#122](https://github.com/MaikHo/Maiks-UI-Casebook/issues/122) dokumentiert ToggleButton-Zustände in DE/EN. Headless-Verhalten und öffentliche Darstellung werden getrennt geprüft.
