@@ -97,3 +97,5 @@ Controls: [#141](https://github.com/MaikHo/Maiks-UI-Casebook/issues/141) zeigt d
 Controls: [#144](https://github.com/MaikHo/Maiks-UI-Casebook/issues/144) erklärt Koordinaten und Randabstände mit Canvas. Headless-Verhalten, öffentliche Darstellung und native Bedienung getrennt prüfen.
 
 Controls: [#149](https://github.com/MaikHo/Maiks-UI-Casebook/issues/149) trennt Kontextanfrage, angezeigtes Menü und ausgelöste Vorschau. Headless belegt den Ablauf, native und öffentliche Abnahme separat.
+
+Control-Referenz [#153](https://github.com/MaikHo/Maiks-UI-Casebook/issues/153): `Image` mit lokaler Zeichnung und zwei Stretch-Varianten. Quellprüfung, Headless-Layout und öffentliche DE-/EN-Abnahme getrennt nachweisen.

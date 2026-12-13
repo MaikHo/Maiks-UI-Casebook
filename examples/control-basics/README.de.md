@@ -91,3 +91,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 ## UniformGrid: Gleich große Kacheln
 
 Öffne **UniformGrid**. A steht rechts oben, B und C darunter. Die ausgeblendete Kachel verbraucht keinen Platz. Siehe [Control-Referenz](../../docs/de/articles/uniform-grid.md).
+
+Im Reiter **Image** werden dieselbe lokale Zeichnung und zwei Stretch-Varianten verglichen. [Image-Referenz](../../docs/de/articles/image.md)

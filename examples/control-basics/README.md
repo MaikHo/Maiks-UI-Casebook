@@ -91,3 +91,5 @@ Open **DockPanel**. The first child takes the top strip, the second takes a left
 ## UniformGrid: Equal-sized tiles
 
 Open **UniformGrid**. A sits at the top right, with B and C below. The hidden tile takes no slot. See the [control reference](../../docs/en/articles/uniform-grid.md).
+
+The **Image** tab compares two stretch modes using the same local drawing. [Image reference](../../docs/en/articles/image.md)
