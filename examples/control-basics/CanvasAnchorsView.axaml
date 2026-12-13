@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.CanvasAnchorsView">
+    <!-- casebook:begin canvas-anchors -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <TextBlock Text="160 DIP" />
+        <Canvas Width="160" Height="96" Background="#263143">
+            <Border x:Name="NarrowOrigin" Width="24" Height="16" Background="SlateBlue" />
+            <Border x:Name="NarrowLeading" Width="24" Height="16" Background="DarkGoldenrod"
+                    Canvas.Left="28" Canvas.Top="16" Canvas.Right="120" Canvas.Bottom="34" />
+            <Border x:Name="NarrowTrailing" Width="24" Height="16" Background="Teal"
+                    Canvas.Right="12" Canvas.Bottom="10" />
+        </Canvas>
+        <TextBlock Text="200 DIP" />
+        <Canvas Width="200" Height="96" Background="#263143">
+            <Border x:Name="WideOrigin" Width="24" Height="16" Background="SlateBlue" />
+            <Border x:Name="WideLeading" Width="24" Height="16" Background="DarkGoldenrod"
+                    Canvas.Left="28" Canvas.Top="16" Canvas.Right="120" Canvas.Bottom="34" />
+            <Border x:Name="WideTrailing" Width="24" Height="16" Background="Teal"
+                    Canvas.Right="12" Canvas.Bottom="10" />
+        </Canvas>
+    </StackPanel>
+    <!-- casebook:end canvas-anchors -->
+</UserControl>

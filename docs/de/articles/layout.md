@@ -38,6 +38,8 @@ View: Das äußere Grid ordnet Felder nach Zeilen und Spalten. Grid.Column=1 set
 
 Geprüft mit Avalonia 12.2.1: .NET-Build und Linux-Headless-Layoutprüfung bei zwei Fensterbreiten. Kein nativer Fenstertest.
 
+[Canvas: feste Koordinaten und Randabstände](https://maikho.github.io/Maiks-UI-Casebook/de/controls/canvas/) ist eine Alternative, wenn sich die Position bewusst auf eine feste Zeichenfläche bezieht.
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia: Work with Grid layouts](<https://docs.avaloniaui.net/docs/how-to/grid-how-to>)
