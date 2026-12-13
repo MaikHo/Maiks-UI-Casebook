@@ -1175,13 +1175,13 @@ var menuEnabled = contextView.FindControl<CheckBox>("OfferContext")!;
 var directPreview = contextView.FindControl<Button>("PreviewButton")!;
 var contextStatus = contextView.FindControl<TextBlock>("PreviewStatus")!;
 var contextMenu = contextHost.ContextMenu!;
-var menuPreview = contextMenu.Items.OfType<MenuItem>().Single();
+var contextPreviewItem = contextMenu.Items.OfType<MenuItem>().Single();
 
 contextHost.RaiseEvent(new ContextRequestedEventArgs());
 Dispatcher.UIThread.RunJobs();
 Assert(contextMenu.IsOpen && contextStatus.Text == "Preview opened: 0",
     "ContextRequested opens the attached menu without executing its action");
-menuPreview.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+contextPreviewItem.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
 Dispatcher.UIThread.RunJobs();
 Assert(contextStatus.Text == "Preview opened: 1", "The context entry runs the preview once");
 contextMenu.Close();

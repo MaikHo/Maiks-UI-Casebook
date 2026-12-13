@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:DialogEdit"
+        x:Class="DialogEdit.EditNameWindow" x:DataType="vm:EditNameModel"
+        Width="340" Height="180" Title="Edit display name">
+    <!-- casebook:begin dialog-view -->
+    <StackPanel Margin="16" Spacing="8">
+        <TextBlock Text="Draft display name" />
+        <TextBox x:Name="DraftText" Text="{Binding Text, Mode=TwoWay}" />
+        <TextBlock x:Name="DraftError" Text="{Binding Error}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button x:Name="ConfirmButton" Content="Confirm" Click="OnConfirm" />
+            <Button x:Name="CancelButton" Content="Cancel" Click="OnCancel" />
+        </StackPanel>
+    </StackPanel>
+    <!-- casebook:end dialog-view -->
+</Window>
