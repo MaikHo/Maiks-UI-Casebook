@@ -22,6 +22,7 @@ BRAND = "Maik’s UI Casebook"
 PUBLIC_BASE = "https://maikho.github.io/Maiks-UI-Casebook/"
 LANGUAGES = ("en", "de")
 PROJECT_READMES = {"de": "README.md", "en": "README.en.md"}
+SOFTWARE_GUIDES = {lang: f"docs/{lang}/software.md" for lang in LANGUAGES}
 LEXERS = {"csharp": CSharpLexer, "xml": XmlLexer, "sh": BashLexer}
 def code_example(label, syntax, code, explanation=""):
     note = f'<p>{escape(explanation)}</p>' if explanation else ""
@@ -46,6 +47,7 @@ CATALOGS, ARTICLE_INPUTS = load_catalogs(HERE.parent, LABELS, MARKDOWN, code_exa
 VERSION_INPUTS = (*ARTICLE_INPUTS, HERE / "strings.json", HERE / "style.css", HERE / "share.js",
                   HERE / "search.js", HERE / "code-copy.js", HERE / "requirements.txt", Path(__file__),
                   HERE / "content.py", HERE / "code_includes.py", HERE / "control_inventory.py", HERE.parent / INVENTORY_INPUT, *(HERE.parent / name for name in PROJECT_READMES.values()),
+                  *(HERE.parent / name for name in SOFTWARE_GUIDES.values()),
                   *sorted((HERE.parent / "assets").glob("casebook-flow-*.svg")))
 SITE_VERSION = sha256("".join(sha256(path.read_bytes()).hexdigest() for path in VERSION_INPUTS).encode("ascii")).hexdigest()[:12]
 
@@ -99,7 +101,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
         f"<article><h3>{escape(title)}</h3><p>{escape(body)}</p></article>"
         for title, body in labels["topics"]
     )
-    navigation = catalog_navigation(catalog, entry_prefix, labels["project"])
+    navigation = catalog_navigation(catalog, entry_prefix, labels["project"], labels["software"])
     body = (
         header(lang, labels, home_url, english_url, german_url, "" if at_root else f"{lang}/", search_href=f"{entry_prefix}search/")
         + f'<div class="reference-layout">{navigation_panel(navigation, catalog["navigation"]["site_label"])}<div class="reading-surface">'
@@ -113,7 +115,7 @@ def language_page(lang, labels, catalog, *, at_root=False):
     return document(lang, f"{labels['title']} | {BRAND}", f"{prefix}style.css", body)
 
 
-def catalog_navigation(catalog, relative_home, project_label, *, current_id=None, in_project=False, in_inventory=False):
+def catalog_navigation(catalog, relative_home, project_label, software_label, *, current_id=None, in_project=False, in_inventory=False, in_software=False):
     def item_link(entry):
         href = current_release(f'{relative_home}{entry["path"]}/')
         active = ' aria-current="page"' if entry["id"] == current_id else ""
@@ -147,7 +149,10 @@ def catalog_navigation(catalog, relative_home, project_label, *, current_id=None
     inventory_href = current_release(f"{relative_home}inventory/")
     inventory_active = ' aria-current="page"' if in_inventory else ""
     inventory = f'<p class="project-link"><a href="{inventory_href}"{inventory_active}>{escape(nav["inventory"])}</a></p>'
-    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{inventory}{"".join(topics)}</nav>'
+    software_href = current_release(f"{relative_home}software/")
+    software_active = ' aria-current="page"' if in_software else ""
+    software = f'<p class="project-link"><a href="{software_href}"{software_active}>{escape(software_label)}</a></p>'
+    return f'<nav aria-label="{escape(nav["site_label"])}">{project}{inventory}{software}{"".join(topics)}</nav>'
 
 
 def navigation_panel(navigation, label):
@@ -172,7 +177,7 @@ def case_page(lang, labels, catalog, entry):
     parallel = f"../../../{other}/{path}/"
     english = "./" if lang == "en" else parallel
     german = "./" if lang == "de" else parallel
-    navigation = catalog_navigation(catalog, relative_home, labels["project"], current_id=entry["id"])
+    navigation = catalog_navigation(catalog, relative_home, labels["project"], labels["software"], current_id=entry["id"])
     outline_panel = article_outline(catalog["navigation"]["on_page"], entry["outline"])
     body = (
         header(lang, labels, relative_home, english, german, f"{lang}/{path}/")
@@ -212,7 +217,7 @@ def project_page(lang, labels, catalog):
     main, outline = render_readme(lang, text)
     parallel = f"../../{other}/project/"
     english, german = ("./", parallel) if lang == "en" else (parallel, "./")
-    nav = catalog_navigation(catalog, "../", labels["project"], in_project=True)
+    nav = catalog_navigation(catalog, "../", labels["project"], labels["software"], in_project=True)
     body = (
         header(lang, labels, "../", english, german, f"{lang}/project/")
         + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
@@ -221,6 +226,23 @@ def project_page(lang, labels, catalog):
         f'<footer>{escape(labels["notice"])}</footer>'
     )
     return document(lang, f'{labels["project"]} | {BRAND}', "../../style.css", body)
+
+
+def software_page(lang, labels, catalog):
+    other = "de" if lang == "en" else "en"
+    alternate = f"../../{other}/software/"
+    english, german = ("./", alternate) if lang == "en" else (alternate, "./")
+    text = (HERE.parent / SOFTWARE_GUIDES[lang]).read_text(encoding="utf-8")
+    main, outline = render_readme(lang, text)
+    nav = catalog_navigation(catalog, "../", labels["project"], labels["software"], in_software=True)
+    body = (
+        header(lang, labels, "../", english, german, f"{lang}/software/")
+        + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}<div class="reading-surface has-outline">'
+        f'<main class="reference project-guide">{main}</main>'
+        f'{article_outline(labels["software_contents"], outline)}</div></div>'
+        f'<footer>{escape(labels["notice"])}</footer>'
+    )
+    return document(lang, f'{labels["software"]} | {BRAND}', "../../style.css", body)
 
 
 def search_page(lang, labels, catalog):
@@ -235,12 +257,14 @@ def search_page(lang, labels, catalog):
         rows.append((entry["title"], entry["intro"], f'../{entry["path"]}/', content))
     readme = (HERE.parent / PROJECT_READMES[lang]).read_text(encoding="utf-8")
     rows.append((labels["project"], "", "../project/", readme))
+    software = (HERE.parent / SOFTWARE_GUIDES[lang]).read_text(encoding="utf-8")
+    rows.append((labels["software"], "", "../software/", software))
     items = "".join(
         f'<li data-search-text="{escape(content)}"><a href="{current_release(href)}">{escape(title)}</a>'
         + (f'<p>{escape(intro)}</p>' if intro else "") + "</li>"
         for title, intro, href, content in rows
     )
-    nav = catalog_navigation(catalog, "../", labels["project"])
+    nav = catalog_navigation(catalog, "../", labels["project"], labels["software"])
     body = (
         header(lang, labels, "../", english, german, f"{lang}/search/", search_href="./")
         + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
@@ -258,7 +282,7 @@ def inventory_page(lang, labels, catalog, data):
     other = "de" if lang == "en" else "en"
     alternate = f"../../{other}/inventory/"
     english, german = ("./", alternate) if lang == "en" else (alternate, "./")
-    nav = catalog_navigation(catalog, "../", labels["project"], in_inventory=True)
+    nav = catalog_navigation(catalog, "../", labels["project"], labels["software"], in_inventory=True)
     body = (header(lang, labels, "../", english, german, f"{lang}/inventory/")
             + f'<div class="reference-layout">{navigation_panel(nav, catalog["navigation"]["site_label"])}'
             f'<div class="reading-surface"><main class="reference project-guide">{render_inventory(data, lang)}</main>'
@@ -281,6 +305,9 @@ def build(output, *, revision=None):
         target = output / lang
         target.mkdir()
         (target / "index.html").write_text(language_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
+        software = target / "software"
+        software.mkdir()
+        (software / "index.html").write_text(software_page(lang, labels[lang], catalogs[lang]), encoding="utf-8")
         inventory_dir = target / "inventory"
         inventory_dir.mkdir()
         (inventory_dir / "index.html").write_text(inventory_page(lang, labels[lang], catalogs[lang], inventory), encoding="utf-8")

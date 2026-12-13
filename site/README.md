@@ -10,7 +10,7 @@ python3 -m http.server 8080 --directory site/dist
 ```
 
 Öffne `http://localhost:8080/`. Der Builder erwartet einen neuen oder leeren Ausgabeordner. PRs prüfen, aber veröffentlichen nicht. Main veröffentlicht erst, wenn GitHub Actions als Pages-Quelle eingerichtet ist. Die Browser-Suche ist bereits verfügbar. Der Build erzeugt außerdem `catalog/index-v1.json`; weitere Darstellungsprüfungen gehören zu #12.
-Die Seiten `/de/project/` und `/en/project/` entstehen aus den jeweiligen READMEs. HTML aus Markdown wird nicht als HTML übernommen.
+Die Seiten `/de/project/` und `/en/project/` entstehen aus den jeweiligen READMEs. Die jeweils einsprachigen Katalogseiten `/de/software/` und `/en/software/` nutzen `docs/de/software.md` und `docs/en/software.md`. Untertitel für Einträge auf beiden Seiten gleich halten, damit die automatisch erzeugten Anker stabil bleiben; offizielle Paket- oder Quell-Links und die Art (Paket, Tool, Anwendung) angeben. HTML aus Markdown wird nicht als HTML übernommen.
 
 ## Einen Artikel veröffentlichen
 
