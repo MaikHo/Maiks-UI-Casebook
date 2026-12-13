@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.RelativeStatusView">
+    <!-- casebook:begin relative-status -->
+    <RelativePanel Width="240" Height="110"
+                   HorizontalAlignment="Left" VerticalAlignment="Top">
+        <Border x:Name="HeaderBlock" Width="140" Height="30"
+                Background="SlateBlue">
+            <TextBlock Text="Overview" />
+        </Border>
+        <Border x:Name="StatusBlock" Width="100" Height="34"
+                RelativePanel.Below="HeaderBlock" Background="SteelBlue">
+            <TextBlock Text="Ready" />
+        </Border>
+        <Button x:Name="ActionButton" Width="80" Height="34" Content="Open"
+                RelativePanel.RightOf="StatusBlock"
+                RelativePanel.AlignTopWith="StatusBlock" />
+    </RelativePanel>
+    <!-- casebook:end relative-status -->
+</UserControl>
