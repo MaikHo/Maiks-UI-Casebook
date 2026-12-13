@@ -105,3 +105,83 @@ Bindet die Avalonia-Headless-Plattform an xUnit und NUnit an. Die Plattform selb
 Stellt ausgewählte HTML-Inhalte dar, ist aber kein Ersatz für einen modernen WebView. Das README weist auf enthaltenen BSD-3-Clause-Code hin; hier ist das Paket nur verlinkt.
 
 [Avalonia.HtmlRenderer auf NuGet](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Geprüfter Quellstand](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/README.md)
+
+## ControlCatalog.Avalonia.Standalone
+
+**Beispielanwendung · kein NuGet**
+
+Eigenständige Control-Galerie. Die Projektdateien deklarieren .NET 10 für Browser, Desktop, Android und iOS. Der Workflow zielt auf das Browserprojekt; ein erfolgreicher Lauf auf diesen Plattformen wurde hier nicht geprüft.
+
+[Geprüfter Quell- oder Release-Stand](https://github.com/timunie/ControlCatalog.Avalonia.Standalone/tree/dd3ce1e18e3a68901b4a0485ed99585ef6ba8120)
+
+## AdvancedTodoList
+
+**Beispielanwendung · Vorführprojekt**
+
+Das Repository dient der Bereitstellung einer Avalonia-Aufgabenliste. Die Lernquelle bleibt Avalonia.Samples; dieses Repo ist weder eine zweite Anleitung noch ein NuGet-Paket.
+
+[Geprüfter Quell- oder Release-Stand](https://github.com/timunie/AdvancedTodoList/tree/43c22cf1c13b1f777704dbfd9bc69b33edfffe86)
+
+## IconPacks.Avalonia
+
+**NuGet-Paket · Icons**
+
+Icon-Controls, Markup Extensions und Converter für Avalonia. Lizenzen der einzelnen Iconsets vor einer Übernahme prüfen, nicht aus der Projektlizenz ableiten.
+
+[NuGet-Paket](https://www.nuget.org/packages/IconPacks.Avalonia/2.0.0) · [Geprüfter Quell- oder Release-Stand](https://github.com/MahApps/IconPacks.Avalonia/tree/44ee23acd22e33da887df383e9b2a53293b7cee6)
+
+## FluentAvaloniaUI
+
+**NuGet-Paket · WinUI-inspirierte Controls**
+
+Das Paket 3.1.0 zielt auf .NET 10 und nennt Avalonia ab 12.1.0. Das geprüfte README beschreibt einen älteren Stand. Für die Abhängigkeiten gilt das konkret gewählte Paket, nicht die README-Version.
+
+[NuGet-Paket](https://www.nuget.org/packages/FluentAvaloniaUI/3.1.0) · [Geprüfter Quell- oder Release-Stand](https://github.com/amwx/FluentAvalonia/tree/e6def96e6281b79cb859e7984c7807e911e90878)
+
+## LiveMarkdown.Avalonia
+
+**NuGet-Paket · nur verlinkt, Apache-2.0**
+
+Stellt Markdown dar, das nach und nach eintrifft. Keine Bibliothek, Quelltexte oder Assets ins Casebook übernommen.
+
+[NuGet-Paket](https://www.nuget.org/packages/LiveMarkdown.Avalonia/3.1.0) · [Geprüfter Quell- oder Release-Stand](https://github.com/DearVa/LiveMarkdown.Avalonia/tree/7e1af727ced7d5ee2623501432124b003965527e)
+
+## AvaloniaGraphControl
+
+**NuGet-Paket · Graphdarstellung**
+
+Zeigt Graphen über `GraphPanel` und bündelt eine angepasste MSAGL-Fassung. Die mitgelieferten Komponenten und die Eignung für die gewünschte Avalonia-Version separat prüfen.
+
+[NuGet-Paket](https://www.nuget.org/packages/AvaloniaGraphControl/0.7.0) · [Geprüfter Quell- oder Release-Stand](https://github.com/Oaz/AvaloniaGraphControl/tree/8e076840dd332610580e1c6d68935cc7889bd724)
+
+## CSharpEditor
+
+**NuGet-Paket · nur verlinkt, GPL-3.0**
+
+C#-Editor mit Codevervollständigung und Compilerdiagnose. Keine Übernahme; aktuelle Avalonia-Kompatibilität nicht getestet.
+
+[NuGet-Paket](https://www.nuget.org/packages/CSharpEditor/1.1.6) · [Geprüfter Quell- oder Release-Stand](https://github.com/arklumpus/CSharpEditor/tree/41c1941c8878d1b46f8ebd349fa285e7b3ecdfe3)
+
+## NP.Ava.Visuals
+
+**NuGet-Paket · Controls und Helfer**
+
+Visuelle Controls und Behaviors. Laut NuGet zielt Paket 1.0.55 auf .NET 10 und Avalonia ab 12.1.0; die geprüfte Projektdatei nennt eine ältere Version.
+
+[NuGet-Paket](https://www.nuget.org/packages/NP.Ava.Visuals/1.0.55) · [Geprüfter Quell- oder Release-Stand](https://github.com/npolyak/NP.Ava.Visuals/tree/018fd5502f92abad95b3f78fe3bab53516aabe14)
+
+## Deadpikle.AvaloniaProgressRing
+
+**NuGet-Paket · Fortschrittsanzeige**
+
+Ringförmige Anzeige von Fortschritt. Der stabile geprüfte Paketstand ist 0.11.0. Vorabversionen in NuGet und GitHub-Tags nicht als denselben Veröffentlichungsstand behandeln.
+
+[NuGet-Paket](https://www.nuget.org/packages/Deadpikle.AvaloniaProgressRing/0.11.0) · [Geprüfter Quell- oder Release-Stand](https://github.com/Deadpikle/AvaloniaProgressRing/tree/ee9704480d3e1d435a60534420bbe76dcd69341c)
+
+## MayShow
+
+**Software · nur verlinkt, eigene Lizenz**
+
+Avalonia-Desktop-App, die Bilder und PDF-Dateien zu einem PDF-Bericht zusammenfasst. Die als `MIT NON-AI License` bezeichnete Lizenz enthält zusätzliche Einschränkungen und ist keine Standard-MIT-Lizenz.
+
+[Geprüfter Quell- oder Release-Stand](https://github.com/Deadpikle/MayShow/releases/tag/1.5.2b) · [Lizenzbedingungen](https://github.com/Deadpikle/MayShow/blob/7d1b11696b248ae727506e7e4a9c765d8082e7e9/LICENSE.md)
