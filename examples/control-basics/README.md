@@ -73,3 +73,5 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **ItemsControl:** Two status cards share one template, without selection.
 
 **Label:** Press Alt+T or click the Group label to move focus.
+
+**TextBox:** Enter adds a newline in Notes but not in Title. Reference cannot be edited.

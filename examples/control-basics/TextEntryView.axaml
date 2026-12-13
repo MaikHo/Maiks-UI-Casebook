@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.TextEntryView">
+    <StackPanel Margin="12" Spacing="8">
+        <!-- casebook:begin text-entry-fields -->
+        <Label Target="TitleBox" Content="_Title" />
+        <TextBox x:Name="TitleBox" />
+        <Label Target="NotesBox" Content="_Notes" />
+        <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" />
+        <Label Target="ReferenceBox" Content="_Reference" />
+        <TextBox x:Name="ReferenceBox" IsReadOnly="True" Text="CASE-120" />
+        <!-- casebook:end text-entry-fields -->
+    </StackPanel>
+</UserControl>
