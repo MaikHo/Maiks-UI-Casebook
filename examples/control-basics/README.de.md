@@ -79,3 +79,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 ## ToggleButton: Zwei- und Dreizustand
 
 Öffne den Reiter **ToggleButton** und klicke beide Schaltflächen. Die erste wechselt zwischen ein und aus, die zweite durchläuft auch den unbestimmten Zustand. XAML und View-Konstruktor stehen in der [Control-Referenz](../../docs/de/articles/toggle-button.md).
+
+## Border: Rahmen und Innenabstand
+
+Öffne **Border** und vergleiche Rahmenstärke, Innenabstand und Außenabstand. Die Beispielausschnitte stehen in der [Control-Referenz](../../docs/de/articles/border.md).

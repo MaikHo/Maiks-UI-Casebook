@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.BorderSpacingView">
+    <Grid x:Name="Host">
+        <!-- casebook:begin framed-note -->
+        <Border x:Name="Frame" Width="184" Height="96"
+                HorizontalAlignment="Left" VerticalAlignment="Top"
+                Margin="16" Padding="8,6,12,10"
+                BorderBrush="SteelBlue" BorderThickness="2,4,6,8">
+            <StackPanel x:Name="Note" Spacing="4">
+                <TextBlock Text="Draft note" FontWeight="SemiBold" />
+                <TextBlock Text="Not published" />
+            </StackPanel>
+        </Border>
+        <!-- casebook:end framed-note -->
+    </Grid>
+</UserControl>
