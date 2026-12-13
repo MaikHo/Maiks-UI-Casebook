@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.ContextPreviewView">
+    <!-- casebook:begin context-preview-view -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <CheckBox x:Name="OfferContext" IsChecked="True" Content="Offer the context menu" />
+        <Border x:Name="ContextHost" Padding="12" Background="SlateBlue">
+            <Border.ContextMenu>
+                <ContextMenu Opening="OnContextOpening">
+                    <MenuItem Header="Preview" Click="OnPreview" />
+                </ContextMenu>
+            </Border.ContextMenu>
+            <TextBlock Text="Right-click this preview card" Foreground="White" />
+        </Border>
+        <Button x:Name="PreviewButton" Content="Open preview" Click="OnPreview" />
+        <TextBlock x:Name="PreviewStatus" Text="Preview opened: 0" />
+    </StackPanel>
+    <!-- casebook:end context-preview-view -->
+</UserControl>
