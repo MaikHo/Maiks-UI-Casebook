@@ -66,7 +66,7 @@ class BuildTests(unittest.TestCase):
         expected = {Path(p) for p in ("index.html", "LICENSE", "schema/entry-v1.json",
                                        "style.css", "share.js", "search.js", "code-copy.js", "catalog/index-v1.json", "catalog/controls-12.2.1.json")}
         for lang in ("de", "en"):
-            expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html", "inventory/index.html",
+            expected |= {Path(lang, p) for p in ("index.html", "search/index.html", "project/index.html", "inventory/index.html", "software/index.html",
                                                   f"project/assets/casebook-flow-{lang}.svg")}
             expected |= {Path(lang, entry["path"], "index.html") for entry in editorial_entries(lang)}
         self.assertEqual(set(contents(self.out)), expected)
@@ -98,7 +98,7 @@ class BuildTests(unittest.TestCase):
         for lang in ("de", "en"):
             page = Page(self.out / lang / "search/index.html")
             rows = [attrs["data-search-text"] for tag, attrs in page.tags if tag == "li" and "data-search-text" in attrs]
-            expected = {e["path"] for e in editorial_entries(lang)} | {"project"}
+            expected = {e["path"] for e in editorial_entries(lang)} | {"project", "software"}
             targets = page.search_links
             self.assertEqual(len(targets), len(expected))
             self.assertEqual({urlsplit(link).path.removeprefix("../").rstrip("/") for link in targets}, expected)
@@ -158,6 +158,25 @@ class BuildTests(unittest.TestCase):
                 for section in ("example", "verification", "sources"):
                     self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
                     self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
+
+    def test_software_catalog_navigation_anchors_and_search(self):
+        for lang, other, title in (("de", "en", "NuGets und Software"), ("en", "de", "NuGet packages and software")):
+            with self.subTest(lang=lang):
+                page = Page(self.out / lang / "software" / "index.html")
+                self.assertIn(("html", {"lang": lang}), page.tags)
+                self.assertIn(("a", {"href": builder.current_release(f"../../{other}/software/"),
+                                      "lang": other, "hreflang": other}), page.tags)
+                self.assertIn(("a", {"href": builder.current_release("../software/"),
+                                      "aria-current": "page"}), page.tags)
+                for anchor in ("avalonia", "solitaire"):
+                    self.assertIn(("h2", {"id": anchor}), page.tags)
+                    self.assertIn(("a", {"href": f"#{anchor}"}), page.tags)
+                self.assertIn(("a", {"href": "https://www.nuget.org/packages/Avalonia/12.2.1"}), page.tags)
+                self.assertIn(("a", {"href": "https://github.com/AvaloniaUI/Solitaire"}), page.tags)
+                search = Page(self.out / lang / "search" / "index.html")
+                self.assertIn(builder.current_release("../software/"), search.search_links)
+                html = (self.out / lang / "software" / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f"<h1>{title}</h1>", html)
 
     def test_project_page_uses_readme_and_language_paths(self):
         for lang, other, source in (("en", "de", "README.en.md"), ("de", "en", "README.md")):
@@ -269,7 +288,7 @@ class BuildTests(unittest.TestCase):
                 url = urlsplit(href)
                 if url.netloc:
                     self.assertEqual(url.scheme, "https")
-                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io"})
+                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io", "www.nuget.org"})
                     self.assertEqual(tag, "a")
                     continue
                 self.assertFalse(href.startswith("/"))
@@ -313,7 +332,7 @@ class EditorialSourceTests(unittest.TestCase):
         for lang in ("de", "en"):
             entries = catalogs[lang]["entries"]
             self.assertEqual(entries[0]["id"], "new-button")
-            self.assertIn("controls/new-button/", builder.catalog_navigation(catalogs[lang], "", "Project"))
+            self.assertIn("controls/new-button/", builder.catalog_navigation(catalogs[lang], "", "Project", "Software"))
             self.assertIn("../controls/new-button/", builder.search_page(lang, builder.LABELS[lang], catalogs[lang]))
 
     def test_rejects_missing_partner_and_orphan_translation(self):
