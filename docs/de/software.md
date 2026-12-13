@@ -185,3 +185,107 @@ Ringförmige Anzeige von Fortschritt. Der stabile geprüfte Paketstand ist 0.11.
 Avalonia-Desktop-App, die Bilder und PDF-Dateien zu einem PDF-Bericht zusammenfasst. Die als `MIT NON-AI License` bezeichnete Lizenz enthält zusätzliche Einschränkungen und ist keine Standard-MIT-Lizenz.
 
 [Geprüfter Quell- oder Release-Stand](https://github.com/Deadpikle/MayShow/releases/tag/1.5.2b) · [Lizenzbedingungen](https://github.com/Deadpikle/MayShow/blob/7d1b11696b248ae727506e7e4a9c765d8082e7e9/LICENSE.md)
+
+## DialogHost.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Dialoge im Fenster als Overlay. Kein natives Dialogfenster; für den ViewModel-Aufruf und die Darstellung getrennte Zuständigkeiten vorsehen.
+
+[NuGet-Paket](https://www.nuget.org/packages/DialogHost.Avalonia/0.12.4) · [Geprüfter Quellstand](https://github.com/AvaloniaUtils/DialogHost.Avalonia/tree/73462c71dc1072857955987ee10d6a7f7badfa0a)
+
+## AsyncImageLoader.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Lädt Bitmaps asynchron für das Image-Control. Netzwerk, Cache und Abbruch für die gewählte Quelle separat prüfen.
+
+[NuGet-Paket](https://www.nuget.org/packages/AsyncImageLoader.Avalonia/4.0.0) · [Geprüfter Quellstand](https://github.com/AvaloniaUtils/AsyncImageLoader.Avalonia/tree/9e062ffccf294426b71566ae742e9b930e998ceb)
+
+## ShowMeTheXaml.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Zeigt XAML zu Controls und Styles mithilfe eines Generators an. Apache-2.0, nur als Vergleich verlinkt; kein Ersatz für die Casebook-Snippets.
+
+[NuGet-Paket](https://www.nuget.org/packages/ShowMeTheXaml.Avalonia/1.5.3) · [Geprüfter Quellstand](https://github.com/AvaloniaUtils/ShowMeTheXaml.Avalonia/tree/f6dd7ac242aac688ea16679e93958f0c4ba11dc9)
+
+## Material.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Material Design als Theme mit zusätzlichen Controls und Demos. Paket und mitgelieferte Assets vor einer Nutzung separat prüfen.
+
+[NuGet-Paket](https://www.nuget.org/packages/Material.Avalonia/3.22.1) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/Material.Avalonia/tree/839212921665bf04fe96c56326c18f2e4eb5bfad)
+
+## MessageBox.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Vorgefertigte Meldungsdialoge; der Quellprojektname lautet MsBox.Avalonia. Das Paket nutzt DialogHost; es ist nicht dasselbe Paket.
+
+[NuGet-Paket](https://www.nuget.org/packages/MessageBox.Avalonia/12.1.0) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/MessageBox.Avalonia/tree/12d48214a63f5ddc9446ccb36d7c197c341f0b05)
+
+## Avalonia.Markup.Declarative
+
+**NuGet-Paket · nur verlinkt**
+
+Deklarativer Aufbau einer Oberfläche in C# statt XAML. Die Bibliothek ist von den Generatoren und Projektvorlagen des Repos zu unterscheiden.
+
+[NuGet-Paket](https://www.nuget.org/packages/Avalonia.Markup.Declarative/12.2.0) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/Avalonia.Markup.Declarative/tree/cbcf70e37f231ceace71e715f983516d376f1bc0)
+
+## Notification.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Benachrichtigungen in der App. Dieser Paketstand verweist auf AvaloniaCommunity, nicht auf das gleichnamige historische AvaloniaUtils-Projekt.
+
+[NuGet-Paket](https://www.nuget.org/packages/Notification.Avalonia/2.2.0) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/Notification.Avalonia/tree/57e09730a315f1fa5b3c2a9cbdd6e82bb1ade6b3)
+
+## HanumanInstitute.MvvmDialogs.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Avalonia-Adapter für Dialoganfragen aus ViewModels. Paket 2.4.0 und neuerer Quellstand sind getrennte Nachweise.
+
+[NuGet-Paket](https://www.nuget.org/packages/HanumanInstitute.MvvmDialogs.Avalonia/2.4.0) · [Geprüfter Quellstand](https://github.com/mysteryx93/HanumanInstitute.MvvmDialogs/tree/a48ac2cb8cf26cd3943c496bd5f24ae0b2a29cda)
+
+## MediaPlayer.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Generische Player-Oberfläche. Das [MPV-Modul](https://www.nuget.org/packages/MediaPlayer.Avalonia.Mpv/2.1.2) ist separat; seine Existenz belegt keine Laufzeitkompatibilität.
+
+[NuGet-Paket](https://www.nuget.org/packages/MediaPlayer.Avalonia/2.1.2) · [Geprüfter Quellstand](https://github.com/mysteryx93/MediaPlayerUI.NET/tree/818e71f1006ddc1ee55ed7a2d698cb78a011563f)
+
+## HanumanInstitute.LibMpv.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Avalonia-Integration für libmpv. Die Paket-ID ist nicht der Repositoryname; native Bibliotheken und Plattformanforderungen separat prüfen.
+
+[NuGet-Paket](https://www.nuget.org/packages/HanumanInstitute.LibMpv.Avalonia/0.10.1) · [Geprüfter Quellstand](https://github.com/mysteryx93/LibMpv-OpenGL/tree/61fd1120e5e5d9791bd637edb4374dcc3f6a3cbe)
+
+## NP.Ava.UniDock
+
+**NuGet-Paket · nur verlinkt**
+
+Docking für Werkzeugfenster. Laut NuGet zielt dieses Paket auf .NET 10; die ältere Bezeichnung des Repos ist kein Kompatibilitätsnachweis.
+
+[NuGet-Paket](https://www.nuget.org/packages/NP.Ava.UniDock/1.0.20) · [Geprüfter Quellstand](https://github.com/npolyak/NP.Ava.UniDock/tree/8833f66696f34615289d5d88c7bc4f14c9dbb7af)
+
+## NP.Ava.Visuals.DG
+
+**NuGet-Paket · nur verlinkt**
+
+DataGrid-Helfer etwa für Filterung und Spaltensichtbarkeit. Das geprüfte Projekt referenziert Avalonia.Controls.DataGrid 12.0.0; kein Ersatz für ein aktuelles TableView.
+
+[NuGet-Paket](https://www.nuget.org/packages/NP.Ava.Visuals.DG/1.0.2) · [Geprüfter Quellstand](https://github.com/npolyak/NP.Ava.Visuals.DataGrid/tree/2c8d57a237dff2b6cc31064aba1bcc482d3d3598)
+
+## Prism.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+MVVM- und Navigationsintegration. Nur als Verweis: Der Wrapper allein belegt nicht die Lizenz der Abhängigkeit [Prism.Core 9](https://github.com/PrismLibrary/Prism#readme).
+
+[NuGet-Paket](https://www.nuget.org/packages/Prism.Avalonia/9.0.537.11321) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/Prism.Avalonia/tree/39e3c5482014f1d4b9a3f88f7a7c6fc2dc6f99e8)
