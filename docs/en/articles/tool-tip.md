@@ -24,4 +24,4 @@ The headless example checks opening and closing through `ToolTip.IsOpen`, the hi
 
 ## Sources <!-- casebook:sources -->
 
-[Avalonia 12.2.1: ToolTip properties](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ToolTip.cs#L20-L82) · [Opening and closing the popup](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ToolTip.cs#L377-L489) · [Property system](property-system.md)
+[Avalonia 12.2.1: ToolTip properties](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ToolTip.cs#L20-L82) · [Opening and closing the popup](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ToolTip.cs#L377-L489) · [Property system](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/property-system/)
