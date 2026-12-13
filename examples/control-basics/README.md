@@ -83,3 +83,7 @@ Open the **ToggleButton** tab and click both buttons. The first alternates betwe
 ## Border: frame and padding
 
 Open **Border** and compare the frame thickness, inner padding, and outer margin. Find the snippets in the [control reference](../../docs/en/articles/border.md).
+
+## DockPanel: header, tools, and content
+
+Open **DockPanel**. The first child takes the top strip, the second takes a left strip, and the last fills the rest. See the [control reference](../../docs/en/articles/dock-panel.md).

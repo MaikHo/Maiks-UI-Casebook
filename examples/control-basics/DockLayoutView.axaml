@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.DockLayoutView">
+    <!-- casebook:begin dock-layout -->
+    <DockPanel x:Name="Layout" Width="240" Height="140"
+               HorizontalAlignment="Left" VerticalAlignment="Top"
+               LastChildFill="True">
+        <Border x:Name="Heading" DockPanel.Dock="Top" Height="24" Background="SteelBlue">
+            <TextBlock Text="Report" />
+        </Border>
+        <Border x:Name="Tools" DockPanel.Dock="Left" Width="64" Background="#526274">
+            <TextBlock Text="Tools" />
+        </Border>
+        <Border x:Name="ContentArea" DockPanel.Dock="Left" Background="LightSteelBlue">
+            <TextBlock Text="Draft" Width="52" Foreground="Black" />
+        </Border>
+    </DockPanel>
+    <!-- casebook:end dock-layout -->
+</UserControl>

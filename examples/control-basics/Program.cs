@@ -67,7 +67,8 @@ public sealed class SampleApp : Application
                         new() { Header = "Label", Content = new TicketFormView() },
                         new() { Header = "TextBox", Content = new TextEntryView() },
                         new() { Header = "ToggleButton", Content = new ToggleStatesView() },
-                        new() { Header = "Border", Content = new BorderSpacingView() }
+                        new() { Header = "Border", Content = new BorderSpacingView() },
+                        new() { Header = "DockPanel", Content = new DockLayoutView() }
                     }
                 }
             };
