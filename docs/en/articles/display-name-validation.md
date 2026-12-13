@@ -23,6 +23,12 @@ Both values start at **Guest**. Type **Al**: the input shows the minimum-length 
 
 [Run: dotnet run --project examples/control-basics](../../../examples/control-basics/README.md)
 
+### Who reports the error?
+
+Here the view model reports errors through `INotifyDataErrorInfo`, so the example does not need to enable direct `DataAnnotations` validation. The [official comparison sample](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/README.adoc) shows three paths: attributes on the view model, errors reported through `INotifyDataErrorInfo`, and exceptions thrown by a property setter. The sample explicitly enables `WithDataAnnotationsValidation()` in [`Program.cs`](https://github.com/AvaloniaUI/Avalonia.Samples/blob/526924674a536570aaee9b4f2787487b28cbdbeb/src/Avalonia.Samples/MVVM/ValidationSample/Program.cs) so Avalonia validates attributes directly for that variant. Direct attribute validation is disabled by default in Avalonia 12. You do not need to enable it when your view model already reports its own errors.
+
+Try this: enter an invalid name and then a valid one. The error should clear, but the committed name must not change until you choose **Apply**. Showing an error and committing a value are separate responsibilities.
+
 ## Origin and test scope <!-- casebook:verification -->
 
 Original MIT example for Avalonia 12.2.1 and .NET 10. No new packages or assets. The headless test types a short name and checks the displayed error and disabled button, corrects the draft, clicks Apply, then checks that invalid text cannot replace the last applied value. Native rendering and screen-reader behavior are outside this test.
@@ -31,3 +37,4 @@ Original MIT example for Avalonia 12.2.1 and .NET 10. No new packages or assets.
 
 - [Avalonia: Binding validation](https://docs.avaloniaui.net/docs/data-binding/binding-validation)
 - [Avalonia 12.2.1: INotifyDataErrorInfo validation plugin](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia: direct DataAnnotations validation in version 12](https://docs.avaloniaui.net/docs/app-development/data-validation#enable-dataannotationsvalidationplugin)
