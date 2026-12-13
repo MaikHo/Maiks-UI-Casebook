@@ -63,7 +63,8 @@ public sealed class SampleApp : Application
                         new() { Header = "TabStrip", Content = new SectionStripView() },
                         new() { Header = "Viewbox", Content = new BadgeScaleView() },
                         new() { Header = "ContentControl", Content = new ContentChoiceView() },
-                        new() { Header = "ItemsControl", Content = new NoticeListView() }
+                        new() { Header = "ItemsControl", Content = new NoticeListView() },
+                        new() { Header = "Label", Content = new TicketFormView() }
                     }
                 }
             };

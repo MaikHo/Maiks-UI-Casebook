@@ -1029,7 +1029,21 @@ Assert(noticeTexts.SequenceEqual(new[] { "Build", "Passed", "Review", "Pending" 
     "ItemsControl renders each notice title and detail in its own template");
 window.Close();
 
-Console.WriteLine("OK: ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
+var ticketForm = new TicketFormView();
+window = Show(ticketForm);
+var ticketBox = ticketForm.FindControl<TextBox>("TicketBox")!;
+var groupBox = ticketForm.FindControl<TextBox>("GroupBox")!;
+var ticketLabel = ticketForm.FindControl<Label>("TicketLabel")!;
+Assert(!ticketLabel.IsTabStop, "Label does not add a separate tab stop");
+Assert(groupBox.Focus(), "Group field starts focused");
+window.KeyPressQwerty(PhysicalKey.T, Avalonia.Input.RawInputModifiers.Alt);
+Dispatcher.UIThread.RunJobs();
+Assert(ticketBox.IsFocused, "Label access key moves focus to the designated input");
+ClickAt(window, ticketForm.FindControl<Label>("GroupLabel")!);
+Assert(groupBox.IsFocused, "Clicking the label moves focus to its target");
+window.Close();
+
+Console.WriteLine("OK: Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
 {
