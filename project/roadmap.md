@@ -91,3 +91,5 @@ Controls: [#126](https://github.com/MaikHo/Maiks-UI-Casebook/issues/126) erklär
 Controls: [#128](https://github.com/MaikHo/Maiks-UI-Casebook/issues/128) erklärt gleich große Zellen, Startspalte und ausgeblendete Kinder in UniformGrid. Headless prüft Zellgrenzen; öffentliche und native Abnahme bleiben getrennt.
 
 Controls: [#130](https://github.com/MaikHo/Maiks-UI-Casebook/issues/130) ergänzt RelativePanel und vergleicht benannte Beziehungen mit festen Zeilen und Spalten. Headless, native Darstellung und öffentliches Verhalten getrennt abnehmen.
+
+Controls: [#141](https://github.com/MaikHo/Maiks-UI-Casebook/issues/141) zeigt den Umbruch mit WrapPanel und trennt Karten- und Zeilenabstand. Headless-Verhalten und öffentliche Darstellung getrennt prüfen.

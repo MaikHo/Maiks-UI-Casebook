@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.WrapCardsView">
+    <!-- casebook:begin wrap-cards -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <TextBlock Text="145 DIP" />
+        <WrapPanel Width="145" HorizontalAlignment="Left"
+                   ItemWidth="64" ItemHeight="30" ItemSpacing="8" LineSpacing="6">
+            <Border Background="SlateBlue"><TextBlock Text="A" Foreground="White" /></Border>
+            <Border x:Name="NarrowSecond" Background="SlateBlue"><TextBlock Text="B" Foreground="White" /></Border>
+            <Border x:Name="NarrowThird" Background="SlateBlue"><TextBlock Text="C" Foreground="White" /></Border>
+        </WrapPanel>
+        <TextBlock Text="216 DIP" />
+        <WrapPanel Width="216" HorizontalAlignment="Left"
+                   ItemWidth="64" ItemHeight="30" ItemSpacing="8" LineSpacing="6">
+            <Border Background="SlateBlue"><TextBlock Text="A" Foreground="White" /></Border>
+            <Border x:Name="WideSecond" Background="SlateBlue"><TextBlock Text="B" Foreground="White" /></Border>
+            <Border x:Name="WideThird" Background="SlateBlue"><TextBlock Text="C" Foreground="White" /></Border>
+        </WrapPanel>
+    </StackPanel>
+    <!-- casebook:end wrap-cards -->
+</UserControl>
