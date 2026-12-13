@@ -73,3 +73,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **ItemsControl:** Zwei Statuskarten nutzen dieselbe Vorlage, ohne Auswahl.
 
 **Label:** Alt+T oder ein Klick auf Group setzt den Fokus ins jeweilige Feld.
+
+**TextBox:** Enter fügt in Notes, aber nicht in Title einen Zeilenwechsel ein. Reference lässt sich nicht bearbeiten.

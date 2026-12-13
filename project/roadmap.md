@@ -79,3 +79,5 @@ Controls: [#114](https://github.com/MaikHo/Maiks-UI-Casebook/issues/114) erklär
 Controls: [#116](https://github.com/MaikHo/Maiks-UI-Casebook/issues/116) zeigt eine Sammlung ohne Auswahl. ItemsSource, ItemTemplate und ItemsPanel sind getrennt. Headless, native und öffentliche Abnahme getrennt belegen.
 
 Controls: [#118](https://github.com/MaikHo/Maiks-UI-Casebook/issues/118) trennt Beschriftung, Zugriffstaste und Fokusziel. Headless-, native und öffentliche Abnahme getrennt belegen.
+
+Controls: [#120](https://github.com/MaikHo/Maiks-UI-Casebook/issues/120) trennt gespeicherten Zeilenwechsel, sichtbaren Umbruch und Nur-Lesen. Headless prüft Eingaben; native und öffentliche Abnahme separat.
