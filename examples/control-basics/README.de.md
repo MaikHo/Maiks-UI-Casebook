@@ -83,3 +83,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 ## Border: Rahmen und Innenabstand
 
 Öffne **Border** und vergleiche Rahmenstärke, Innenabstand und Außenabstand. Die Beispielausschnitte stehen in der [Control-Referenz](../../docs/de/articles/border.md).
+
+## DockPanel: Kopfzeile, Werkzeuge und Inhalt
+
+Öffne **DockPanel**. Zuerst wird oben eine Zeile abgeteilt, dann links die Werkzeugleiste. Der letzte Bereich füllt den Rest. Siehe [Control-Referenz](../../docs/de/articles/dock-panel.md).

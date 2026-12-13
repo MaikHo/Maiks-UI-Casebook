@@ -85,3 +85,5 @@ Controls: [#120](https://github.com/MaikHo/Maiks-UI-Casebook/issues/120) trennt 
 Controls: [#122](https://github.com/MaikHo/Maiks-UI-Casebook/issues/122) dokumentiert ToggleButton-Zustände in DE/EN. Headless-Verhalten und öffentliche Darstellung werden getrennt geprüft.
 
 Controls: [#124](https://github.com/MaikHo/Maiks-UI-Casebook/issues/124) trennt Rahmenstärke, Innen- und Außenabstand. Headless prüft die tatsächliche Lage des Kindes; öffentliche und native Abnahme bleiben getrennt.
+
+Controls: [#126](https://github.com/MaikHo/Maiks-UI-Casebook/issues/126) erklärt Dock-Reihenfolge und Restfläche. Headless vergleicht drei Rechtecke; öffentliche und native Abnahme bleiben getrennt.

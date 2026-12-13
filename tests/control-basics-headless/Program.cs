@@ -1097,6 +1097,18 @@ Assert(note.Bounds == new Rect(10, 10, 156, 68),
     $"Border thickness and padding place the child at (10, 10, 156, 68), got {note.Bounds}");
 window.Close();
 
+var dockView = new DockLayoutView();
+window = Show(dockView);
+var dockHeading = dockView.FindControl<Border>("Heading")!;
+var dockTools = dockView.FindControl<Border>("Tools")!;
+var dockBody = dockView.FindControl<Border>("ContentArea")!;
+Assert(dockHeading.Bounds == new Rect(0, 0, 240, 24), "First docked child spans the top");
+Assert(dockTools.Bounds == new Rect(0, 24, 64, 116), "Second child docks in remaining area");
+Assert(dockBody.Bounds == new Rect(64, 24, 176, 116),
+    $"DockPanel last child fills remaining area, got {dockBody.Bounds}");
+window.Close();
+
+Console.WriteLine("OK: DockPanel docking order and last-child fill");
 Console.WriteLine("OK: Border child bounds, ToggleButton pointer states, TextBox keyboard input and read-only state, Label access key and pointer focus, ItemsControl collection and per-item template, ContentControl data template and direct control, Viewbox scale, TabStrip selection and separate content, SplitView layout and TwoWay pane state, SelectableTextBlock select, copy-request and clear, RepeatButton press, release and bounded action, Calendar two-click date range and blackout date, GridSplitter pointer, keyboard, fixed divider width and minimum, MenuItem pointer, real shortcut, display-only and disabled command, ScrollViewer overflow and bounds, SplitButton independent actions, Button command, live TwoWay and OneWay binding, styled/direct values and rendered template, replaced and absent template parts, auto/star layout widths, child column, UI-thread dispatch, work queue filter, threshold draft/apply, ComboBox selection, ToggleSwitch state, display name validation/apply, Slider keyboard/model updates, ProgressBar mode and status, CheckBox binary/three-state binding, RadioButton group scope and selection binding, Expander pointer/keyboard binding and visibility, DatePicker optional selection and reset, TimePicker confirmation, dismissal and reset, MaskedTextBox required/optional positions and separate validation, TabControl header/content selection, TreeView expansion and object selection, AutoCompleteBox prefix and object selection, and async preview cancellation/publication");
 
 static void FinishOnUi(Task request)
