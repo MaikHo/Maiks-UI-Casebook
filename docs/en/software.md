@@ -321,3 +321,11 @@ A separate data grid for Avalonia. The archived DataBox project points to ProDat
 Gidon connects the structure of a modular Avalonia application with docking. The `NP.Ava.Gidon` 0.99.2 package targets .NET 8 and lists `NP.Ava.UniDock` as a dependency. The older `NP.Avalonia.Gidon` 0.99.16 has a different package ID and lists `NP.Avalonia.UniDock` instead. This entry documents both names without implying compatibility with Avalonia 12.2.1 or interchangeability. NuGet lists MIT for the package; transitive licenses and runtime behavior have not been verified. The Casebook does not ship the package.
 
 [NP.Ava.Gidon 0.99.2](https://www.nuget.org/packages/NP.Ava.Gidon/) · [Older package ID](https://www.nuget.org/packages/NP.Avalonia.Gidon/0.99.16)
+
+## Xaml.Behaviors.Avalonia
+
+**NuGet metapackage · 12.2.0**
+
+Connects Avalonia events to reusable actions in XAML, for example to trigger an action without writing a dedicated click handler. The metapackage ships no framework assembly of its own. For .NET 8 and .NET 10, NuGet lists Avalonia 12.2.0 or later and separate modules for actions, events, and other interactions. The separate scripting package does not appear in that direct dependency list and is not covered by this entry. The reviewed source snapshot uses MIT. Transitive licenses and runtime compatibility with Avalonia 12.2.1 have not been verified. The Casebook does not ship this package.
+
+[NuGet 12.2.0](https://www.nuget.org/packages/Xaml.Behaviors.Avalonia/12.2.0) · [Reviewed project file](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj) · [License](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/LICENSE.TXT)
