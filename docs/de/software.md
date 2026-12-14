@@ -321,3 +321,11 @@ Eigenständiges Tabellen-Control für Avalonia. Das archivierte DataBox-Projekt 
 Gidon verbindet die Struktur einer modularen Avalonia-Anwendung mit Docking. Das Paket `NP.Ava.Gidon` 0.99.2 zielt auf .NET 8 und nennt `NP.Ava.UniDock` als Abhängigkeit. Das ältere `NP.Avalonia.Gidon` 0.99.16 ist eine andere Paket-ID und nennt entsprechend `NP.Avalonia.UniDock`. Der Eintrag dokumentiert beide Namen, ohne Kompatibilität mit Avalonia 12.2.1 oder den Austausch der Pakete zu behaupten. NuGet weist MIT für das Paket aus; transitive Lizenzen und Laufzeit wurden nicht geprüft. Das Casebook liefert das Paket nicht aus.
 
 [NP.Ava.Gidon 0.99.2](https://www.nuget.org/packages/NP.Ava.Gidon/) · [Ältere Paket-ID](https://www.nuget.org/packages/NP.Avalonia.Gidon/0.99.16)
+
+## Xaml.Behaviors.Avalonia
+
+**NuGet-Metapaket · 12.2.0**
+
+Verknüpft Avalonia-Ereignisse mit wiederverwendbaren Aktionen in XAML, etwa wenn eine Aktion ohne eigenen Click-Handler ausgelöst werden soll. Das Metapaket liefert keine eigene Framework-Assembly. NuGet nennt für .NET 8 und .NET 10 Avalonia ab 12.2.0 sowie separate Module für Aktionen, Ereignisse und weitere Interaktionen. Das separate Scripting-Paket steht nicht in dieser direkten Abhängigkeitsliste und ist nicht Teil dieses Eintrags. Der geprüfte Quellstand verwendet MIT. Transitive Lizenzen und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft; das Casebook liefert das Paket nicht aus.
+
+[NuGet 12.2.0](https://www.nuget.org/packages/Xaml.Behaviors.Avalonia/12.2.0) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj) · [Lizenz](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/LICENSE.TXT)
