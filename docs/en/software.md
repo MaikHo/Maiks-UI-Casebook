@@ -34,6 +34,14 @@ Embeds web content in an Avalonia window. `NativeWebView`, `NativeWebDialog`, an
 
 [Avalonia.Controls.WebView on NuGet](https://www.nuget.org/packages/Avalonia.Controls.WebView/12.1.2) · [Reviewed source](https://github.com/AvaloniaUI/Avalonia.Controls.WebView/blob/d5b824eb9cbf2bbc0737eee6555958303085e86d/Readme.md)
 
+## NativeWebView
+
+**NuGet package · platform-specific backends**
+
+This community project by wieslawsoltes is separate from the `Avalonia.Controls.WebView` package above. Its guide distinguishes the control from the backend, such as `NativeWebView.Platform.Windows`. The platform matrix lists the native dialog for desktop; it does not establish feature parity across platforms. Package version 12.2.0.4 targets .NET 10. MIT source license. Link only: no package installed, runtime checked, or shipped dependencies audited.
+
+[NativeWebView on NuGet](https://www.nuget.org/packages/NativeWebView/12.2.0.4) · [Reviewed platform matrix](https://github.com/wieslawsoltes/NativeWebView/blob/d732a11d13f1851a7e0a1066ffe19fe1a131af68/site/articles/reference/platform-support-matrix.md) · [MIT source license](https://github.com/wieslawsoltes/NativeWebView/blob/d732a11d13f1851a7e0a1066ffe19fe1a131af68/LICENSE)
+
 ## Avalonia.Templates
 
 **NuGet template package · development tool**
