@@ -313,3 +313,11 @@ Eigenständiges Farbauswahl-Control für Avalonia. Nicht mit dem Avalonia-eigene
 Eigenständiges Tabellen-Control für Avalonia. Das archivierte DataBox-Projekt verweist auf ProDataGrid als Nachfolger. Trotz der Theme-Ressourcen unter `avares://Avalonia.Controls.DataGrid/` heißt das NuGet-Paket `ProDataGrid`; es ist nicht das offizielle `Avalonia.Controls.DataGrid` und gehört nicht zum Kerninventar. Die beiden Lizenzdateien im geprüften Quellstand verwenden MIT. Abhängigkeiten und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft.
 
 [NuGet 12.2.0.1](https://www.nuget.org/packages/ProDataGrid/12.2.0.1) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/src/Avalonia.Controls.DataGrid/Avalonia.Controls.DataGrid.csproj) · [Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence.md) · [Avalonia-Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence-avalonia.md) · [Historischer DataBox-Verweis](https://github.com/wieslawsoltes/DataBox/blob/59863a21fbe7b8ef4663d287693558f912543f79/README.md)
+
+## NP.Ava.Gidon
+
+**NuGet-Paket · historischer Framework-Verweis**
+
+Gidon verbindet die Struktur einer modularen Avalonia-Anwendung mit Docking. Das Paket `NP.Ava.Gidon` 0.99.2 zielt auf .NET 8 und nennt `NP.Ava.UniDock` als Abhängigkeit. Das ältere `NP.Avalonia.Gidon` 0.99.16 ist eine andere Paket-ID und nennt entsprechend `NP.Avalonia.UniDock`. Der Eintrag dokumentiert beide Namen, ohne Kompatibilität mit Avalonia 12.2.1 oder den Austausch der Pakete zu behaupten. NuGet weist MIT für das Paket aus; transitive Lizenzen und Laufzeit wurden nicht geprüft. Das Casebook liefert das Paket nicht aus.
+
+[NP.Ava.Gidon 0.99.2](https://www.nuget.org/packages/NP.Ava.Gidon/) · [Ältere Paket-ID](https://www.nuget.org/packages/NP.Avalonia.Gidon/0.99.16)
