@@ -249,6 +249,39 @@ Assert(nameState.AppliedName == "Ada" && appliedName.Text == "Ada",
     "Invalid input after Apply cannot replace the last valid value");
 window.Close();
 
+var numericView = new NumericDoseView();
+window = Show(numericView);
+var numericModel = (NumericDoseViewModel)numericView.DataContext!;
+var numeric = numericView.FindControl<NumericUpDown>("QuantityInput")!;
+var numericInput = numeric.GetVisualDescendants().OfType<TextBox>().Single(x => x.Name == "PART_TextBox");
+var numericIncrease = numeric.GetVisualDescendants().OfType<RepeatButton>().Single(x => x.Name == "PART_IncreaseButton");
+Assert(numeric.Value == 2m && numericInput.Text == "2,00", "NumericUpDown starts from the model with German formatting");
+numericInput.Text = "2,25";
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 2.25m && numericModel.PreviewQuantity == 2.25m,
+    "Typed decimal is not rounded to the spinner increment");
+Click(window, numericIncrease);
+Assert(numeric.Value == 2.75m && numericModel.PreviewQuantity == 2.75m,
+    "The spinner adds exactly the configured increment");
+numericInput.Text = "6,00";
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 5m && numericModel.PreviewQuantity == 5m,
+    "Typed numeric overflow is clamped when ClipValueToMinMax is enabled");
+numericModel.PreviewQuantity = 3.25m;
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 3.25m && numericInput.Text == "3,25",
+    "A model update is formatted and shown");
+numeric.ClipValueToMinMax = false;
+numericInput.Text = "6,00";
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 3.25m && numericModel.PreviewQuantity == 3.25m,
+    "Disabling clipping rejects an out-of-range text edit");
+numericInput.Text = string.Empty;
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value is null && numericModel.PreviewQuantity is null, "Clearing the field propagates null, not zero");
+Console.WriteLine("OK: NumericUpDown text, spinner, clipping and two-way binding");
+window.Close();
+
 var sliderView = new SliderPreviewView();
 window = Show(sliderView);
 var sliderModel = (SliderPreviewViewModel)sliderView.DataContext!;
