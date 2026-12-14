@@ -1,0 +1,12 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:ControlBasics"
+        x:Class="ControlBasics.NativePreviewWindow"
+        x:DataType="local:NativePreviewViewModel"
+        x:CompileBindings="True"
+        Title="Native menu preview" Width="360" Height="140">
+    <DockPanel>
+        <NativeMenuBar x:Name="WindowMenu" DockPanel.Dock="Top" />
+        <TextBlock x:Name="PreviewStatus" Margin="16" Text="{Binding Status}" />
+    </DockPanel>
+</Window>

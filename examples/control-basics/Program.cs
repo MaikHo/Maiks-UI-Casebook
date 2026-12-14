@@ -22,7 +22,9 @@ public sealed class SampleApp : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new Window
+            desktop.MainWindow = Array.Exists(desktop.Args ?? Array.Empty<string>(), arg => arg == "--native-menu")
+                ? new NativePreviewWindow()
+                : new Window
             {
                 Title = "Avalonia Control Basics",
                 Width = 580, Height = 350,
