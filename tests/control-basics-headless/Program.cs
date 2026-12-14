@@ -20,14 +20,14 @@ AppBuilder.Configure<SampleApp>().UseHeadless(new AvaloniaHeadlessPlatformOption
 var shipping = new ShippingTableView();
 var shippingWindow = Show(shipping);
 var table = shipping.FindControl<TableView>("ShippingTable")!;
-var model = (ShippingTableViewModel)shipping.DataContext!;
+var shippingModel = (ShippingTableViewModel)shipping.DataContext!;
 Assert(table.ItemCount == 2, "TableView gets both typed rows");
 var cellText = table.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToArray();
 Assert(new[] { "North", "South", "Ready", "Queued" }.All(x => cellText.Contains(x)),
     "TableView shows both columns from the row data");
 table.SelectedIndex = 1;
 Dispatcher.UIThread.RunJobs();
-Assert(ReferenceEquals(model.Selected, model.Rows[1]), "TableView selection returns the typed row");
+Assert(ReferenceEquals(shippingModel.Selected, shippingModel.Rows[1]), "TableView selection returns the typed row");
 var chosenRoute = shipping.FindControl<TextBlock>("ChosenRoute")!;
 Assert(chosenRoute.Text == "South", "The selected row updates the detail binding");
 shippingWindow.Close();
