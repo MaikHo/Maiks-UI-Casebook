@@ -20,7 +20,7 @@ Run `dotnet run --project examples/control-basics` and open the **Popup** tab. S
 
 ## Verification and limits <!-- casebook:verification -->
 
-The headless check is intended to cover opening, the anchor and explicit closing. Native placement, clicking outside, touch and screen readers are separate and have not been verified.
+The headless check at the [verified revision](https://github.com/MaikHo/Maiks-UI-Casebook/commit/6109843688f4cea4dc185c25ed797e7f7b6687f6) confirms the anchor, opening and explicit closing via the button. Changing `IsLightDismissEnabled` to false made the setting assertion fail as expected; restoring the source made the check pass again. This is not a test of clicking outside the popup. Native placement, clicking outside, touch and screen readers have not been tested.
 
 ## Sources <!-- casebook:sources -->
 

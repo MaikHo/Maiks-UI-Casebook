@@ -20,7 +20,7 @@ Starte `dotnet run --project examples/control-basics` und öffne den Reiter **Po
 
 ## Prüfung und Grenzen <!-- casebook:verification -->
 
-Die Headless-Probe ist für Öffnen, Ziel und explizites Schließen vorgesehen. Native Platzierung, Klick außerhalb, Touch und Screenreader sind davon getrennt und nicht nachgewiesen.
+Die Headless-Probe am [geprüften Stand](https://github.com/MaikHo/Maiks-UI-Casebook/commit/6109843688f4cea4dc185c25ed797e7f7b6687f6) bestätigt die Zielbindung, das Öffnen und das Schließen über die Schaltfläche. Eine Gegenprobe mit deaktiviertem `IsLightDismissEnabled` scheiterte wie erwartet an der Prüfung der Einstellung; nach Rücknahme lief die Probe wieder grün. Das ist kein Klicktest außerhalb des Popups. Native Platzierung, Klick außerhalb, Touch und Screenreader sind nicht geprüft.
 
 ## Quellen <!-- casebook:sources -->
 
