@@ -1152,6 +1152,22 @@ window.Close();
 
 Console.WriteLine("OK: WrapPanel wrap and distinct item/line spacing");
 
+var stackCards = new StackCardsView();
+window = Show(stackCards);
+var horizontalStack = stackCards.FindControl<StackPanel>("HorizontalCards")!;
+var horizontalSecond = stackCards.FindControl<Border>("HorizontalSecond")!;
+var horizontalThird = stackCards.FindControl<Border>("HorizontalThird")!;
+Assert(horizontalSecond.Bounds == new Rect(48, 0, 40, 20),
+    "StackPanel places the second horizontal child after the spacing");
+Assert(horizontalStack.Bounds.Width == 88 && horizontalThird.Bounds == new Rect(96, 0, 40, 20),
+    "StackPanel keeps the third child on the same row outside the narrow viewport");
+var verticalSecond = stackCards.FindControl<Border>("VerticalSecond")!;
+var verticalThird = stackCards.FindControl<Border>("VerticalThird")!;
+Assert(verticalSecond.Bounds.Y == 32 && verticalThird.Bounds.Y == 60,
+    "StackPanel spacing and an individual top margin are additive");
+window.Close();
+Console.WriteLine("OK: StackPanel orientation, spacing, margin and no wrap");
+
 var canvasView = new CanvasAnchorsView();
 window = Show(canvasView);
 void VerifyCanvasMarker(string name, Rect expected)
