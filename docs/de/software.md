@@ -34,6 +34,14 @@ Bettet Webinhalte in ein Avalonia-Fenster ein. `NativeWebView`, `NativeWebDialog
 
 [Avalonia.Controls.WebView auf NuGet](https://www.nuget.org/packages/Avalonia.Controls.WebView/12.1.2) · [Geprüfter Quellstand](https://github.com/AvaloniaUI/Avalonia.Controls.WebView/blob/d5b824eb9cbf2bbc0737eee6555958303085e86d/Readme.md)
 
+## NativeWebView
+
+**NuGet-Paket · plattformspezifische Backends**
+
+Dieses Community-Projekt von wieslawsoltes ist nicht das oben genannte Paket `Avalonia.Controls.WebView`. Die Anleitung trennt das Control vom Backend, etwa `NativeWebView.Platform.Windows`. Die Plattformmatrix führt den nativen Dialog für Desktop auf; gleiche Funktionen auf allen Plattformen sind nicht belegt. Der geprüfte Paketstand 12.2.0.4 zielt auf .NET 10. MIT-Quelllizenz. Nur verlinkt; kein Paket installiert und keine Laufzeit oder Lieferabhängigkeiten geprüft.
+
+[NativeWebView auf NuGet](https://www.nuget.org/packages/NativeWebView/12.2.0.4) · [Geprüfte Plattformmatrix](https://github.com/wieslawsoltes/NativeWebView/blob/d732a11d13f1851a7e0a1066ffe19fe1a131af68/site/articles/reference/platform-support-matrix.md) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/NativeWebView/blob/d732a11d13f1851a7e0a1066ffe19fe1a131af68/LICENSE)
+
 ## Avalonia.Templates
 
 **NuGet-Templatepaket · Entwicklungswerkzeug**
