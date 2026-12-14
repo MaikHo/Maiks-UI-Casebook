@@ -353,3 +353,11 @@ Library for displaying text with links. The linked .NET Standard 2.0 package lis
 Control for moving between pages. The linked .NET Standard 2.0 package lists Avalonia and Avalonia.ReactiveUI 0.10.0 or later. This early version is not a recommendation for current projects.
 
 [NuGet 1.0.0](https://www.nuget.org/packages/Paginator.Avalonia/1.0.0) · [Reviewed source](https://github.com/AvaloniaUtils/Paginator.Avalonia/blob/a14593388e8d77f8508777e9cfb6a79021fc5ec1/src/Paginator.Avalonia/Paginator.Avalonia.csproj)
+
+## SynthMultiViewer
+
+**Standalone application · link only**
+
+An editor and viewer for VapourSynth and AviSynth scripts. Release 1.5 uses .NET 10 and Avalonia 12.1.6 and lists packages for Windows, macOS and Linux. The repository also contains ScriptAssist, but that does not make the desktop application a general-purpose ScriptAssist NuGet package. No installation, runtime testing or reuse of bundled assets or native dependencies.
+
+[Release 1.5](https://github.com/mysteryx93/SynthMultiViewer/releases/tag/v1.5) · [Reviewed source](https://github.com/mysteryx93/SynthMultiViewer/tree/e43db26055f4307a09df032a5d51a5ba9cb7b4bb)
