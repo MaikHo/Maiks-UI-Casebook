@@ -105,3 +105,5 @@ Controls: [#168](https://github.com/MaikHo/Maiks-UI-Casebook/issues/168) trennt 
 Controls: [#171](https://github.com/MaikHo/Maiks-UI-Casebook/issues/171) erklärt optionale Dezimaleingaben, Spinner-Schritte und Clipping mit NumericUpDown. Headless-Verhalten und öffentliche Darstellung getrennt belegen.
 
 Controls: [#176](https://github.com/MaikHo/Maiks-UI-Casebook/issues/176) erklärt typisierte `TableView`-Zeilen, Spaltenbindung und Zellvorlage. Auslieferung, Headless-Ausführung und native Prüfung getrennt belegen.
+
+Praxisbeispiel [#178](https://github.com/MaikHo/Maiks-UI-Casebook/issues/178): Ein Button im Zeilentemplate bindet den Command am übergeordneten ViewModel, reicht aber sein konkretes Zeilenobjekt weiter.
