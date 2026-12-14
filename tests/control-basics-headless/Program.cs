@@ -1243,6 +1243,22 @@ Assert(fitImage.DesiredSize == default, "An empty Source measures to zero withou
 imageWindow.Close();
 Console.WriteLine("OK: Image local source, fit/fill sizing and empty source");
 
+var popupView = new PreviewPopupView();
+var popupWindow = Show(popupView);
+var popupAnchor = popupView.FindControl<Button>("PreviewPopupAnchor")!;
+var optionsPopup = popupView.FindControl<Popup>("PreviewOptionsPopup")!;
+var popupContent = (Border)optionsPopup.Child!;
+Assert(!optionsPopup.IsOpen && ReferenceEquals(optionsPopup.PlacementTarget, popupAnchor) &&
+       optionsPopup.IsLightDismissEnabled, "Popup starts closed with the intended anchor and light-dismiss flag");
+Click(popupWindow, popupAnchor);
+Dispatcher.UIThread.RunJobs();
+Assert(optionsPopup.IsOpen && popupContent.IsAttachedToVisualTree(), "Opening attaches the options to an overlay");
+((Button)popupContent.Child!).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+Assert(!optionsPopup.IsOpen && !popupContent.IsAttachedToVisualTree(), "Explicit close detaches the options");
+popupWindow.Close();
+Console.WriteLine("OK: Popup explicit anchor, opening and closing");
+
 var pathIconPreview = new PathIconPreviewView();
 window = Show(pathIconPreview);
 var bluePathIcon = pathIconPreview.FindControl<PathIcon>("BlueIcon")!;

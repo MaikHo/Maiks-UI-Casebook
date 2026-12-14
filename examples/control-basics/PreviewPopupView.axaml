@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PreviewPopupView">
+    <!-- casebook:begin preview-popup-view -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <TextBlock Text="Preview options stay anchored to this button." />
+        <Button x:Name="PreviewPopupAnchor" Content="Open options" Click="OnOpenOptions" />
+        <Popup x:Name="PreviewOptionsPopup"
+               PlacementTarget="{Binding #PreviewPopupAnchor}" Placement="Bottom"
+               ShouldUseOverlayLayer="True" IsLightDismissEnabled="True">
+            <Border Padding="12" Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+                <Button Content="Close options" Click="OnCloseOptions" />
+            </Border>
+        </Popup>
+    </StackPanel>
+    <!-- casebook:end preview-popup-view -->
+</UserControl>
