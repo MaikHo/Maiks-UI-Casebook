@@ -28,6 +28,8 @@ Run `dotnet run --project examples/control-basics` and open the **MenuItem** tab
 
 The Linux headless test clicks the actual menu entry and checks **Ctrl+P** with the menu closed. Removing the `KeyBinding` keeps the hint but stops the key from triggering the command. A separate check disables the command. This example uses an Avalonia `Menu` inside a window, not a `NativeMenu`. The test does not verify native menu bars, platform-specific shortcuts or screen readers.
 
+For a shared system menu and window fallback, see [NativeMenu](https://maikho.github.io/Maiks-UI-Casebook/en/controls/native-menu/).
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: MenuItem.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MenuItem.cs)

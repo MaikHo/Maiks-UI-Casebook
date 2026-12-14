@@ -28,6 +28,8 @@ Starte `dotnet run --project examples/control-basics` und öffne den Reiter **Me
 
 Der Linux-Headless-Test klickt den echten Menüeintrag, prüft **Ctrl+P** bei geschlossenem Menü und entfernt dann das `KeyBinding`: Der Hinweis bleibt sichtbar, aber der Tastendruck führt nichts aus. Eine weitere Gegenprobe sperrt den Command. Das Beispiel verwendet ein Avalonia-`Menu` im Fenster, kein `NativeMenu`. Native Menüleisten, betriebssystemspezifische Kürzel und Screenreader sind nicht durch diesen Test belegt.
 
+Für dasselbe Menü in Systemleiste und Fenster siehe [NativeMenu](https://maikho.github.io/Maiks-UI-Casebook/de/controls/native-menu/).
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: MenuItem.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MenuItem.cs)

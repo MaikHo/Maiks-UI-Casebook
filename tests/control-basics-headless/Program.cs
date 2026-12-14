@@ -17,6 +17,26 @@ using ControlBasics;
 
 AppBuilder.Configure<SampleApp>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
 
+var nativeWindow = new NativePreviewWindow();
+nativeWindow.Show();
+nativeWindow.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+var nativeBar = nativeWindow.FindControl<NativeMenuBar>("WindowMenu")!;
+var nativeStatus = nativeWindow.FindControl<TextBlock>("PreviewStatus")!;
+var nativeModel = (NativePreviewViewModel)nativeWindow.DataContext!;
+Assert(!NativeMenu.GetIsNativeMenuExported(nativeWindow) && nativeBar.IsVisible && nativeStatus.Text == "No preview",
+    "Headless displays the window fallback before the command");
+var nativeFile = nativeBar.GetVisualDescendants().OfType<MenuItem>().Single(x => Equals(x.Header, "File"));
+ClickAt(nativeWindow, nativeFile);
+Assert(nativeFile.IsSubMenuOpen && nativeStatus.Text == "No preview", "Opening File does not execute Preview");
+var nativePreview = (MenuItem)nativeFile.ContainerFromIndex(0)!;
+Assert(ReferenceEquals(nativePreview.Command, nativeModel.ShowPreview) &&
+    Equals(nativePreview.CommandParameter, "local-preview"), "Window fallback preserves the menu command and parameter");
+ClickAt(TopLevel.GetTopLevel(nativePreview)!, nativePreview);
+Assert(nativeStatus.Text == "Preview: local-preview", "The actual fallback item runs the command and updates the window binding");
+nativeWindow.Close();
+Console.WriteLine("OK: NativeMenu window fallback command and binding");
+
 var rowAction = new RowActionView();
 var rowWindow = Show(rowAction);
 var rowList = rowAction.FindControl<ListBox>("ReviewRows")!;
