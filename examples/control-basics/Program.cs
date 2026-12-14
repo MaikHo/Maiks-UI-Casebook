@@ -41,6 +41,7 @@ public sealed class SampleApp : Application
                         new() { Header = "ToggleSwitch", Content = new PreviewSwitchView() },
                         new() { Header = "Display Name", Content = new DisplayNameView() },
                         new() { Header = "Slider", Content = new SliderPreviewView() },
+                        new() { Header = "NumericUpDown", Content = new NumericDoseView() },
                         new() { Header = "Async Preview", Content = new AsyncPreviewView() },
                         new() { Header = "ProgressBar", Content = new ProgressView() },
                         new() { Header = "CheckBox", Content = new ReviewChoiceView() },

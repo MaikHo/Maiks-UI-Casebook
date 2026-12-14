@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.NumericDoseView"
+             x:DataType="local:NumericDoseViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <Label Target="{Binding #QuantityInput}" Content="Preview quantity" />
+        <NumericUpDown x:Name="QuantityInput"
+                       Minimum="0" Maximum="5" Increment="0.5"
+                       FormatString="F2" ClipValueToMinMax="True"
+                       Value="{Binding PreviewQuantity, Mode=TwoWay}" />
+    </StackPanel>
+</UserControl>
