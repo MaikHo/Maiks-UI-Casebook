@@ -1,6 +1,6 @@
 # Flyout: Zusatzinhalt direkt an einen Button hängen
 
-Wenn ein Button eine kleine Vorschau öffnen soll, brauchst du dafür nicht selbst `Popup.IsOpen` zu setzen. Der Button öffnet das Flyout, das du ihm in XAML zuordnest.
+Wenn ein Button eine kleine Vorschau öffnen soll, brauchst du dafür nicht selbst `Popup.IsOpen` zu setzen. Der Button öffnet das Flyout, das du ihm in XAML zuordnest. Ein [Popup](https://maikho.github.io/Maiks-UI-Casebook/de/controls/popup/) passt besser, wenn die Ansicht Öffnungszustand und Ziel selbst steuern soll. Wähle ein `MenuFlyout`, wenn du Menüeinträge statt freien Inhalts anzeigen willst.
 
 ## Ausprobieren <!-- casebook:expected-result -->
 
@@ -11,8 +11,6 @@ Starte `dotnet run --project examples/control-basics` und wechsle zum Reiter **F
 In `PreviewFlyoutView.axaml` steht das `Flyout` in der Eigenschaft `Button.Flyout`. Der `TextBlock` ist sein Inhalt, nicht der Inhalt des Buttons. Die Schaltfläche zeigt deshalb weiterhin **Show preview**. Der Klick lässt Avalonia das Flyout am Button öffnen; ein eigener Click-Handler, ein Model oder ein ViewModel ist hier nicht nötig.
 
 {{code path="PreviewFlyoutView.axaml" region="preview-flyout-view"}}
-
-Ein [Popup](https://maikho.github.io/Maiks-UI-Casebook/de/controls/popup/) passt besser, wenn die Ansicht Öffnungszustand und Ziel selbst steuern soll. Wähle ein `MenuFlyout`, wenn du Menüeinträge statt freien Inhalts anzeigen willst.
 
 [Vollständiges Beispielprojekt](../../../examples/control-basics/README.de.md)
 
