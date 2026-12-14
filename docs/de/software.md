@@ -305,3 +305,11 @@ Docking für Dokumente und Werkzeugfenster. Das Projekt zeigt, wie Tabs in einem
 Eigenständiges Farbauswahl-Control für Avalonia. Nicht mit dem Avalonia-eigenen ColorPicker verwechseln: Das Paket hat einen eigenen XAML-Namensraum und eigene Styles. NuGet weist MIT und Avalonia ab 12.0.0 aus; das ist kein Laufzeittest.
 
 [NuGet-Paket 12.0.0](https://www.nuget.org/packages/ThemeEditor.Controls.ColorPicker/12.0.0) · [Geprüfter Quellstand vom 10.04.2026](https://github.com/wieslawsoltes/ColorPicker/tree/04d9baf87b0b6fb81ecc04c1ae016b497bcd8631)
+
+## ProDataGrid
+
+**NuGet-Paket · nur verlinkt**
+
+Eigenständiges Tabellen-Control für Avalonia. Das archivierte DataBox-Projekt verweist auf ProDataGrid als Nachfolger. Trotz der Theme-Ressourcen unter `avares://Avalonia.Controls.DataGrid/` heißt das NuGet-Paket `ProDataGrid`; es ist nicht das offizielle `Avalonia.Controls.DataGrid` und gehört nicht zum Kerninventar. Die beiden Lizenzdateien im geprüften Quellstand verwenden MIT. Abhängigkeiten und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft.
+
+[NuGet 12.2.0.1](https://www.nuget.org/packages/ProDataGrid/12.2.0.1) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/src/Avalonia.Controls.DataGrid/Avalonia.Controls.DataGrid.csproj) · [Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence.md) · [Avalonia-Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence-avalonia.md) · [Historischer DataBox-Verweis](https://github.com/wieslawsoltes/DataBox/blob/59863a21fbe7b8ef4663d287693558f912543f79/README.md)
