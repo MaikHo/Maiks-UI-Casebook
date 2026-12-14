@@ -305,3 +305,11 @@ Docking for documents and tool windows. The project shows how tabs can be arrang
 A separate Avalonia color picker control. Unlike Avalonia's own ColorPicker, this package has its own XAML namespace and styles. NuGet lists MIT and Avalonia 12.0.0 or later; those declarations are not runtime tests.
 
 [NuGet package 12.0.0](https://www.nuget.org/packages/ThemeEditor.Controls.ColorPicker/12.0.0) · [Source snapshot reviewed, dated 10 April 2026](https://github.com/wieslawsoltes/ColorPicker/tree/04d9baf87b0b6fb81ecc04c1ae016b497bcd8631)
+
+## ProDataGrid
+
+**NuGet package · link only**
+
+A separate data grid for Avalonia. The archived DataBox project points to ProDataGrid as its successor. Although its theme resources use `avares://Avalonia.Controls.DataGrid/`, the NuGet package is `ProDataGrid`. It is not the official `Avalonia.Controls.DataGrid` package and is outside the core inventory. Both license files in the reviewed source snapshot use MIT. Dependencies and runtime compatibility with Avalonia 12.2.1 have not been verified.
+
+[NuGet 12.2.0.1](https://www.nuget.org/packages/ProDataGrid/12.2.0.1) · [Reviewed project file](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/src/Avalonia.Controls.DataGrid/Avalonia.Controls.DataGrid.csproj) · [License](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence.md) · [Avalonia license](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence-avalonia.md) · [Historical DataBox reference](https://github.com/wieslawsoltes/DataBox/blob/59863a21fbe7b8ef4663d287693558f912543f79/README.md)
