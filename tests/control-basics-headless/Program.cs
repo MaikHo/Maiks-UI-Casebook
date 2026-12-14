@@ -17,6 +17,22 @@ using ControlBasics;
 
 AppBuilder.Configure<SampleApp>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
 
+var shipping = new ShippingTableView();
+var shippingWindow = Show(shipping);
+var table = shipping.FindControl<TableView>("ShippingTable")!;
+var model = (ShippingTableViewModel)shipping.DataContext!;
+Assert(table.ItemCount == 2, "TableView gets both typed rows");
+var cellText = table.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToArray();
+Assert(new[] { "North", "South", "Ready", "Queued" }.All(x => cellText.Contains(x)),
+    "TableView shows both columns from the row data");
+table.SelectedIndex = 1;
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(model.Selected, model.Rows[1]), "TableView selection returns the typed row");
+var chosenRoute = shipping.FindControl<TextBlock>("ChosenRoute")!;
+Assert(chosenRoute.Text == "South", "The selected row updates the detail binding");
+shippingWindow.Close();
+Console.WriteLine("OK: TableView rows, columns and typed selection");
+
 var save = new SaveView();
 var window = Show(save);
 var saveButton = save.FindControl<Button>("SaveButton")!;

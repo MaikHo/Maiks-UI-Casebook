@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.ShippingTableView"
+             x:DataType="local:ShippingTableViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="16" Spacing="8">
+        <TableView x:Name="ShippingTable" Width="340" Height="128"
+                   HorizontalAlignment="Left" ItemsSource="{Binding Rows}"
+                   SelectedItem="{Binding Selected, Mode=TwoWay}">
+            <TableView.Columns>
+                <TableViewColumn Header="Route" Width="145" Binding="{Binding Label}" />
+                <TableViewColumn Header="Stage" Width="145">
+                    <TableViewColumn.CellTemplate>
+                        <DataTemplate x:DataType="local:ShippingRow">
+                            <TextBlock Text="{Binding Stage}" />
+                        </DataTemplate>
+                    </TableViewColumn.CellTemplate>
+                </TableViewColumn>
+            </TableView.Columns>
+        </TableView>
+        <TextBlock x:Name="ChosenRoute" Text="{Binding Selected.Label, TargetNullValue='Choose a route.'}" />
+    </StackPanel>
+</UserControl>
