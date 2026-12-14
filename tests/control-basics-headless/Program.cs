@@ -1259,6 +1259,23 @@ Assert(!optionsPopup.IsOpen && !popupContent.IsAttachedToVisualTree(), "Explicit
 popupWindow.Close();
 Console.WriteLine("OK: Popup explicit anchor, opening and closing");
 
+var flyoutView = new PreviewFlyoutView();
+var flyoutWindow = Show(flyoutView);
+var flyoutButton = flyoutView.FindControl<Button>("ShowPreviewButton")!;
+var attachedPreview = (Flyout)flyoutButton.Flyout!;
+Assert(!attachedPreview.IsOpen &&
+       attachedPreview.Content is TextBlock { Text: "Preview only. Nothing is saved." },
+       "Button Flyout starts closed and contains the preview text");
+Click(flyoutWindow, flyoutButton);
+Dispatcher.UIThread.RunJobs();
+Assert(attachedPreview.IsOpen && ReferenceEquals(attachedPreview.Target, flyoutButton),
+       "Clicking the button opens the Flyout at that button");
+attachedPreview.Hide();
+Dispatcher.UIThread.RunJobs();
+Assert(!attachedPreview.IsOpen, "Hide closes the opened Flyout");
+flyoutWindow.Close();
+Console.WriteLine("OK: Button Flyout content, click target and explicit Hide");
+
 var pathIconPreview = new PathIconPreviewView();
 window = Show(pathIconPreview);
 var bluePathIcon = pathIconPreview.FindControl<PathIcon>("BlueIcon")!;

@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PreviewFlyoutView">
+    <!-- casebook:begin preview-flyout-view -->
+    <Button x:Name="ShowPreviewButton" Content="Show preview" HorizontalAlignment="Left">
+        <Button.Flyout>
+            <Flyout Placement="Bottom">
+                <TextBlock Text="Preview only. Nothing is saved." />
+            </Flyout>
+        </Button.Flyout>
+    </Button>
+    <!-- casebook:end preview-flyout-view -->
+</UserControl>
