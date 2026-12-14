@@ -1276,6 +1276,26 @@ Assert(!attachedPreview.IsOpen, "Hide closes the opened Flyout");
 flyoutWindow.Close();
 Console.WriteLine("OK: Button Flyout content, click target and explicit Hide");
 
+var menuFlyoutView = new PreviewMenuFlyoutView();
+var menuFlyoutWindow = Show(menuFlyoutView);
+var actionsButton = menuFlyoutView.FindControl<Button>("ActionsButton")!;
+var menuFlyout = (MenuFlyout)actionsButton.Flyout!;
+var currentPreview = menuFlyoutView.FindControl<TextBlock>("CurrentPreview")!;
+Assert(!menuFlyout.IsOpen && menuFlyout.Items.Count == 2 &&
+       currentPreview.Text == "No preview selected", "MenuFlyout starts closed and has two named choices");
+Click(menuFlyoutWindow, actionsButton);
+Dispatcher.UIThread.RunJobs();
+Assert(menuFlyout.IsOpen && ReferenceEquals(menuFlyout.Target, actionsButton) &&
+       currentPreview.Text == "No preview selected", "Opening MenuFlyout does not run an action");
+((MenuItem)menuFlyout.Items[1]!).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+Assert(currentPreview.Text == "Detailed preview", "Only the selected MenuItem dispatches its preview");
+menuFlyout.Hide();
+Dispatcher.UIThread.RunJobs();
+menuFlyoutWindow.Close();
+Console.WriteLine("OK: MenuFlyout opens without executing a choice, then routes the selected MenuItem");
+
+
 var pathIconPreview = new PathIconPreviewView();
 window = Show(pathIconPreview);
 var bluePathIcon = pathIconPreview.FindControl<PathIcon>("BlueIcon")!;

@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PreviewMenuFlyoutView">
+    <!-- casebook:begin preview-menu-flyout-view -->
+    <StackPanel Spacing="8">
+        <Button x:Name="ActionsButton" Content="Preview actions" HorizontalAlignment="Left">
+            <Button.Flyout>
+                <MenuFlyout Placement="Bottom">
+                    <MenuItem Header="Show compact preview" Click="ShowCompactPreview" />
+                    <MenuItem Header="Show detailed preview" Click="ShowDetailedPreview" />
+                </MenuFlyout>
+            </Button.Flyout>
+        </Button>
+        <TextBlock x:Name="CurrentPreview" Text="No preview selected" />
+    </StackPanel>
+    <!-- casebook:end preview-menu-flyout-view -->
+</UserControl>
