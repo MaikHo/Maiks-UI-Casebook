@@ -76,7 +76,8 @@ public sealed class SampleApp : Application
                         new() { Header = "ContextMenu", Content = new ContextPreviewView() },
                         new() { Header = "ToolTip", Content = new PreviewTipView() },
                         new() { Header = "Image", Content = new ImageFitView() },
-                        new() { Header = "PathIcon", Content = new PathIconPreviewView() }
+                        new() { Header = "PathIcon", Content = new PathIconPreviewView() },
+                        new() { Header = "Popup", Content = new PreviewPopupView() }
                     }
                 }
             };
