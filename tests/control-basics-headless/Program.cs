@@ -17,6 +17,24 @@ using ControlBasics;
 
 AppBuilder.Configure<SampleApp>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
 
+var rowAction = new RowActionView();
+var rowWindow = Show(rowAction);
+var rowList = rowAction.FindControl<ListBox>("ReviewRows")!;
+var rowModel = (RowActionViewModel)rowAction.DataContext!;
+rowList.SelectedIndex = 0;
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(rowList.SelectedItem, rowModel.Rows[0]), "The first row is selected before the action");
+var rowButtons = rowList.GetVisualDescendants().OfType<Button>().Where(b => Equals(b.Content, "Preview")).ToArray();
+Assert(rowButtons.Length == 2, "Both row actions are rendered");
+var secondButton = rowButtons.Single(b => ReferenceEquals(b.DataContext, rowModel.Rows[1]));
+Assert(ReferenceEquals(secondButton.Command, rowModel.PreviewRow) &&
+    ReferenceEquals(secondButton.CommandParameter, rowModel.Rows[1]),
+    "The second button binds the parent command and its own row, not selection");
+Click(rowWindow, secondButton);
+Assert(rowAction.FindControl<TextBlock>("PreviewId")!.Text == "B-02", "The actual second button previews the second row ID");
+rowWindow.Close();
+Console.WriteLine("OK: row command and clicked row parameter");
+
 var shipping = new ShippingTableView();
 var shippingWindow = Show(shipping);
 var table = shipping.FindControl<TableView>("ShippingTable")!;
