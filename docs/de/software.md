@@ -289,3 +289,19 @@ DataGrid-Helfer etwa für Filterung und Spaltensichtbarkeit. Das geprüfte Proje
 MVVM- und Navigationsintegration. Nur als Verweis: Der Wrapper allein belegt nicht die Lizenz der Abhängigkeit [Prism.Core 9](https://github.com/PrismLibrary/Prism#readme).
 
 [NuGet-Paket](https://www.nuget.org/packages/Prism.Avalonia/9.0.537.11321) · [Geprüfter Quellstand](https://github.com/AvaloniaCommunity/Prism.Avalonia/tree/39e3c5482014f1d4b9a3f88f7a7c6fc2dc6f99e8)
+
+## Dock.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Docking für Dokumente und Werkzeugfenster. Das Projekt zeigt, wie Tabs in einem Layout angeordnet oder in eigene Fenster verschoben werden. NuGet führt für die verlinkte Version MIT an; die Abhängigkeiten wurden nicht für eine Auslieferung geprüft.
+
+[NuGet-Paket 12.2.0](https://www.nuget.org/packages/Dock.Avalonia/12.2.0) · [Geprüfter Quellstand vom 23.11.2026](https://github.com/wieslawsoltes/Dock/tree/903b4b2d37a249f90846c694d72303c1217f130d)
+
+## ThemeEditor.Controls.ColorPicker
+
+**NuGet-Paket · nur verlinkt**
+
+Eigenständiges Farbauswahl-Control für Avalonia. Nicht mit dem Avalonia-eigenen ColorPicker verwechseln: Das Paket hat einen eigenen XAML-Namensraum und eigene Styles. NuGet weist MIT und Avalonia ab 12.0.0 aus; das ist kein Laufzeittest.
+
+[NuGet-Paket 12.0.0](https://www.nuget.org/packages/ThemeEditor.Controls.ColorPicker/12.0.0) · [Geprüfter Quellstand vom 10.04.2026](https://github.com/wieslawsoltes/ColorPicker/tree/04d9baf87b0b6fb81ecc04c1ae016b497bcd8631)
