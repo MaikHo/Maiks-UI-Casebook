@@ -369,3 +369,11 @@ An editor and viewer for VapourSynth and AviSynth scripts. Release 1.5 uses .NET
 A C# diagram editor for data-driven vector graphics. The reviewed source uses Avalonia 11.3.12. The GitHub release 11.0.0-rc1.1 from 2023 is not a binary release of the newer source. Root license: MIT; bundled dependencies and desktop compatibility were not verified.
 
 [Reviewed source](https://github.com/wieslawsoltes/Core2D/tree/76f36a7c3522a781c24ce76ca71124bfc9d27f21) · [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/76f36a7c3522a781c24ce76ca71124bfc9d27f21/Directory.Packages.props) · [Release 11.0.0-rc1.1](https://github.com/wieslawsoltes/Core2D/releases/tag/11.0.0-rc1.1)
+
+## GroupBox.Avalonia
+
+**NuGet package · labelled frame for form fields**
+
+Groups related fields under one heading, for example the fields for a delivery address. The reviewed 12.0.0 package targets .NET 8 and uses Avalonia 12.0.0. The source is MIT licensed. Link only; runtime compatibility with the Casebook version and transitive dependencies were not tested.
+
+[NuGet package 12.0.0](https://www.nuget.org/packages/GroupBox.Avalonia/12.0.0) · [Reviewed ControlTheme](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/GroupBox.Avalonia/GroupBox.axaml) · [MIT source license](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/LICENSE)
