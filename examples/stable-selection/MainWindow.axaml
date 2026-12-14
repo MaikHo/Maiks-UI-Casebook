@@ -1,0 +1,19 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:StableSelection"
+        x:Class="StableSelection.MainWindow"
+        x:DataType="local:SelectionViewModel"
+        x:CompileBindings="True" Title="Stable selection" Width="560" Height="280">
+    <StackPanel Margin="16" Spacing="8">
+        <ListBox x:Name="ResultList" Height="92" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected, Mode=TwoWay}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:SelectionItem">
+                    <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="DetailText" Text="{Binding Detail}" />
+        <Button x:Name="KeepExport" Content="Reload both" Click="ReloadWithBoth" />
+        <Button x:Name="DropExport" Content="Reload without export" Click="ReloadWithoutExport" />
+    </StackPanel>
+</Window>

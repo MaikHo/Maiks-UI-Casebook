@@ -52,6 +52,13 @@ jobs:
         run: |
           dotnet restore tests/dialog-edit-headless --locked-mode
           dotnet run --project tests/dialog-edit-headless --no-restore --configuration Release
+      - name: Run the stable selection example headless
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          AVALONIA_TELEMETRY_OPTOUT: '1'
+        run: |
+          dotnet restore tests/stable-selection-headless --locked-mode
+          dotnet run --project tests/stable-selection-headless --no-restore --configuration Release
       - run: python site/build.py --output site/dist
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.repository == 'MaikHo/Maiks-UI-Casebook' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
