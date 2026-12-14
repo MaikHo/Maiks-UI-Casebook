@@ -1,6 +1,6 @@
 # Popup: Eine kleine Ansicht gezielt an einer Schaltfläche öffnen
 
-Ein Flyout ist der einfachere Einstieg, wenn ein Control die Zusatzansicht für dich öffnen soll. Hier verwaltet die Ansicht ein eigenes Popup, weil sie das Ziel und das Öffnen ausdrücklich festlegt.
+Ein [Flyout](https://maikho.github.io/Maiks-UI-Casebook/de/controls/flyout/) ist der einfachere Einstieg, wenn ein Control die Zusatzansicht für dich öffnen soll. Hier verwaltet die Ansicht ein eigenes Popup, weil sie das Ziel und das Öffnen ausdrücklich festlegt.
 
 ## Ausprobieren <!-- casebook:expected-result -->
 

@@ -1,6 +1,6 @@
 # Popup: Anchor a small view to a button
 
-A flyout is the simpler starting point when the control should open the extra view for you. This view owns a popup because it sets its anchor and opening action explicitly.
+A [flyout](https://maikho.github.io/Maiks-UI-Casebook/en/controls/flyout/) is the simpler starting point when the control should open the extra view for you. This view owns a popup because it sets its anchor and opening action explicitly.
 
 ## Try it <!-- casebook:expected-result -->
 
