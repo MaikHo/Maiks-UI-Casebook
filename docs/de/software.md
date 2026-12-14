@@ -369,3 +369,11 @@ Ein Editor und Viewer für VapourSynth- und AviSynth-Skripte. Der veröffentlich
 Ein in C# entwickelter Diagrammeditor für datenbezogene Vektorgrafiken. Der geprüfte Quellstand verwendet Avalonia 11.3.12. Das veröffentlichte GitHub-Release 11.0.0-rc1.1 von 2023 belegt keine Binärdateien des neueren Quellstands. Stamm-Lizenz MIT; gebündelte Abhängigkeiten und Desktop-Lauffähigkeit nicht geprüft.
 
 [Geprüfter Quellstand](https://github.com/wieslawsoltes/Core2D/tree/76f36a7c3522a781c24ce76ca71124bfc9d27f21) · [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/76f36a7c3522a781c24ce76ca71124bfc9d27f21/Directory.Packages.props) · [Release 11.0.0-rc1.1](https://github.com/wieslawsoltes/Core2D/releases/tag/11.0.0-rc1.1)
+
+## GroupBox.Avalonia
+
+**NuGet-Paket · beschrifteter Rahmen für Formularfelder**
+
+Fasst zusammengehörige Felder unter einer Überschrift zusammen, etwa die Angaben zu einer Lieferadresse. Der geprüfte Paketstand 12.0.0 verwendet .NET 8 und Avalonia 12.0.0. Die Quelllizenz ist MIT. Nur verlinkt; Laufzeit mit der Casebook-Version und transitive Abhängigkeiten wurden nicht geprüft.
+
+[NuGet-Paket 12.0.0](https://www.nuget.org/packages/GroupBox.Avalonia/12.0.0) · [Geprüftes ControlTheme](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/GroupBox.Avalonia/GroupBox.axaml) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/LICENSE)
