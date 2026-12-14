@@ -353,3 +353,11 @@ Bibliothek zur Darstellung von Text mit Links. Das verlinkte .NET-Standard-2.0-P
 Control zum Blättern zwischen Seiten. Das verlinkte .NET-Standard-2.0-Paket nennt Avalonia und Avalonia.ReactiveUI ab 0.10.0. Dieser frühe Stand ist keine Empfehlung für aktuelle Projekte.
 
 [NuGet 1.0.0](https://www.nuget.org/packages/Paginator.Avalonia/1.0.0) · [Geprüfte Quelle](https://github.com/AvaloniaUtils/Paginator.Avalonia/blob/a14593388e8d77f8508777e9cfb6a79021fc5ec1/src/Paginator.Avalonia/Paginator.Avalonia.csproj)
+
+## SynthMultiViewer
+
+**Eigenständige Software · nur verlinkt**
+
+Ein Editor und Viewer für VapourSynth- und AviSynth-Skripte. Der veröffentlichte Stand 1.5 verwendet .NET 10 und Avalonia 12.1.6. Das Release listet Windows-, macOS- und Linux-Pakete. ScriptAssist ist im selben Repository als Editorhilfe zu finden; das macht die Desktop-Anwendung nicht zu einem allgemeinen ScriptAssist-NuGet. Keine Installation oder Laufzeitprüfung und keine Übernahme von mitgelieferten Assets oder nativen Abhängigkeiten.
+
+[Release 1.5](https://github.com/mysteryx93/SynthMultiViewer/releases/tag/v1.5) · [Geprüfter Quellstand](https://github.com/mysteryx93/SynthMultiViewer/tree/e43db26055f4307a09df032a5d51a5ba9cb7b4bb)
