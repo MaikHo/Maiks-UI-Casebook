@@ -361,3 +361,11 @@ Control for moving between pages. The linked .NET Standard 2.0 package lists Ava
 An editor and viewer for VapourSynth and AviSynth scripts. Release 1.5 uses .NET 10 and Avalonia 12.1.6 and lists packages for Windows, macOS and Linux. The repository also contains ScriptAssist, but that does not make the desktop application a general-purpose ScriptAssist NuGet package. No installation, runtime testing or reuse of bundled assets or native dependencies.
 
 [Release 1.5](https://github.com/mysteryx93/SynthMultiViewer/releases/tag/v1.5) · [Reviewed source](https://github.com/mysteryx93/SynthMultiViewer/tree/e43db26055f4307a09df032a5d51a5ba9cb7b4bb)
+
+## Core2D
+
+**Standalone application · link only**
+
+A C# diagram editor for data-driven vector graphics. The reviewed source uses Avalonia 11.3.12. The GitHub release 11.0.0-rc1.1 from 2023 is not a binary release of the newer source. Root license: MIT; bundled dependencies and desktop compatibility were not verified.
+
+[Reviewed source](https://github.com/wieslawsoltes/Core2D/tree/76f36a7c3522a781c24ce76ca71124bfc9d27f21) · [Avalonia](https://github.com/wieslawsoltes/Core2D/blob/76f36a7c3522a781c24ce76ca71124bfc9d27f21/Directory.Packages.props) · [Release 11.0.0-rc1.1](https://github.com/wieslawsoltes/Core2D/releases/tag/11.0.0-rc1.1)
