@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.PathIconPreviewView">
+    <!-- casebook:begin path-icon-geometry -->
+    <UserControl.Resources>
+        <StreamGeometry x:Key="PreviewTriangle">M 0,0 L 12,0 L 6,10 Z</StreamGeometry>
+    </UserControl.Resources>
+    <!-- casebook:end path-icon-geometry -->
+
+    <!-- casebook:begin path-icon-buttons -->
+    <StackPanel Margin="16" Spacing="8">
+        <Button AutomationProperties.Name="Preview A">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon x:Name="BlueIcon" Width="18" Height="18"
+                          Data="{StaticResource PreviewTriangle}" Foreground="SteelBlue" />
+                <TextBlock x:Name="BlueCaption" Text="Preview A" />
+            </StackPanel>
+        </Button>
+        <Button AutomationProperties.Name="Preview B">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <PathIcon x:Name="OrangeIcon" Width="18" Height="18"
+                          Data="{StaticResource PreviewTriangle}" Foreground="DarkOrange" />
+                <TextBlock Text="Preview B" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
+    <!-- casebook:end path-icon-buttons -->
+</UserControl>

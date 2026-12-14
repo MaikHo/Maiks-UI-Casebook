@@ -1243,6 +1243,25 @@ Assert(fitImage.DesiredSize == default, "An empty Source measures to zero withou
 imageWindow.Close();
 Console.WriteLine("OK: Image local source, fit/fill sizing and empty source");
 
+var pathIconPreview = new PathIconPreviewView();
+window = Show(pathIconPreview);
+var bluePathIcon = pathIconPreview.FindControl<PathIcon>("BlueIcon")!;
+var orangePathIcon = pathIconPreview.FindControl<PathIcon>("OrangeIcon")!;
+var caption = pathIconPreview.FindControl<TextBlock>("BlueCaption")!;
+var blueShape = bluePathIcon.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
+var orangeShape = orangePathIcon.GetVisualDescendants().OfType<Avalonia.Controls.Shapes.Path>().Single();
+Assert(bluePathIcon.Data is StreamGeometry triangle && triangle.Bounds.Width == 12 && triangle.Bounds.Height == 10 &&
+       ReferenceEquals(bluePathIcon.Data, orangePathIcon.Data), "Both icons resolve the same triangle resource");
+Assert(ReferenceEquals(blueShape.Data, bluePathIcon.Data) && ReferenceEquals(orangeShape.Data, orangePathIcon.Data),
+       "Fluent template passes each icon geometry into its Path");
+Assert(blueShape.Fill is ISolidColorBrush blueFill && blueFill.Color == Colors.SteelBlue &&
+       orangeShape.Fill is ISolidColorBrush orangeFill && orangeFill.Color == Colors.DarkOrange,
+       "Fluent template fills the same shape with each icon foreground");
+Assert(caption.Text == "Preview A" && caption.IsEffectivelyVisible && caption.Bounds.Width > 0,
+       "Preview A has a visible label separate from the icon");
+window.Close();
+Console.WriteLine("OK: PathIcon shared geometry, Fluent fills and visible label");
+
 
 Console.WriteLine("OK: UniformGrid equal cells, offsets and hidden child");
 Console.WriteLine("OK: DockPanel docking order and last-child fill");
