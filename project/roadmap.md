@@ -101,3 +101,5 @@ Controls: [#149](https://github.com/MaikHo/Maiks-UI-Casebook/issues/149) trennt 
 Control-Referenz [#153](https://github.com/MaikHo/Maiks-UI-Casebook/issues/153): `Image` mit lokaler Zeichnung und zwei Stretch-Varianten. Quellprüfung, Headless-Layout und öffentliche DE-/EN-Abnahme getrennt nachweisen.
 
 Controls: [#168](https://github.com/MaikHo/Maiks-UI-Casebook/issues/168) trennt Richtung, Panel-Abstand, Kind-Margin und Zuschnitt beim StackPanel. Headless-Verhalten und öffentliche Darstellung getrennt belegen.
+
+Controls: [#171](https://github.com/MaikHo/Maiks-UI-Casebook/issues/171) erklärt optionale Dezimaleingaben, Spinner-Schritte und Clipping mit NumericUpDown. Headless-Verhalten und öffentliche Darstellung getrennt belegen.
