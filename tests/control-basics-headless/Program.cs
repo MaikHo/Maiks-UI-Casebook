@@ -37,6 +37,31 @@ Assert(nativeStatus.Text == "Preview: local-preview", "The actual fallback item 
 nativeWindow.Close();
 Console.WriteLine("OK: NativeMenu window fallback command and binding");
 
+var undoView = new UndoHideView();
+var undoWindow = Show(undoView);
+var undoRows = undoView.FindControl<ListBox>("UndoRows")!;
+var hideSelected = undoView.FindControl<Button>("HideSelected")!;
+var undoLast = undoView.FindControl<Button>("UndoLast")!;
+var undoModel = (UndoHideViewModel)undoView.DataContext!;
+var initialRows = undoModel.Rows.ToArray();
+Assert(initialRows.Length == 3 && initialRows[0].Title == initialRows[1].Title &&
+    initialRows[0].Id != initialRows[1].Id && !hideSelected.IsEffectivelyEnabled &&
+    !undoLast.IsEffectivelyEnabled, "Undo starts disabled and the repeated titles identify different rows");
+ClickAt(undoWindow, (ListBoxItem)undoRows.ContainerFromIndex(1)!);
+Assert(ReferenceEquals(undoModel.Selected, initialRows[1]) && hideSelected.IsEffectivelyEnabled,
+    "The second displayed row is the selected object");
+Click(undoWindow, hideSelected);
+Assert(undoRows.ItemCount == 2 && undoModel.Rows.Select(x => x.Id).SequenceEqual(["A-01", "C-03"]) &&
+    undoLast.IsEffectivelyEnabled, "Hide removes the selected ID, not the first matching title");
+Click(undoWindow, undoLast);
+Assert(undoRows.ItemCount == 3 && undoModel.Rows.Select(x => x.Id).SequenceEqual(["A-01", "B-02", "C-03"]) &&
+    ReferenceEquals(undoModel.Rows[1], initialRows[1]), "Undo restores the same instance and the original index");
+Assert(!undoLast.IsEffectivelyEnabled, "Undo is disabled after restoring the last item");
+Click(undoWindow, undoLast);
+Assert(undoRows.ItemCount == 3, "A second click cannot duplicate the restored item");
+undoWindow.Close();
+Console.WriteLine("OK: hide selected row and restore the same item once at its original index");
+
 var rowAction = new RowActionView();
 var rowWindow = Show(rowAction);
 var rowList = rowAction.FindControl<ListBox>("ReviewRows")!;
