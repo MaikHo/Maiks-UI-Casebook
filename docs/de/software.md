@@ -329,3 +329,27 @@ Gidon verbindet die Struktur einer modularen Avalonia-Anwendung mit Docking. Das
 Verknüpft Avalonia-Ereignisse mit wiederverwendbaren Aktionen in XAML, etwa wenn eine Aktion ohne eigenen Click-Handler ausgelöst werden soll. Das Metapaket liefert keine eigene Framework-Assembly. NuGet nennt für .NET 8 und .NET 10 Avalonia ab 12.2.0 sowie separate Module für Aktionen, Ereignisse und weitere Interaktionen. Das separate Scripting-Paket steht nicht in dieser direkten Abhängigkeitsliste und ist nicht Teil dieses Eintrags. Der geprüfte Quellstand verwendet MIT. Transitive Lizenzen und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft; das Casebook liefert das Paket nicht aus.
 
 [NuGet 12.2.0](https://www.nuget.org/packages/Xaml.Behaviors.Avalonia/12.2.0) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj) · [Lizenz](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/LICENSE.TXT)
+
+## Material.Icons.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Icon-Steuerelemente für Avalonia. Der frühere Fork bei AvaloniaUtils ist archiviert und verweist zurück auf das eigenständige Projekt. Das verlinkte NuGet nennt .NET 8; das ist kein Nachweis für Avalonia 12.2.1. Die Rechte der tatsächlichen Icon-Assets sind vor einer Übernahme separat zu prüfen.
+
+[NuGet 3.0.2](https://www.nuget.org/packages/Material.Icons.Avalonia/3.0.2) · [Geprüfte Quelle](https://github.com/SKProCH/Material.Icons)
+
+## HyperText.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Bibliothek zur Darstellung von Text mit Links. Das verlinkte .NET-Standard-2.0-Paket nennt Avalonia und Avalonia.Desktop ab 11.0.5. Historischer Verweis, kein Test mit Avalonia 12.2.1.
+
+[NuGet 2.0.0](https://www.nuget.org/packages/HyperText.Avalonia/2.0.0) · [Geprüfte Quelle](https://github.com/AvaloniaUtils/HyperText.Avalonia/blob/6de318a65a2192978d2b23358ad93f8b146bea6c/HyperText.Avalonia/HyperText.Avalonia.csproj)
+
+## Paginator.Avalonia
+
+**NuGet-Paket · nur verlinkt**
+
+Control zum Blättern zwischen Seiten. Das verlinkte .NET-Standard-2.0-Paket nennt Avalonia und Avalonia.ReactiveUI ab 0.10.0. Dieser frühe Stand ist keine Empfehlung für aktuelle Projekte.
+
+[NuGet 1.0.0](https://www.nuget.org/packages/Paginator.Avalonia/1.0.0) · [Geprüfte Quelle](https://github.com/AvaloniaUtils/Paginator.Avalonia/blob/a14593388e8d77f8508777e9cfb6a79021fc5ec1/src/Paginator.Avalonia/Paginator.Avalonia.csproj)

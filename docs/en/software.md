@@ -329,3 +329,27 @@ Gidon connects the structure of a modular Avalonia application with docking. The
 Connects Avalonia events to reusable actions in XAML, for example to trigger an action without writing a dedicated click handler. The metapackage ships no framework assembly of its own. For .NET 8 and .NET 10, NuGet lists Avalonia 12.2.0 or later and separate modules for actions, events, and other interactions. The separate scripting package does not appear in that direct dependency list and is not covered by this entry. The reviewed source snapshot uses MIT. Transitive licenses and runtime compatibility with Avalonia 12.2.1 have not been verified. The Casebook does not ship this package.
 
 [NuGet 12.2.0](https://www.nuget.org/packages/Xaml.Behaviors.Avalonia/12.2.0) · [Reviewed project file](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj) · [License](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/LICENSE.TXT)
+
+## Material.Icons.Avalonia
+
+**NuGet package · link only**
+
+Icon controls for Avalonia. The former AvaloniaUtils fork is archived and points back to the independent project. The linked NuGet targets .NET 8; that does not verify Avalonia 12.2.1 compatibility. Check the rights for the individual icon assets before reuse.
+
+[NuGet 3.0.2](https://www.nuget.org/packages/Material.Icons.Avalonia/3.0.2) · [Reviewed source](https://github.com/SKProCH/Material.Icons)
+
+## HyperText.Avalonia
+
+**NuGet package · link only**
+
+Library for displaying text with links. The linked .NET Standard 2.0 package lists Avalonia and Avalonia.Desktop 11.0.5 or later. A historical reference, not a test with Avalonia 12.2.1.
+
+[NuGet 2.0.0](https://www.nuget.org/packages/HyperText.Avalonia/2.0.0) · [Reviewed source](https://github.com/AvaloniaUtils/HyperText.Avalonia/blob/6de318a65a2192978d2b23358ad93f8b146bea6c/HyperText.Avalonia/HyperText.Avalonia.csproj)
+
+## Paginator.Avalonia
+
+**NuGet package · link only**
+
+Control for moving between pages. The linked .NET Standard 2.0 package lists Avalonia and Avalonia.ReactiveUI 0.10.0 or later. This early version is not a recommendation for current projects.
+
+[NuGet 1.0.0](https://www.nuget.org/packages/Paginator.Avalonia/1.0.0) · [Reviewed source](https://github.com/AvaloniaUtils/Paginator.Avalonia/blob/a14593388e8d77f8508777e9cfb6a79021fc5ec1/src/Paginator.Avalonia/Paginator.Avalonia.csproj)
