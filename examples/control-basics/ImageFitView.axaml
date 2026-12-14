@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.ImageFitView">
+    <!-- casebook:begin image-fit-view -->
+    <StackPanel Spacing="8" HorizontalAlignment="Left">
+        <TextBlock Text="Uniform: full image, empty space above and below" />
+        <Grid Width="120" Height="120" Background="Gainsboro" ClipToBounds="True">
+            <Image x:Name="FitImage" Stretch="Uniform" AutomationProperties.Name="Full three-color sample" />
+        </Grid>
+        <TextBlock Text="UniformToFill: fills the square, crops the sides" />
+        <Grid Width="120" Height="120" Background="Gainsboro" ClipToBounds="True">
+            <Image x:Name="FillImage" Stretch="UniformToFill" AutomationProperties.Name="Center of three-color sample" />
+        </Grid>
+    </StackPanel>
+    <!-- casebook:end image-fit-view -->
+</UserControl>

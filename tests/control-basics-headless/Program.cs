@@ -10,6 +10,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ControlBasics;
@@ -1218,6 +1219,30 @@ Click(tipWindow, tipButton);
 Assert(tipResult.Text == "Temporary text preview opened", "The button still works with the tooltip closed");
 tipWindow.Close();
 Console.WriteLine("OK: ToolTip supplemental hint, explicit open/close and independent action");
+
+// Headless layout checks a common synthetic source and the actual controls from the view.
+var imageView = new ImageFitView();
+var imageWindow = Show(imageView);
+var fitImage = imageView.FindControl<Image>("FitImage")!;
+var fillImage = imageView.FindControl<Image>("FillImage")!;
+var sampleImage = fitImage.Source;
+Assert(sampleImage is DrawingImage && sampleImage.Size == new Size(160, 80) &&
+    ReferenceEquals(sampleImage, fillImage.Source), "Image modes use the same local non-square drawing");
+Assert(fitImage.Stretch == Stretch.Uniform && fillImage.Stretch == Stretch.UniformToFill,
+    "The view selects different stretch modes");
+var viewport = new Size(120, 120);
+fitImage.InvalidateMeasure();
+fillImage.InvalidateMeasure();
+fitImage.Measure(viewport);
+fillImage.Measure(viewport);
+Assert(fitImage.DesiredSize == new Size(120, 60), "Uniform fits the full image into the square");
+Assert(fillImage.DesiredSize == viewport, "UniformToFill requests the full square footprint");
+fitImage.Source = null;
+fitImage.Measure(viewport);
+Assert(fitImage.DesiredSize == default, "An empty Source measures to zero without explicit size");
+imageWindow.Close();
+Console.WriteLine("OK: Image local source, fit/fill sizing and empty source");
+
 
 Console.WriteLine("OK: UniformGrid equal cells, offsets and hidden child");
 Console.WriteLine("OK: DockPanel docking order and last-child fill");
