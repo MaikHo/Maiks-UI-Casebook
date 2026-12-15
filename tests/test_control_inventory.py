@@ -38,6 +38,8 @@ class InventoryTests(unittest.TestCase):
                 ("Calendar", 101, 48945619832),
                 ("DatePicker", 81, 48766192114),
                 ("Expander", 79, 48747104579),
+                ("CheckBox", 74, 48707693494),
+                ("Label", 118, 49047010330),
                 ("TimePicker", 83, 48780024169),
                 ("TabControl", 87, 48822085498),
                 ("TreeView", 89, 48844593081),

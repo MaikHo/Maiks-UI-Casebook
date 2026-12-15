@@ -43,8 +43,11 @@
       "notices": []
     },
     "verification": {
-      "status": "documented",
-      "evidence": []
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/74#issuecomment-7609573207",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48707693494"
+      ]
     }
   }
 }
