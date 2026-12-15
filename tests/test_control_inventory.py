@@ -34,9 +34,19 @@ class InventoryTests(unittest.TestCase):
                         self.assertTrue((out / path / "index.html").is_file())
             self.assertEqual(types["Button"]["status"], "tested")
             self.assertTrue(types["Button"]["evidence"])
-            self.assertEqual(types["TableView"]["status"], "documented")
-            self.assertIn("articles", types["TableView"])
-            self.assertNotIn("evidence", types["TableView"])
+            for name, issue, run in (
+                ("RepeatButton", 103, 48959131710),
+                ("NumericUpDown", 171, 49294113876),
+                ("TableView", 176, 49311961583),
+            ):
+                self.assertEqual(types[name]["status"], "tested")
+                self.assertIn("articles", types[name])
+                evidence = types[name]["evidence"]
+                self.assertTrue(any(f"/issues/{issue}#issuecomment-" in link for link in evidence))
+                self.assertTrue(any(link.endswith(f"/actions/runs/{run}") for link in evidence))
+            self.assertEqual(types["Calendar"]["status"], "documented")
+            self.assertIn("articles", types["Calendar"])
+            self.assertNotIn("evidence", types["Calendar"])
             self.assertEqual(types["TableView"]["baseType"], "ListBox")
             self.assertNotIn("DataGrid", types)
             self.assertNotIn("TreeDataGrid", types)
