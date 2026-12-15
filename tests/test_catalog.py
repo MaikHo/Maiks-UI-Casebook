@@ -144,6 +144,26 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(row["translations"][lang]["publicPath"], target)
                     self.assertTrue((self.out / target / "index.html").is_file())
 
+    def test_text_box_links_historical_headless_run(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        text_box = next(row for row in rows if row["id"] == "text-box")
+        self.assertEqual(text_box["verification"], {
+            "status": "test-verified",
+            "evidence": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/120",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/pull/121",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/49057662234",
+            ],
+        })
+        inventory = json.loads((self.out / "catalog/controls-12.2.1.json").read_text(encoding="utf-8"))
+        inventory_row = next(row for row in inventory["types"] if row["name"] == "TextBox")
+        self.assertEqual(inventory_row["status"], "tested")
+        for lang in ("de", "en"):
+            with self.subTest(language=lang):
+                target = f"{lang}/controls/text-box/"
+                self.assertEqual(text_box["translations"][lang]["publicPath"], target)
+                self.assertTrue((self.out / target / "index.html").is_file())
+
     def test_row_action_retains_historical_headless_evidence(self):
         rows = json.loads(self.catalog.read_text(encoding="utf-8"))
         row_action = next(row for row in rows if row["id"] == "row-action")
