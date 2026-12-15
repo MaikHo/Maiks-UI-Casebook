@@ -37,8 +37,11 @@
       "notices": []
     },
     "verification": {
-      "status": "documented",
-      "evidence": []
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/49278161447",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/976c96bbf0e02b9e748bab2b08ba2340f40f9d11/tests/control-basics-headless/Program.cs#L1155"
+      ]
     }
   }
 }
