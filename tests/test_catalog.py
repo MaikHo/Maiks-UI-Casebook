@@ -121,6 +121,29 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(example["translations"][lang]["publicPath"], target)
                 self.assertTrue((self.out / target / "index.html").is_file())
 
+    def test_async_preview_and_profile_selection_link_historical_headless_runs(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        expected = {
+            "async-preview": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/70",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/pull/71",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48680884567",
+            ],
+            "profile-selection": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/50",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/pull/51",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48593509994",
+            ],
+        }
+        for example, evidence in expected.items():
+            row = next(item for item in rows if item["id"] == example)
+            with self.subTest(example=example):
+                self.assertEqual(row["verification"], {"status": "test-verified", "evidence": evidence})
+                for lang in ("de", "en"):
+                    target = f"{lang}/examples/{example}/"
+                    self.assertEqual(row["translations"][lang]["publicPath"], target)
+                    self.assertTrue((self.out / target / "index.html").is_file())
+
     def test_row_action_retains_historical_headless_evidence(self):
         rows = json.loads(self.catalog.read_text(encoding="utf-8"))
         row_action = next(row for row in rows if row["id"] == "row-action")
