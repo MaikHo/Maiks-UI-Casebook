@@ -81,6 +81,23 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(dialog["translations"][lang]["publicPath"],
                                  f"{lang}/examples/dialog-edit/")
 
+    def test_display_name_validation_links_to_the_historical_headless_run(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        example = next(row for row in rows if row["id"] == "display-name-validation")
+        self.assertEqual(example["verification"], {
+            "status": "test-verified",
+            "evidence": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/66",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/pull/68",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48667619624",
+            ],
+        })
+        for lang in ("de", "en"):
+            with self.subTest(language=lang):
+                target = f"{lang}/examples/display-name-validation/"
+                self.assertEqual(example["translations"][lang]["publicPath"], target)
+                self.assertTrue((self.out / target / "index.html").is_file())
+
     def test_row_action_retains_historical_headless_evidence(self):
         rows = json.loads(self.catalog.read_text(encoding="utf-8"))
         row_action = next(row for row in rows if row["id"] == "row-action")
