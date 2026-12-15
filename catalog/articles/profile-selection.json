@@ -32,7 +32,9 @@
     "verification": {
       "status": "test-verified",
       "evidence": [
-        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/50"
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/50",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/pull/51",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48593509994"
       ]
     }
   }
