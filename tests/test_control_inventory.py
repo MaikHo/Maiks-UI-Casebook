@@ -36,6 +36,8 @@ class InventoryTests(unittest.TestCase):
             self.assertTrue(types["Button"]["evidence"])
             for name, issue, run in (
                 ("Calendar", 101, 48945619832),
+                ("DatePicker", 81, 48766192114),
+                ("Expander", 79, 48747104579),
                 ("RepeatButton", 103, 48959131710),
                 ("NumericUpDown", 171, 49294113876),
                 ("TableView", 176, 49311961583),
