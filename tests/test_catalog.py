@@ -66,6 +66,21 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(json.loads(self.run_search(*filters, "--lang", lang,
                                                             "--license", "Apache-2.0")), [])
 
+    def test_dialog_edit_retains_historical_headless_evidence(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        dialog = next(row for row in rows if row["id"] == "dialog-edit")
+        self.assertEqual(dialog["verification"], {
+            "status": "test-verified",
+            "evidence": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/145#issuecomment-7678684429",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/49146744621",
+            ],
+        })
+        for lang in ("de", "en"):
+            with self.subTest(language=lang):
+                self.assertEqual(dialog["translations"][lang]["publicPath"],
+                                 f"{lang}/examples/dialog-edit/")
+
     def test_unknown_revision_and_unproven_status_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "full lowercase"):
             render_catalog(build.CATALOGS, ROOT, build.REPO, "main")
