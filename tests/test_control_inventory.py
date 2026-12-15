@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "site"))
 import build
-from control_inventory import EXPORT, INPUT, VERSION
+from control_inventory import EXPORT, INPUT, VERSION, read_inventory
 
 
 class InventoryTests(unittest.TestCase):
@@ -35,6 +35,7 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(types["Button"]["status"], "tested")
             self.assertTrue(types["Button"]["evidence"])
             for name, issue, run in (
+                ("Calendar", 101, 48945619832),
                 ("RepeatButton", 103, 48959131710),
                 ("NumericUpDown", 171, 49294113876),
                 ("TableView", 176, 49311961583),
@@ -44,9 +45,6 @@ class InventoryTests(unittest.TestCase):
                 evidence = types[name]["evidence"]
                 self.assertTrue(any(f"/issues/{issue}#issuecomment-" in link for link in evidence))
                 self.assertTrue(any(link.endswith(f"/actions/runs/{run}") for link in evidence))
-            self.assertEqual(types["Calendar"]["status"], "documented")
-            self.assertIn("articles", types["Calendar"])
-            self.assertNotIn("evidence", types["Calendar"])
             self.assertEqual(types["TableView"]["baseType"], "ListBox")
             self.assertNotIn("DataGrid", types)
             self.assertNotIn("TreeDataGrid", types)
@@ -57,3 +55,12 @@ class InventoryTests(unittest.TestCase):
                 for name in types:
                     self.assertEqual(html.count(f"<code>{name}</code></th>") +
                                      html.count(f"<code>{name}</code> <small>"), 1)
+
+    def test_documented_control_without_evidence_is_not_tested(self):
+        entry = json.loads((ROOT / "catalog/articles/calendar.json").read_text(encoding="utf-8"))
+        entry["catalog"]["verification"] = {"status": "documented", "evidence": []}
+        inventory = read_inventory(ROOT, {"en": {"entries": [entry]}})
+        calendar = next(row for row in inventory["types"] if row["name"] == "Calendar")
+        self.assertEqual(calendar["status"], "documented")
+        self.assertIn("articles", calendar)
+        self.assertNotIn("evidence", calendar)
