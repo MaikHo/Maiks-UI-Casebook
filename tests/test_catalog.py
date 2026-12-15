@@ -81,6 +81,29 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(dialog["translations"][lang]["publicPath"],
                                  f"{lang}/examples/dialog-edit/")
 
+    def test_slider_progressbar_and_radio_button_keep_historical_headless_evidence(self):
+        rows = json.loads(self.catalog.read_text(encoding="utf-8"))
+        expected = {
+            "slider": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/67#issuecomment-7605013539",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48674815048",
+            ],
+            "progressbar": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/72#issuecomment-7607373054",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48692182770",
+            ],
+            "radio-button": [
+                "https://github.com/MaikHo/Maiks-UI-Casebook/issues/76#issuecomment-7613025178",
+                "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48730255931",
+            ],
+        }
+        for control, evidence in expected.items():
+            with self.subTest(control=control):
+                row = next(item for item in rows if item["id"] == control)
+                self.assertEqual(row["verification"], {"status": "test-verified", "evidence": evidence})
+                for lang in ("de", "en"):
+                    self.assertEqual(row["translations"][lang]["publicPath"], f"{lang}/controls/{control}/")
+
     def test_display_name_validation_links_to_the_historical_headless_run(self):
         rows = json.loads(self.catalog.read_text(encoding="utf-8"))
         example = next(row for row in rows if row["id"] == "display-name-validation")
