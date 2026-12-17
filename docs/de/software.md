@@ -286,7 +286,7 @@ Docking für Werkzeugfenster. Laut NuGet zielt dieses Paket auf .NET 10; die äl
 
 **NuGet-Paket · nur verlinkt**
 
-DataGrid-Helfer etwa für Filterung und Spaltensichtbarkeit. Das geprüfte Projekt referenziert Avalonia.Controls.DataGrid 12.0.0; kein Ersatz für ein aktuelles TableView.
+DataGrid-Helfer für Filterung und Spaltensichtbarkeit. Das veröffentlichte Paket 1.0.2 nennt für .NET 9 Avalonia.Controls.DataGrid ab 11.3.7 als Abhängigkeit. Der geprüfte, spätere Quellstand referenziert dagegen 12.0.0. Daraus folgt kein Laufzeitnachweis für das veröffentlichte Paket mit Avalonia 12.
 
 [NuGet-Paket](https://www.nuget.org/packages/NP.Ava.Visuals.DG/1.0.2) · [Geprüfter Quellstand](https://github.com/npolyak/NP.Ava.Visuals.DataGrid/tree/2c8d57a237dff2b6cc31064aba1bcc482d3d3598)
 
