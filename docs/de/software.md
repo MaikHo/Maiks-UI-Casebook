@@ -106,6 +106,16 @@ Bindet die Avalonia-Headless-Plattform an xUnit und NUnit an. Die Plattform selb
 
 [Avalonia.Headless.XUnit auf NuGet](https://www.nuget.org/packages/Avalonia.Headless.XUnit/12.2.1) · [Avalonia.Headless.NUnit auf NuGet](https://www.nuget.org/packages/Avalonia.Headless.NUnit/12.2.1) · [Geprüfter Quellstand](https://github.com/AvaloniaUI/Avalonia.Headless.Integrations/blob/1e773a49d57e439439e7e51613c639ebc7cfad4f/README.md)
 
+## ProTest
+
+**NuGet-Testwerkzeug · nur verlinkt**
+
+ProTest stellt eine Headless-Plattform für Avalonia bereit. Damit lassen sich beispielsweise Eingaben simulieren und die sichtbaren Elemente eines Tests ohne natives Fenster prüfen. Die getrennten Adapter unterstützen xUnit 3 und 4. Beide Adapter verwenden als Abhängigkeit den Paketnamen `xunit.v3.extensibility.core`; die zulässige Hauptversion unterscheidet sich.
+
+Die geprüften Pakete 12.2.2 unterstützen .NET 8 und .NET 10. Das Basispaket verlangt Avalonia, Avalonia.Fonts.Inter und Avalonia.HarfBuzz jeweils exakt in Version 12.2.2. Das Casebook verwendet 12.2.1; für diesen Stand gibt es eigene ProTest-Pakete 12.2.1. ProTest ersetzt die offiziellen Headless-Pakete im jeweiligen Testprojekt, statt neben ihnen eingebunden zu werden. MIT laut Quellcode und Paketmetadaten. Nicht installiert, nicht ausgeliefert und nicht im Casebook oder in einem nativen Fenster getestet.
+
+[Headless](https://www.nuget.org/packages/ProTest.Avalonia.Headless/12.2.2) · [xUnit 3](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v3/12.2.2) · [xUnit 4](https://www.nuget.org/packages/ProTest.Avalonia.Headless.XUnit.v4/12.2.2) · [Release 12.2.2](https://github.com/wieslawsoltes/ProTest/releases/tag/v12.2.2) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/ProTest/blob/b37f6f783538b46e8180e50c6d5618e98cad7a8c/licence.md)
+
 ## Avalonia.HtmlRenderer
 
 **NuGet-Paket · begrenztes HTML-Rendering**
