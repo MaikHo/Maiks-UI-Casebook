@@ -107,3 +107,5 @@ Controls: [#171](https://github.com/MaikHo/Maiks-UI-Casebook/issues/171) erklär
 Controls: [#176](https://github.com/MaikHo/Maiks-UI-Casebook/issues/176) erklärt typisierte `TableView`-Zeilen, Spaltenbindung und Zellvorlage. Auslieferung, Headless-Ausführung und native Prüfung getrennt belegen.
 
 Praxisbeispiel [#178](https://github.com/MaikHo/Maiks-UI-Casebook/issues/178): Ein Button im Zeilentemplate bindet den Command am übergeordneten ViewModel, reicht aber sein konkretes Zeilenobjekt weiter.
+
+Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): Numerge.MSBuild als abgekündigtes Build-Werkzeug von Laufzeitpaketen und Controls unterscheiden. Nur Kataloglink; kein Eingriff in die Buildkette.
