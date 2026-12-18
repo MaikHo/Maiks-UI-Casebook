@@ -393,3 +393,11 @@ Fasst zusammengehörige Felder unter einer Überschrift zusammen, etwa die Angab
 Animiert den Übergang zwischen einem Element der alten und einem Element der neuen Ansicht. Das archivierte Beispiel weist darauf hin, dass ein zu früher Start während des Seitenwechsels das Ziel verschieben kann. Das stabile NuGet-Paket 1.0.0 nennt Avalonia 0.10.18 als Mindestversion; der geprüfte Quellstand verwendet Avalonia 11.0.0-preview4. Beides belegt keine Kompatibilität mit Avalonia 12. Kein Paket installiert, kein Code oder Asset übernommen.
 
 [Stabiles NuGet-Paket 1.0.0](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.0.0) · [Vorabversion 1.1.0-preview2](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.1.0-preview2) · [Geprüfter Beispielcode](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/SampleApp/MainWindow.axaml.cs) · [MIT-Quelllizenz](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/LICENSE.txt)
+
+## Svg.Skia (Avalonia)
+
+**Zwei NuGet-Pakete · nur verlinkt**
+
+Für SVG-Symbole oder Illustrationen in einer Avalonia-Ansicht bietet das Projekt zwei Varianten. `Svg.Controls.Avalonia` verwendet den eigenen SVG-Szenengraphen; `Svg.Controls.Skia.Avalonia` nutzt den Skia-Renderer aus `Svg.Skia` und deklariert zusätzlich native SkiaSharp-Assets für Linux. Der geprüfte Quellstand verwendet Avalonia 12.2.0, beide Pakete zielen auf .NET 8 und .NET 10. Das Casebook verwendet Avalonia 12.2.1; diese Kombination ist nicht getestet. MIT-Quelllizenz; kein Paket, Code oder Asset übernommen und keine Lieferabhängigkeiten vollständig geprüft.
+
+[Svg.Controls.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Avalonia/12.2.0.1) · [Svg.Controls.Skia.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Skia.Avalonia/12.2.0.1) · [Quellstand und Nutzung](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/README.md) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/LICENSE.TXT)

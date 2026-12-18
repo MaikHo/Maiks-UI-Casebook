@@ -393,3 +393,11 @@ Groups related fields under one heading, for example the fields for a delivery a
 Animates a transition between an element in the old view and an element in the new view. The archived sample notes that starting the animation before the page transition finishes may shift its destination. Stable NuGet package 1.0.0 lists Avalonia 0.10.18 as its minimum; the reviewed source uses Avalonia 11.0.0-preview4. Neither establishes compatibility with Avalonia 12. No package installed and no code or assets imported.
 
 [Stable NuGet package 1.0.0](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.0.0) · [Prerelease 1.1.0-preview2](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.1.0-preview2) · [Reviewed sample code](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/SampleApp/MainWindow.axaml.cs) · [MIT source license](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/LICENSE.txt)
+
+## Svg.Skia (Avalonia)
+
+**Two NuGet packages · links only**
+
+The project offers two ways to display SVG icons or illustrations in an Avalonia view. `Svg.Controls.Avalonia` uses the project's SVG scene graph; `Svg.Controls.Skia.Avalonia` uses the Skia renderer from `Svg.Skia` and also declares Linux native SkiaSharp assets. The reviewed source uses Avalonia 12.2.0, and both packages target .NET 8 and .NET 10. The Casebook uses Avalonia 12.2.1; this combination was not tested. MIT source license; no package, code, or asset was imported, and distribution dependencies were not fully audited.
+
+[Svg.Controls.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Avalonia/12.2.0.1) · [Svg.Controls.Skia.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Skia.Avalonia/12.2.0.1) · [Reviewed source and usage](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/README.md) · [MIT source license](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/LICENSE.TXT)
