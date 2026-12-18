@@ -385,3 +385,11 @@ A C# diagram editor for data-driven vector graphics. The reviewed source uses Av
 Groups related fields under one heading, for example the fields for a delivery address. The reviewed 12.0.0 package targets .NET 8 and uses Avalonia 12.0.0. The source is MIT licensed. Link only; runtime compatibility with the Casebook version and transitive dependencies were not tested.
 
 [NuGet package 12.0.0](https://www.nuget.org/packages/GroupBox.Avalonia/12.0.0) · [Reviewed ControlTheme](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/GroupBox.Avalonia/GroupBox.axaml) · [MIT source license](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/LICENSE)
+
+## ConnectedAnimation.Avalonia
+
+**Historical NuGet package · link only**
+
+Animates a transition between an element in the old view and an element in the new view. The archived sample notes that starting the animation before the page transition finishes may shift its destination. Stable NuGet package 1.0.0 lists Avalonia 0.10.18 as its minimum; the reviewed source uses Avalonia 11.0.0-preview4. Neither establishes compatibility with Avalonia 12. No package installed and no code or assets imported.
+
+[Stable NuGet package 1.0.0](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.0.0) · [Prerelease 1.1.0-preview2](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.1.0-preview2) · [Reviewed sample code](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/SampleApp/MainWindow.axaml.cs) · [MIT source license](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/LICENSE.txt)
