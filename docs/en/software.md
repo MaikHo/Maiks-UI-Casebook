@@ -232,9 +232,9 @@ Displays XAML for controls and styles using a generator. Apache-2.0, linked for 
 
 **NuGet package · link only**
 
-A Material Design theme with additional controls and demos. Check the package and bundled assets separately before use.
+A Material Design theme with additional controls and demos. Both reviewed packages, **3.22.1** and **2.23.0**, target .NET 8 and require Avalonia 12.2.0 or later. GitHub release 2.23.0 came after 3.22.1 and lists changes to `ToggleSwitch` colors. The lower major version does not imply Avalonia 11 support. Check the package choice and appearance in your own app; neither package was installed in the Casebook.
 
-[NuGet package](https://www.nuget.org/packages/Material.Avalonia/3.22.1) · [Reviewed source snapshot](https://github.com/AvaloniaCommunity/Material.Avalonia/tree/839212921665bf04fe96c56326c18f2e4eb5bfad)
+[NuGet 3.22.1](https://www.nuget.org/packages/Material.Avalonia/3.22.1) · [NuGet 2.23.0](https://www.nuget.org/packages/Material.Avalonia/2.23.0) · [Compare the two source snapshots](https://github.com/AvaloniaCommunity/Material.Avalonia/compare/97dd8bb8834bd9976bd0e49568a9cb45f4d1a3df...5329ff8165b32c59d81fa1b5f0b4c00779b42b63)
 
 ## MessageBox.Avalonia
 
