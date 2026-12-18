@@ -411,3 +411,11 @@ Animates a transition between an element in the old view and an element in the n
 The project offers two ways to display SVG icons or illustrations in an Avalonia view. `Svg.Controls.Avalonia` uses the project's SVG scene graph; `Svg.Controls.Skia.Avalonia` uses the Skia renderer from `Svg.Skia` and also declares Linux native SkiaSharp assets. The reviewed source uses Avalonia 12.2.0, and both packages target .NET 8 and .NET 10. The Casebook uses Avalonia 12.2.1; this combination was not tested. MIT source license; no package, code, or asset was imported, and distribution dependencies were not fully audited.
 
 [Svg.Controls.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Avalonia/12.2.0.1) · [Svg.Controls.Skia.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Skia.Avalonia/12.2.0.1) · [Reviewed source and usage](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/README.md) · [MIT source license](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/LICENSE.TXT)
+
+## Numerge.MSBuild
+
+**Historical build tool · deprecated NuGet package**
+
+The package adds an MSBuild step that combines previously built NuGet packages. It is not an Avalonia control or a UI runtime library. Version 0.1.10, published on September 7, 2024, targets .NET Standard 2.0. NuGet marks it as no longer maintained. This entry records a former tool from the Avalonia ecosystem; the Casebook does not install or use it.
+
+[NuGet package 0.1.10](https://www.nuget.org/packages/Numerge.MSBuild/0.1.10) · [Reviewed package definition](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/Numerge.MSBuild/Numerge.MSBuild.csproj) · [MIT source license](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/license.md)

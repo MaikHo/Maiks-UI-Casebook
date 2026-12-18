@@ -411,3 +411,11 @@ Animiert den Übergang zwischen einem Element der alten und einem Element der ne
 Für SVG-Symbole oder Illustrationen in einer Avalonia-Ansicht bietet das Projekt zwei Varianten. `Svg.Controls.Avalonia` verwendet den eigenen SVG-Szenengraphen; `Svg.Controls.Skia.Avalonia` nutzt den Skia-Renderer aus `Svg.Skia` und deklariert zusätzlich native SkiaSharp-Assets für Linux. Der geprüfte Quellstand verwendet Avalonia 12.2.0, beide Pakete zielen auf .NET 8 und .NET 10. Das Casebook verwendet Avalonia 12.2.1; diese Kombination ist nicht getestet. MIT-Quelllizenz; kein Paket, Code oder Asset übernommen und keine Lieferabhängigkeiten vollständig geprüft.
 
 [Svg.Controls.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Avalonia/12.2.0.1) · [Svg.Controls.Skia.Avalonia 12.2.0.1](https://www.nuget.org/packages/Svg.Controls.Skia.Avalonia/12.2.0.1) · [Quellstand und Nutzung](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/README.md) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/Svg.Skia/blob/fae8a41cef7c5170eba753535b17672ade7d7f63/LICENSE.TXT)
+
+## Numerge.MSBuild
+
+**Historisches Build-Werkzeug · NuGet-Paket abgekündigt**
+
+Das Paket fügt einen MSBuild-Schritt hinzu, der mehrere bereits erzeugte NuGet-Pakete zusammenführt. Es ist kein Avalonia-Control und keine Laufzeitbibliothek für die Oberfläche. Der Paketstand 0.1.10 vom 7. September 2024 zielt auf .NET Standard 2.0. NuGet kennzeichnet ihn als nicht mehr gewartet. Der Eintrag dokumentiert ein früheres Werkzeug aus dem Avalonia-Umfeld; das Casebook installiert oder verwendet es nicht.
+
+[NuGet-Paket 0.1.10](https://www.nuget.org/packages/Numerge.MSBuild/0.1.10) · [Geprüfte Paketdefinition](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/Numerge.MSBuild/Numerge.MSBuild.csproj) · [MIT-Quelllizenz](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/license.md)
