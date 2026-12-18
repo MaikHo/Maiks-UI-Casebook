@@ -385,3 +385,11 @@ Ein in C# entwickelter Diagrammeditor für datenbezogene Vektorgrafiken. Der gep
 Fasst zusammengehörige Felder unter einer Überschrift zusammen, etwa die Angaben zu einer Lieferadresse. Der geprüfte Paketstand 12.0.0 verwendet .NET 8 und Avalonia 12.0.0. Die Quelllizenz ist MIT. Nur verlinkt; Laufzeit mit der Casebook-Version und transitive Abhängigkeiten wurden nicht geprüft.
 
 [NuGet-Paket 12.0.0](https://www.nuget.org/packages/GroupBox.Avalonia/12.0.0) · [Geprüftes ControlTheme](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/GroupBox.Avalonia/GroupBox.axaml) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/GroupBox.Avalonia/blob/9ba00e897ed87d956b794845fe175916e6f24ba7/LICENSE)
+
+## ConnectedAnimation.Avalonia
+
+**Historisches NuGet-Paket · nur verlinkt**
+
+Animiert den Übergang zwischen einem Element der alten und einem Element der neuen Ansicht. Das archivierte Beispiel weist darauf hin, dass ein zu früher Start während des Seitenwechsels das Ziel verschieben kann. Das stabile NuGet-Paket 1.0.0 nennt Avalonia 0.10.18 als Mindestversion; der geprüfte Quellstand verwendet Avalonia 11.0.0-preview4. Beides belegt keine Kompatibilität mit Avalonia 12. Kein Paket installiert, kein Code oder Asset übernommen.
+
+[Stabiles NuGet-Paket 1.0.0](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.0.0) · [Vorabversion 1.1.0-preview2](https://www.nuget.org/packages/ConnectedAnimation.Avalonia/1.1.0-preview2) · [Geprüfter Beispielcode](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/SampleApp/MainWindow.axaml.cs) · [MIT-Quelllizenz](https://github.com/yuto-trd/ConnectedAnimation.Avalonia/blob/355a91b880610388e3ae6b818b145c9a9d3de0e5/LICENSE.txt)
