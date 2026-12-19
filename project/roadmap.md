@@ -115,3 +115,5 @@ Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): 
 Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): RoslynPad 22.1 in DE/EN als Desktop-Anwendung eingeordnet, getrennt vom einbettbaren Morgania-Editor. Installationsvoraussetzung und ungeprüfte Laufzeit gekennzeichnet; keine Abhängigkeit übernommen.
 
 Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): Hanuman MVVM Dialogs in beiden Sprachen an den Stable-Vertrag 2.4.0 gebunden. Die Navigation aus der Vorabversion bleibt getrennt; kein weiterer Katalogeintrag und keine Abhängigkeit.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): AvaloniaUIRibbon 1.1.0-beta als historischen NuGet-Eintrag in DE/EN führen. Avalonia 0.10, Menüband und Tastenkürzel im Beispiel, keine Aussage zur Avalonia-12-Laufzeit. Kein Import des Forks oder seiner Assets.

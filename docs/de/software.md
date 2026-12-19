@@ -439,3 +439,13 @@ RoslynPad ist ein eigenständiger C#-Editor. Er bietet unter anderem Codevervoll
 Release 22.1 bietet Downloads für Windows, macOS und Linux, jeweils für x64 und Arm64. Zum Kompilieren eigener Programme benötigt RoslynPad laut Projekt ein unterstütztes .NET SDK. MIT-Quelllizenz; nur verlinkt. Installation, Laufzeit und Lieferabhängigkeiten wurden nicht geprüft.
 
 [Release 22.1](https://github.com/roslynpad/roslynpad/releases/tag/22.1) · [Paketübersicht am geprüften Quellstand](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/docs/packages/README.md) · [Geprüfte Projektdatei](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/src/RoslynPad/RoslynPad.csproj) · [MIT-Quelllizenz](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/LICENSE)
+
+## AvaloniaUIRibbon
+
+**Historisches NuGet-Paket · Menüband für Avalonia 0.10**
+
+Das Beispiel gruppiert Befehle in Registerkarten und Gruppen. Im Fenster-XAML stehen die Tastenkürzel am jeweiligen Befehl; in der App werden Styles und Sprachressourcen getrennt eingebunden. Das ist eine Quelle für den Aufbau eines Menübands, kein aktuelles Avalonia-Control für neue Projekte.
+
+Die Vorabversion 1.1.0-beta wurde im März 2021 veröffentlicht. Das Paket zielt auf .NET Standard 2.0 und nennt Avalonia, Avalonia.Desktop und Avalonia.ReactiveUI ab 0.10.0. Der geprüfte Quellstand referenziert jeweils 0.10.0. Die Mindestversion ist kein Beleg dafür, dass das Paket mit Avalonia 12 läuft. MIT-Quelllizenz; nur verlinkt, kein Paket installiert und keine Laufzeit oder Lieferabhängigkeiten geprüft.
+
+[NuGet-Paket 1.1.0-beta](https://www.nuget.org/packages/AvaloniaUIRibbon/1.1.0-beta) · [Fensterbeispiel](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon.Sample/Views/MainWindow.xaml) · [Paketdefinition](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon/AvaloniaUI.Ribbon.csproj) · [MIT-Quelllizenz](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/LICENSE)

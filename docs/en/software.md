@@ -439,3 +439,13 @@ RoslynPad is a standalone C# editor that offers features such as code completion
 Release 22.1 provides x64 and Arm64 downloads for Windows, macOS, and Linux. The project requires a supported .NET SDK to compile your own programs. MIT source license; link only. Installation, runtime behavior, and distribution dependencies were not tested.
 
 [Release 22.1](https://github.com/roslynpad/roslynpad/releases/tag/22.1) · [Package overview at the reviewed revision](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/docs/packages/README.md) · [Reviewed project file](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/src/RoslynPad/RoslynPad.csproj) · [MIT source license](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/LICENSE)
+
+## AvaloniaUIRibbon
+
+**Historical NuGet package · ribbon for Avalonia 0.10**
+
+The sample organizes commands into tabs and groups. Keyboard shortcuts are defined next to each command in the window XAML; styles and language resources are included separately by the app. It is a reference for ribbon layout, not a current Avalonia control recommendation for new projects.
+
+Prerelease 1.1.0-beta was published in March 2021. The package targets .NET Standard 2.0 and lists Avalonia, Avalonia.Desktop, and Avalonia.ReactiveUI 0.10.0 or later. The reviewed source references 0.10.0 for all three. A minimum dependency version is not evidence that the package runs on Avalonia 12. MIT source license; link only. No package installation, runtime testing, or review of shipped dependencies.
+
+[NuGet package 1.1.0-beta](https://www.nuget.org/packages/AvaloniaUIRibbon/1.1.0-beta) · [Window sample](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon.Sample/Views/MainWindow.xaml) · [Package definition](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon/AvaloniaUI.Ribbon.csproj) · [MIT source license](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/LICENSE)
