@@ -489,3 +489,13 @@ Ein Ribbon bündelt Befehle in Registerkarten und Gruppen, statt alle Aktionen i
 Die geprüfte NuGet-Version 0.3.3 enthält Builds für .NET 10 und .NET 11 und nennt Avalonia ab 12.2.2 sowie Markdig ab 1.6.0. Das Casebook verwendet Avalonia 12.2.1; die Mindestanforderung des Pakets liegt darüber. MIT-Quelllizenz; nur verlinkt, kein Paket installiert, keine Lieferabhängigkeiten geprüft und kein Laufzeittest.
 
 [NuGet-Paket 0.3.3](https://www.nuget.org/packages/ProMarkdown/0.3.3) · [Editor und Vorschau im XAML-Beispiel](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown.Sample/Views/MainWindow.axaml#L40-L101) · [Core-Projektdatei](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown/ProMarkdown.csproj) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/LICENSE)
+
+## XamlPlayground
+
+**NuGet-Paket · XAML-Editor und Vorschau für Avalonia**
+
+Der Editor trennt zwei Aufgaben: Im Run Mode probierst du das Verhalten der Oberfläche mit Maus und Tastatur aus. Im Design Mode wählst du stattdessen Elemente auf der Vorschaufläche aus und verschiebst sie. Das ist nützlich, wenn du ein Layout bearbeitest, ohne beim Auswählen eines Buttons versehentlich dessen Aktion auszulösen. Im verlinkten XAML sitzt der Schalter dafür in der Vorschau-Werkzeugleiste.
+
+NuGet 0.1.0 (21.06.2026) enthält einen Build für .NET 10 und nennt Avalonia ab 12.0.4. Dock.Avalonia, ProDataGrid und Octokit gehören zu den deklarierten Abhängigkeiten; der Editor ist kein Standard-Control von Avalonia. MIT-Quelllizenz; nur verlinkt, kein Paket installiert, keine Lieferabhängigkeiten geprüft und kein Laufzeittest.
+
+[NuGet-Paket 0.1.0](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Release 0.1.0](https://github.com/wieslawsoltes/XamlPlayground/releases/tag/v0.1.0) · [Schalter für den Design Mode im XAML](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/src/XamlPlayground/Views/Docking/PreviewDockView.axaml#L12-L22) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/LICENSE.md)

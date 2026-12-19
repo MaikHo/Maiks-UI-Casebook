@@ -489,3 +489,13 @@ A ribbon organizes commands into tabs and groups instead of putting every action
 The reviewed NuGet version 0.3.3 includes builds for .NET 10 and .NET 11 and lists Avalonia 12.2.2 and Markdig 1.6.0 as minimum dependencies. The Casebook uses Avalonia 12.2.1, below the package minimum. MIT source license; links only. No package installation, shipped-dependency audit, or runtime test was performed.
 
 [NuGet package 0.3.3](https://www.nuget.org/packages/ProMarkdown/0.3.3) · [Editor and preview in the XAML sample](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown.Sample/Views/MainWindow.axaml#L40-L101) · [Core project file](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown/ProMarkdown.csproj) · [MIT source license](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/LICENSE)
+
+## XamlPlayground
+
+**NuGet package · XAML editor and preview for Avalonia**
+
+The editor separates two tasks: in Run mode, you try the interface with the mouse and keyboard. In Design mode, you select and move elements on the preview surface instead. This is useful when arranging a layout without inadvertently triggering a button's action as you select it. The linked XAML shows the toggle in the preview toolbar.
+
+NuGet 0.1.0 (21 June 2026) targets .NET 10 and lists Avalonia 12.0.4 as its minimum dependency. Dock.Avalonia, ProDataGrid and Octokit are among the declared dependencies; the editor is not a standard Avalonia control. MIT source license; links only. No package installation, shipped-dependency audit, or runtime test was performed.
+
+[NuGet package 0.1.0](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Release 0.1.0](https://github.com/wieslawsoltes/XamlPlayground/releases/tag/v0.1.0) · [Design mode toggle in XAML](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/src/XamlPlayground/Views/Docking/PreviewDockView.axaml#L12-L22) · [MIT source license](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/LICENSE.md)
