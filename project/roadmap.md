@@ -109,3 +109,5 @@ Controls: [#176](https://github.com/MaikHo/Maiks-UI-Casebook/issues/176) erklär
 Praxisbeispiel [#178](https://github.com/MaikHo/Maiks-UI-Casebook/issues/178): Ein Button im Zeilentemplate bindet den Command am übergeordneten ViewModel, reicht aber sein konkretes Zeilenobjekt weiter.
 
 Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): Numerge.MSBuild als abgekündigtes Build-Werkzeug von Laufzeitpaketen und Controls unterscheiden. Nur Kataloglink; kein Eingriff in die Buildkette.
+
+Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): ScottPlot.Avalonia 5.1.59 als kanonischen Katalogeintrag in DE/EN ergänzt. Paketgrenzen und zusätzliche Einrichtung für Linux/macOS sind gekennzeichnet. Keine Abhängigkeit oder Beispielübernahme.
