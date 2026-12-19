@@ -133,3 +133,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): XamlToCSharpGenerator 0.1.0-alpha.28 in DE/EN eingeordnet. NuGet-Anwendungspaket, Roslyn-Backend und explizite Backend-Wahl getrennt; Release-Beispiel nutzt .NET 10 und Avalonia 11.3.12. Keine Paketübernahme oder Aussage zur Laufzeit mit Avalonia 12.2.1.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): AvaloniaRider 1.15.1 als IDE-Plugin in DE/EN aufgenommen. Marketplace-Angabe Rider 2026.3+ und Plugin-Manifest im Release-Archiv überprüft. Kein NuGet, kein Fork-Doppeleintrag, keine Installation oder Laufzeitprüfung.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ProCharts.Avalonia 12.2.0.1 unter ProDataGrid in DE/EN eingeordnet. Paketmetadaten und Release-Commit stimmen überein; kein zweiter Eintrag für das Profil-Repository Charts, keine Paketübernahme oder Laufzeitprüfung.
