@@ -121,3 +121,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): StaticViewLocator 0.8.0 als Source Generator in DE/EN aufgenommen. Paketformat und Beispielstand getrennt: Analyzer statt Laufzeitkomponente; .NET 10/Avalonia 12.1.5 im Beispiel. Kein Einbau und kein Laufzeitnachweis mit Avalonia 12.2.1.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): PanAndZoom 12.2.0 in DE/EN als NuGet-Verweis ergänzt. Das geprüfte XAML zeigt `ZoomBorder` und die getrennten Koordinatenräume; Paket-Mindestversion und nicht getestete Casebook-Kompatibilität bleiben getrennt. Keine Abhängigkeit übernommen.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): RibbonControl.Core 12.0.0 in DE/EN eingeordnet, getrennt vom historischen AvaloniaUIRibbon. Das Hybrid-XAML belegt feste und gebundene Registerkarten; die optionale JSON-Speicherung ist ein eigenes Paket. Keine Übernahme oder Laufzeitprüfung.

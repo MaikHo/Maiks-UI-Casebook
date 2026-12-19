@@ -469,3 +469,13 @@ Der Generator wird als Analyzer ausgeliefert; das geprüfte Beispiel verwendet .
 NuGet 12.2.0 enthält Builds für .NET 8 und .NET 10 und nennt Avalonia ab 12.2.0. Der geprüfte Quellstand verwendet Avalonia 12.2.0; das Zusammenspiel mit der Casebook-Version 12.2.1 wurde nicht getestet. MIT-Quelllizenz; nur verlinkt, kein Paket installiert und keine Lieferabhängigkeiten geprüft.
 
 [NuGet-Paket 12.2.0](https://www.nuget.org/packages/PanAndZoom/12.2.0) · [Beispiel zur Koordinatenumrechnung](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/samples/AvaloniaDemo.Base/Views/CoordinateConversionView.axaml) · [Geprüfte Paketversionen](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/LICENSE.TXT)
+
+## RibbonControl
+
+**NuGet-Pakete · Menüband für Avalonia-Desktopanwendungen**
+
+Ein Ribbon bündelt Befehle in Registerkarten und Gruppen, statt alle Aktionen in einer langen Symbolleiste unterzubringen. Das Hybrid-Beispiel zeigt, wie feste Registerkarten aus XAML und dynamische Registerkarten aus einem ViewModel in einem Ribbon zusammenkommen. Das ist zum Beispiel für einen Editor nützlich, der Grundfunktionen immer zeigt und weitere Befehle passend zur aktuellen Auswahl ergänzt.
+
+`RibbonControl.Core` 12.0.0 enthält Builds für .NET 8 und .NET 10 und benötigt laut NuGet Avalonia ab 12.0.0. `RibbonControl.Persistence.Json` ist ein getrenntes, optionales Paket zum Speichern des Ribbon-Zustands. Der Eintrag ist nicht das historische [AvaloniaUIRibbon](#avaloniauiribbon). MIT-Quelllizenz; nur verlinkt, kein Paket installiert, keine Lieferabhängigkeiten geprüft und kein Laufzeittest mit Avalonia 12.2.1.
+
+[Core-Paket 12.0.0](https://www.nuget.org/packages/RibbonControl.Core/12.0.0) · [Optionale JSON-Speicherung](https://www.nuget.org/packages/RibbonControl.Persistence.Json/12.0.0) · [Hybrid-Beispiel in XAML](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/src/RibbonControl.Samples.Hybrid/MainWindow.axaml) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/LICENSE)
