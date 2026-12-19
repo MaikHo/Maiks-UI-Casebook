@@ -519,3 +519,13 @@ The source generator turns Avalonia XAML into C# at build time. The linked sampl
 Prerelease 0.1.0-alpha.28 (1 April 2026) ships an application package with analyzer, MSBuild and runtime assets, and a separate Roslyn backend called `XamlToCSharpGenerator.Generator`. The backend contains analyzer assemblies but not the application package's MSBuild and runtime assets. Both packages point to the same release commit. The source license is MIT; neither package archive declares its own license. Linked only, not installed or adopted. Shipped dependencies and runtime behavior were not verified.
 
 [Application package on NuGet](https://www.nuget.org/packages/XamlToCSharpGenerator/0.1.0-alpha.28) · [Roslyn backend on NuGet](https://www.nuget.org/packages/XamlToCSharpGenerator.Generator/0.1.0-alpha.28) · [Release](https://github.com/wieslawsoltes/XamlToCSharpGenerator/releases/tag/v0.1.0-alpha.28) · [Sample project setting](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/samples/SourceGenXamlCatalogSample/SourceGenXamlCatalogSample.csproj#L3-L30) · [App startup](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/samples/SourceGenXamlCatalogSample/Program.cs#L17-L27) · [MIT source license](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/LICENSE)
+
+## AvaloniaRider
+
+**IDE plugin · Avalonia XAML preview in JetBrains Rider**
+
+The plugin shows your UI next to its XAML in the editor. The preview needs a built, runnable project. For a control defined in a library, choose an executable project that uses the control in the preview panel. The preview helps with layout; it does not replace testing the running application.
+
+The Marketplace lists stable version 1.15.1 for Rider 2026.3 and later. The reviewed release archive declares IDE build `263` as its lower bound and lists Rider, the JetBrains XAML previewer and JCEF as dependencies. This is an IDE requirement, not a minimum Avalonia version. MIT source license; linked only, not installed. Preview behavior, operating systems and shipped dependencies were not verified.
+
+[Marketplace link in the release README](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L7-L11) · [Release and download](https://github.com/ForNeVeR/AvaloniaRider/releases/tag/v1.15.1) · [Choosing a preview project](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L50-L60) · [MIT source license](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/LICENSE.md)
