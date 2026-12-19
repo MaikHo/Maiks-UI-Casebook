@@ -131,3 +131,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): WpfToAvaloniaAnalyzers 0.1.0-beta.2 als historisches Migrationswerkzeug in DE/EN eingeordnet. NuGet-Bündel und Unterpakete separat geprüft; keine IDE-Aktivierung, Avalonia-12-Kompatibilität oder Übernahme behauptet.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): XamlToCSharpGenerator 0.1.0-alpha.28 in DE/EN eingeordnet. NuGet-Anwendungspaket, Roslyn-Backend und explizite Backend-Wahl getrennt; Release-Beispiel nutzt .NET 10 und Avalonia 11.3.12. Keine Paketübernahme oder Aussage zur Laufzeit mit Avalonia 12.2.1.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): AvaloniaRider 1.15.1 als IDE-Plugin in DE/EN aufgenommen. Marketplace-Angabe Rider 2026.3+ und Plugin-Manifest im Release-Archiv überprüft. Kein NuGet, kein Fork-Doppeleintrag, keine Installation oder Laufzeitprüfung.

@@ -519,3 +519,13 @@ Der Source Generator erzeugt beim Build C# aus Avalonia-XAML. Das verlinkte Beis
 Die Vorabversion 0.1.0-alpha.28 (01.04.2026) gibt es als Anwendungspaket mit Analyzer-, MSBuild- und Laufzeitdateien sowie als separates Roslyn-Backend `XamlToCSharpGenerator.Generator`. Das Backend enthält Analyzer-DLLs, aber nicht die MSBuild- und Laufzeitdateien des Anwendungspakets. Beide Pakete verweisen auf denselben Release-Commit. Die Quelllizenz ist MIT; die Paketarchive deklarieren keine eigene Lizenz. Nur verlinkt, nicht installiert oder übernommen. Mitgelieferte Abhängigkeiten und Laufzeit nicht abgenommen.
 
 [Anwendungspaket auf NuGet](https://www.nuget.org/packages/XamlToCSharpGenerator/0.1.0-alpha.28) · [Roslyn-Backend auf NuGet](https://www.nuget.org/packages/XamlToCSharpGenerator.Generator/0.1.0-alpha.28) · [Release](https://github.com/wieslawsoltes/XamlToCSharpGenerator/releases/tag/v0.1.0-alpha.28) · [Projekteinstellung](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/samples/SourceGenXamlCatalogSample/SourceGenXamlCatalogSample.csproj#L3-L30) · [App-Start](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/samples/SourceGenXamlCatalogSample/Program.cs#L17-L27) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/XamlToCSharpGenerator/blob/0ff89a4d1458bd6cebaced70ef93141da6238b99/LICENSE)
+
+## AvaloniaRider
+
+**IDE-Plugin · Avalonia-XAML-Vorschau in JetBrains Rider**
+
+Das Plugin zeigt die Oberfläche neben dem XAML im Editor. Die Vorschau braucht ein gebautes, startbares Projekt. Wenn das Control in einer Bibliothek liegt, wählst du deshalb im Vorschaufenster ein passendes ausführbares Projekt, das dieses Control verwendet. Die Vorschau hilft beim Layout; sie ersetzt keinen Test der gestarteten Anwendung.
+
+Die stabile Version 1.15.1 ist im Marketplace ab Rider 2026.3 gelistet. Das geprüfte Release-Archiv nennt den IDE-Build `263` als Untergrenze und deklariert Rider, den JetBrains-XAML-Previewer und JCEF als Abhängigkeiten. Das ist eine IDE-Anforderung, keine Mindestversion von Avalonia. MIT-Quelllizenz; nur verlinkt, nicht installiert. Vorschau, Betriebssysteme und mitgelieferte Abhängigkeiten wurden nicht abgenommen.
+
+[Marketplace-Verweis im Release-README](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L7-L11) · [Release und Download](https://github.com/ForNeVeR/AvaloniaRider/releases/tag/v1.15.1) · [Vorschau-Projekt wählen](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L50-L60) · [MIT-Quelllizenz](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/LICENSE.md)
