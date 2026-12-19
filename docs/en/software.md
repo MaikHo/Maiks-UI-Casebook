@@ -499,3 +499,13 @@ The editor separates two tasks: in Run mode, you try the interface with the mous
 NuGet 0.1.0 (21 June 2026) targets .NET 10 and lists Avalonia 12.0.4 as its minimum dependency. Dock.Avalonia, ProDataGrid and Octokit are among the declared dependencies; the editor is not a standard Avalonia control. MIT source license; links only. No package installation, shipped-dependency audit, or runtime test was performed.
 
 [NuGet package 0.1.0](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Release 0.1.0](https://github.com/wieslawsoltes/XamlPlayground/releases/tag/v0.1.0) · [Design mode toggle in XAML](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/src/XamlPlayground/Views/Docking/PreviewDockView.axaml#L12-L22) · [MIT source license](https://github.com/wieslawsoltes/XamlPlayground/blob/05e58ce1fca525ebd701934385d1d4c811bf579a/LICENSE.md)
+
+## WpfToAvaloniaAnalyzers
+
+**NuGet prerelease · historical migration tool**
+
+Roslyn analyzers and code fixes for individual WPF patterns when moving to Avalonia, such as registering a `DependencyProperty`. The analyzer reports a specific pattern; the associated code fix offers a change. It is not a full WPF application converter or an Avalonia control. The sample at the published source revision is a .NET 8 WPF project for Windows and references Avalonia 11.3.7.
+
+The 0.1.0-beta.2 bundle (4 November 2025) contains no DLL of its own. It references two .NET Standard 2.0 packages that place their DLLs under `lib/`. Automatic loading of the analyzers and code fixes in a current IDE after package installation was not tested. The repository is archived; the package metadata and source license specify MIT. Linked for reference only; nothing was installed, run, or adopted.
+
+[NuGet 0.1.0-beta.2](https://www.nuget.org/packages/WpfToAvaloniaAnalyzers/0.1.0-beta.2) · [Analyzer at the release revision](https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/443376a30ad608c7b8b3fa27f452c00aaa64f170/src/WpfToAvaloniaAnalyzers/DependencyPropertyAnalyzer.cs#L9-L35) · [Code fix at the release revision](https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/443376a30ad608c7b8b3fa27f452c00aaa64f170/src/WpfToAvaloniaAnalyzers.CodeFixes/DependencyPropertyCodeFixProvider.cs#L14-L47) · [WPF sample project](https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/443376a30ad608c7b8b3fa27f452c00aaa64f170/samples/WpfToAvaloniaAnalyzers.Sample.Wpf/WpfToAvaloniaAnalyzers.Sample.Wpf.csproj) · [MIT source license](https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/443376a30ad608c7b8b3fa27f452c00aaa64f170/LICENSE)
