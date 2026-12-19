@@ -479,3 +479,13 @@ Ein Ribbon bündelt Befehle in Registerkarten und Gruppen, statt alle Aktionen i
 `RibbonControl.Core` 12.0.0 enthält Builds für .NET 8 und .NET 10 und benötigt laut NuGet Avalonia ab 12.0.0. `RibbonControl.Persistence.Json` ist ein getrenntes, optionales Paket zum Speichern des Ribbon-Zustands. Der Eintrag ist nicht das historische [AvaloniaUIRibbon](#avaloniauiribbon). MIT-Quelllizenz; nur verlinkt, kein Paket installiert, keine Lieferabhängigkeiten geprüft und kein Laufzeittest mit Avalonia 12.2.1.
 
 [Core-Paket 12.0.0](https://www.nuget.org/packages/RibbonControl.Core/12.0.0) · [Optionale JSON-Speicherung](https://www.nuget.org/packages/RibbonControl.Persistence.Json/12.0.0) · [Hybrid-Beispiel in XAML](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/src/RibbonControl.Samples.Hybrid/MainWindow.axaml) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/LICENSE)
+
+## ProMarkdown
+
+**NuGet-Paket · Markdown in einer Avalonia-Oberfläche darstellen**
+
+`MarkdownTextBlock` zeigt formatiertes Markdown direkt in einer Avalonia-Ansicht. Das verlinkte Beispiel stellt links einen eigenständigen Editor mit AvaloniaEdit und TextMate bereit und zeigt rechts die gerenderte Vorschau mit ProMarkdown. So sieht man, welches Control den Rohtext bearbeitet und welches die formatierte Ansicht liefert. AvaloniaEdit und TextMate gehören zur Beispielanwendung; das Core-Paket listet sie nicht als direkte Abhängigkeiten.
+
+Die geprüfte NuGet-Version 0.3.3 enthält Builds für .NET 10 und .NET 11 und nennt Avalonia ab 12.2.2 sowie Markdig ab 1.6.0. Das Casebook verwendet Avalonia 12.2.1; die Mindestanforderung des Pakets liegt darüber. MIT-Quelllizenz; nur verlinkt, kein Paket installiert, keine Lieferabhängigkeiten geprüft und kein Laufzeittest.
+
+[NuGet-Paket 0.3.3](https://www.nuget.org/packages/ProMarkdown/0.3.3) · [Editor und Vorschau im XAML-Beispiel](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown.Sample/Views/MainWindow.axaml#L40-L101) · [Core-Projektdatei](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/src/ProMarkdown/ProMarkdown.csproj) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/ProMarkdown/blob/5ca5dfba8ccdc84b174b938299c55b17ce857081/LICENSE)
