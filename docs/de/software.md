@@ -459,3 +459,13 @@ Der Generator ordnet ViewModels beim Kompilieren ihren Views zu. Das Beispiel bi
 Der Generator wird als Analyzer ausgeliefert; das geprüfte Beispiel verwendet .NET 10 und Avalonia 12.1.5. Das Casebook nutzt 12.2.1. Diese Kombination wurde nicht ausgeführt. MIT-Quelllizenz; nur verlinkt, kein Paket oder Beispielcode übernommen.
 
 [NuGet-Paket 0.8.0](https://www.nuget.org/packages/StaticViewLocator/0.8.0) · [ViewLocator im Beispiel](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/StaticViewLocatorDemo/ViewLocator.cs) · [Gepinnte Paketversionen](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/LICENSE.TXT)
+
+## PanAndZoom
+
+**NuGet-Paket · Inhalte verschieben und vergrößern**
+
+`ZoomBorder` umschließt den Inhalt im XAML und macht ihn verschieb- und zoombar, etwa für einen Plan oder eine größere Zeichnung. Das verlinkte Beispiel trennt die Koordinaten im Originalinhalt von den Koordinaten im Control. Das ist hilfreich, wenn ein Klick auch nach dem Zoomen noch dem richtigen Punkt im Plan zugeordnet werden soll.
+
+NuGet 12.2.0 enthält Builds für .NET 8 und .NET 10 und nennt Avalonia ab 12.2.0. Der geprüfte Quellstand verwendet Avalonia 12.2.0; das Zusammenspiel mit der Casebook-Version 12.2.1 wurde nicht getestet. MIT-Quelllizenz; nur verlinkt, kein Paket installiert und keine Lieferabhängigkeiten geprüft.
+
+[NuGet-Paket 12.2.0](https://www.nuget.org/packages/PanAndZoom/12.2.0) · [Beispiel zur Koordinatenumrechnung](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/samples/AvaloniaDemo.Base/Views/CoordinateConversionView.axaml) · [Geprüfte Paketversionen](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/LICENSE.TXT)
