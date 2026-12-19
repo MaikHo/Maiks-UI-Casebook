@@ -449,3 +449,13 @@ The sample organizes commands into tabs and groups. Keyboard shortcuts are defin
 Prerelease 1.1.0-beta was published in March 2021. The package targets .NET Standard 2.0 and lists Avalonia, Avalonia.Desktop, and Avalonia.ReactiveUI 0.10.0 or later. The reviewed source references 0.10.0 for all three. A minimum dependency version is not evidence that the package runs on Avalonia 12. MIT source license; link only. No package installation, runtime testing, or review of shipped dependencies.
 
 [NuGet package 1.1.0-beta](https://www.nuget.org/packages/AvaloniaUIRibbon/1.1.0-beta) · [Window sample](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon.Sample/Views/MainWindow.xaml) · [Package definition](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon/AvaloniaUI.Ribbon.csproj) · [MIT source license](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/LICENSE)
+
+## StaticViewLocator
+
+**NuGet package 0.8.0 · C# source generator for Avalonia**
+
+The generator maps view models to views at compile time. The demo registers the locator as an Avalonia data template, so the matching view can be created from the view model without looking up its type name at runtime. Explicit mappings support names that do not follow the default convention.
+
+The generator ships as an analyzer. The reviewed demo uses .NET 10 and Avalonia 12.1.5. It was not run against the Casebook's Avalonia 12.2.1. MIT source license; linked only, with no package or sample code imported.
+
+[NuGet package 0.8.0](https://www.nuget.org/packages/StaticViewLocator/0.8.0) · [Demo ViewLocator](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/StaticViewLocatorDemo/ViewLocator.cs) · [Pinned package versions](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/LICENSE.TXT)

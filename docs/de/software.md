@@ -449,3 +449,13 @@ Das Beispiel gruppiert Befehle in Registerkarten und Gruppen. Im Fenster-XAML st
 Die Vorabversion 1.1.0-beta wurde im März 2021 veröffentlicht. Das Paket zielt auf .NET Standard 2.0 und nennt Avalonia, Avalonia.Desktop und Avalonia.ReactiveUI ab 0.10.0. Der geprüfte Quellstand referenziert jeweils 0.10.0. Die Mindestversion ist kein Beleg dafür, dass das Paket mit Avalonia 12 läuft. MIT-Quelllizenz; nur verlinkt, kein Paket installiert und keine Laufzeit oder Lieferabhängigkeiten geprüft.
 
 [NuGet-Paket 1.1.0-beta](https://www.nuget.org/packages/AvaloniaUIRibbon/1.1.0-beta) · [Fensterbeispiel](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon.Sample/Views/MainWindow.xaml) · [Paketdefinition](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/AvaloniaUI.Ribbon/AvaloniaUI.Ribbon.csproj) · [MIT-Quelllizenz](https://github.com/Splitwirez/ribbon-for-avalonia/blob/23df92b21b30947983721151c40022649eac228f/LICENSE)
+
+## StaticViewLocator
+
+**NuGet-Paket 0.8.0 · C# Source Generator für Avalonia**
+
+Der Generator ordnet ViewModels beim Kompilieren ihren Views zu. Das Beispiel bindet den Locator als Avalonia DataTemplate ein. So wird die passende View aus dem ViewModel erzeugt, ohne ihren Typ zur Laufzeit über einen Namensstring zu suchen. Abweichende Namen lassen sich explizit zuordnen.
+
+Der Generator wird als Analyzer ausgeliefert; das geprüfte Beispiel verwendet .NET 10 und Avalonia 12.1.5. Das Casebook nutzt 12.2.1. Diese Kombination wurde nicht ausgeführt. MIT-Quelllizenz; nur verlinkt, kein Paket oder Beispielcode übernommen.
+
+[NuGet-Paket 0.8.0](https://www.nuget.org/packages/StaticViewLocator/0.8.0) · [ViewLocator im Beispiel](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/StaticViewLocatorDemo/ViewLocator.cs) · [Gepinnte Paketversionen](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/LICENSE.TXT)
