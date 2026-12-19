@@ -332,6 +332,10 @@ Eigenständiges Tabellen-Control für Avalonia. Das archivierte DataBox-Projekt 
 
 [NuGet 12.2.0.1](https://www.nuget.org/packages/ProDataGrid/12.2.0.1) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/src/Avalonia.Controls.DataGrid/Avalonia.Controls.DataGrid.csproj) · [Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence.md) · [Avalonia-Lizenz](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/licence-avalonia.md) · [Historischer DataBox-Verweis](https://github.com/wieslawsoltes/DataBox/blob/59863a21fbe7b8ef4663d287693558f912543f79/README.md)
 
+**Verwandtes Paket: ProCharts.Avalonia.** `ProChartView` bindet Diagramme aus ProCharts in Avalonia ein. Es ist ein separates NuGet-Paket aus demselben Repository, kein Bestandteil des Tabellen-Controls. Version 12.2.0.1 enthält Builds für .NET 8 und .NET 10, nennt Avalonia und Avalonia.Skia jeweils ab 12.2.0 und deklariert MIT. Die Paketmetadaten wurden geprüft. Nicht installiert; Laufzeit und transitive Lizenzen wurden nicht geprüft.
+
+[ProCharts.Avalonia bei NuGet](https://www.nuget.org/packages/ProCharts.Avalonia/12.2.0.1) · [ProChartView im Quellcode](https://github.com/wieslawsoltes/ProDataGrid/blob/7ea27e3493dfabeea942f698370c007d891a02d8/src/ProCharts.Avalonia/ProChartView.cs)
+
 ## NP.Ava.Gidon
 
 **NuGet-Paket · historischer Framework-Verweis**
