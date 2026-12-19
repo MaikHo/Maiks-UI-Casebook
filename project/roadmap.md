@@ -127,3 +127,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ProMarkdown 0.3.3 in DE/EN eingeordnet. NuGet-Vertrag und Beispiel trennen: Core verlangt mindestens Avalonia 12.2.2; der Beispiel-Editor nutzt zusätzlich AvaloniaEdit/TextMate. Keine Übernahme oder Laufzeitprüfung.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): XamlPlayground 0.1.0 in DE/EN eingeordnet. Versionsbelege für .NET 10 und Avalonia ab 12.0.4; das Release-XAML zeigt den Wechsel zwischen Bedien- und Entwurfsmodus. Keine Paketübernahme und kein Laufzeittest.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): WpfToAvaloniaAnalyzers 0.1.0-beta.2 als historisches Migrationswerkzeug in DE/EN eingeordnet. NuGet-Bündel und Unterpakete separat geprüft; keine IDE-Aktivierung, Avalonia-12-Kompatibilität oder Übernahme behauptet.
