@@ -113,3 +113,5 @@ Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): 
 Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): ScottPlot.Avalonia 5.1.59 als kanonischen Katalogeintrag in DE/EN ergänzt. Paketgrenzen und zusätzliche Einrichtung für Linux/macOS sind gekennzeichnet. Keine Abhängigkeit oder Beispielübernahme.
 
 Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): RoslynPad 22.1 in DE/EN als Desktop-Anwendung eingeordnet, getrennt vom einbettbaren Morgania-Editor. Installationsvoraussetzung und ungeprüfte Laufzeit gekennzeichnet; keine Abhängigkeit übernommen.
+
+Quellensichtung [#136](https://github.com/MaikHo/Maiks-UI-Casebook/issues/136): Hanuman MVVM Dialogs in beiden Sprachen an den Stable-Vertrag 2.4.0 gebunden. Die Navigation aus der Vorabversion bleibt getrennt; kein weiterer Katalogeintrag und keine Abhängigkeit.

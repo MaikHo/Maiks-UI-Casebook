@@ -264,9 +264,9 @@ In-app notifications. This package version points to AvaloniaCommunity, not the 
 
 **NuGet package · link only**
 
-An Avalonia adapter for dialog requests from view models. Package 2.4.0 and the newer source snapshot are separate evidence.
+An Avalonia adapter for dialog requests from view models. In stable package 2.4.0, the calling view model passes itself as the owner and supplies the dialog's view model. `ShowDialogAsync` waits for the modal dialog result. The package targets .NET 8 and .NET 10. The navigation API introduced later as `ShowAsync` belongs to the version 3 preview and is not an example for this package version. Not installed or tested with the Casebook's Avalonia version.
 
-[NuGet package](https://www.nuget.org/packages/HanumanInstitute.MvvmDialogs.Avalonia/2.4.0) · [Reviewed source snapshot](https://github.com/mysteryx93/HanumanInstitute.MvvmDialogs/tree/a48ac2cb8cf26cd3943c496bd5f24ae0b2a29cda)
+[NuGet package 2.4.0](https://www.nuget.org/packages/HanumanInstitute.MvvmDialogs.Avalonia/2.4.0) · [Project file at the stable revision](https://github.com/mysteryx93/HanumanInstitute.MvvmDialogs/blob/f1fc2657534f8e171e7ef1b08876c0b5e4897cad/src/MvvmDialogs.Avalonia/MvvmDialogs.Avalonia.csproj) · [ShowDialogAsync contract](https://github.com/mysteryx93/HanumanInstitute.MvvmDialogs/blob/f1fc2657534f8e171e7ef1b08876c0b5e4897cad/src/MvvmDialogs/IDialogService.cs) · [Version 3 preview notes](https://github.com/mysteryx93/HanumanInstitute.MvvmDialogs/releases/tag/v3.0-preview2)
 
 ## MediaPlayer.Avalonia
 
