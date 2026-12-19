@@ -459,3 +459,13 @@ The generator maps view models to views at compile time. The demo registers the 
 The generator ships as an analyzer. The reviewed demo uses .NET 10 and Avalonia 12.1.5. It was not run against the Casebook's Avalonia 12.2.1. MIT source license; linked only, with no package or sample code imported.
 
 [NuGet package 0.8.0](https://www.nuget.org/packages/StaticViewLocator/0.8.0) · [Demo ViewLocator](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/StaticViewLocatorDemo/ViewLocator.cs) · [Pinned package versions](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/StaticViewLocator/blob/9c51e21abe94d0ccccd1210cc15172650ff2e787/LICENSE.TXT)
+
+## PanAndZoom
+
+**NuGet package · pan and zoom for existing content**
+
+`ZoomBorder` wraps the content in XAML so that users can pan and zoom a plan, drawing, or similar surface. The linked sample distinguishes coordinates in the original content from coordinates in the control. That matters when a click needs to identify the same point on the plan after zooming.
+
+NuGet version 12.2.0 ships builds for .NET 8 and .NET 10 and lists Avalonia 12.2.0 as its minimum. The reviewed source uses Avalonia 12.2.0; it was not tested with the Casebook's Avalonia 12.2.1. MIT source license; linked only. No package was installed and no distributed dependencies were audited.
+
+[NuGet package 12.2.0](https://www.nuget.org/packages/PanAndZoom/12.2.0) · [Coordinate conversion sample](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/samples/AvaloniaDemo.Base/Views/CoordinateConversionView.axaml) · [Reviewed package versions](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/LICENSE.TXT)
