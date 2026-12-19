@@ -429,3 +429,13 @@ The `AvaPlot` control displays measurements and other numerical data as lines, s
 Version 5.1.59 ships builds for .NET 8 and .NET 10. The NuGet package lists Avalonia and Avalonia.Skia 12.0.0 or later. The project guide points to extra setup steps for Linux and macOS. Package metadata is not evidence that the control runs on every OS or against the exact Casebook version. Source license: MIT. Linked only; no package installation, dependency-chain review, or runtime testing.
 
 [NuGet package 5.1.59](https://www.nuget.org/packages/ScottPlot.Avalonia/5.1.59) · [Reviewed project file](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/src/ScottPlot5/ScottPlot5%20Controls/ScottPlot.Avalonia/ScottPlot.Avalonia.csproj) · [MIT source license](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/LICENSE)
+
+## RoslynPad
+
+**Desktop application · C# editor built with Avalonia**
+
+RoslynPad is a standalone C# editor that offers features such as code completion, signature help, and diagnostics. For Avalonia developers, it shows how a desktop app combines the Morgania editor with Roslyn's C# language services. If you want to embed an editor in your own app, the package overview lists the separate Morgania libraries. RoslynPad itself is not an Avalonia control.
+
+Release 22.1 provides x64 and Arm64 downloads for Windows, macOS, and Linux. The project requires a supported .NET SDK to compile your own programs. MIT source license; link only. Installation, runtime behavior, and distribution dependencies were not tested.
+
+[Release 22.1](https://github.com/roslynpad/roslynpad/releases/tag/22.1) · [Package overview at the reviewed revision](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/docs/packages/README.md) · [Reviewed project file](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/src/RoslynPad/RoslynPad.csproj) · [MIT source license](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/LICENSE)
