@@ -429,3 +429,13 @@ Das Control `AvaPlot` zeigt Messreihen und andere numerische Daten, etwa als Kur
 Version 5.1.59 liefert Builds für .NET 8 und .NET 10. Das NuGet-Paket nennt Avalonia und Avalonia.Skia jeweils ab 12.0.0. Für Linux und macOS verweist die Projektanleitung auf zusätzliche Einrichtungsschritte. Die Paketangaben belegen weder ein lauffähiges Setup auf jedem Betriebssystem noch die Kompatibilität mit der genauen Casebook-Version. Quelllizenz: MIT. Nur verlinkt; kein Paket installiert, keine Lieferabhängigkeiten oder Laufzeit geprüft.
 
 [NuGet-Paket 5.1.59](https://www.nuget.org/packages/ScottPlot.Avalonia/5.1.59) · [Geprüfte Projektdatei](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/src/ScottPlot5/ScottPlot5%20Controls/ScottPlot.Avalonia/ScottPlot.Avalonia.csproj) · [MIT-Quelllizenz](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/LICENSE)
+
+## RoslynPad
+
+**Desktop-Anwendung · C#-Editor mit Avalonia**
+
+RoslynPad ist ein eigenständiger C#-Editor. Er bietet unter anderem Codevervollständigung, Signaturhilfe und Diagnosen. Für Avalonia-Entwickler ist er ein Beispiel dafür, wie eine Desktop-App den Editor Morgania mit den C#-Sprachdiensten von Roslyn verbindet. Wer stattdessen einen Editor in die eigene App einbinden will, findet in der Paketübersicht die getrennten Morgania-Bibliotheken. Die RoslynPad-App selbst ist kein Avalonia-Control.
+
+Release 22.1 bietet Downloads für Windows, macOS und Linux, jeweils für x64 und Arm64. Zum Kompilieren eigener Programme benötigt RoslynPad laut Projekt ein unterstütztes .NET SDK. MIT-Quelllizenz; nur verlinkt. Installation, Laufzeit und Lieferabhängigkeiten wurden nicht geprüft.
+
+[Release 22.1](https://github.com/roslynpad/roslynpad/releases/tag/22.1) · [Paketübersicht am geprüften Quellstand](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/docs/packages/README.md) · [Geprüfte Projektdatei](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/src/RoslynPad/RoslynPad.csproj) · [MIT-Quelllizenz](https://github.com/roslynpad/roslynpad/blob/b62fdd819d6d1dd647b9999b6f34b47e1205c2d8/LICENSE)
