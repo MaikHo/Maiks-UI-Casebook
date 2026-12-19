@@ -469,3 +469,13 @@ The generator ships as an analyzer. The reviewed demo uses .NET 10 and Avalonia 
 NuGet version 12.2.0 ships builds for .NET 8 and .NET 10 and lists Avalonia 12.2.0 as its minimum. The reviewed source uses Avalonia 12.2.0; it was not tested with the Casebook's Avalonia 12.2.1. MIT source license; linked only. No package was installed and no distributed dependencies were audited.
 
 [NuGet package 12.2.0](https://www.nuget.org/packages/PanAndZoom/12.2.0) · [Coordinate conversion sample](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/samples/AvaloniaDemo.Base/Views/CoordinateConversionView.axaml) · [Reviewed package versions](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/LICENSE.TXT)
+
+## RibbonControl
+
+**NuGet packages · Ribbon for Avalonia desktop applications**
+
+A ribbon organizes commands into tabs and groups instead of putting every action on one long toolbar. The hybrid sample shows how fixed XAML tabs and dynamic tabs supplied by a view model can appear in the same ribbon. An editor, for example, can keep its basic actions visible and add commands that apply to the current selection.
+
+`RibbonControl.Core` 12.0.0 targets .NET 8 and .NET 10 and lists Avalonia 12.0.0 as its minimum dependency on NuGet. `RibbonControl.Persistence.Json` is a separate, optional package for saving ribbon state. This is not the historical [AvaloniaUIRibbon](#avaloniauiribbon). MIT source license; links only. No package installation, shipped-dependency audit, or runtime test with Avalonia 12.2.1 was performed.
+
+[Core package 12.0.0](https://www.nuget.org/packages/RibbonControl.Core/12.0.0) · [Optional JSON persistence](https://www.nuget.org/packages/RibbonControl.Persistence.Json/12.0.0) · [Hybrid XAML sample](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/src/RibbonControl.Samples.Hybrid/MainWindow.axaml) · [MIT source license](https://github.com/wieslawsoltes/RibbonControl/blob/d7f9835c303025e59bade33a574a033aadd57a32/LICENSE)
