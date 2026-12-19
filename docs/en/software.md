@@ -419,3 +419,13 @@ The project offers two ways to display SVG icons or illustrations in an Avalonia
 The package adds an MSBuild step that combines previously built NuGet packages. It is not an Avalonia control or a UI runtime library. Version 0.1.10, published on September 7, 2024, targets .NET Standard 2.0. NuGet marks it as no longer maintained. This entry records a former tool from the Avalonia ecosystem; the Casebook does not install or use it.
 
 [NuGet package 0.1.10](https://www.nuget.org/packages/Numerge.MSBuild/0.1.10) · [Reviewed package definition](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/Numerge.MSBuild/Numerge.MSBuild.csproj) · [MIT source license](https://github.com/AvaloniaUtils/Numerge/blob/b5685a6ad711cdb37ed1ef11127d983be24aaca3/license.md)
+
+## ScottPlot.Avalonia
+
+**NuGet package · interactive plots**
+
+The `AvaPlot` control displays measurements and other numerical data as lines, scatter plots, or heatmaps. The quickstart linked in the [package README](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/src/ScottPlot5/ScottPlot5%20Controls/ScottPlot.Avalonia/nuget-readme.md#avalonia-quickstart) shows where `AvaPlot` goes in XAML and how C# supplies the data. This is the Avalonia integration from ScottPlot, not a separate library maintained in the reviewed fork.
+
+Version 5.1.59 ships builds for .NET 8 and .NET 10. The NuGet package lists Avalonia and Avalonia.Skia 12.0.0 or later. The project guide points to extra setup steps for Linux and macOS. Package metadata is not evidence that the control runs on every OS or against the exact Casebook version. Source license: MIT. Linked only; no package installation, dependency-chain review, or runtime testing.
+
+[NuGet package 5.1.59](https://www.nuget.org/packages/ScottPlot.Avalonia/5.1.59) · [Reviewed project file](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/src/ScottPlot5/ScottPlot5%20Controls/ScottPlot.Avalonia/ScottPlot.Avalonia.csproj) · [MIT source license](https://github.com/ScottPlot/ScottPlot/blob/bc63e28105ea69f08ded3c890aa236a9e73daf65/LICENSE)
