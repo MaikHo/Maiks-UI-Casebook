@@ -623,3 +623,27 @@ Das Projekt wandelt SVG-Dateien in XAML um, etwa für ein ResourceDictionary mit
 Separates Direct2D-/DirectWrite-Backend für Windows. Der geprüfte Stand nennt .NET 10 für Windows und bindet sich wegen privater APIs an Avalonia 12.0.1. Der Win32-Einstieg nutzt standardmäßig Software-Rendering und eine Redirection Surface; die über Komposition eingebundenen AngleEgl-Modi sind laut Upstream noch nicht angeschlossen. Kein plattformübergreifender Ersatz und keine Prüfung mit der Casebook-Version 12.2.1.
 
 [Geprüfte Plattformgrenzen](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/README.md) · [Projektdatei des Backends](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/src/Avalonia.Direct2D1/Direct2D1.Avalonia.csproj)
+
+## HexView
+
+**NuGet-Paket · Binärdaten anzeigen und bearbeiten**
+
+Avalonia-Control für die hexadezimale Ansicht von Binärdaten. Die Dokumentation zeigt auch eine Seitenansicht zum Vergleichen zweier Dateien und Bearbeitungsfunktionen. Paket 12.0.0 ist verfügbar; die Bibliothek zielt auf .NET 8 und der geprüfte Quellstand referenziert Avalonia 12.0.0. Die Desktop- und Konsolenbeispiele sind separate .NET-10-Projekte. Nur verlinkt; kein Nachweis zur Leistung mit großen Dateien oder zur Casebook-Version 12.2.1.
+
+[HexView 12.0.0 auf NuGet](https://www.nuget.org/packages/HexView/12.0.0) · [Geprüfte Funktionen](https://github.com/wieslawsoltes/HexView/blob/13f9e563e55dead02c2c5ba9342588b6880858ce/README.md) · [Projektdatei](https://github.com/wieslawsoltes/HexView/blob/13f9e563e55dead02c2c5ba9342588b6880858ce/src/HexView/HexView.csproj)
+
+## Inspector
+
+**Entwicklungswerkzeug · Avalonia-Elementbäume untersuchen**
+
+Inspector zeigt den visuellen und den logischen Elementbaum sowie Eigenschaften einzelner Controls. Das kann bei der Fehlersuche helfen, wenn ein Element vorhanden ist, aber nicht wie erwartet dargestellt wird. Laut Projekt sind Live-Baum und Eigenschaften im Prozessmodus an veröffentlichte Snapshots gebunden; ohne sie liefert der Modus nur Prozessmetadaten. Das Werkzeug kann auch zustandsverändernde Aktionen ausführen. Die verlinkten .NET-10-Pakete 0.1.0 sind verfügbar; die Beispiel-App nutzt Avalonia 11.3.11. Nur als Quelle aufgenommen, nicht auf Avalonia 12.2.1 ausgeführt.
+
+[Inspector.Cli.Tool 0.1.0 auf NuGet](https://www.nuget.org/packages/Inspector.Cli.Tool/0.1.0) · [Inspector.Host 0.1.0 auf NuGet](https://www.nuget.org/packages/Inspector.Host/0.1.0) · [Geprüfte Dokumentation](https://github.com/wieslawsoltes/Inspector/blob/887ac581ae66fac355e3020b17dda283177af4d2/README.md)
+
+## AvalonStudio.TerminalEmulator
+
+**Historisches Quellenprojekt · eingebettetes Terminal**
+
+Das AvalonStudio-Control bindet eine Terminalansicht in eine Avalonia-Oberfläche ein. Die geprüfte Projektdatei zielt auf .NET Core 2.2 und referenziert eine Avalonia-0.7.1-Betaversion. Der Community-Fork zeigt denselben Commit wie das verlinkte Original. Historische Quelle, keine Einbauempfehlung oder Aussage zur Kompatibilität mit Avalonia 12.
+
+[Geprüfte Projektdatei](https://github.com/VitalElement/AvalonStudio.TerminalEmulator/blob/c8ad965266185d6919cb0489b23401fcdd947ef7/src/AvalonStudio.TerminalEmulator/AvalonStudio.TerminalEmulator.csproj) · [Originalprojekt](https://github.com/VitalElement/AvalonStudio.TerminalEmulator)
