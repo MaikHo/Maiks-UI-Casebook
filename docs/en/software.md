@@ -695,3 +695,28 @@ A `TemplatedControl` adds handles over the selected element. One `Thumb` handles
 A custom panel lays out tiles of different sizes in rows. Both `MeasureOverride` and `ArrangeOverride` call the same layout routine. This source illustrates how measuring and arranging fit together; it does not describe a current standard control. Reviewed source: .NET 5, Avalonia 0.10.4, MIT license. Linked for reference, not run as a current Casebook example.
 
 [Panel in C#](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanel.cs) · [Project file](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanelDemo.csproj) · [License](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/LICENSE)
+
+
+## ProItemsRepeater
+
+**Community NuGet package · Columns in a repeater layout**
+
+The reviewed example defines columns in `RepeaterDataGrid.Columns` with `BindingPath`. The XAML combines fixed, automatic and proportional widths. Package 12.0.0 identifies the same Git commit, targets .NET 8 and .NET 10, and requires Avalonia 12.0.0 or later. The source includes an MIT license for the Avalonia code; the package metadata reviewed does not declare a license. Reference only: the package was not adopted or tested with the Casebook's Avalonia version.
+
+[ProItemsRepeater 12.0.0 on NuGet](https://www.nuget.org/packages/ProItemsRepeater/12.0.0) · [Columns in the example XAML](https://github.com/wieslawsoltes/ProItemsRepeater/blob/d6ac501ce738863fd3affe5bb4478eae1f3eb648/samples/Avalonia.Controls.ItemsRepeater.Samples/RepeaterDataGridPage.axaml) · [Source license](https://github.com/wieslawsoltes/ProItemsRepeater/blob/d6ac501ce738863fd3affe5bb4478eae1f3eb648/LICENSE-AVALONIA)
+
+## TreeDataGridEx
+
+**Archived community NuGet package · Tree grid columns in XAML**
+
+This experiment builds on `Avalonia.Controls.TreeDataGrid`. The example defines columns directly on the control or through a style using `TreeDataGridColumnsTemplate`. The MIT-licensed package 11.1.1 targets .NET 6 and declares Avalonia 11.2.5 and TreeDataGrid 11.1.1 as minimum versions. The example link points to the package commit, not the final archived repository revision. No evidence for Avalonia 12, Native AOT or trimming. No dependency was adopted.
+
+[TreeDataGridEx 11.1.1 on NuGet](https://www.nuget.org/packages/TreeDataGridEx/11.1.1) · [XAML at the package commit](https://github.com/wieslawsoltes/TreeDataGridEx/blob/e38ca9e7b6e087c59bd91e1585d2a9a43dceaefa/TreeDataGridExDemo/Views/MainWindow.axaml)
+
+## TemplatedDataGrid
+
+**Archived community NuGet package · Grid template with a ListBox**
+
+The control's Fluent style separates column headers from the rows. A `TemplatedListBox` presents the rows and a separate presenter handles the headers. The MIT-licensed package 11.2.0 declares Avalonia 11.2.0 and System.Reactive 5.0.0 as minimum versions. The source link uses the commit declared by the package. A template-design reference, not a replacement for the standard DataGrid. No runtime test was performed.
+
+[TemplatedDataGrid 11.2.0 on NuGet](https://www.nuget.org/packages/TemplatedDataGrid/11.2.0) · [Fluent template at the package commit](https://github.com/wieslawsoltes/TemplatedDataGrid/blob/c4d2ff3c6c9a06b1841690bc397efbd6a5b73bcd/src/TemplatedDataGrid/Themes/Fluent.axaml)
