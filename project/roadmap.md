@@ -135,3 +135,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): AvaloniaRider 1.15.1 als IDE-Plugin in DE/EN aufgenommen. Marketplace-Angabe Rider 2026.3+ und Plugin-Manifest im Release-Archiv überprüft. Kein NuGet, kein Fork-Doppeleintrag, keine Installation oder Laufzeitprüfung.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ProCharts.Avalonia 12.2.0.1 unter ProDataGrid in DE/EN eingeordnet. Paketmetadaten und Release-Commit stimmen überein; kein zweiter Eintrag für das Profil-Repository Charts, keine Paketübernahme oder Laufzeitprüfung.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ThemeManager 11.3.0 und Classic.Avalonia.Theme 11.3.0.3 getrennt in DE/EN verlinkt. Paketabhängigkeiten und Paket-Commits geprüft; nichts installiert oder ausgeliefert, Avalonia-12-Kompatibilität nicht belegt.
