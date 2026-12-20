@@ -825,3 +825,43 @@ Die Demo bindet Eigenschaften von Ebenen und Keyframes in XAML an ViewModels und
 Archivierter C#-Voxel-Sandbox-Prototyp und historisches Beispiel dafür, wie ein eigenes Rendering-Control von der Spiel- und Voxel-Logik getrennt werden kann. Die veröffentlichten Pakete `Minecraftonia.Rendering.Avalonia` und `Minecraftonia.VoxelEngine` liegen jeweils als 0.1.0 für .NET 9 mit MIT-Paketlizenz vor. Nur das Rendering-Paket bindet Avalonia, Avalonia.Desktop und Avalonia.Skia ab 11.3.4 ein. Das README des späteren Archivstands nennt zusätzlich `Minecraftonia.Hosting.Avalonia`; für diese genaue ID lieferte der öffentliche NuGet-Paketindex keinen Eintrag. Der Quelladapter ist vorhanden. Keine Installation oder Kompatibilitätsprüfung mit der Casebook-Version.
 
 [Archiviertes Projekt](https://github.com/wieslawsoltes/Minecraftonia) · [Rendering-NuGet 0.1.0](https://www.nuget.org/packages/Minecraftonia.Rendering.Avalonia/0.1.0) · [VoxelEngine-NuGet 0.1.0](https://www.nuget.org/packages/Minecraftonia.VoxelEngine/0.1.0) · [Rendering-Control am Paket-Commit](https://github.com/wieslawsoltes/Minecraftonia/blob/c472ef9a02c29383a9c09806b8503b0935cc190b/src/Minecraftonia.Rendering.Avalonia/Controls/VoxelRenderControl.cs) · [Quelllizenz](https://github.com/wieslawsoltes/Minecraftonia/blob/c472ef9a02c29383a9c09806b8503b0935cc190b/LICENSE)
+
+## Lottie
+
+**NuGet-Paket · Vektoranimationen in Avalonia**
+
+Spielt Lottie-Animationen in einem Avalonia-Control ab. Die Pakete `AnimationControl`, `CompositionAnimatedControl` und `ShaderAnimatedControl` sind getrennte Bausteine für eigene Animationen und nicht drei Namen für denselben Player. Alle vier Manifeste der Version 12.0.0 nennen .NET 8, 9 und 10 sowie Avalonia 12.0.0. Beim Player und den beiden Skia-basierten Bausteinen steht trotz stabiler eigener Paketversion eine SkiaSharp-Vorabversion (3.119.3-preview.1.1) im Manifest. Die Paketlizenz ist MIT; für den Einsatz im Casebook sind der vollständige Abhängigkeitsgraph, die Rechte an Animationsdateien und die Laufzeitkompatibilität nicht geprüft.
+
+[Lottie](https://www.nuget.org/packages/Lottie/12.0.0) · [AnimationControl](https://www.nuget.org/packages/AnimationControl/12.0.0) · [CompositionAnimatedControl](https://www.nuget.org/packages/CompositionAnimatedControl/12.0.0) · [ShaderAnimatedControl](https://www.nuget.org/packages/ShaderAnimatedControl/12.0.0) · [Quellstand und Beispiele](https://github.com/wieslawsoltes/Lottie/blob/94523554a96cbbc0a4282ef4564b32fe84c667e5/README.md)
+
+## Spline
+
+**NuGet-Paket für Kurvengeometrie · Avalonia-Demo separat**
+
+Berechnet unter anderem kubische B-Splines und Bézier-Pfade. Das MIT-Paket 0.2.0 für .NET 9 listet keine NuGet-Abhängigkeiten; es ist keine Avalonia-Control-Bibliothek. Erst die separate Desktop-Demo `DemoSpline` bringt Avalonia und SkiaSharp ins Spiel und zeigt, wie man die Kurven interaktiv bearbeitet.
+
+[Spline 0.2.0](https://www.nuget.org/packages/Spline/0.2.0) · [Quellstand](https://github.com/wieslawsoltes/Spline/blob/57f600435f83e7784aa619ff8f578808f45c3f69/README.md) · [Avalonia-Demo](https://github.com/wieslawsoltes/Spline/blob/57f600435f83e7784aa619ff8f578808f45c3f69/samples/DemoSpline/DemoSpline.csproj)
+
+## ProCad
+
+**CAD-Anwendung · Avalonia-Controls als separates NuGet-Paket**
+
+Das C#-Projekt trennt die DWG-/DXF-Anwendung von den wiederverwendbaren Viewer- und Editor-Controls. `ProCadSharp.Controls.Avalonia` 0.1.1 deklariert MIT, .NET 10 sowie Avalonia und Avalonia.Skia 12.0.5. Das ist der Stand des veröffentlichten Pakets, kein Nachweis für eine funktionierende Integration mit der Casebook-Version. Wer den Quellbau der Desktop-App untersucht, sollte außerdem die Projektverweise beachten: Der geprüfte Desktop-Host erwartet unter anderem `ProDiagnostics` in einem benachbarten Checkout.
+
+[Controls 0.1.1](https://www.nuget.org/packages/ProCadSharp.Controls.Avalonia/0.1.1) · [Anwendung und Architektur](https://github.com/wieslawsoltes/ProCad/blob/f8a862b3e7634e27664fee02ff5d68774b102985/README.md) · [Desktop-Projekt](https://github.com/wieslawsoltes/ProCad/blob/f8a862b3e7634e27664fee02ff5d68774b102985/ProCad.Desktop/ProCad.Desktop.csproj)
+
+## SpiroNet
+
+**Archiviertes Quellenprojekt · separater Paketstand mit GPL**
+
+C#-Port von libspiro zur Umwandlung von Spiro-Kontrollpunkten in Bézier-Kurven. Im archivierten Quellstand liegt ein Avalonia-Editor als Beispiel. Das NuGet-Paket 0.10.7 deklariert GPL-3.0-or-later und verweist auf einen anderen Quellcommit als der Archivstand. Deshalb nur als historische Referenz verlinkt; kein Code und keine Abhängigkeit übernommen.
+
+[SpiroNet 0.10.7](https://www.nuget.org/packages/SpiroNet/0.10.7) · [Archivierter Quellstand](https://github.com/wieslawsoltes/SpiroNet/blob/70ebd544a1d93d210cad1da2d8c942adb45cf1ea/README.md)
+
+## StockPlot
+
+**Historischer Avalonia-Fork · kein Paket unter der geprüften ID**
+
+Beispiel für Finanzcharts mit ScottPlot 4.1.63 und Avalonia 11.0.0-preview6 auf .NET 7. Unter der geprüften NuGet-ID `StockPlot.Charts` ist kein Paket nachgewiesen; das ist keine Aussage über andere Paketnamen. Im geprüften Fork ist keine Lizenz belegt. Nur zur Orientierung verlinkt, nicht als Vorlage zur Übernahme.
+
+[Geprüftes Chart-Projekt](https://github.com/wieslawsoltes/StockPlot/blob/39fcde4ebbd6eaf646b03a0914902388f98f621c/StockPlot.Charts/StockPlot.Charts.csproj)

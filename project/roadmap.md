@@ -165,3 +165,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): No
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NXUI und NXUI.Desktop trennen, Effector mit Build- und Publish-Eingriffen einordnen, RivePlayer als historische Vorabversion und TimelineControl als archivierte Quelle dokumentieren. Keine Pakete oder fremden Inhalte übernehmen.
 
 - **20.12.2026, #137:** Minecraftonia als historischen Katalogverweis vorbereiten; veröffentlichte Rendering- und VoxelEngine-Pakete von der nur im geprüften Quellstand belegten Hosting-Komponente unterscheiden. Die drei Avalonia-0.10-Spieledemos ohne belegte Lizenz nur als Prüfbefund im Issue führen.
+
+- **20.12.2026, #137:** Lottie und seine drei getrennten Pakete, Spline und die separate Avalonia-Demo, ProCad und seine Avalonia-Controls sowie SpiroNet und StockPlot als historische Quellen einordnen. ReoGrid-WPF-Fork ohne Avalonia-Nachweis nicht aufnehmen. Paketmanifeste und Quellstände getrennt geprüft; keine Pakete, Assets oder fremden Code übernehmen. Keine Laufzeitfreigabe.
