@@ -153,3 +153,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Pr
 
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Development Plugin for Avalonia als Codex-Plugin in DE/EN einordnen; Avalonia 11.3.12 als Basis und die generierte Avalonia-12-Referenz auf RC1 getrennt ausweisen. NullConditionalOperatorBindingsDemo und MorphingDemo bleiben historische Beispielquellen ohne nachgewiesene Lizenz; kein Quellcode, Plugin oder Asset übernommen.
+
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): FastTreeDataGrid und DiagnosticsTools als historische Vorabversionen in DE/EN einordnen; DraggableControls als archivierte Beispielanwendung dokumentieren. Der Fork von example-avalonia-huge-tree stimmt mit dem Originalcommit überein und erhält keinen zweiten Eintrag. Keine Pakete, Assets oder fremden Quellcode übernommen.

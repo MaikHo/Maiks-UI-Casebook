@@ -729,3 +729,28 @@ The control's Fluent style separates column headers from the rows. A `TemplatedL
 The plugin groups specialist skills for C#, XAML, binding, styling and UI migration. The manifest declares version 0.1.0; general guidance targets Avalonia 11.3.12. There is a separate Avalonia 12 migration guide, but its generated API reference is based on 12.0.0-rc1, not a current stable 12.x release. The repository is MIT-licensed. Linked as an external reference only; not installed or run in Codex.
 
 [Plugin manifest](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/.codex-plugin/plugin.json) · [Migration guide](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/references/68-avalonia-12-migration-guide.md) · [Source license](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/LICENSE)
+
+
+## FastTreeDataGrid
+
+**Archived NuGet prerelease · Tree grid with canvas rendering**
+
+The `FastTreeDataGrid.Control` package draws hierarchical data on a canvas. A separate engine prepares the data for display; widgets and the engine are separate packages. The reviewed 0.1.0-alpha.1 prerelease targets .NET 8, requires Avalonia 11.3.4 or later and declares MIT. The archived project points to ProDataGrid, but that does not make the controls interchangeable. No performance comparison, dependency adoption or test on Avalonia 12.
+
+[Control on NuGet](https://www.nuget.org/packages/FastTreeDataGrid.Control/0.1.0-alpha.1) · [Engine on NuGet](https://www.nuget.org/packages/FastTreeDataGrid.Engine/0.1.0-alpha.1) · [Project file at package commit](https://github.com/wieslawsoltes/FastTreeDataGrid/blob/cc7d746f225c64033c3f8a9a48e3d4ee7aff055e/src/FastTreeDataGrid.Control/FastTreeDataGrid.Control.csproj) · [Deprecation note](https://github.com/wieslawsoltes/FastTreeDataGrid/blob/328636f8578e6c75b92b5334091aed103ae4afc4/README.md)
+
+## DiagnosticsTools
+
+**Historical NuGet prerelease · Avalonia DevTools in separate packages**
+
+The former community project describes tools for visual-tree inspection, property inspection and layout diagnostics. The reviewed package, 11.3.7-beta.4, declares MIT, targets .NET 6, .NET 8 and .NET Standard 2.0, and requires Avalonia 11.3.7 or later. Package metadata points to `AvaloniaUI/DiagnosticsTools`, but the stated package commit was not publicly accessible there. The linked archived guide is a separate source revision. Not adopted or tested on Avalonia 12.
+
+[NuGet prerelease](https://www.nuget.org/packages/DiagnosticsTools/11.3.7-beta.4) · [Archived guide](https://github.com/wieslawsoltes/DiagnosticsTools/blob/8b2431ed61bebcae179b1e9fac762ef1d41faad2/README.md)
+
+## DraggableControls
+
+**Archived sample app · Moving elements on a canvas**
+
+`CanvasDragBehavior` handles pointer events and moves elements by setting `Canvas.Left` and `Canvas.Top`. XAML styles attach the behavior to matching controls. The demo also shows a data-bound version. The reviewed source uses .NET 5 and Avalonia 0.10.0 and is MIT-licensed. Linked as a historical reference only; keyboard operation and current Avalonia compatibility were not verified.
+
+[Behavior in C#](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/Behaviors/CanvasDragBehavior.cs) · [Style in XAML](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/Styles/DraggableStyles.axaml) · [Project file](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/DraggableDemo.csproj) · [Source license](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/LICENSE.TXT)
