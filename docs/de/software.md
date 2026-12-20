@@ -549,3 +549,13 @@ Das Plugin zeigt die Oberfläche neben dem XAML im Editor. Die Vorschau braucht 
 Die stabile Version 1.15.1 ist im Marketplace ab Rider 2026.3 gelistet. Das geprüfte Release-Archiv nennt den IDE-Build `263` als Untergrenze und deklariert Rider, den JetBrains-XAML-Previewer und JCEF als Abhängigkeiten. Das ist eine IDE-Anforderung, keine Mindestversion von Avalonia. MIT-Quelllizenz; nur verlinkt, nicht installiert. Vorschau, Betriebssysteme und mitgelieferte Abhängigkeiten wurden nicht abgenommen.
 
 [Marketplace-Verweis im Release-README](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L7-L11) · [Release und Download](https://github.com/ForNeVeR/AvaloniaRider/releases/tag/v1.15.1) · [Vorschau-Projekt wählen](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/README.md#L50-L60) · [MIT-Quelllizenz](https://github.com/ForNeVeR/AvaloniaRider/blob/8f3d1f8d12360d5e9fd435c4ed8807c47e83ddbd/LICENSE.md)
+
+## Simplecto.Avalonia.RichTextBox
+
+**NuGet-Paket · formatierter Text für Avalonia**
+
+Das Control bearbeitet formatierten Text in Absätzen und Tabellen. Die Auswahl kann über Absatzgrenzen reichen. Wenn deine Oberfläche nur einen unformatierten Eingabewert braucht, reicht das Standard-Control [TextBox](https://maikho.github.io/Maiks-UI-Casebook/de/controls/text-box/).
+
+Das Paket 1.11.6 zielt auf .NET 10 und verlangt Avalonia und Avalonia Desktop ab 12.1.3. Das Paket deklariert MIT und enthält einen eigenen Lizenzhinweis für den eingebundenen RTF-Parser. Eine separate Parser-DLL liegt nicht bei. Nur verlinkt; kein Paket oder Code übernommen. Die vollständige Abhängigkeitskette und die Laufzeit unter Avalonia 12.2.1 wurden nicht geprüft.
+
+[Paket 1.11.6 bei NuGet](https://www.nuget.org/packages/Simplecto.Avalonia.RichTextBox/1.11.6) · [Quellstand des Pakets](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/README.md) · [Lizenzhinweis zum RTF-Parser](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/AvRichTextBox/SaveAndLoadFormats/RtfConversions/RTFDomParserAv/_RTFDomParserAv_LICENSE.txt)
