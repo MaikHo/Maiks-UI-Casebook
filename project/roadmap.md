@@ -150,3 +150,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Kn
 
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ProItemsRepeater, TreeDataGridEx und TemplatedDataGrid separat in DE/EN einordnen. Paketabhängigkeiten und Paket-Commits geprüft; archivierte Alternativen nicht mit Avalonia-Standardcontrols gleichsetzen. Keine Paketübernahme oder Laufzeitprüfung.
+
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Development Plugin for Avalonia als Codex-Plugin in DE/EN einordnen; Avalonia 11.3.12 als Basis und die generierte Avalonia-12-Referenz auf RC1 getrennt ausweisen. NullConditionalOperatorBindingsDemo und MorphingDemo bleiben historische Beispielquellen ohne nachgewiesene Lizenz; kein Quellcode, Plugin oder Asset übernommen.

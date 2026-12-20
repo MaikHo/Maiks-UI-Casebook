@@ -720,3 +720,12 @@ This experiment builds on `Avalonia.Controls.TreeDataGrid`. The example defines 
 The control's Fluent style separates column headers from the rows. A `TemplatedListBox` presents the rows and a separate presenter handles the headers. The MIT-licensed package 11.2.0 declares Avalonia 11.2.0 and System.Reactive 5.0.0 as minimum versions. The source link uses the commit declared by the package. A template-design reference, not a replacement for the standard DataGrid. No runtime test was performed.
 
 [TemplatedDataGrid 11.2.0 on NuGet](https://www.nuget.org/packages/TemplatedDataGrid/11.2.0) · [Fluent template at the package commit](https://github.com/wieslawsoltes/TemplatedDataGrid/blob/c4d2ff3c6c9a06b1841690bc397efbd6a5b73bcd/src/TemplatedDataGrid/Themes/Fluent.axaml)
+
+
+## Development Plugin for Avalonia
+
+**Community plugin for Codex · Not a NuGet package**
+
+The plugin groups specialist skills for C#, XAML, binding, styling and UI migration. The manifest declares version 0.1.0; general guidance targets Avalonia 11.3.12. There is a separate Avalonia 12 migration guide, but its generated API reference is based on 12.0.0-rc1, not a current stable 12.x release. The repository is MIT-licensed. Linked as an external reference only; not installed or run in Codex.
+
+[Plugin manifest](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/.codex-plugin/plugin.json) · [Migration guide](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/references/68-avalonia-12-migration-guide.md) · [Source license](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/LICENSE)
