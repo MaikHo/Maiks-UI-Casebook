@@ -159,3 +159,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Fa
 
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NodeEditorAvalonia 12.2.0 für visuelle Graph-Editoren in DE und EN einordnen; Beispiel-View und ViewModel am Release-Commit verlinken. Archivierte Gesten-, Fade-, Effekt- und Grid-Demos getrennt als Quellenbefunde im Issue festhalten. Keine Übernahme von Paketen, Assets oder fremdem Quellcode.
+
+- **20.12.2026, #137:** ProText, SkiaCharts.Avalonia, SkiaMarkdown.Avalonia und ReactiveNavigation als Katalogeinträge mit exakten Paket- und Quellenständen geprüft. Die drei archivierten Projekte bleiben historische Referenzen. Paketlizenz, Quelllizenz und Avalonia-Kompatibilität getrennt; keine Paket- oder Quellcodeübernahme. GridSpace und TextSpace sind Uno-Anwendungen und bleiben außerhalb des Avalonia-Katalogs.
