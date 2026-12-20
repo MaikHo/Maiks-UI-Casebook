@@ -865,3 +865,43 @@ A C# port of libspiro for converting Spiro control points into Bézier curves. T
 A financial-chart example using ScottPlot 4.1.63 and Avalonia 11.0.0-preview6 on .NET 7. NuGet did not return a package under `StockPlot.Charts`; other IDs were not ruled out. No license was established in the inspected fork. Linked for reading only, not for reuse.
 
 [Pinned chart project](https://github.com/wieslawsoltes/StockPlot/blob/39fcde4ebbd6eaf646b03a0914902388f98f621c/StockPlot.Charts/StockPlot.Charts.csproj)
+
+## CodexGui
+
+**Community desktop app · separate transport package**
+
+An independent Avalonia interface for the Codex app-server protocol. At the pinned package commit, `CodexGui.App` 0.1.0 is a .NET 10 tool; `CodexGui.AppServer` 0.1.0 is the separate protocol and transport library. Both packages declare MIT and reference the same source commit. The project documents a local `codex app-server` as the default and also supports configuring a remote connection. The UI is not a model or a guarantee that data stays local. The Casebook did not launch the client or verify login, connections, or permissions.
+
+[Desktop tool 0.1.0](https://www.nuget.org/packages/CodexGui.App/0.1.0) · [Transport library 0.1.0](https://www.nuget.org/packages/CodexGui.AppServer/0.1.0) · [Architecture at the package commit](https://github.com/wieslawsoltes/CodexGui/blob/9ee551775a8e72c9543e2bad49fc64c88e34fadb/README.md)
+
+## TextEdit
+
+**Archived source project · code editor control**
+
+The Avalonia sandbox hosts a `CodeEditorControl`. The source separates the editor surface, text buffer, and rendering. The controls project uses .NET 8 and Avalonia 11.3.8. The public NuGet index did not return a package for the checked ID `TextEdit.Controls`. Historical source reference only; performance claims about very large documents were not measured.
+
+[Sandbox XAML](https://github.com/wieslawsoltes/TextEdit/blob/50cbc71da626b29080f73b9472e9d6ebb9783062/samples/TextEdit.Sandbox/MainWindow.axaml) · [CodeEditorControl](https://github.com/wieslawsoltes/TextEdit/blob/50cbc71da626b29080f73b9472e9d6ebb9783062/src/TextEdit.Controls/CodeEditorControl.cs)
+
+## Spreadsheet
+
+**Archived NuGet package · experimental row and column grid**
+
+The project demonstrates a virtualized grid built on ItemsRepeater and ListBox. `Spreadsheet` 11.0.0 declares MIT and lists Avalonia and Avalonia.Controls.ItemsRepeater 11.0.0 or later for .NET 6, .NET 7, and .NET Standard 2.0. It is not a full spreadsheet application or the official DataGrid. The linked example is pinned to the package commit; it was not run with Avalonia 12.
+
+[Spreadsheet 11.0.0](https://www.nuget.org/packages/Spreadsheet/11.0.0) · [Example view at the package commit](https://github.com/wieslawsoltes/Spreadsheet/blob/998dfa760a12bbb9c35a433d95d0abb1cfdbf5b4/samples/SpreadsheetSample.Base/MainWindow.axaml)
+
+## VisualEditor
+
+**Archived XAML editor · source reference**
+
+The .NET 8 and Avalonia 11.3.8 desktop project separates its design surface, document model, and preview into different projects. It is not **XamlVisualEditor**, which has its own catalog entry. The public package index did not return a package under `VisualEditor.Desktop`. The pinned repository contains an MIT license; submodules and the executable preview were not verified.
+
+[Project structure](https://github.com/wieslawsoltes/VisualEditor/blob/0d9244bed883e998ce092941a5f99a9a7c52f393/README.md) · [Desktop project](https://github.com/wieslawsoltes/VisualEditor/blob/0d9244bed883e998ce092941a5f99a9a7c52f393/src/VisualEditor.Desktop/VisualEditor.Desktop.csproj)
+
+## XamlToCSharp
+
+**Archived compiler prototype · not XamlToCSharpGenerator**
+
+The experiment explores generating C# instead of IL with XamlX for Avalonia. Its .NET 8 integration links compiler extensions from a bundled Avalonia checkout. This does not establish a standalone generator that runs on current Avalonia releases. No public NuGet was found under `XamlToCSharp.Avalonia`; the link is for reading the compiler design.
+
+[Compiler design](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/README.md) · [Avalonia integration](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/src/XamlToCSharp.Avalonia/XamlToCSharp.Avalonia.csproj)

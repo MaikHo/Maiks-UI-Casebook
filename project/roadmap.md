@@ -167,3 +167,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **20.12.2026, #137:** Minecraftonia als historischen Katalogverweis vorbereiten; veröffentlichte Rendering- und VoxelEngine-Pakete von der nur im geprüften Quellstand belegten Hosting-Komponente unterscheiden. Die drei Avalonia-0.10-Spieledemos ohne belegte Lizenz nur als Prüfbefund im Issue führen.
 
 - **20.12.2026, #137:** Lottie und seine drei getrennten Pakete, Spline und die separate Avalonia-Demo, ProCad und seine Avalonia-Controls sowie SpiroNet und StockPlot als historische Quellen einordnen. ReoGrid-WPF-Fork ohne Avalonia-Nachweis nicht aufnehmen. Paketmanifeste und Quellstände getrennt geprüft; keine Pakete, Assets oder fremden Code übernehmen. Keine Laufzeitfreigabe.
+
+- **21.12.2026, #137:** CodexGui-App und Transportpaket trennen, Spreadsheet am Paket-Commit und TextEdit, VisualEditor und XamlToCSharp als archivierte Quellen einordnen. Die Forks von ConnectedAnimation, Ribbon und Avalonia.Templates sind keine zusätzlichen Paketkandidaten. Keine Software ausgeführt und nichts übernommen.
