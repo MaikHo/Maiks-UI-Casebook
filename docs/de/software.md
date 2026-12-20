@@ -865,3 +865,43 @@ C#-Port von libspiro zur Umwandlung von Spiro-Kontrollpunkten in Bézier-Kurven.
 Beispiel für Finanzcharts mit ScottPlot 4.1.63 und Avalonia 11.0.0-preview6 auf .NET 7. Unter der geprüften NuGet-ID `StockPlot.Charts` ist kein Paket nachgewiesen; das ist keine Aussage über andere Paketnamen. Im geprüften Fork ist keine Lizenz belegt. Nur zur Orientierung verlinkt, nicht als Vorlage zur Übernahme.
 
 [Geprüftes Chart-Projekt](https://github.com/wieslawsoltes/StockPlot/blob/39fcde4ebbd6eaf646b03a0914902388f98f621c/StockPlot.Charts/StockPlot.Charts.csproj)
+
+## CodexGui
+
+**Community-Desktopanwendung · separates Transportpaket**
+
+Eine unabhängige Avalonia-Oberfläche für das Codex-App-Server-Protokoll. `CodexGui.App` 0.1.0 ist laut Paket-Quellstand ein .NET-10-Tool, `CodexGui.AppServer` 0.1.0 ist die getrennte Bibliothek für Protokoll und Transport. Die zwei NuGets deklarieren MIT und denselben Quellcommit. Dort ist ein lokaler `codex app-server` als Standard beschrieben; die Anwendung sieht daneben eine Remote-Verbindung vor. Die Oberfläche selbst ist weder ein Modell noch eine Zusage, dass Daten lokal bleiben. Das Casebook hat weder den Client gestartet noch Anmeldungen, Verbindungen oder Rechte geprüft.
+
+[Desktop-Tool 0.1.0](https://www.nuget.org/packages/CodexGui.App/0.1.0) · [Transportbibliothek 0.1.0](https://www.nuget.org/packages/CodexGui.AppServer/0.1.0) · [Aufbau am Paket-Commit](https://github.com/wieslawsoltes/CodexGui/blob/9ee551775a8e72c9543e2bad49fc64c88e34fadb/README.md)
+
+## TextEdit
+
+**Archiviertes Quellenprojekt · Code-Editor-Control**
+
+Die Avalonia-Sandbox bindet ein `CodeEditorControl` ein. Im Quellcode sind Editor-Oberfläche, Textpuffer und Rendering getrennt. Das Controls-Projekt verwendet .NET 8 und Avalonia 11.3.8. Für die geprüfte ID `TextEdit.Controls` wurde im öffentlichen NuGet-Index kein Paket gefunden. Nur historischer Quellverweis; Angaben zur Leistung bei sehr großen Dokumenten wurden nicht gemessen.
+
+[Sandbox-XAML](https://github.com/wieslawsoltes/TextEdit/blob/50cbc71da626b29080f73b9472e9d6ebb9783062/samples/TextEdit.Sandbox/MainWindow.axaml) · [CodeEditorControl](https://github.com/wieslawsoltes/TextEdit/blob/50cbc71da626b29080f73b9472e9d6ebb9783062/src/TextEdit.Controls/CodeEditorControl.cs)
+
+## Spreadsheet
+
+**Archiviertes NuGet · experimentelles Raster für Zeilen und Spalten**
+
+Das Projekt zeigt ein virtualisiertes Raster auf Basis von ItemsRepeater und ListBox. `Spreadsheet` 11.0.0 deklariert MIT und nennt Avalonia sowie Avalonia.Controls.ItemsRepeater ab 11.0.0 für .NET 6, .NET 7 und .NET Standard 2.0. Nicht mit einem vollständigen Tabellenkalkulationsprogramm oder dem offiziellen DataGrid gleichsetzen. Die verlinkte Beispielansicht stammt aus dem Quellcommit des Pakets; mit Avalonia 12 nicht ausgeführt.
+
+[Spreadsheet 11.0.0](https://www.nuget.org/packages/Spreadsheet/11.0.0) · [Beispielansicht am Paket-Commit](https://github.com/wieslawsoltes/Spreadsheet/blob/998dfa760a12bbb9c35a433d95d0abb1cfdbf5b4/samples/SpreadsheetSample.Base/MainWindow.axaml)
+
+## VisualEditor
+
+**Archivierter XAML-Editor · Quellverweis**
+
+Das Desktop-Projekt für .NET 8 und Avalonia 11.3.8 trennt Design-Oberfläche, Dokumentmodell und Vorschau in einzelne Projekte. Es ist nicht der separat katalogisierte **XamlVisualEditor**. Der öffentliche Paketindex lieferte für `VisualEditor.Desktop` keinen Eintrag. Der geprüfte Quellstand enthält MIT, die Submodule und die ausführbare Vorschau wurden nicht geprüft.
+
+[Projektaufbau](https://github.com/wieslawsoltes/VisualEditor/blob/0d9244bed883e998ce092941a5f99a9a7c52f393/README.md) · [Desktop-Projekt](https://github.com/wieslawsoltes/VisualEditor/blob/0d9244bed883e998ce092941a5f99a9a7c52f393/src/VisualEditor.Desktop/VisualEditor.Desktop.csproj)
+
+## XamlToCSharp
+
+**Archivierter Compiler-Prototyp · nicht XamlToCSharpGenerator**
+
+Das Experiment erkundet, wie XamlX für Avalonia C#-Code statt IL erzeugen kann. Die .NET-8-Integration bindet Compiler-Erweiterungen aus einem eingebundenen Avalonia-Quellstand ein. Daraus folgt kein eigenständiger, für aktuelle Avalonia-Versionen getesteter Generator. Unter `XamlToCSharp.Avalonia` wurde kein öffentliches NuGet gefunden; der Verweis ist zum Lesen des Compileraufbaus gedacht.
+
+[Compiler-Aufbau](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/README.md) · [Avalonia-Anbindung](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/src/XamlToCSharp.Avalonia/XamlToCSharp.Avalonia.csproj)
