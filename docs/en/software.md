@@ -787,3 +787,35 @@ Historical Markdown control. In the playground, AvaloniaEdit edits the raw text 
 Historical navigation control. In the sample view, `NavigationControl` binds its DataContext to the parent view model's `Control` property. NuGet lists 11.0.0 without a prerelease suffix, although GitHub Releases only lists the earlier 11-series preview. The .NET 6, .NET 8 and .NET Standard 2.0 package requires Avalonia 11.0.0 and declares MIT. The repository is archived; Avalonia 12 compatibility has not been established.
 
 [NuGet 11.0.0](https://www.nuget.org/packages/ReactiveNavigation/11.0.0) · [Sample view at the package commit](https://github.com/wieslawsoltes/ReactiveNavigation/blob/3d697938b225972f86701d3597714f6bea2a647f/ReactiveNavigation.Sample/Views/MainWindow.axaml)
+
+## NXUI
+
+**NuGet package · Build Avalonia interfaces in C#**
+
+The Counter sample builds a StackPanel directly in C#; a click increments the value bound to the display. NXUI 12.0.0 supplies the builders, while NXUI.Desktop 12.0.0 adds desktop startup. Both target .NET 8 and declare MIT. Their metadata list Avalonia or Avalonia.Desktop 12.0.0 or later, respectively. Not run against Avalonia 12.2.1.
+
+[NXUI 12.0.0](https://www.nuget.org/packages/NXUI/12.0.0) · [NXUI.Desktop 12.0.0](https://www.nuget.org/packages/NXUI.Desktop/12.0.0) · [Counter sample at the package commit](https://github.com/wieslawsoltes/NXUI/blob/65607360bb27d36e85b9cd701060ff764808e792/samples/7GUIs/Counter/Program.cs)
+
+## Effector
+
+**NuGet package · Custom Skia effects that modify build and publish outputs**
+
+Apps still set effects through `Visual.Effect`. According to its release documentation, the package modifies local copies of Avalonia.Base and Avalonia.Skia during build and publish. It is not just a styles or control package. NuGet 0.9.3 declares MIT, targets .NET 8, and depends on a SkiaSharp prerelease. The project identifies Avalonia 12.0.0 as its supported version. The minimum package version does not prove that the build steps work with Avalonia 12.2.1. Listed as a reference only; not built with Effector or adopted.
+
+[NuGet 0.9.3](https://www.nuget.org/packages/Effector/0.9.3) · [Build behavior at the release commit](https://github.com/wieslawsoltes/Effector/blob/97a4338c00b2835daa1b5ca808c09d2eb2780815/README.md)
+
+## RivePlayer
+
+**Historical NuGet package · Display Rive animations**
+
+The repository is RivePlayer; the package ID is `Rive`. The guide shows the StyleInclude for the player. The MIT package 11.0.0-preview8 targets .NET 6, .NET 7, and .NET Standard 2.0. It uses Avalonia and Avalonia.Skia 11.0.0-preview8 plus a separate Rive.RiveSharp alpha package. This does not establish support for modern Avalonia versions or the contents of native dependencies.
+
+[NuGet 11.0.0-preview8](https://www.nuget.org/packages/Rive/11.0.0-preview8) · [Guide at the release tag commit](https://github.com/wieslawsoltes/RivePlayer/blob/1e6531c87ea10c7a38ea3ad1fa668939c8557f70/README.md)
+
+## TimelineControl
+
+**Archived source project · Timeline with layers and keyframes**
+
+The demo binds layer and keyframe properties to view models in XAML, making it a reference for structuring a timeline UI. The inspected library targets .NET 10 and Avalonia 11.1.3 and has an MIT source license. No public NuGet entry was found under the package ID TimelineControl. Source reference only; no Avalonia 12 compatibility claim or example adoption.
+
+[Demo view at the archived commit](https://github.com/wieslawsoltes/TimelineControl/blob/c83512373d0d922693559bc16b5265f8ea3718a7/src/TimelineControl.Demo/MainWindow.axaml) · [Library project](https://github.com/wieslawsoltes/TimelineControl/blob/c83512373d0d922693559bc16b5265f8ea3718a7/src/TimelineControl/TimelineControl.csproj)
