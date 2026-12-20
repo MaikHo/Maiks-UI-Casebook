@@ -647,3 +647,27 @@ Inspector zeigt den visuellen und den logischen Elementbaum sowie Eigenschaften 
 Das AvalonStudio-Control bindet eine Terminalansicht in eine Avalonia-Oberfläche ein. Die geprüfte Projektdatei zielt auf .NET Core 2.2 und referenziert eine Avalonia-0.7.1-Betaversion. Der Community-Fork zeigt denselben Commit wie das verlinkte Original. Historische Quelle, keine Einbauempfehlung oder Aussage zur Kompatibilität mit Avalonia 12.
 
 [Geprüfte Projektdatei](https://github.com/VitalElement/AvalonStudio.TerminalEmulator/blob/c8ad965266185d6919cb0489b23401fcdd947ef7/src/AvalonStudio.TerminalEmulator/AvalonStudio.TerminalEmulator.csproj) · [Originalprojekt](https://github.com/VitalElement/AvalonStudio.TerminalEmulator)
+
+## CompositorDemos
+
+**Archivierte Beispielanwendung · Composition-Animationen**
+
+Die Desktop-Beispiele zeigen Animationen auf der Composition-Ebene. Eine Seite leitet die Deckkraft einer Fläche aus dem Verhältnis ihrer Breite zur Fensterbreite ab. Das Projekt verwendet .NET 8 und Avalonia 11.0.10. Für den geprüften Stand ist keine Repository-Lizenz nachgewiesen. Deshalb nur als historische Quelle verlinkt; kein Code übernommen und nicht mit Avalonia 12.2.1 ausgeführt.
+
+[Projektdatei](https://github.com/wieslawsoltes/CompositorDemos/blob/07ccdedbc06d981e243408a4770fbbf2bc5bc178/CompositorDemos/CompositorDemos.csproj) · [Beispiel für eine Ausdrucksanimation](https://github.com/wieslawsoltes/CompositorDemos/blob/07ccdedbc06d981e243408a4770fbbf2bc5bc178/CompositorDemos/Pages/ExpressionAnimationPage.axaml.cs)
+
+## CustomControlDemo
+
+**Archivierte Beispielanwendung · eigenes Control mit Template**
+
+Das Beispiel zeigt eine selbst gebaute Checkbox: Die C#-Klasse deklariert die Styled Property `IsChecked`, die Oberfläche wird separat in XAML beschrieben. Der gezeigte Zustandswechsel läuft über `PointerPressed`; das Beispiel belegt weder Tastaturbedienung noch Barrierefreiheit. Geprüfter Quellstand: .NET 5, Avalonia 0.10.0, MIT-Quelllizenz. Nur verlinkt, kein aktuelles Casebook-Beispiel.
+
+[Control in C#](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomCheckBox.axaml.cs) · [XAML-Template](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomCheckBox.axaml) · [Projektdatei](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomControlDemo.csproj) · [Lizenz](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/LICENSE)
+
+## AvalonStudio.Shell
+
+**Historisches NuGet-Paket · Anwendungsrahmen mit Docking**
+
+Wiederverwendbare Shell-Komponenten aus AvalonStudio. Das Original und der gesichtete Fork zeigen denselben Commit. Das NuGet-Paket 0.9.9 zielt auf .NET Standard 2.0 und deklariert Avalonia und Dock 0.9.9. Der geprüfte Quellstand nennt dagegen jeweils 0.10.0. Das Quell-Repository verwendet die LGPL 2.1; die Paketmetadaten belegen nicht, dass dieses Paket aus dem geprüften Commit gebaut wurde. Nur historischer Verweis, keine Übernahme ins MIT-Beispielangebot und keine Prüfung mit Avalonia 12.
+
+[NuGet-Paket 0.9.9](https://www.nuget.org/packages/AvalonStudio.Shell/0.9.9) · [Projektdatei](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/AvalonStudio.Shell/AvalonStudio.Shell.csproj) · [Versionsdatei](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/Versions.props) · [Quelllizenz](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/LICENSE)

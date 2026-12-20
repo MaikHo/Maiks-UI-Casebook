@@ -143,3 +143,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): SVG-Konverter und Windows-Backend als externe Quellen einordnen; beim HTML-Renderer Upstream-Release, Paketstand und eingebettete Drittlizenz getrennt ausweisen. Keine Produktabhängigkeiten übernehmen.
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Binäransicht und Avalonia-Inspektion aktuell einordnen, das historische AvalonStudio-Terminal als Quellenverweis abgrenzen. Kein Paket oder fremder Quellcode wird ausgeliefert.
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): CompositorDemos, CustomControlDemo und AvalonStudio.Shell als historische Quellen in DE/EN einordnen. Fehlende Lizenz, Paketstand 0.9.9 gegenüber Quellstand 0.10.0 und LGPL-2.1-Grenze sichtbar halten. FerroUI, LeanUI und Dockyard nicht als Avalonia-Controls führen. Kein fremder Code und keine Abhängigkeiten übernommen.
