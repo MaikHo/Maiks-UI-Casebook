@@ -695,3 +695,28 @@ Ein `TemplatedControl` legt Bediengriffe über das ausgewählte Element. Ein `Th
 Ein eigenes Panel platziert Kacheln verschiedener Größen in Zeilen. Die gemeinsame Layout-Routine wird aus `MeasureOverride` und `ArrangeOverride` aufgerufen. Das ist eine Quelle zum Zusammenspiel von Messen und Anordnen, nicht zum Verhalten eines aktuellen Standardcontrols. Geprüfter Quellstand: .NET 5, Avalonia 0.10.4 und MIT-Lizenz. Nur verlinkt, nicht als aktuelles Beispiel ausgeführt.
 
 [Panel in C#](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanel.cs) · [Projektdatei](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanelDemo.csproj) · [Lizenz](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/LICENSE)
+
+
+## ProItemsRepeater
+
+**Community-NuGet · Spalten mit Repeater-Layout**
+
+Im geprüften Beispiel definiert `RepeaterDataGrid.Columns` die Spalten über `BindingPath`. Das XAML kombiniert feste, automatische und anteilige Breiten. Das Paket 12.0.0 nennt denselben Git-Commit, zielt auf .NET 8 und .NET 10 und setzt Avalonia ab 12.0.0 voraus. Der Quellstand enthält eine MIT-Lizenz für den Avalonia-Code; die geprüfte Paketmetadatei enthält keine Lizenzangabe. Nur verlinkt, keine Paketübernahme und kein Laufzeitnachweis mit der Casebook-Version.
+
+[ProItemsRepeater 12.0.0 auf NuGet](https://www.nuget.org/packages/ProItemsRepeater/12.0.0) · [Spalten im Beispiel-XAML](https://github.com/wieslawsoltes/ProItemsRepeater/blob/d6ac501ce738863fd3affe5bb4478eae1f3eb648/samples/Avalonia.Controls.ItemsRepeater.Samples/RepeaterDataGridPage.axaml) · [Quelllizenz](https://github.com/wieslawsoltes/ProItemsRepeater/blob/d6ac501ce738863fd3affe5bb4478eae1f3eb648/LICENSE-AVALONIA)
+
+## TreeDataGridEx
+
+**Archiviertes Community-NuGet · Spalten für Baumtabellen in XAML**
+
+Dieses Experiment baut auf `Avalonia.Controls.TreeDataGrid` auf. Im Beispiel lassen sich Spalten direkt am Control oder über einen Style mit `TreeDataGridColumnsTemplate` definieren. Das MIT-Paket 11.1.1 zielt auf .NET 6 und deklariert Avalonia ab 11.2.5 und TreeDataGrid ab 11.1.1. Der verlinkte Beispielstand ist der Commit aus den Paketmetadaten, nicht der letzte Archivstand. Kein Nachweis für Avalonia 12, Native AOT oder Trimming; keine Übernahme.
+
+[TreeDataGridEx 11.1.1 auf NuGet](https://www.nuget.org/packages/TreeDataGridEx/11.1.1) · [XAML am Paket-Commit](https://github.com/wieslawsoltes/TreeDataGridEx/blob/e38ca9e7b6e087c59bd91e1585d2a9a43dceaefa/TreeDataGridExDemo/Views/MainWindow.axaml)
+
+## TemplatedDataGrid
+
+**Archiviertes Community-NuGet · Tabellen-Template mit ListBox**
+
+Der Fluent-Style des Controls trennt Spaltenköpfe vom Zeilenbereich. Die Zeilen stellt das Template mit einer `TemplatedListBox` dar; die Spaltenköpfe haben einen eigenen Presenter. Das MIT-Paket 11.2.0 deklariert Avalonia ab 11.2.0 und System.Reactive ab 5.0.0. Der verlinkte Quellstand stammt aus den Paketmetadaten. Nur Referenz für den Template-Aufbau, kein Ersatz für das Standard-DataGrid und kein Laufzeittest.
+
+[TemplatedDataGrid 11.2.0 auf NuGet](https://www.nuget.org/packages/TemplatedDataGrid/11.2.0) · [Fluent-Template am Paket-Commit](https://github.com/wieslawsoltes/TemplatedDataGrid/blob/c4d2ff3c6c9a06b1841690bc397efbd6a5b73bcd/src/TemplatedDataGrid/Themes/Fluent.axaml)
