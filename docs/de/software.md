@@ -671,3 +671,27 @@ Das Beispiel zeigt eine selbst gebaute Checkbox: Die C#-Klasse deklariert die St
 Wiederverwendbare Shell-Komponenten aus AvalonStudio. Das Original und der gesichtete Fork zeigen denselben Commit. Das NuGet-Paket 0.9.9 zielt auf .NET Standard 2.0 und deklariert Avalonia und Dock 0.9.9. Der geprüfte Quellstand nennt dagegen jeweils 0.10.0. Das Quell-Repository verwendet die LGPL 2.1; die Paketmetadaten belegen nicht, dass dieses Paket aus dem geprüften Commit gebaut wurde. Nur historischer Verweis, keine Übernahme ins MIT-Beispielangebot und keine Prüfung mit Avalonia 12.
 
 [NuGet-Paket 0.9.9](https://www.nuget.org/packages/AvalonStudio.Shell/0.9.9) · [Projektdatei](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/AvalonStudio.Shell/AvalonStudio.Shell.csproj) · [Versionsdatei](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/Versions.props) · [Quelllizenz](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/LICENSE)
+
+## KnobControlDemo
+
+**Archivierte Beispielanwendung · Drehregler**
+
+Das Beispiel zeigt, wie ein eigenes Control einen Zahlenwert als Styled Property anbietet. Pointer-Ereignisse an der Kreisfläche und die Plus-/Minus-Flächen ändern den Wert. Der Quellstand nutzt .NET 5 und Avalonia 0.10.7. Für den geprüften Stand ist keine Repository-Lizenz belegt; hier ist nur der Quellverweis zu finden. Tastaturbedienung und Kompatibilität mit Avalonia 12 wurden nicht geprüft.
+
+[Control in C#](https://github.com/wieslawsoltes/KnobControlDemo/blob/d701a11077defb00a12eb56830066df025e3f379/KnobControlDemo/Knob.axaml.cs) · [Projektdatei](https://github.com/wieslawsoltes/KnobControlDemo/blob/d701a11077defb00a12eb56830066df025e3f379/KnobControlDemo/KnobControlDemo.csproj)
+
+## ResizingControlDemo
+
+**Archivierte Beispielanwendung · Elemente im Editor verschieben und skalieren**
+
+Ein `TemplatedControl` legt Bediengriffe über das ausgewählte Element. Ein `Thumb` behandelt das Verschieben, vier Eckgriffe behandeln das Vergrößern oder Verkleinern. Der geprüfte Stand verwendet .NET 8 und Avalonia 11.1.4. Das Repository hat eine MIT-Lizenz; die verlinkte Anwendung samt Assets und Abhängigkeiten wurde nicht übernommen. Ein Lauf mit Avalonia 12 ist nicht belegt.
+
+[Bediengriffe und Ereignisse](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/ResizingControlDemo/Controls/ResizingAdornerControl.axaml.cs) · [Projektdatei](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/ResizingControlDemo/ResizingControlDemo.csproj) · [Lizenz](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/LICENSE)
+
+## TilePanelDemo
+
+**Archivierte Beispielanwendung · eigenes Kachellayout**
+
+Ein eigenes Panel platziert Kacheln verschiedener Größen in Zeilen. Die gemeinsame Layout-Routine wird aus `MeasureOverride` und `ArrangeOverride` aufgerufen. Das ist eine Quelle zum Zusammenspiel von Messen und Anordnen, nicht zum Verhalten eines aktuellen Standardcontrols. Geprüfter Quellstand: .NET 5, Avalonia 0.10.4 und MIT-Lizenz. Nur verlinkt, nicht als aktuelles Beispiel ausgeführt.
+
+[Panel in C#](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanel.cs) · [Projektdatei](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanelDemo.csproj) · [Lizenz](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/LICENSE)

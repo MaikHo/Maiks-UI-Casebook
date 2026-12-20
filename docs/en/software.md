@@ -671,3 +671,27 @@ The sample shows a custom checkbox: its C# class declares the `IsChecked` styled
 Reusable shell components from AvalonStudio. The original repository and the reviewed fork point to the same commit. NuGet package 0.9.9 targets .NET Standard 2.0 and declares Avalonia and Dock 0.9.9. The reviewed source instead lists both at 0.10.0. The source repository uses LGPL 2.1; the package metadata does not establish that the package was built from the reviewed commit. Linked as a historical reference only, not adopted into the MIT samples or tested with Avalonia 12.
 
 [NuGet package 0.9.9](https://www.nuget.org/packages/AvalonStudio.Shell/0.9.9) · [Project file](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/AvalonStudio.Shell/AvalonStudio.Shell.csproj) · [Version file](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/Versions.props) · [Source license](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/LICENSE)
+
+## KnobControlDemo
+
+**Archived example application · Rotary knob**
+
+This example exposes a numeric value as a styled property on a custom control. Pointer events on the circular surface and the plus/minus areas change the value. The reviewed source uses .NET 5 and Avalonia 0.10.7. No repository license was found for this revision, so the entry links to the source only. Keyboard operation and Avalonia 12 compatibility were not tested.
+
+[Control in C#](https://github.com/wieslawsoltes/KnobControlDemo/blob/d701a11077defb00a12eb56830066df025e3f379/KnobControlDemo/Knob.axaml.cs) · [Project file](https://github.com/wieslawsoltes/KnobControlDemo/blob/d701a11077defb00a12eb56830066df025e3f379/KnobControlDemo/KnobControlDemo.csproj)
+
+## ResizingControlDemo
+
+**Archived example application · Move and resize elements in an editor**
+
+A `TemplatedControl` adds handles over the selected element. One `Thumb` handles moving, and four corner handles let the user resize the element. The reviewed revision uses .NET 8 and Avalonia 11.1.4. The repository has an MIT license; the Casebook does not include the application, its assets, or its dependencies. Running it with Avalonia 12 has not been verified.
+
+[Handles and events](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/ResizingControlDemo/Controls/ResizingAdornerControl.axaml.cs) · [Project file](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/ResizingControlDemo/ResizingControlDemo.csproj) · [License](https://github.com/wieslawsoltes/ResizingControlDemo/blob/68d1a79c84e2c9150c74968c1c0f3e7a39070ef4/LICENSE)
+
+## TilePanelDemo
+
+**Archived example application · Custom tile layout**
+
+A custom panel lays out tiles of different sizes in rows. Both `MeasureOverride` and `ArrangeOverride` call the same layout routine. This source illustrates how measuring and arranging fit together; it does not describe a current standard control. Reviewed source: .NET 5, Avalonia 0.10.4, MIT license. Linked for reference, not run as a current Casebook example.
+
+[Panel in C#](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanel.cs) · [Project file](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanelDemo.csproj) · [License](https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/LICENSE)
