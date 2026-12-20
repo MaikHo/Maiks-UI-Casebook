@@ -163,3 +163,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): No
 - **20.12.2026, #137:** ProText, SkiaCharts.Avalonia, SkiaMarkdown.Avalonia und ReactiveNavigation als Katalogeinträge mit exakten Paket- und Quellenständen geprüft. Die drei archivierten Projekte bleiben historische Referenzen. Paketlizenz, Quelllizenz und Avalonia-Kompatibilität getrennt; keine Paket- oder Quellcodeübernahme. GridSpace und TextSpace sind Uno-Anwendungen und bleiben außerhalb des Avalonia-Katalogs.
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NXUI und NXUI.Desktop trennen, Effector mit Build- und Publish-Eingriffen einordnen, RivePlayer als historische Vorabversion und TimelineControl als archivierte Quelle dokumentieren. Keine Pakete oder fremden Inhalte übernehmen.
+
+- **20.12.2026, #137:** Minecraftonia als historischen Katalogverweis vorbereiten; veröffentlichte Rendering- und VoxelEngine-Pakete von der nur im geprüften Quellstand belegten Hosting-Komponente unterscheiden. Die drei Avalonia-0.10-Spieledemos ohne belegte Lizenz nur als Prüfbefund im Issue führen.
