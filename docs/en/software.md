@@ -763,3 +763,27 @@ The former community project describes tools for visual-tree inspection, propert
 For applications in which users edit a graph, such as a signal path or workflow diagram. The project separates its Avalonia controls from the `NodeEditorAvalonia.Model` package. In the base sample, the XAML view binds the editor's `DrawingSource` to `Editor.Drawing` in the view model. Version 12.2.0 of the model package declares no direct NuGet dependencies; the separate MVVM package declares dependencies including ReactiveUI and CommunityToolkit.Mvvm. That makes this a starting point for the UI, not a guarantee that it executes the workflows it displays. The reviewed 12.2.0 package targets .NET 8 and .NET 10, requires Avalonia and Avalonia.Skia 12.2.0 or later, and declares MIT. No installation or runtime testing; licenses of a future application's distributed dependencies were not assessed.
 
 [NuGet 12.2.0](https://www.nuget.org/packages/NodeEditorAvalonia/12.2.0) · [Project file](https://github.com/wieslawsoltes/NodeEditor/blob/20a96c9a6a1cc43a16a9cde995a9624a4c52e725/src/NodeEditorAvalonia/NodeEditorAvalonia.csproj) · [Sample view](https://github.com/wieslawsoltes/NodeEditor/blob/20a96c9a6a1cc43a16a9cde995a9624a4c52e725/samples/NodeEditor.Base/Views/MainView.axaml) · [Sample view model](https://github.com/wieslawsoltes/NodeEditor/blob/20a96c9a6a1cc43a16a9cde995a9624a4c52e725/samples/NodeEditor.Base/ViewModels/MainViewViewModel.cs) · [Source license](https://github.com/wieslawsoltes/NodeEditor/blob/20a96c9a6a1cc43a16a9cde995a9624a4c52e725/LICENSE.TXT)
+
+## ProText
+
+This library provides Avalonia controls for displaying and editing text. Its sample view shows ProTextBlock for display, ProTextPresenter for styled inline content, and ProTextBox for input. NuGet 0.1.0 targets .NET 10, declares Avalonia and Avalonia.Skia 12.0.2 or later, and lists MIT. Those metadata do not establish runtime compatibility with the Casebook version.
+
+[NuGet 0.1.0](https://www.nuget.org/packages/ProText/0.1.0) · [Sample view at the release commit](https://github.com/wieslawsoltes/ProText/blob/88ecca4dcd915645cc174ab3cccd91ea565c4a4c/samples/ProText.Sample/MainWindow.axaml)
+
+## SkiaCharts.Avalonia
+
+Historical chart control: the guide binds `SkiaChartView.Chart` to a chart object in the view model. The archived project has a 0.1.0-alpha.1 NuGet package for .NET 9 with Avalonia, Avalonia.Skia, and Avalonia.ReactiveUI 11.3.8 or later. The package lists MIT, but no separate source license was found in the inspected release tree. No source code was adopted.
+
+[NuGet 0.1.0-alpha.1](https://www.nuget.org/packages/SkiaCharts.Avalonia/0.1.0-alpha.1) · [Binding example at the release commit](https://github.com/wieslawsoltes/SkiaCharts/blob/0afe8953c6086e8852c02b6ce9db987509cac074/README.md)
+
+## SkiaMarkdown.Avalonia
+
+Historical Markdown control. In the playground, AvaloniaEdit edits the raw text and `MarkdownView` shows the preview. The archived project has a 0.1.0-alpha.1 NuGet package for .NET 9 with Avalonia 11.3.8 or later. The source includes an MIT license, but the inspected NuGet manifest does not declare a license. Treat package and source licensing separately; neither was adopted.
+
+[NuGet 0.1.0-alpha.1](https://www.nuget.org/packages/SkiaMarkdown.Avalonia/0.1.0-alpha.1) · [Playground view at the release commit](https://github.com/wieslawsoltes/SkiaMarkdown/blob/0edd305a866bc9b72f27b6fef7743e2b59a465c3/samples/SkiaMarkdown.AvaloniaPlayground/MainWindow.axaml)
+
+## ReactiveNavigation
+
+Historical navigation control. In the sample view, `NavigationControl` binds its DataContext to the parent view model's `Control` property. NuGet lists 11.0.0 without a prerelease suffix, although GitHub Releases only lists the earlier 11-series preview. The .NET 6, .NET 8 and .NET Standard 2.0 package requires Avalonia 11.0.0 and declares MIT. The repository is archived; Avalonia 12 compatibility has not been established.
+
+[NuGet 11.0.0](https://www.nuget.org/packages/ReactiveNavigation/11.0.0) · [Sample view at the package commit](https://github.com/wieslawsoltes/ReactiveNavigation/blob/3d697938b225972f86701d3597714f6bea2a647f/ReactiveNavigation.Sample/Views/MainWindow.axaml)
