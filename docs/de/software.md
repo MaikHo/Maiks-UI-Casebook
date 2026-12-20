@@ -120,9 +120,9 @@ Die geprüften Pakete 12.2.2 unterstützen .NET 8 und .NET 10. Das Basispaket ve
 
 **NuGet-Paket · begrenztes HTML-Rendering**
 
-Stellt ausgewählte HTML-Inhalte dar, ist aber kein Ersatz für einen modernen WebView. Das README weist auf enthaltenen BSD-3-Clause-Code hin; hier ist das Paket nur verlinkt.
+Zeigt unterstützte HTML- und CSS-Inhalte ohne Browser-Engine an. Das ist kein Ersatz für einen modernen WebView. Der Upstream-Release 12.1.0 dokumentiert unter anderem eine Korrektur beim CSS-Parsing unter thailändischen Regionseinstellungen. Das Hauptprojekt steht unter MIT; das Paket enthält außerdem bearbeiteten HTML-Renderer-Code unter BSD-3-Clause. Nur verlinkt, nicht im Casebook ausgeliefert.
 
-[Avalonia.HtmlRenderer auf NuGet](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Geprüfter Quellstand](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/README.md)
+[Upstream-Release 12.1.0](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/releases/tag/12.1.0) · [NuGet-Paket 12.0.0](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Lizenzhinweise](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/THIRD-PARTY-NOTICES.txt)
 
 ## ControlCatalog.Avalonia.Standalone
 
@@ -607,3 +607,19 @@ Der geprüfte Paketstand 1.0.1 zielt auf .NET 8. NuGet gibt Avalonia ab 12.0.2 a
 Razor beschreibt die Oberfläche. Die Bibliothek setzt die Komponenten in echte Avalonia-Controls um, statt eine HTML-Oberfläche in einer WebView anzuzeigen. Der geprüfte Stand bei warappa zielt auf .NET 11 und referenziert Avalonia 12.2.1. Seine Anleitung verweist auf selbst gebaute Pakete. Das ähnlich benannte veröffentlichte Paket `BlazorBindingsAvalonia` 0.1.2 verweist dagegen auf Epicteks Repository und belegt kein Release dieses Quellstands.
 
 [Geprüfte Anleitung](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Readme.md) · [Ziel-Framework](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/src/BlazorBindings.AvaloniaBindings/BlazorBindings.AvaloniaBindings.csproj) · [Paketversionen](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/LICENSE)
+
+## SvgToXaml
+
+**Entwicklungswerkzeug · SVG in XAML-Ressourcen umwandeln**
+
+Das Projekt wandelt SVG-Dateien in XAML um, etwa für ein ResourceDictionary mit Icons. Der geprüfte Quellstand enthält ein .NET-10-Beispiel mit Avalonia 12.0.0 sowie eine separate MSBuild-Aufgabe. Das bestätigte NuGet-Paket `SvgToXaml.Converter` 11.2.0 ist die Konverterbibliothek, nicht die MSBuild-Aufgabe `SvgToXaml.Build`. Für Letztere ist am öffentlichen Paketfeed keine Veröffentlichung belegt. MIT-Quelllizenz; kein Einbau oder Laufzeittest.
+
+[Konverter 11.2.0 auf NuGet](https://www.nuget.org/packages/SvgToXaml.Converter/11.2.0) · [Geprüfte Anleitung](https://github.com/wieslawsoltes/SvgToXaml/blob/1beb52777c564c218f460ee0510f73cba21c6d69/README.md) · [Avalonia-Referenz des Beispiels](https://github.com/wieslawsoltes/SvgToXaml/blob/1beb52777c564c218f460ee0510f73cba21c6d69/build/Avalonia.props)
+
+## Direct2D1.Avalonia
+
+**Quellenprojekt · Windows-Rendering**
+
+Separates Direct2D-/DirectWrite-Backend für Windows. Der geprüfte Stand nennt .NET 10 für Windows und bindet sich wegen privater APIs an Avalonia 12.0.1. Der Win32-Einstieg nutzt standardmäßig Software-Rendering und eine Redirection Surface; die über Komposition eingebundenen AngleEgl-Modi sind laut Upstream noch nicht angeschlossen. Kein plattformübergreifender Ersatz und keine Prüfung mit der Casebook-Version 12.2.1.
+
+[Geprüfte Plattformgrenzen](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/README.md) · [Projektdatei des Backends](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/src/Avalonia.Direct2D1/Direct2D1.Avalonia.csproj)

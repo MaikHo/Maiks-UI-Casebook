@@ -139,3 +139,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): ThemeManager 11.3.0 und Classic.Avalonia.Theme 11.3.0.3 getrennt in DE/EN verlinkt. Paketabhängigkeiten und Paket-Commits geprüft; nichts installiert oder ausgeliefert, Avalonia-12-Kompatibilität nicht belegt.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Simplecto.Avalonia.RichTextBox 1.11.6 in beiden Sprachfassungen als externes NuGet dokumentiert. Paketuntergrenze, RTF-Lizenzhinweis und fehlende Laufzeitprüfung sind gekennzeichnet. Kein eigener Eintrag für den älteren Fork und keine Paketübernahme.
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): SVG-Konverter und Windows-Backend als externe Quellen einordnen; beim HTML-Renderer Upstream-Release, Paketstand und eingebettete Drittlizenz getrennt ausweisen. Keine Produktabhängigkeiten übernehmen.
