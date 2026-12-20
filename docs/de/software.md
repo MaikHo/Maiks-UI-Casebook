@@ -569,3 +569,13 @@ Der Editor zeigt XAML-Quelltext und eine Live-Vorschau in derselben Oberfläche.
 Die stabil veröffentlichte Version 0.4.0 bietet ZIP-Archive für Windows, Linux und macOS (jeweils x64 und Arm64). Die Release-Anleitung nennt die .NET-10-Runtime; der zugehörige Quellstand verwendet Avalonia 12.1.3. MIT-Quelllizenz. Nur verlinkt; keine Installation, Bedienprüfung oder Prüfung der ausgelieferten Abhängigkeiten.
 
 [Release 0.4.0](https://github.com/wieslawsoltes/XamlVisualEditor/releases/tag/v0.4.0) · [Geprüfte Anleitung](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/README.md) · [Avalonia-Version im Quellstand](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/LICENSE)
+
+## AvaloniaInside.MonoGame
+
+**NuGet-Paket · MonoGame in einem Avalonia-Desktopfenster**
+
+Mit `MonoGameControl` lässt sich eine bestehende MonoGame-`Game`-Instanz in eine Avalonia-Ansicht einbetten, etwa für eine interaktive 2D-Vorschau neben gewöhnlichen Avalonia-Bedienelementen. Es ist kein Avalonia-Standardcontrol.
+
+Version 1.0.2 zielt auf .NET 8 und .NET 10. Das Release-Projekt nennt Avalonia 11.3.9 und MonoGame.Framework.DesktopGL 3.8.4.1. Das belegt keine Kompatibilität mit Avalonia 12.2.1. MIT-Quelllizenz. Nur verlinkt; kein Paket oder Code übernommen, keine Laufzeit oder Lieferabhängigkeiten geprüft.
+
+[NuGet-Paket 1.0.2](https://www.nuget.org/packages/AvaloniaInside.MonoGame/1.0.2) · [Release-Projektdatei](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/AvaloniaInside.MonoGame.csproj) · [Quellcode des Controls](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/MonoGameControl.cs) · [MIT-Quelllizenz](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/LICENSE)
