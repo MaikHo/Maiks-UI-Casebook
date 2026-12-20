@@ -579,3 +579,31 @@ Use `MonoGameControl` to embed an existing MonoGame `Game` instance in an Avalon
 Version 1.0.2 targets .NET 8 and .NET 10. The release project names Avalonia 11.3.9 and MonoGame.Framework.DesktopGL 3.8.4.1. That does not establish compatibility with Avalonia 12.2.1. MIT source license. Listed as a link only; no package or code adopted, no runtime or shipped dependency checks.
 
 [NuGet package 1.0.2](https://www.nuget.org/packages/AvaloniaInside.MonoGame/1.0.2) · [Release project file](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/AvaloniaInside.MonoGame.csproj) · [Control source](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/MonoGameControl.cs) · [MIT source license](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/LICENSE)
+
+## Avalonia Visual Basic 6
+
+**Desktop software · historical IDE example**
+
+The project recreates the Visual Basic 6 IDE and language in C# with Avalonia. The separately built editor and standalone runtime show how these components can be separated. The reviewed source uses Avalonia 11.2.1; it is not an Avalonia 12 example.
+
+Release v0.0.1 offers archives for Linux x64, macOS Arm64 and Windows x64. The MIT source license does not establish licensing for every bundled asset. Linked only; no installation, usability or distribution audit.
+
+[Release v0.0.1](https://github.com/BAndysc/AvaloniaVisualBasic6/releases/tag/v0.0.1) · [Reviewed guide](https://github.com/BAndysc/AvaloniaVisualBasic6/blob/750942e99bd688046432ce5fb0f845031459fadf/README.md) · [Source version settings](https://github.com/BAndysc/AvaloniaVisualBasic6/blob/750942e99bd688046432ce5fb0f845031459fadf/Directory.Build.props) · [MIT source license](https://github.com/BAndysc/AvaloniaVisualBasic6/blob/750942e99bd688046432ce5fb0f845031459fadf/LICENSE)
+
+## Iciclecreek.Avalonia.SixelBuffer
+
+**NuGet package · Avalonia interfaces in a terminal**
+
+The package replaces the native windowing platform with terminal output. It converts rendered images into Sixel graphics, which the terminal must support. It is not a terminal control you embed in a conventional Avalonia window.
+
+The reviewed package version 1.0.1 targets .NET 8. NuGet lists Avalonia 12.0.2 or newer, but the package documentation requires exactly 12.0.2 because it uses private Avalonia APIs. This does not establish compatibility with Avalonia 12.2.1. The 2.0.0 version in the newer project file does not establish a NuGet release. Linked only; no installation or runtime check.
+
+[NuGet package 1.0.1](https://www.nuget.org/packages/Iciclecreek.Avalonia.SixelBuffer/1.0.1) · [Newer project file](https://github.com/tomlm/Iciclecreek.Avalonia.SixelBuffer/blob/d600615e3f0258f77a64b5b3ee012f99dd1e5120/src/Iciclecreek.Avalonia.SixelBuffer/Iciclecreek.Avalonia.SixelBuffer.csproj) · [MIT source license](https://github.com/tomlm/Iciclecreek.Avalonia.SixelBuffer/blob/d600615e3f0258f77a64b5b3ee012f99dd1e5120/LICENSE)
+
+## BlazorBindings.AvaloniaBindings
+
+**Source library · Razor components for native Avalonia controls**
+
+Razor describes the interface. The library turns the components into actual Avalonia controls rather than displaying HTML in a WebView. The reviewed warappa revision targets .NET 11 and references Avalonia 12.2.1. Its guide points to locally built packages. The similarly named published package `BlazorBindingsAvalonia` 0.1.2 points to Epictek's repository instead and does not establish a release of this revision.
+
+[Reviewed guide](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Readme.md) · [Target framework](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/src/BlazorBindings.AvaloniaBindings/BlazorBindings.AvaloniaBindings.csproj) · [Package versions](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Directory.Packages.props) · [MIT source license](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/LICENSE)
