@@ -156,3 +156,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): De
 
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): FastTreeDataGrid und DiagnosticsTools als historische Vorabversionen in DE/EN einordnen; DraggableControls als archivierte Beispielanwendung dokumentieren. Der Fork von example-avalonia-huge-tree stimmt mit dem Originalcommit überein und erhält keinen zweiten Eintrag. Keine Pakete, Assets oder fremden Quellcode übernommen.
+
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NodeEditorAvalonia 12.2.0 für visuelle Graph-Editoren in DE und EN einordnen; Beispiel-View und ViewModel am Release-Commit verlinken. Archivierte Gesten-, Fade-, Effekt- und Grid-Demos getrennt als Quellenbefunde im Issue festhalten. Keine Übernahme von Paketen, Assets oder fremdem Quellcode.
