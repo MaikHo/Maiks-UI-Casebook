@@ -647,3 +647,27 @@ Inspector shows the visual and logical element trees and properties of individua
 This AvalonStudio control embeds a terminal view in an Avalonia application. The reviewed project file targets .NET Core 2.2 and references an Avalonia 0.7.1 beta build. The community fork points to the same commit as the linked original. A historical reference, not an adoption recommendation or evidence of Avalonia 12 compatibility.
 
 [Reviewed project file](https://github.com/VitalElement/AvalonStudio.TerminalEmulator/blob/c8ad965266185d6919cb0489b23401fcdd947ef7/src/AvalonStudio.TerminalEmulator/AvalonStudio.TerminalEmulator.csproj) · [Original project](https://github.com/VitalElement/AvalonStudio.TerminalEmulator)
+
+## CompositorDemos
+
+**Archived sample application · composition animations**
+
+These desktop examples show animations at the composition layer. One page sets an element's opacity based on the ratio between its width and the window width. The project uses .NET 8 and Avalonia 11.0.10. No repository license was verified at the reviewed revision. Linked as a historical reference only; no code was copied or run with Avalonia 12.2.1.
+
+[Project file](https://github.com/wieslawsoltes/CompositorDemos/blob/07ccdedbc06d981e243408a4770fbbf2bc5bc178/CompositorDemos/CompositorDemos.csproj) · [Expression animation example](https://github.com/wieslawsoltes/CompositorDemos/blob/07ccdedbc06d981e243408a4770fbbf2bc5bc178/CompositorDemos/Pages/ExpressionAnimationPage.axaml.cs)
+
+## CustomControlDemo
+
+**Archived sample application · custom templated control**
+
+The sample shows a custom checkbox: its C# class declares the `IsChecked` styled property, while XAML defines the template separately. The sample toggles the property through `PointerPressed`; it does not demonstrate keyboard interaction or accessibility. Reviewed source: .NET 5, Avalonia 0.10.0, MIT source license. Linked for reference, not a current Casebook example.
+
+[C# control](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomCheckBox.axaml.cs) · [XAML template](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomCheckBox.axaml) · [Project file](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/CustomControlDemo/CustomControlDemo.csproj) · [License](https://github.com/wieslawsoltes/CustomControlDemo/blob/f04a649c23bcc0a8b4adff54a9d3f0b973c64b9f/LICENSE)
+
+## AvalonStudio.Shell
+
+**Historical NuGet package · application shell with docking**
+
+Reusable shell components from AvalonStudio. The original repository and the reviewed fork point to the same commit. NuGet package 0.9.9 targets .NET Standard 2.0 and declares Avalonia and Dock 0.9.9. The reviewed source instead lists both at 0.10.0. The source repository uses LGPL 2.1; the package metadata does not establish that the package was built from the reviewed commit. Linked as a historical reference only, not adopted into the MIT samples or tested with Avalonia 12.
+
+[NuGet package 0.9.9](https://www.nuget.org/packages/AvalonStudio.Shell/0.9.9) · [Project file](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/AvalonStudio.Shell/AvalonStudio.Shell.csproj) · [Version file](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/src/Versions.props) · [Source license](https://github.com/VitalElement/AvalonStudio.Shell/blob/67ab35a4a2db88ca8e2dc8da2f2c9d709e4bff1e/LICENSE)
