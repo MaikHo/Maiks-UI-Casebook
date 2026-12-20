@@ -569,3 +569,13 @@ The editor displays XAML source and a live preview in the same workspace, so you
 Stable release 0.4.0 provides ZIP archives for Windows, Linux, and macOS (x64 and Arm64). Its release instructions specify the .NET 10 runtime; the matching source targets Avalonia 12.1.3. MIT source license. Linked only: no installation, usability testing, or review of shipped dependencies.
 
 [Release 0.4.0](https://github.com/wieslawsoltes/XamlVisualEditor/releases/tag/v0.4.0) · [Reviewed instructions](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/README.md) · [Avalonia version at this revision](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/LICENSE)
+
+## AvaloniaInside.MonoGame
+
+**NuGet package · MonoGame in an Avalonia desktop window**
+
+Use `MonoGameControl` to embed an existing MonoGame `Game` instance in an Avalonia view, for example to show an interactive 2D preview next to ordinary Avalonia controls. This is not a standard Avalonia control.
+
+Version 1.0.2 targets .NET 8 and .NET 10. The release project names Avalonia 11.3.9 and MonoGame.Framework.DesktopGL 3.8.4.1. That does not establish compatibility with Avalonia 12.2.1. MIT source license. Listed as a link only; no package or code adopted, no runtime or shipped dependency checks.
+
+[NuGet package 1.0.2](https://www.nuget.org/packages/AvaloniaInside.MonoGame/1.0.2) · [Release project file](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/AvaloniaInside.MonoGame.csproj) · [Control source](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/src/AvaloniaInside.MonoGame/MonoGameControl.cs) · [MIT source license](https://github.com/AvaloniaInside/AvaloniaInside.MonoGame/blob/34426011c513c3b7a4fb5028d3643c58d471f828/LICENSE)
