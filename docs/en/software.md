@@ -120,9 +120,9 @@ The reviewed 12.2.2 packages target .NET 8 and .NET 10. The base package require
 
 **NuGet package · limited HTML rendering**
 
-Renders supported HTML content but does not replace a modern web view. The README identifies included BSD-3-Clause code; this directory links to the package only.
+Displays supported HTML and CSS without a browser engine. It does not replace a modern web view. The upstream 12.1.0 release notes include a fix for CSS parsing under Thai regional settings. The main project is MIT-licensed; the package also includes modified HTML-Renderer code under BSD-3-Clause. Linked only, not distributed with the Casebook.
 
-[Avalonia.HtmlRenderer on NuGet](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Reviewed source](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/README.md)
+[Upstream release 12.1.0](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/releases/tag/12.1.0) · [NuGet package 12.0.0](https://www.nuget.org/packages/Avalonia.HtmlRenderer/12.0.0) · [Third-party notices](https://github.com/AvaloniaUI/Avalonia.HtmlRenderer/blob/f8f24758d480566859466f8fa4cf9dffe425c11d/THIRD-PARTY-NOTICES.txt)
 
 ## ControlCatalog.Avalonia.Standalone
 
@@ -607,3 +607,19 @@ The reviewed package version 1.0.1 targets .NET 8. NuGet lists Avalonia 12.0.2 o
 Razor describes the interface. The library turns the components into actual Avalonia controls rather than displaying HTML in a WebView. The reviewed warappa revision targets .NET 11 and references Avalonia 12.2.1. Its guide points to locally built packages. The similarly named published package `BlazorBindingsAvalonia` 0.1.2 points to Epictek's repository instead and does not establish a release of this revision.
 
 [Reviewed guide](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Readme.md) · [Target framework](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/src/BlazorBindings.AvaloniaBindings/BlazorBindings.AvaloniaBindings.csproj) · [Package versions](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/Directory.Packages.props) · [MIT source license](https://github.com/warappa/BlazorBindings.AvaloniaBindings/blob/55038e83628aba8ce04f4bf91990bcaafbc4b4be/LICENSE)
+
+## SvgToXaml
+
+**Development tool · convert SVG into XAML resources**
+
+Converts SVG files into XAML, for example to create an icon resource dictionary. The reviewed source contains a .NET 10 sample on Avalonia 12.0.0 and a separate MSBuild task. The verified NuGet package `SvgToXaml.Converter` 11.2.0 is the conversion library, not the `SvgToXaml.Build` task. Publication of the latter was not confirmed in the public package feed. MIT source license; no dependency adoption or runtime test.
+
+[Converter 11.2.0 on NuGet](https://www.nuget.org/packages/SvgToXaml.Converter/11.2.0) · [Reviewed guide](https://github.com/wieslawsoltes/SvgToXaml/blob/1beb52777c564c218f460ee0510f73cba21c6d69/README.md) · [Sample Avalonia references](https://github.com/wieslawsoltes/SvgToXaml/blob/1beb52777c564c218f460ee0510f73cba21c6d69/build/Avalonia.props)
+
+## Direct2D1.Avalonia
+
+**Source project · Windows rendering**
+
+A standalone Direct2D and DirectWrite backend for Windows. The reviewed source targets .NET 10 on Windows and binds to Avalonia 12.0.1 because it uses private APIs. The Win32 setup defaults to software rendering with a redirection surface; the upstream documentation says composition-backed AngleEgl modes are not wired up yet. Not a cross-platform replacement and not tested with the Casebook's Avalonia 12.2.1.
+
+[Reviewed platform limitations](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/README.md) · [Backend project file](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/src/Avalonia.Direct2D1/Direct2D1.Avalonia.csproj)
