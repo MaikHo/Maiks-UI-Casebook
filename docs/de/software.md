@@ -316,6 +316,22 @@ Docking für Dokumente und Werkzeugfenster. Das Projekt zeigt, wie Tabs in einem
 
 [NuGet-Paket 12.2.0](https://www.nuget.org/packages/Dock.Avalonia/12.2.0) · [Geprüfter Quellstand vom 23.11.2026](https://github.com/wieslawsoltes/Dock/tree/903b4b2d37a249f90846c694d72303c1217f130d)
 
+## ThemeManager
+
+**NuGet-Paket · Theme-Wechsel**
+
+Wiesław Šoltés' Paket kann mitgelieferte helle und dunkle Themes oder eigene XAML-Theme-Dateien laden. Das Paket heißt bei NuGet `ThemeManager`, das Repository `Avalonia.ThemeManager`. Version 11.3.0 deklariert MIT und nennt Avalonia, Fluent und Simple jeweils ab 11.3.0. Das ist keine bestätigte Kompatibilität mit Avalonia 12.2.1. Nur verlinkt; kein Paket oder Theme übernommen.
+
+[ThemeManager 11.3.0 bei NuGet](https://www.nuget.org/packages/ThemeManager/11.3.0) · [Anleitung am Paket-Commit](https://github.com/wieslawsoltes/Avalonia.ThemeManager/blob/394000839c0c206de22cbc3c153e8a687c17f71e/README.md)
+
+## Classic.Avalonia.Theme
+
+**NuGet-Paket · Windows-9x-Stil**
+
+Ein alternatives Theme für Avalonia. `ClassicTheme` wird in `Application.Styles` eingetragen; der Quellstand dokumentiert zusätzliche Pakete etwa für DataGrid und ColorPicker. Die geprüfte stabile Version 11.3.0.3 deklariert MIT und nennt Avalonia ab 11.3.0 sowie `Classic.CommonControls.Avalonia` ab 11.3.0.3. Das ist keine bestätigte Kompatibilität mit Avalonia 12.2.1. Verlinkt ist das Originalprojekt, nicht der gleichnamige Fork. Kein Paket und keine Assets übernommen.
+
+[Classic.Avalonia.Theme 11.3.0.3 bei NuGet](https://www.nuget.org/packages/Classic.Avalonia.Theme/11.3.0.3) · [Anleitung am Paket-Commit](https://github.com/BAndysc/Classic.Avalonia/blob/43142b75592728bd75e4ad74053f5711d9fbffa0/README.md)
+
 ## ThemeEditor.Controls.ColorPicker
 
 **NuGet-Paket · nur verlinkt**
