@@ -729,3 +729,28 @@ Der Fluent-Style des Controls trennt Spaltenköpfe vom Zeilenbereich. Die Zeilen
 Das Plugin bündelt spezialisierte Skills für C#, XAML, Binding, Styling und UI-Migration. Das Manifest trägt die Version 0.1.0; die allgemeine Anleitung bezieht sich auf Avalonia 11.3.12. Für den Umstieg auf Avalonia 12 gibt es einen eigenen Leitfaden. Dessen generierte API-Referenz basiert auf 12.0.0-rc1, nicht auf einer aktuellen stabilen 12er-Version. Das Repository steht unter MIT. Hier nur als externe Quelle verlinkt; weder installiert noch in Codex ausgeführt.
 
 [Plugin-Manifest](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/.codex-plugin/plugin.json) · [Migrationsleitfaden](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/references/68-avalonia-12-migration-guide.md) · [Quelllizenz](https://github.com/wieslawsoltes/development-plugin-for-avalonia/blob/95cccf7118f42d9e7fbd479ccedeb3b012f4d421/LICENSE)
+
+
+## FastTreeDataGrid
+
+**Archivierte NuGet-Vorabversion · Baumtabelle mit Canvas-Rendering**
+
+Das Paket `FastTreeDataGrid.Control` zeichnet hierarchische Daten auf einer Canvas-Oberfläche. Die separate Engine bereitet die Daten für die Anzeige auf; Widgets und Engine sind eigene Pakete. Die geprüfte Vorabversion 0.1.0-alpha.1 zielt auf .NET 8, setzt Avalonia ab 11.3.4 voraus und deklariert MIT. Das archivierte Projekt verweist auf ProDataGrid. Das ist keine Zusage, dass sich beide Controls austauschen lassen. Kein Leistungsvergleich, keine Paketübernahme und kein Test mit Avalonia 12.
+
+[Control auf NuGet](https://www.nuget.org/packages/FastTreeDataGrid.Control/0.1.0-alpha.1) · [Engine auf NuGet](https://www.nuget.org/packages/FastTreeDataGrid.Engine/0.1.0-alpha.1) · [Projektdatei am Paket-Commit](https://github.com/wieslawsoltes/FastTreeDataGrid/blob/cc7d746f225c64033c3f8a9a48e3d4ee7aff055e/src/FastTreeDataGrid.Control/FastTreeDataGrid.Control.csproj) · [Hinweis zur Einstellung](https://github.com/wieslawsoltes/FastTreeDataGrid/blob/328636f8578e6c75b92b5334091aed103ae4afc4/README.md)
+
+## DiagnosticsTools
+
+**Historische NuGet-Vorabversion · Avalonia-DevTools als getrennte Pakete**
+
+Das ehemalige Community-Projekt beschreibt Werkzeuge für den visuellen Baum, die Inspektion von Eigenschaften und Layoutdiagnosen. Die geprüfte Version 11.3.7-beta.4 deklariert MIT, zielt auf .NET 6, .NET 8 und .NET Standard 2.0 und nennt Avalonia ab 11.3.7. Die Paketmetadaten verweisen auf `AvaloniaUI/DiagnosticsTools`; der dort angegebene Paket-Commit war öffentlich nicht abrufbar. Die verlinkte archivierte Anleitung ist daher ein separater Quellstand. Kein Einbau und kein Nachweis zur Kompatibilität mit Avalonia 12.
+
+[NuGet-Vorabversion](https://www.nuget.org/packages/DiagnosticsTools/11.3.7-beta.4) · [Archivierte Anleitung](https://github.com/wieslawsoltes/DiagnosticsTools/blob/8b2431ed61bebcae179b1e9fac762ef1d41faad2/README.md)
+
+## DraggableControls
+
+**Archivierte Beispielanwendung · Elemente auf einem Canvas verschieben**
+
+`CanvasDragBehavior` reagiert auf Pointer-Ereignisse und verschiebt Elemente über `Canvas.Left` und `Canvas.Top`. Die XAML-Styles hängen das Verhalten an passende Controls; das Demo zeigt zusätzlich eine Variante mit datengebundenen Elementen. Der Quellstand verwendet .NET 5 und Avalonia 0.10.0 und steht unter MIT. Hier nur als historische Quelle verlinkt; kein Nachweis für Tastaturbedienung oder aktuelle Avalonia-Versionen.
+
+[Behavior in C#](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/Behaviors/CanvasDragBehavior.cs) · [Style in XAML](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/Styles/DraggableStyles.axaml) · [Projektdatei](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/DraggableDemo/DraggableDemo.csproj) · [Quelllizenz](https://github.com/wieslawsoltes/DraggableControls/blob/b97258d73c94f0ff4cb7ea18740c3476c204c693/LICENSE.TXT)
