@@ -559,3 +559,13 @@ The control edits formatted text in paragraphs and tables. A selection can span 
 Package 1.11.6 targets .NET 10 and requires Avalonia and Avalonia Desktop 12.1.3 or later. The package declares MIT and includes a separate license notice for the incorporated RTF parser. It does not ship a separate parser DLL. Linked only; no package or source code adopted. The full dependency chain and runtime behavior on Avalonia 12.2.1 were not verified.
 
 [Package 1.11.6 on NuGet](https://www.nuget.org/packages/Simplecto.Avalonia.RichTextBox/1.11.6) · [Source revision for the package](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/README.md) · [RTF parser license notice](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/AvRichTextBox/SaveAndLoadFormats/RtfConversions/RTFDomParserAv/_RTFDomParserAv_LICENSE.txt)
+
+## XamlVisualEditor
+
+**Desktop software · visual XAML editor for Avalonia**
+
+The editor displays XAML source and a live preview in the same workspace, so you can see how a layout change affects the view as you edit. It is not a control or a substitute for testing the running application.
+
+Stable release 0.4.0 provides ZIP archives for Windows, Linux, and macOS (x64 and Arm64). Its release instructions specify the .NET 10 runtime; the matching source targets Avalonia 12.1.3. MIT source license. Linked only: no installation, usability testing, or review of shipped dependencies.
+
+[Release 0.4.0](https://github.com/wieslawsoltes/XamlVisualEditor/releases/tag/v0.4.0) · [Reviewed instructions](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/README.md) · [Avalonia version at this revision](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/Directory.Packages.props) · [MIT source license](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/LICENSE)
