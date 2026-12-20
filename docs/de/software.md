@@ -559,3 +559,13 @@ Das Control bearbeitet formatierten Text in Absätzen und Tabellen. Die Auswahl 
 Das Paket 1.11.6 zielt auf .NET 10 und verlangt Avalonia und Avalonia Desktop ab 12.1.3. Das Paket deklariert MIT und enthält einen eigenen Lizenzhinweis für den eingebundenen RTF-Parser. Eine separate Parser-DLL liegt nicht bei. Nur verlinkt; kein Paket oder Code übernommen. Die vollständige Abhängigkeitskette und die Laufzeit unter Avalonia 12.2.1 wurden nicht geprüft.
 
 [Paket 1.11.6 bei NuGet](https://www.nuget.org/packages/Simplecto.Avalonia.RichTextBox/1.11.6) · [Quellstand des Pakets](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/README.md) · [Lizenzhinweis zum RTF-Parser](https://github.com/cuikp/AvRichTextBox/blob/7705247abc4eafa54f501d730412cd9bfeed1b6c/AvRichTextBox/SaveAndLoadFormats/RtfConversions/RTFDomParserAv/_RTFDomParserAv_LICENSE.txt)
+
+## XamlVisualEditor
+
+**Desktop-Software · visueller XAML-Editor für Avalonia**
+
+Der Editor zeigt XAML-Quelltext und eine Live-Vorschau in derselben Oberfläche. So kannst du beim Bearbeiten eines Layouts direkt sehen, welche Wirkung eine Änderung hat. Das Werkzeug ist kein Control und kein Ersatz für einen Test der gestarteten Anwendung.
+
+Die stabil veröffentlichte Version 0.4.0 bietet ZIP-Archive für Windows, Linux und macOS (jeweils x64 und Arm64). Die Release-Anleitung nennt die .NET-10-Runtime; der zugehörige Quellstand verwendet Avalonia 12.1.3. MIT-Quelllizenz. Nur verlinkt; keine Installation, Bedienprüfung oder Prüfung der ausgelieferten Abhängigkeiten.
+
+[Release 0.4.0](https://github.com/wieslawsoltes/XamlVisualEditor/releases/tag/v0.4.0) · [Geprüfte Anleitung](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/README.md) · [Avalonia-Version im Quellstand](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/Directory.Packages.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/XamlVisualEditor/blob/ca74e6ccd5ceda996bdc96379cba336a56d5feda/LICENSE)
