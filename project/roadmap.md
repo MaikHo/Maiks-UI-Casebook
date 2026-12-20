@@ -141,3 +141,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Simplecto.Avalonia.RichTextBox 1.11.6 in beiden Sprachfassungen als externes NuGet dokumentiert. Paketuntergrenze, RTF-Lizenzhinweis und fehlende Laufzeitprüfung sind gekennzeichnet. Kein eigener Eintrag für den älteren Fork und keine Paketübernahme.
 
 Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): SVG-Konverter und Windows-Backend als externe Quellen einordnen; beim HTML-Renderer Upstream-Release, Paketstand und eingebettete Drittlizenz getrennt ausweisen. Keine Produktabhängigkeiten übernehmen.
+
+Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Binäransicht und Avalonia-Inspektion aktuell einordnen, das historische AvalonStudio-Terminal als Quellenverweis abgrenzen. Kein Paket oder fremder Quellcode wird ausgeliefert.

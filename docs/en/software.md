@@ -623,3 +623,27 @@ Converts SVG files into XAML, for example to create an icon resource dictionary.
 A standalone Direct2D and DirectWrite backend for Windows. The reviewed source targets .NET 10 on Windows and binds to Avalonia 12.0.1 because it uses private APIs. The Win32 setup defaults to software rendering with a redirection surface; the upstream documentation says composition-backed AngleEgl modes are not wired up yet. Not a cross-platform replacement and not tested with the Casebook's Avalonia 12.2.1.
 
 [Reviewed platform limitations](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/README.md) · [Backend project file](https://github.com/wieslawsoltes/DirectWrite.Avalonia/blob/d0e283f9970f550316316bec9fa7e5438ada4c40/src/Avalonia.Direct2D1/Direct2D1.Avalonia.csproj)
+
+## HexView
+
+**NuGet package · view and edit binary data**
+
+An Avalonia control for viewing binary data in hexadecimal. Its documentation also shows side-by-side file comparison and editing features. Package 12.0.0 is available; the library targets .NET 8 and the reviewed source references Avalonia 12.0.0. The desktop and console samples are separate .NET 10 projects. Linked only; no large-file performance or Casebook 12.2.1 compatibility claim.
+
+[HexView 12.0.0 on NuGet](https://www.nuget.org/packages/HexView/12.0.0) · [Reviewed feature guide](https://github.com/wieslawsoltes/HexView/blob/13f9e563e55dead02c2c5ba9342588b6880858ce/README.md) · [Project file](https://github.com/wieslawsoltes/HexView/blob/13f9e563e55dead02c2c5ba9342588b6880858ce/src/HexView/HexView.csproj)
+
+## Inspector
+
+**Development tool · inspect Avalonia element trees**
+
+Inspector shows the visual and logical element trees and properties of individual controls. This can help when an element exists but is not displayed as expected. The project says live trees and properties in process mode require published snapshots; without them it returns process metadata only. The tool can also perform state-changing actions. The linked .NET 10 packages at 0.1.0 are available; the sample app uses Avalonia 11.3.11. Listed as a reference, not run on Avalonia 12.2.1.
+
+[Inspector.Cli.Tool 0.1.0 on NuGet](https://www.nuget.org/packages/Inspector.Cli.Tool/0.1.0) · [Inspector.Host 0.1.0 on NuGet](https://www.nuget.org/packages/Inspector.Host/0.1.0) · [Reviewed documentation](https://github.com/wieslawsoltes/Inspector/blob/887ac581ae66fac355e3020b17dda283177af4d2/README.md)
+
+## AvalonStudio.TerminalEmulator
+
+**Historical source project · embedded terminal**
+
+This AvalonStudio control embeds a terminal view in an Avalonia application. The reviewed project file targets .NET Core 2.2 and references an Avalonia 0.7.1 beta build. The community fork points to the same commit as the linked original. A historical reference, not an adoption recommendation or evidence of Avalonia 12 compatibility.
+
+[Reviewed project file](https://github.com/VitalElement/AvalonStudio.TerminalEmulator/blob/c8ad965266185d6919cb0489b23401fcdd947ef7/src/AvalonStudio.TerminalEmulator/AvalonStudio.TerminalEmulator.csproj) · [Original project](https://github.com/VitalElement/AvalonStudio.TerminalEmulator)
