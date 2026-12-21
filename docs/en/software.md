@@ -1033,3 +1033,11 @@ A timeline-based animation editor. Its main window shows how commands for focusi
 An interactive XAML editor with a preview. Its documented design mode edits the layout; run mode lets you interact with the controls normally. NuGet lists Avalonia 12.0.4 or newer for the editor library and lists the AvaloniaEdit minimap as a separate package. The browser project is a separate entry point. These are catalog references, not a compatibility test against the Casebook's Avalonia version.
 
 [Editor library on NuGet](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Minimap on NuGet](https://www.nuget.org/packages/XamlPlayground.AvaloniaEdit.Minimap/0.1.0) · [Source package versions](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/Directory.Packages.props) · [Browser project](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/src/XamlPlayground.Browser/XamlPlayground.Browser.csproj)
+
+## Consolonia
+
+**NuGet metapackage 12.1.4.21 · .NET 8 · terminal text UI**
+
+Consolonia uses Avalonia layout, XAML and data binding for terminal text interfaces rather than native desktop windows. The Gallery entry point uses `StartWithConsoleLifetime`; the metapackage bundles several Consolonia components. Terminals do not provide every desktop rendering or input capability. The community fork is not a second package publisher. MIT source license; catalog reference only, not installed or run in the Casebook.
+
+[NuGet metapackage](https://www.nuget.org/packages/Consolonia/12.1.4.21) · [Gallery C# entry point](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia.Gallery/Program.cs) · [Package definition](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia/Consolonia.csproj) · [Terminal limitations](https://github.com/Consolonia/Consolonia/wiki/Errors) · [MIT source license](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/LICENSE)
