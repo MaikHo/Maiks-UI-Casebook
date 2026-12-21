@@ -977,3 +977,19 @@ Eine von der Community entwickelte Avalonia-Oberfläche für einen OpenAI-Client
 Ein Panel für scrollbare Listen, das Einträge im sichtbaren Bereich darstellt. Das Paketmanifest von 11.2.0 verlangt Avalonia ab 11.2.0 und verweist auf einen Commit in DataBox. Das separat archivierte Repository `VirtualPanel` zeigt dagegen die ältere Avalonia-0.10.11-Linie; es ist nicht der Quellstand dieses Pakets. Nur Katalogverweis. Laufzeit, Scrollverhalten und Avalonia 12 wurden nicht geprüft.
 
 [NuGet-Paket](https://www.nuget.org/packages/VirtualPanel/11.2.0) · [Projektdatei am Paket-Commit](https://github.com/wieslawsoltes/DataBox/blob/f0ae8fda7aecea3ba4c71814ee33feb2ac9d9575/src/VirtualPanel/VirtualPanel.csproj) · [Älteres archiviertes Projekt](https://github.com/wieslawsoltes/VirtualPanel/blob/e4c65d3ec7d94ffa7a37f5779cccb4b01d2ab245/src/VirtualPanel/VirtualPanel.csproj)
+
+## DiskAnalyzer
+
+**Archivierte Desktop-Anwendung · .NET 10 · Avalonia 11.2.0**
+
+Ein Werkzeug zur Anzeige der Speicherplatzbelegung. In der Hauptansicht zeigt ein Kreisdiagramm die Belegung, und über eine Pfadleiste lässt sich zwischen Ordnern wechseln. Ansicht und Scan-Dienst liegen in getrennten Dateien. Daran lässt sich nachvollziehen, wie die Scan-Ergebnisse in die Avalonia-Oberfläche gelangen. Das Repository steht unter MIT. Historischer Verweis; die Anwendung und ihre Abhängigkeiten wurden nicht ausgeführt oder übernommen.
+
+[Repository](https://github.com/wieslawsoltes/DiskAnalyzer) · [Hauptansicht](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/Views/MainView.axaml) · [Scan-Dienst](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/Services/DiskScanService.cs) · [Projektdatei](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/DiskAnalyzer.csproj)
+
+## Differ
+
+**Archivierte Desktop-Anwendung · .NET 10 · Avalonia 11.3.11**
+
+Ein Git-Client mit getrennten Ansichten zum Vergleichen und Zusammenführen. Die Diff-Ansicht nutzt AvaloniaEdit und bietet verschiedene Vergleichs- und Darstellungsmodi. Dock.Avalonia 11.3.9 ist in der Projektdatei eingetragen. Am Quellcode lässt sich der Einbau eines Editors in eine Oberfläche mit andockbaren Ansichten nachvollziehen. Das Repository steht unter MIT. Historischer Verweis, kein geprüfter Build und keine Abhängigkeit des Casebooks.
+
+[Repository](https://github.com/wieslawsoltes/Differ) · [Diff-Ansicht](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Views/Documents/DiffDocumentView.axaml) · [Projektdatei](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Differ.App.csproj)

@@ -977,3 +977,19 @@ A community-developed Avalonia interface for an OpenAI client, not an official O
 A panel for scrollable lists that renders items in the visible area. The 11.2.0 package manifest requires Avalonia 11.2.0 or later and points to a commit in DataBox. The separately archived `VirtualPanel` repository shows the older Avalonia 0.10.11 line; it is not the source revision of this package. Catalog reference only. Runtime behavior, scrolling and Avalonia 12 were not tested.
 
 [NuGet package](https://www.nuget.org/packages/VirtualPanel/11.2.0) · [Project file at package commit](https://github.com/wieslawsoltes/DataBox/blob/f0ae8fda7aecea3ba4c71814ee33feb2ac9d9575/src/VirtualPanel/VirtualPanel.csproj) · [Older archived project](https://github.com/wieslawsoltes/VirtualPanel/blob/e4c65d3ec7d94ffa7a37f5779cccb4b01d2ab245/src/VirtualPanel/VirtualPanel.csproj)
+
+## DiskAnalyzer
+
+**Archived desktop application · .NET 10 · Avalonia 11.2.0**
+
+A disk-usage explorer. Its main view combines a radial chart with breadcrumbs for navigating folders. The view and scanning service are separate source files, which makes the project useful for studying how scan results reach an Avalonia UI. The repository has an MIT license. This is a historical reference; the application and its dependencies were not tested or adopted.
+
+[Repository](https://github.com/wieslawsoltes/DiskAnalyzer) · [Main view](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/Views/MainView.axaml) · [Scanning service](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/Services/DiskScanService.cs) · [Project file](https://github.com/wieslawsoltes/DiskAnalyzer/blob/d97ec091d01117b6a66d0ed864409fdc68c12760/src/DiskAnalyzer/DiskAnalyzer.csproj)
+
+## Differ
+
+**Archived desktop application · .NET 10 · Avalonia 11.3.11**
+
+A Git desktop client with separate diff and merge views. The diff view uses AvaloniaEdit and exposes comparison and display modes; the app references Dock.Avalonia 11.3.9. The source is useful for studying an editor inside a dockable workspace. The repository has an MIT license. This is a historical reference, not a verified build or a dependency shipped with the Casebook.
+
+[Repository](https://github.com/wieslawsoltes/Differ) · [Diff view](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Views/Documents/DiffDocumentView.axaml) · [Project file](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Differ.App.csproj)
