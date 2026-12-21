@@ -953,3 +953,19 @@ CDP bietet eine Diagnoseanbindung für Avalonia. Für Avalonia 12 gibt es `Chrom
 CatML ist ein archiviertes Experiment für alternative XAML-Bausteine in Avalonia. Das einzige im Paketindex gefundene Paket ist `11.0.0-preview8`. Sein Manifest deklariert MIT und nennt die entsprechende Avalonia-11-Vorschau als Abhängigkeit. Historischer Verweis, kein Beispiel für aktuelle Projekte und nicht mit Avalonia 12 geprüft.
 
 [NuGet-Vorschau](https://www.nuget.org/packages/CatML/11.0.0-preview8) · [Archiviertes Repository](https://github.com/wieslawsoltes/CatML)
+
+## MediaPlayer.Controls
+
+**NuGet-Paket 12.2.0 · .NET 10 · Avalonia 12 · MIT laut Paketmanifest**
+
+Das Control bettet Audio- und Videowiedergabe in eine Avalonia-Oberfläche ein. Das Paketmanifest nennt Avalonia 12.2.0 und LibVLCSharp 3.9.6; native Wiedergabe hängt vom gewählten Backend und von der Plattform ab. Nicht mit dem separat entwickelten [MediaPlayer.Avalonia](#mediaplayer-avalonia) verwechseln. Wiedergabe und native Abhängigkeiten wurden nicht geprüft.
+
+[NuGet-Paket](https://www.nuget.org/packages/MediaPlayer.Controls/12.2.0) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/MediaPlayer/blob/ada66ae8b6fa416f02a036526f384c052493f604/src/MediaPlayer.Controls/MediaPlayer.Controls.csproj)
+
+## ChatGPT.UI
+
+**Historisches NuGet-Paket 1.0.0-preview.21 · .NET 7 · Avalonia 11 · MIT laut Paketmanifest**
+
+Eine von der Community entwickelte Avalonia-Oberfläche für einen OpenAI-Client, kein offizielles OpenAI-Paket. Die veröffentlichte Vorschau verwendet .NET 7 und Avalonia 11.0.0. Der später gesichtete Projektstand verwendet bereits .NET 9 und ist nicht der Nachweis für die veröffentlichte Vorschau. Die aktuelle API-Anbindung wurde nicht getestet.
+
+[NuGet-Paket](https://www.nuget.org/packages/ChatGPT.UI/1.0.0-preview.21) · [Spätere Projektdatei](https://github.com/wieslawsoltes/ChatGPT/blob/2fbff988695f514378b269dff082e895eead0a03/src/ChatGPT.UI/ChatGPT.UI.csproj)
