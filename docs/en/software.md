@@ -921,3 +921,11 @@ The experiment explores generating C# instead of IL with XamlX for Avalonia. Its
 The integration package connects the VelloSharp renderer to Avalonia and has separate dependencies for shared Avalonia components and the Winit host. `VelloSharp.Avalonia.Vello` and `VelloSharp.Avalonia.Core` are published as `0.5.0-alpha.3` for .NET 8 and list Avalonia 11.3.6. The Core manifest declares MIT; the Vello adapter manifest has no license field. The repository license alone does not clear the package and its native distribution components for adoption. Historical reference, not tested with Avalonia 12.
 
 [Vello adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core package](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archived repository](https://github.com/wieslawsoltes/VelloSharp)
+
+## XamlG
+
+**NuGet package · XAML compiler and Avalonia integration**
+
+`XamlG.Avalonia` bundles the XAML-to-C# source generator and the Avalonia runtime integration. It is not a control. The checked release, `0.1.0`, targets .NET 10. The separate `XamlG.AvaloniaRuntime` package uses private APIs and requires exactly Avalonia **12.1.3**. That does not establish compatibility with the Casebook's Avalonia 12.2.1 reference version. Both package manifests declare MIT; the distributed contents and transitive dependencies were not cleared for adoption. Reference only: the Casebook did not install or run either package.
+
+[XamlG.Avalonia 0.1.0](https://www.nuget.org/packages/XamlG.Avalonia/0.1.0) · [Runtime package 0.1.0](https://www.nuget.org/packages/XamlG.AvaloniaRuntime/0.1.0) · [Exact Avalonia dependency in source](https://github.com/wieslawsoltes/XamlG/blob/4fd0d7f6275e4add8bfe7b62c9adb648a04ffb32/src/XamlG.AvaloniaRuntime/XamlG.AvaloniaRuntime.csproj)
