@@ -929,3 +929,27 @@ Das Integrationspaket bindet den VelloSharp-Renderer an Avalonia an und hat getr
 `XamlG.Avalonia` bündelt den XAML-zu-C#-Generator und die Avalonia-Laufzeitanbindung. Es ist kein Control. Die geprüfte Version `0.1.0` zielt auf .NET 10. Das separate Paket `XamlG.AvaloniaRuntime` verlangt wegen verwendeter privater APIs exakt Avalonia **12.1.3**. Daraus folgt keine Kompatibilität mit der Avalonia-Referenzversion 12.2.1 des Casebooks. Die beiden Paketmanifeste deklarieren MIT; ihre ausgelieferten oder transitiven Bestandteile wurden nicht zur Übernahme geprüft. Nur verlinkt; kein Paket installiert und keine Laufzeit getestet.
 
 [XamlG.Avalonia 0.1.0](https://www.nuget.org/packages/XamlG.Avalonia/0.1.0) · [Laufzeitpaket 0.1.0](https://www.nuget.org/packages/XamlG.AvaloniaRuntime/0.1.0) · [Exakte Avalonia-Abhängigkeit im Quellcode](https://github.com/wieslawsoltes/XamlG/blob/4fd0d7f6275e4add8bfe7b62c9adb648a04ffb32/src/XamlG.AvaloniaRuntime/XamlG.AvaloniaRuntime.csproj)
+
+## ProTranslate
+
+**NuGet-Paket · Lokalisierung in Avalonia**
+
+`ProTranslate.Avalonia` verbindet XAML-Oberflächen mit den Lokalisierungsfunktionen von ProTranslate. Der Adapter unterstützt Sprachwechsel zur Laufzeit und die Leserichtung der Oberfläche. Das geprüfte Paket `0.1.0` zielt auf .NET 10, deklariert MIT und nennt Avalonia 12.0.2 als Abhängigkeit. Das ist kein Kompatibilitätsnachweis für Avalonia 12.2.1. Das Casebook verlinkt den Adapter, installiert ihn aber nicht.
+
+[NuGet-Paket 0.1.0](https://www.nuget.org/packages/ProTranslate.Avalonia/0.1.0) · [Avalonia-Adapter am Paket-Commit](https://github.com/wieslawsoltes/ProTranslate/blob/67459802956df98f2ef8d921de1ec2aaf3cfd387/src/ProTranslate.Avalonia/ProTranslate.Avalonia.csproj)
+
+## Chrome.DevTools.Avalonia
+
+**NuGet-Pakete · Entwicklungsdiagnostik**
+
+CDP bietet eine Diagnoseanbindung für Avalonia. Für Avalonia 12 gibt es `Chrome.DevTools.Avalonia` als Version `0.1.0` für .NET 10; das Manifest nennt Avalonia 12.0.5. Die getrennte Vorschau für Avalonia 11, `Chrome.DevTools.Avalonia.v11` in Version `0.1.0-preview.34`, zielt ebenfalls auf .NET 10 und verlangt Avalonia ab 11.0.13, aber unter 12.0.0. Beide Manifeste deklarieren MIT. Nur ein Katalogverweis: keine Installation, keine Laufzeitprüfung und keine Empfehlung zur Aktivierung in ausgelieferten Apps.
+
+[Avalonia-12-Paket](https://www.nuget.org/packages/Chrome.DevTools.Avalonia/0.1.0) · [Avalonia-11-Vorschau](https://www.nuget.org/packages/Chrome.DevTools.Avalonia.v11/0.1.0-preview.34) · [Repository](https://github.com/wieslawsoltes/CDP)
+
+## CatML
+
+**Historisches NuGet-Paket · Alternative XAML-Bausteine**
+
+CatML ist ein archiviertes Experiment für alternative XAML-Bausteine in Avalonia. Das einzige im Paketindex gefundene Paket ist `11.0.0-preview8`. Sein Manifest deklariert MIT und nennt die entsprechende Avalonia-11-Vorschau als Abhängigkeit. Historischer Verweis, kein Beispiel für aktuelle Projekte und nicht mit Avalonia 12 geprüft.
+
+[NuGet-Vorschau](https://www.nuget.org/packages/CatML/11.0.0-preview8) · [Archiviertes Repository](https://github.com/wieslawsoltes/CatML)
