@@ -969,3 +969,11 @@ Das Control bettet Audio- und Videowiedergabe in eine Avalonia-Oberfläche ein. 
 Eine von der Community entwickelte Avalonia-Oberfläche für einen OpenAI-Client, kein offizielles OpenAI-Paket. Die veröffentlichte Vorschau verwendet .NET 7 und Avalonia 11.0.0. Der später gesichtete Projektstand verwendet bereits .NET 9 und ist nicht der Nachweis für die veröffentlichte Vorschau. Die aktuelle API-Anbindung wurde nicht getestet.
 
 [NuGet-Paket](https://www.nuget.org/packages/ChatGPT.UI/1.0.0-preview.21) · [Spätere Projektdatei](https://github.com/wieslawsoltes/ChatGPT/blob/2fbff988695f514378b269dff082e895eead0a03/src/ChatGPT.UI/ChatGPT.UI.csproj)
+
+## VirtualPanel
+
+**Historisches NuGet-Paket 11.2.0 · virtuelles Scroll-Panel · MIT laut Paketmanifest**
+
+Ein Panel für scrollbare Listen, das Einträge im sichtbaren Bereich darstellt. Das Paketmanifest von 11.2.0 verlangt Avalonia ab 11.2.0 und verweist auf einen Commit in DataBox. Das separat archivierte Repository `VirtualPanel` zeigt dagegen die ältere Avalonia-0.10.11-Linie; es ist nicht der Quellstand dieses Pakets. Nur Katalogverweis. Laufzeit, Scrollverhalten und Avalonia 12 wurden nicht geprüft.
+
+[NuGet-Paket](https://www.nuget.org/packages/VirtualPanel/11.2.0) · [Projektdatei am Paket-Commit](https://github.com/wieslawsoltes/DataBox/blob/f0ae8fda7aecea3ba4c71814ee33feb2ac9d9575/src/VirtualPanel/VirtualPanel.csproj) · [Älteres archiviertes Projekt](https://github.com/wieslawsoltes/VirtualPanel/blob/e4c65d3ec7d94ffa7a37f5779cccb4b01d2ab245/src/VirtualPanel/VirtualPanel.csproj)
