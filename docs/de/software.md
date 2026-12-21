@@ -905,3 +905,19 @@ Das Desktop-Projekt für .NET 8 und Avalonia 11.3.8 trennt Design-Oberfläche, D
 Das Experiment erkundet, wie XamlX für Avalonia C#-Code statt IL erzeugen kann. Die .NET-8-Integration bindet Compiler-Erweiterungen aus einem eingebundenen Avalonia-Quellstand ein. Daraus folgt kein eigenständiger, für aktuelle Avalonia-Versionen getesteter Generator. Unter `XamlToCSharp.Avalonia` wurde kein öffentliches NuGet gefunden; der Verweis ist zum Lesen des Compileraufbaus gedacht.
 
 [Compiler-Aufbau](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/README.md) · [Avalonia-Anbindung](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/src/XamlToCSharp.Avalonia/XamlToCSharp.Avalonia.csproj)
+
+## ProGPU
+
+**NuGet-Vorschau · WebGPU-Rendering und Desktop-Fenster**
+
+`ProGPU.Avalonia.Rendering` setzt bei der Darstellung an. `ProGPU.Avalonia.SilkNet` übernimmt Desktop-Fenster, Eingabe und Präsentation über Silk.NET. Es sind getrennte Pakete, keine Controls. Beide Paketfamilien veröffentlichen unter derselben jeweiligen Paket-ID eine Linie für Avalonia 11.3.20 und eine für 12.1.1. Die geprüften Vorschauen `11.3.20-preview.70` und `12.1.1-preview.70` sind für .NET 10 und deklarieren MIT. Die Linien nicht mischen. GPU, Treiber und native Paketbestandteile wurden im Casebook nicht getestet.
+
+[Rendering für Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/11.3.20-preview.70) · [Silk.NET für Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/11.3.20-preview.70) · [Rendering für Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/12.1.1-preview.70) · [Silk.NET für Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/12.1.1-preview.70)
+
+## VelloSharp
+
+**Archiviertes Projekt · ältere NuGet-Alpha**
+
+Das Integrationspaket bindet den VelloSharp-Renderer an Avalonia an und hat getrennte Abhängigkeiten für die gemeinsamen Avalonia-Bausteine und den Winit-Host. `VelloSharp.Avalonia.Vello` und `VelloSharp.Avalonia.Core` sind als `0.5.0-alpha.3` für .NET 8 veröffentlicht und nennen Avalonia 11.3.6. Das Core-Manifest deklariert MIT; das Manifest des Vello-Adapters hat kein Lizenzfeld. Aus der Repository-Lizenz allein folgt keine Freigabe zur Übernahme des Pakets und seiner nativen Lieferbestandteile. Historischer Verweis, kein Test mit Avalonia 12.
+
+[Vello-Adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core-Paket](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archiviertes Repository](https://github.com/wieslawsoltes/VelloSharp)

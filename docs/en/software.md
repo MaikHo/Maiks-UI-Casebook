@@ -905,3 +905,19 @@ The .NET 8 and Avalonia 11.3.8 desktop project separates its design surface, doc
 The experiment explores generating C# instead of IL with XamlX for Avalonia. Its .NET 8 integration links compiler extensions from a bundled Avalonia checkout. This does not establish a standalone generator that runs on current Avalonia releases. No public NuGet was found under `XamlToCSharp.Avalonia`; the link is for reading the compiler design.
 
 [Compiler design](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/README.md) · [Avalonia integration](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/src/XamlToCSharp.Avalonia/XamlToCSharp.Avalonia.csproj)
+
+## ProGPU
+
+**NuGet preview · WebGPU rendering and desktop windowing**
+
+`ProGPU.Avalonia.Rendering` provides the rendering platform. `ProGPU.Avalonia.SilkNet` handles desktop windows, input and presentation via Silk.NET. They are separate packages, not controls. Each package ID has one release line for Avalonia 11.3.20 and another for 12.1.1. The checked `11.3.20-preview.70` and `12.1.1-preview.70` builds target .NET 10 and declare MIT. Do not mix the release lines. The Casebook did not test GPUs, drivers or native package contents.
+
+[Rendering for Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/11.3.20-preview.70) · [Silk.NET for Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/11.3.20-preview.70) · [Rendering for Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/12.1.1-preview.70) · [Silk.NET for Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/12.1.1-preview.70)
+
+## VelloSharp
+
+**Archived project · historical NuGet alpha**
+
+The integration package connects the VelloSharp renderer to Avalonia and has separate dependencies for shared Avalonia components and the Winit host. `VelloSharp.Avalonia.Vello` and `VelloSharp.Avalonia.Core` are published as `0.5.0-alpha.3` for .NET 8 and list Avalonia 11.3.6. The Core manifest declares MIT; the Vello adapter manifest has no license field. The repository license alone does not clear the package and its native distribution components for adoption. Historical reference, not tested with Avalonia 12.
+
+[Vello adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core package](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archived repository](https://github.com/wieslawsoltes/VelloSharp)
