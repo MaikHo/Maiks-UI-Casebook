@@ -953,3 +953,19 @@ CDP provides diagnostics integration for Avalonia. The Avalonia 12 package, `Chr
 CatML is an archived experiment with alternative XAML building blocks for Avalonia. The only version found in the package index is `11.0.0-preview8`. Its manifest declares MIT and lists the matching Avalonia 11 preview as a dependency. Historical reference, not an example for current projects and not tested with Avalonia 12.
 
 [NuGet preview](https://www.nuget.org/packages/CatML/11.0.0-preview8) · [Archived repository](https://github.com/wieslawsoltes/CatML)
+
+## MediaPlayer.Controls
+
+**NuGet package 12.2.0 · .NET 10 · Avalonia 12 · MIT per package manifest**
+
+This control embeds audio and video playback in an Avalonia interface. The package manifest lists Avalonia 12.2.0 and LibVLCSharp 3.9.6; native playback depends on the selected backend and platform. This is separate from [MediaPlayer.Avalonia](#mediaplayer-avalonia). Playback and native dependencies were not tested.
+
+[NuGet package](https://www.nuget.org/packages/MediaPlayer.Controls/12.2.0) · [Reviewed project file](https://github.com/wieslawsoltes/MediaPlayer/blob/ada66ae8b6fa416f02a036526f384c052493f604/src/MediaPlayer.Controls/MediaPlayer.Controls.csproj)
+
+## ChatGPT.UI
+
+**Historical NuGet package 1.0.0-preview.21 · .NET 7 · Avalonia 11 · MIT per package manifest**
+
+A community-developed Avalonia interface for an OpenAI client, not an official OpenAI package. The published preview uses .NET 7 and Avalonia 11.0.0. The later project snapshot already targets .NET 9 and does not establish what shipped in the preview. The current API integration was not tested.
+
+[NuGet package](https://www.nuget.org/packages/ChatGPT.UI/1.0.0-preview.21) · [Later project file](https://github.com/wieslawsoltes/ChatGPT/blob/2fbff988695f514378b269dff082e895eead0a03/src/ChatGPT.UI/ChatGPT.UI.csproj)
