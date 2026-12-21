@@ -993,3 +993,19 @@ Ein Werkzeug zur Anzeige der Speicherplatzbelegung. In der Hauptansicht zeigt ei
 Ein Git-Client mit getrennten Ansichten zum Vergleichen und Zusammenführen. Die Diff-Ansicht nutzt AvaloniaEdit und bietet verschiedene Vergleichs- und Darstellungsmodi. Dock.Avalonia 11.3.9 ist in der Projektdatei eingetragen. Am Quellcode lässt sich der Einbau eines Editors in eine Oberfläche mit andockbaren Ansichten nachvollziehen. Das Repository steht unter MIT. Historischer Verweis, kein geprüfter Build und keine Abhängigkeit des Casebooks.
 
 [Repository](https://github.com/wieslawsoltes/Differ) · [Diff-Ansicht](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Views/Documents/DiffDocumentView.axaml) · [Projektdatei](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Differ.App.csproj)
+
+## Animator
+
+**Archivierte Desktop-Anwendung · .NET 6 · Avalonia-11-Vorschau**
+
+Animator ist ein früher Animationseditor. Seine XAML-Ansicht zeigt Stile, Animationen und Keyframes aus den ViewModels als Baum an. Der Quellstand nutzt Avalonia 11.0.0-preview3. Er zeigt, wie man den Editorbaum von seinen Daten trennt, ist aber kein Beispiel für heutige Avalonia-Projekte. Quelllizenz MIT; Anwendung und Abhängigkeiten wurden nicht ausgeführt oder übernommen.
+
+[Hauptansicht](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/Views/MainView.axaml) · [Animations-ViewModel](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/ViewModels/Animation/AnimationViewModel.cs) · [Projektdatei](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/Animator.csproj) · [Lizenz](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/LICENSE)
+
+## Draw2D
+
+**Archivierte Desktop-Anwendung · .NET 7 · Avalonia 11.0.6**
+
+Draw2D ist ein 2D-Zeicheneditor. Das Hauptfenster bindet die Editoransicht ein; ein separates Zeichenflächenmodell hält die Formen. Die gemeinsamen Build-Einstellungen legen Avalonia 11.0.6 und SkiaSharp 2.88.6 fest. Historischer Quellverweis unter MIT; weder ein Build noch die Laufzeit oder eine Übernahme von Abhängigkeiten wurden geprüft.
+
+[Hauptfenster](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/Views/MainWindow.axaml) · [Zeichenflächenmodell](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/ViewModels/Containers/CanvasContainer.cs) · [Build-Versionen](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/Directory.Build.props) · [Lizenz](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/LICENSE.txt)

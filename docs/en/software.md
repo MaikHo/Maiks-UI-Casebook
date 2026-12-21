@@ -993,3 +993,19 @@ A disk-usage explorer. Its main view combines a radial chart with breadcrumbs fo
 A Git desktop client with separate diff and merge views. The diff view uses AvaloniaEdit and exposes comparison and display modes; the app references Dock.Avalonia 11.3.9. The source is useful for studying an editor inside a dockable workspace. The repository has an MIT license. This is a historical reference, not a verified build or a dependency shipped with the Casebook.
 
 [Repository](https://github.com/wieslawsoltes/Differ) · [Diff view](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Views/Documents/DiffDocumentView.axaml) · [Project file](https://github.com/wieslawsoltes/Differ/blob/befa860e7c1077eb6d7dad15532ee09859532f95/src/Differ.App/Differ.App.csproj)
+
+## Animator
+
+**Archived desktop application · .NET 6 · Avalonia 11 preview**
+
+Animator is an early animation editor. Its XAML view uses a tree to display styles, animations and keyframes from the view models. The source targets Avalonia 11.0.0-preview3, so use it to study the separation of the editor tree and its data, not as a current Avalonia example. MIT source license; the application and its dependencies were not tested or adopted.
+
+[Main view](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/Views/MainView.axaml) · [Animation view model](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/ViewModels/Animation/AnimationViewModel.cs) · [Project file](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/Animator.csproj) · [License](https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/LICENSE)
+
+## Draw2D
+
+**Archived desktop application · .NET 7 · Avalonia 11.0.6**
+
+Draw2D is a 2D editor. Its main window hosts the editor view, while a separate canvas model holds the shapes. The shared build settings select Avalonia 11.0.6 and SkiaSharp 2.88.6. Historical source reference under MIT; no build, runtime or dependency adoption was verified.
+
+[Main window](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/Views/MainWindow.axaml) · [Canvas model](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/ViewModels/Containers/CanvasContainer.cs) · [Build versions](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/Directory.Build.props) · [License](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/LICENSE.txt)
