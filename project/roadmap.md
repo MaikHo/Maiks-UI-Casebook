@@ -185,3 +185,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **21.12.2026, #137:** Animator und Draw2D als archivierte Avalonia-Anwendungen in DE und EN einordnen. XAML-Baum, ViewModel bzw. Zeichenflächenmodell und feste Paketstände an Originaldateien belegen. DesignSpace als Uno-Projekt, Calendar und CupertinoTheme mangels Lizenzbeleg nur als Quellen einordnen. Keine Fremdsoftware, Pakete oder Assets übernommen.
 
 - **21.12.2026, #137:** ProDesigner als Alpha-Software mit GitHub-Release, TimelineAnimations Studio als archivierte C#/XAML-Anwendung und XamlPlayground mit getrennten NuGet-Paketen in DE und EN einordnen. Quellstand, Paketnachweis und Laufzeitgrenze getrennt ausweisen. Keine Installation oder Übernahme von Software, Paketen oder Assets.
+
+- **21.12.2026, #137:** Consolonia 12.1.4.21 in DE und EN als Avalonia-basierte Terminaloberfläche einordnen; auf das Originalprojekt und das veröffentlichte Metapaket verweisen, den Profil-Fork nicht doppeln. PriorityChart als historischen Quellbefund mit fehlender lokaler Ressourcenvoraussetzung im Issue dokumentieren. Keine Fremdsoftware installiert oder übernommen.

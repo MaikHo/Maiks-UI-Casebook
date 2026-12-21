@@ -1033,3 +1033,11 @@ Ein Animationseditor mit Zeitleiste. Im Hauptfenster sieht man, wie Befehle zum 
 Ein interaktiver XAML-Editor mit Vorschau. Im dokumentierten Designmodus bearbeitet man das Layout, im Laufmodus lassen sich die Controls normal bedienen. NuGet nennt für die Editorbibliothek Avalonia ab 12.0.4 und führt die AvaloniaEdit-Minimap als separates Paket. Das Browserprojekt ist ein eigener Einstiegspunkt. Die Links sind Katalogverweise, kein Kompatibilitätsnachweis für die Avalonia-Version des Casebooks.
 
 [Editorbibliothek auf NuGet](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Minimap auf NuGet](https://www.nuget.org/packages/XamlPlayground.AvaloniaEdit.Minimap/0.1.0) · [Paketversionen im Quellcode](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/Directory.Packages.props) · [Browserprojekt](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/src/XamlPlayground.Browser/XamlPlayground.Browser.csproj)
+
+## Consolonia
+
+**NuGet-Metapaket 12.1.4.21 · .NET 8 · Textoberfläche im Terminal**
+
+Consolonia nutzt Avalonia-Layout, XAML und Datenbindung für Textoberflächen im Terminal, nicht für ein natives Desktopfenster. Der Einstieg der Gallery verwendet `StartWithConsoleLifetime`; das Metapaket bündelt mehrere Consolonia-Komponenten. Ein Terminal bietet nicht alle Darstellungs- und Eingabefunktionen eines Desktopfensters. Der Community-Fork ist kein zweiter Paketanbieter. MIT-Quelllizenz; nur als Katalogverweis, nicht im Casebook installiert oder ausgeführt.
+
+[NuGet-Metapaket](https://www.nuget.org/packages/Consolonia/12.1.4.21) · [C#-Einstieg der Gallery](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia.Gallery/Program.cs) · [Paketdefinition](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia/Consolonia.csproj) · [Terminalgrenzen](https://github.com/Consolonia/Consolonia/wiki/Errors) · [MIT-Quelllizenz](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/LICENSE)
