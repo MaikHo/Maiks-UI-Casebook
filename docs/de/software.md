@@ -1009,3 +1009,27 @@ Animator ist ein früher Animationseditor. Seine XAML-Ansicht zeigt Stile, Anima
 Draw2D ist ein 2D-Zeicheneditor. Das Hauptfenster bindet die Editoransicht ein; ein separates Zeichenflächenmodell hält die Formen. Die gemeinsamen Build-Einstellungen legen Avalonia 11.0.6 und SkiaSharp 2.88.6 fest. Historischer Quellverweis unter MIT; weder ein Build noch die Laufzeit oder eine Übernahme von Abhängigkeiten wurden geprüft.
 
 [Hauptfenster](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/Views/MainWindow.axaml) · [Zeichenflächenmodell](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/src/Draw2D/ViewModels/Containers/CanvasContainer.cs) · [Build-Versionen](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/Directory.Build.props) · [Lizenz](https://github.com/wieslawsoltes/Draw2D/blob/e8b1c7e0b806a69e8e37b8b08247d92a706bd3b7/LICENSE.txt)
+
+## ProDesigner
+
+**Software im Alpha-Stand · .NET 10 · Avalonia 12.1.3**
+
+Ein visueller Editor für Avalonia. Die Alpha unterscheidet eine Browser-Vorschau mit ausgewählten Standardcontrols von der Projektauswertung und dem C#-Refactoring am Desktop. Das GitHub-Release enthält Desktop- und Web-Archive sowie separate Bibliothekspakete. Ein angehängtes Paket belegt keine Veröffentlichung auf NuGet.org. MIT-Quelllizenz; Build und Laufzeit wurden nicht geprüft.
+
+[GitHub-Release](https://github.com/wieslawsoltes/ProDesigner/releases/tag/v0.4.0-alpha.1) · [Build-Versionen](https://github.com/wieslawsoltes/ProDesigner/blob/44e6fdbd361f67249754c0ea85d5648ebedf093a/Directory.Build.props) · [Funktionsgrenzen](https://github.com/wieslawsoltes/ProDesigner/blob/44e6fdbd361f67249754c0ea85d5648ebedf093a/docs/capabilities.md)
+
+## TimelineAnimations Studio
+
+**Archivierte Desktop-Anwendung · .NET 9 · Avalonia 11.3.12**
+
+Ein Animationseditor mit Zeitleiste. Im Hauptfenster sieht man, wie Befehle zum Fokussieren von Bühne, Zeitleiste und Inspektor an das ViewModel angebunden sind. Der Arbeitsbereich nutzt Docking. Historischer Quellenverweis unter MIT, kein aktuelles Avalonia-Beispiel und keine geprüfte Anwendung.
+
+[Hauptfenster](https://github.com/wieslawsoltes/TimelineAnimations/blob/f32d6f6bcfb88e162e2a78f0c8b62699ad2b96bb/src/TimelineAnimations.App/Views/MainWindow.axaml) · [Projektdatei](https://github.com/wieslawsoltes/TimelineAnimations/blob/f32d6f6bcfb88e162e2a78f0c8b62699ad2b96bb/src/TimelineAnimations.App/TimelineAnimations.App.csproj) · [Lizenz](https://github.com/wieslawsoltes/TimelineAnimations/blob/f32d6f6bcfb88e162e2a78f0c8b62699ad2b96bb/LICENSE)
+
+## XamlPlayground
+
+**NuGet-Pakete 0.1.0 · .NET 10 · Avalonia 12**
+
+Ein interaktiver XAML-Editor mit Vorschau. Im dokumentierten Designmodus bearbeitet man das Layout, im Laufmodus lassen sich die Controls normal bedienen. NuGet nennt für die Editorbibliothek Avalonia ab 12.0.4 und führt die AvaloniaEdit-Minimap als separates Paket. Das Browserprojekt ist ein eigener Einstiegspunkt. Die Links sind Katalogverweise, kein Kompatibilitätsnachweis für die Avalonia-Version des Casebooks.
+
+[Editorbibliothek auf NuGet](https://www.nuget.org/packages/XamlPlayground/0.1.0) · [Minimap auf NuGet](https://www.nuget.org/packages/XamlPlayground.AvaloniaEdit.Minimap/0.1.0) · [Paketversionen im Quellcode](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/Directory.Packages.props) · [Browserprojekt](https://github.com/wieslawsoltes/XamlPlayground/blob/c3e9739a226e7ec5dfc2e34a6df55822f4a186dc/src/XamlPlayground.Browser/XamlPlayground.Browser.csproj)
