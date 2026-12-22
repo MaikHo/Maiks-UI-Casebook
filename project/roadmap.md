@@ -191,3 +191,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **22.12.2026, #137:** DesktopNotifications.Avalonia 1.3.1 als historischen Katalogverweis in DE und EN aufnehmen. Abhängigkeiten im veröffentlichten NuGet-Manifest und späteren Profil-Fork getrennt belegen. Kein Paket, Quellcode oder Asset übernommen.
 
 - **22.12.2026, #137:** Die eigenständige Community-Paketfamilie TreeDataGrid 12.2.0 in DE und EN abgrenzen. Drei Manifeste und der gemeinsame Quellcommit belegen das UI-Paket, den UI-unabhängigen Core und das Kompatibilitätspaket; nur eines der beiden UI-Pakete referenzieren. Die getrennte Paketidentität von AvaloniaUI bleibt sichtbar. Keine Fremdsoftware oder Abhängigkeiten installiert oder übernommen.
+
+- **23.12.2026, #137:** ACDParser, ACSParser/AcsEditor und AnimeNet anhand archivierter C#/Avalonia-Originaldateien einordnen; Avalonia Basic nur externer AGPL-Verweis. Quellstand, nicht belegte Paketveröffentlichung, Laufzeit- und Lizenzgrenzen in getrennten DE/EN-Einträgen. Keine Fremdsoftware, Bibliotheken oder Assets übernommen.

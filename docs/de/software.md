@@ -1059,3 +1059,36 @@ Diese eigenständige Community-Paketreihe zeigt hierarchische Daten mit Spalten 
 Die drei NuGet-Manifeste für 12.2.0 nennen denselben Quellcommit. Die beiden UI-Pakete deklarieren Avalonia 12.2.0, System.Reactive 5.0.0 und TreeDataGrid.Core 12.2.0; das Core-Paket nennt keine Paketabhängigkeiten. Die Quelllizenzen des Projekts und des ursprünglichen Upstreams sind MIT; die Manifeste enthalten kein `license`-Element. Keine Prüfung sämtlicher Lieferabhängigkeiten, keine Paketübernahme und kein eigener Laufzeittest.
 
 [UI-Paket 12.2.0](https://www.nuget.org/packages/TreeDataGrid.Controls.Avalonia/12.2.0) · [Core-Paket 12.2.0](https://www.nuget.org/packages/TreeDataGrid.Core/12.2.0) · [Kompatibilitätspaket 12.2.0](https://www.nuget.org/packages/TreeDataGrid/12.2.0) · [Paket- und Assembly-Identitäten](https://github.com/wieslawsoltes/TreeDataGrid/blob/7bc51164fb13f496b6f17f44d4400773960c4932/docs/avalonia-package.md) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/TreeDataGrid/blob/7bc51164fb13f496b6f17f44d4400773960c4932/licence.md) · [MIT-Upstream-Lizenz](https://github.com/wieslawsoltes/TreeDataGrid/blob/7bc51164fb13f496b6f17f44d4400773960c4932/LICENSE-AVALONIA)
+
+
+## ACDParser
+
+**Archiviertes Quellenprojekt · .NET 7 · Avalonia 11.0.0-preview5**
+
+Eine ältere C#-Anwendung zum Anzeigen von ACD-Animationsdaten. Die MainView verwendet mehrere typisierte `TreeDataTemplate`-Definitionen für Animationen, Frames und Zustände. Ein eigenes `TemplatedControl` namens `Player` übernimmt die animierten Daten über eine StyledProperty; das ControlTemplate verweist über `PART_BitmapControl` auf die Bitmap-Darstellung. Interessant als historisches Beispiel für hierarchische Daten und ControlTemplates. Die Quelle ist MIT-lizenziert; Nutzungsrechte an möglichen Animationsdaten und ausgelieferten Abhängigkeiten wurden nicht geprüft. Kein aktuelles Release, kein Paket und keine Kompatibilität mit Avalonia 12 belegt.
+
+[Projektdatei](https://github.com/wieslawsoltes/ACDParser/blob/2a252a5ea81261cf822baf1b6737fb461b385a86/ACDParser/ACDParser.csproj) · [MainView](https://github.com/wieslawsoltes/ACDParser/blob/2a252a5ea81261cf822baf1b6737fb461b385a86/ACDParser/Views/MainView.axaml) · [Player-Template](https://github.com/wieslawsoltes/ACDParser/blob/2a252a5ea81261cf822baf1b6737fb461b385a86/ACDParser/Controls/Player.axaml) · [Player-C#](https://github.com/wieslawsoltes/ACDParser/blob/2a252a5ea81261cf822baf1b6737fb461b385a86/ACDParser/Controls/Player.axaml.cs) · [MIT-Lizenz](https://github.com/wieslawsoltes/ACDParser/blob/2a252a5ea81261cf822baf1b6737fb461b385a86/LICENSE.txt)
+
+## ACSParser / AcsEditor
+
+**Archiviertes Quellenprojekt · .NET 8 · Avalonia 11.0.11**
+
+Das Repository trennt die UI-unabhängige Parserbibliothek von der Konsolenanwendung sowie den Avalonia-Programmen ACDParser und AcsEditor. Der Editor bindet den Navigationsbaum an typisierte Animationen und Frames und lädt das AnimationPlayer-Template als Style. Die Projektdatei der Parserbibliothek definiert das Paket `ACSParser` mit Versionspräfix 1.0.0 und Suffix beta.0; eine tatsächliche NuGet-Veröffentlichung ließ sich nicht belegen. Die Editor-Projektdatei enthält zusätzlich einen historischen MCP-SDK-Preview-Verweis, dessen Einsatz hier nicht getestet wurde. MIT-Quelllizenz; kein Programm, Datenformat oder Paket ausprobiert, keine Assets übernommen.
+
+[Parser-Projektdatei](https://github.com/wieslawsoltes/ACSParser/blob/592583ec03ed060cc7bdf513d8c6276f54dc420b/ACSParser/ACSParser.csproj) · [Editor-Projektdatei](https://github.com/wieslawsoltes/ACSParser/blob/592583ec03ed060cc7bdf513d8c6276f54dc420b/AcsEditor/AcsEditor.csproj) · [Editor-MainView](https://github.com/wieslawsoltes/ACSParser/blob/592583ec03ed060cc7bdf513d8c6276f54dc420b/AcsEditor/Views/MainView.axaml) · [App-Styles](https://github.com/wieslawsoltes/ACSParser/blob/592583ec03ed060cc7bdf513d8c6276f54dc420b/AcsEditor/App.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/ACSParser/blob/592583ec03ed060cc7bdf513d8c6276f54dc420b/LICENSE.TXT)
+
+## AnimeNet
+
+**Archiviertes Quellenprojekt · .NET 8 · Avalonia 11.0.***
+
+Laut Portierungsleitfaden ein C#-Port von anime.js 4.1.3. Das Repository trennt die Animationsbibliothek, die Avalonia-Beispielanwendung und Headless-Tests. Die Beispiel-View AnimatableFollowCursor zeigt eine Canvas-Oberfläche, deren Code-Behind Shapes erzeugt und Pointer- sowie Größenänderungen verarbeitet. Die Projektdateien verwenden eine variable Avalonia-Paketversion (`11.0.*`); damit ist keine bestimmte tatsächlich aufgelöste Version belegt. MIT-Quelllizenz, keine Vollständigkeit des Ports und keine NuGet-Veröffentlichung nachgewiesen. Keine Laufzeitprüfung oder Übernahme von Code oder Assets.
+
+[Portierungsleitfaden](https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/PORTING_GUIDE.md) · [Projektdatei der Bibliothek](https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/src/AnimeNet/AnimeNet.csproj) · [Beispiel-View](https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/samples/AnimeNet.Sample/AnimatableFollowCursorView.axaml) · [Code-Behind](https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/samples/AnimeNet.Sample/AnimatableFollowCursorView.axaml.cs) · [MIT-Lizenz](https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/LICENSE)
+
+## Avalonia Basic (BasicDemo)
+
+**Archivierte Beispielsoftware · AGPL-3.0 · nur verlinkt**
+
+Eine historische WYSIWYG-Editor-Anwendung mit PropertyGrid und ResizingAdorner. Die gemeinsame Build-Konfiguration nennt Avalonia 11.0.9 und das Hauptprojekt .NET 8. Das Projekt veranschaulicht die Trennung von Werkzeugleiste, Eigenschaftseditor und Zeichenfläche; es steht jedoch ausdrücklich unter AGPL-3.0. Daher nur ein externer Literatur- und Softwareverweis, kein Material für das MIT-Beispielangebot. Kein Code, keine Assets oder Pakete übernommen und keine aktuelle Laufzeitkompatibilität nachgewiesen.
+
+[Projektbeschreibung](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/README.md) · [Versionskonfiguration](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/Directory.Build.props) · [Hauptprojekt](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/AvaloniaBasicDemo/AvaloniaBasicDemo.csproj) · [AGPL-Lizenz](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/LICENSE)
