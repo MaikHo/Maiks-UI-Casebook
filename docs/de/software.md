@@ -1041,3 +1041,11 @@ Ein interaktiver XAML-Editor mit Vorschau. Im dokumentierten Designmodus bearbei
 Consolonia nutzt Avalonia-Layout, XAML und Datenbindung für Textoberflächen im Terminal, nicht für ein natives Desktopfenster. Der Einstieg der Gallery verwendet `StartWithConsoleLifetime`; das Metapaket bündelt mehrere Consolonia-Komponenten. Ein Terminal bietet nicht alle Darstellungs- und Eingabefunktionen eines Desktopfensters. Der Community-Fork ist kein zweiter Paketanbieter. MIT-Quelllizenz; nur als Katalogverweis, nicht im Casebook installiert oder ausgeführt.
 
 [NuGet-Metapaket](https://www.nuget.org/packages/Consolonia/12.1.4.21) · [C#-Einstieg der Gallery](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia.Gallery/Program.cs) · [Paketdefinition](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia/Consolonia.csproj) · [Terminalgrenzen](https://github.com/Consolonia/Consolonia/wiki/Errors) · [MIT-Quelllizenz](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/LICENSE)
+
+## DesktopNotifications.Avalonia
+
+**Historisches NuGet-Paket 1.3.1 · Juni 2023 · native Desktop-Benachrichtigungen**
+
+Die Bibliothek verschickt Systembenachrichtigungen, also Meldungen außerhalb des eigenen Fensters. Das veröffentlichte Paket deklariert MIT und nennt Avalonia ab 0.10.11 sowie getrennte Windows- und FreeDesktop-Adapter. Der später geprüfte Profil-Fork referenziert dagegen Avalonia 11.0.1. Das Paketmanifest enthält keinen Quellcommit; der Fork belegt nicht, woraus Paket 1.3.1 gebaut wurde. Das Original ist archiviert. Nur historischer Katalogverweis: keine Installation, kein Laufzeittest, keine bestätigte Kompatibilität mit Avalonia 11 oder 12.
+
+[NuGet-Paket und Abhängigkeiten](https://www.nuget.org/packages/DesktopNotifications.Avalonia/1.3.1#dependencies-body-tab) · [Archiviertes Original](https://github.com/pr8x/DesktopNotifications) · [Projektdatei des späteren Forks](https://github.com/wieslawsoltes/DesktopNotifications/blob/87210913337abfa25b790e75a9f2560e7c438a42/DesktopNotifications.Avalonia/DesktopNotifications.Avalonia.csproj)

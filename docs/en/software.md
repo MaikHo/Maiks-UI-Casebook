@@ -1041,3 +1041,11 @@ An interactive XAML editor with a preview. Its documented design mode edits the 
 Consolonia uses Avalonia layout, XAML and data binding for terminal text interfaces rather than native desktop windows. The Gallery entry point uses `StartWithConsoleLifetime`; the metapackage bundles several Consolonia components. Terminals do not provide every desktop rendering or input capability. The community fork is not a second package publisher. MIT source license; catalog reference only, not installed or run in the Casebook.
 
 [NuGet metapackage](https://www.nuget.org/packages/Consolonia/12.1.4.21) · [Gallery C# entry point](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia.Gallery/Program.cs) · [Package definition](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/src/Consolonia/Consolonia.csproj) · [Terminal limitations](https://github.com/Consolonia/Consolonia/wiki/Errors) · [MIT source license](https://github.com/Consolonia/Consolonia/blob/b47a39d1a857e72b121c5a0e4b294ece6963d094/LICENSE)
+
+## DesktopNotifications.Avalonia
+
+**Historical NuGet package 1.3.1 · June 2023 · native desktop notifications**
+
+The library sends system notifications outside the application's own window. The published package declares MIT and lists Avalonia 0.10.11 or later alongside separate Windows and FreeDesktop adapters. The later profile fork reviewed here references Avalonia 11.0.1 instead. The package manifest has no source commit; the fork does not establish what was used to build package 1.3.1. The original is archived. Historical catalog reference only: not installed or run, and compatibility with Avalonia 11 or 12 has not been verified.
+
+[NuGet package and dependencies](https://www.nuget.org/packages/DesktopNotifications.Avalonia/1.3.1#dependencies-body-tab) · [Archived original](https://github.com/pr8x/DesktopNotifications) · [Project file from the later fork](https://github.com/wieslawsoltes/DesktopNotifications/blob/87210913337abfa25b790e75a9f2560e7c438a42/DesktopNotifications.Avalonia/DesktopNotifications.Avalonia.csproj)
