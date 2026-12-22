@@ -187,3 +187,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **21.12.2026, #137:** ProDesigner als Alpha-Software mit GitHub-Release, TimelineAnimations Studio als archivierte C#/XAML-Anwendung und XamlPlayground mit getrennten NuGet-Paketen in DE und EN einordnen. Quellstand, Paketnachweis und Laufzeitgrenze getrennt ausweisen. Keine Installation oder Übernahme von Software, Paketen oder Assets.
 
 - **21.12.2026, #137:** Consolonia 12.1.4.21 in DE und EN als Avalonia-basierte Terminaloberfläche einordnen; auf das Originalprojekt und das veröffentlichte Metapaket verweisen, den Profil-Fork nicht doppeln. PriorityChart als historischen Quellbefund mit fehlender lokaler Ressourcenvoraussetzung im Issue dokumentieren. Keine Fremdsoftware installiert oder übernommen.
+
+- **22.12.2026, #137:** DesktopNotifications.Avalonia 1.3.1 als historischen Katalogverweis in DE und EN aufnehmen. Abhängigkeiten im veröffentlichten NuGet-Manifest und späteren Profil-Fork getrennt belegen. Kein Paket, Quellcode oder Asset übernommen.
