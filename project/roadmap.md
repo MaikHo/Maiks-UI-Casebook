@@ -197,3 +197,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **23.12.2026, #137:** Diagnostics Visualizer als Avalonia-Diagnose-Quellenprojekt und DevToolsBannerRemover als archiviertes, veraltetes Paket in beiden Sprachfassungen einordnen. Versionsquelle, NuGet-Manifest und Build-Eingriffe unterscheiden. CounterformStudio bleibt ein Browserprojekt mit vendorten Avalonia-WebView-Adaptern als Quellenverweisen; keine Software, Bibliotheken oder Assets übernommen.
 
 - **23.12.2026, #137:** FastDraw2D und FastSkiaSharp in DE/EN als Rendering- bzw. Benchmark-Quellenprojekte einordnen. Avalonia- und SkiaSharp-Referenzversionen, konkrete Controls, externe Submodule und unverifizierte Laufzeit- bzw. Leistungsbehauptungen getrennt dokumentieren. Draw, DxfMatrixSaver und ExpressionCalc mangels Lizenzbeleg nur in der Quellensichtung führen. Keine Fremdsoftware, Bibliotheken oder Assets übernommen.
+
+
+- **23.12.2026, #137:** Glass als archivierte Quelle für Attached Properties und plattformspezifische Fenstermaterialien einordnen; GridWeb als WebView-Adapter mit getrennten JavaScript- und .NET-Versionsständen dokumentieren. Beide in DE und EN mit gepinnten Originaldateien, Quelllizenz und nicht nachgewiesenem NuGet-Adapterpaket. Keine Fremdsoftware installiert oder übernommen; keine native Ausführung oder Transitivlizenzprüfung.
