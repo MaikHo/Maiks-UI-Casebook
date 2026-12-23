@@ -209,3 +209,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 - **23.12.2026, #137:** MigrateToWinUI als Analyse-/Migrationswerkzeug sowie die voneinander getrennten historischen Avalonia-0.10-Projekte Paint und Painter in DE/EN katalogisieren. Analyse/Vorschau/Änderungen und fehlende praktische Migrationserprobung trennen; bei Paint nicht implementierte Commands und bei Painter historische Skia-API ausdrücklich markieren. Gepinnte Originaldateien und Quelllizenzen, keine Fremdsoftware installiert oder übernommen.
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): PhotosSharp (archivierter DI-/Navigations-Quellstand) und ProPDF (Entwicklungsvorschau mit Avalonia-Adapter) als getrennte DE-/EN-Katalogverweise. Nur Originalquellen, keine fremden Lieferbestandteile; native Ausführung und Sicherheitsfunktionen nicht geprüft. Exakte Tests und öffentliche Abnahme im PR.
+
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): RichTextWeb (WebView-Adapter, 0.5.0) und Scratch (archiviertes Avalonia-Experiment, 0.6.0) als versionsgebundene Katalogverweise in [DE](../docs/de/software.md#richtextweb) und [EN](../docs/en/software.md#richtextweb). Keine Fremdsoftware oder Assets übernommen; Quellenprüfung, kein Laufzeitnachweis.
