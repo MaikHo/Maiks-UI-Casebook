@@ -1295,3 +1295,47 @@ Cross-framework layout library with a framework-neutral core and Avalonia adapte
 Spring animation visualization: `SpringEasing` derives from `Easing` and delegates progress calculation to a Spring object. `SpringGraph` uses styled properties for mass, stiffness, damping and initial velocity; changes regenerate the graph points. The inspected tree does not contain a root license file. Historical source reference only, no code adoption or claim of physical accuracy.
 
 [project](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringDemo.csproj) · [SpringEasing](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/Animation/SpringEasing.cs) · [SpringGraph](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringGraph.cs)
+
+## SqlExtensions
+
+**Archived desktop app · .NET 7 · Avalonia 11.0.0**
+
+Small SQLite bookmarking application using Microsoft.Data.Sqlite 7.0.13. Framework initialization creates the main window directly; its code-behind calls InitializeComponent. A historical reference for local persistence, not evidence of production readiness. MIT source license; not executed.
+
+[README.md](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/README.md) · [SqlExtensions.csproj](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/SqlExtensions/SqlExtensions.csproj) · [App.axaml.cs](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/SqlExtensions/App.axaml.cs) · [LICENSE](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/LICENSE)
+
+
+## SvgML
+
+**Archived source project · Avalonia 11.3.6**
+
+SVG elements as XAML controls with styles and keyframe animations. The library declares 11.3.6-alpha.9, while the demo references 11.0.0-alpha.9; this does not establish a shared published package version. The README points to Svg.Skia as successor. MIT source license; historical reference only, no package adoption.
+
+[README.md](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/README.md) · [SvgML.csproj](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/SvgML/SvgML.csproj) · [Demo.csproj](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/Demo/Demo.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/Demo/MainWindow.axaml) · [LICENSE.md](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/LICENSE.md)
+
+
+## Tessera
+
+**Desktop source project · .NET 10 · Avalonia 12.1.1 · 0.2.0-preview.1**
+
+Terminal workspace with docking, multiple windows and RoyalTerminal 0.5.2. MainWindow creates ShellController and DockHost, places the latter in DockSurface and binds commands to menus. Source reference for UI architecture; no root license file in the examined tree. No operational recommendation or verification of SSH, SFTP, keys or security features.
+
+[README.md](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/README.md) · [Directory.Build.props](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/Directory.Build.props) · [Tessera.App.csproj](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/src/Tessera.App/Tessera.App.csproj) · [MainWindow.axaml.cs](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/src/Tessera.App/Views/MainWindow.axaml.cs)
+
+
+## TestCustomDrawing
+
+**Archived rendering experiment · .NET 6 · Avalonia 0.10.999 CI beta**
+
+Overrides Control.Render and submits a custom ICustomDrawOperation to the historical DrawingContext. The render path checks for a Skia context and draws a layer with a blur filter. Historical private or version-dependent rendering APIs; no root license file or claim of current control compatibility.
+
+[TestCustomDrawing.csproj](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/TestCustomDrawing.csproj) · [CustomControl.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomControl.cs) · [CustomDrawOp.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomDrawOp.cs)
+
+
+## TextFlow
+
+**Archived source project · .NET 9 · Avalonia 11.3.6**
+
+FlowDocument model, renderer and RichTextBox editor. The sample view model creates a document through a factory and mutates it via ICommand; the editor connects Document through TemplateBinding to the RichTextPresenter inside a ScrollViewer. The document project enables unstable private Avalonia APIs, and no root license file is present in the inspected tree. Historical source reference only, no adoption.
+
+[README.md](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/README.md) · [TextFlow.Document.csproj](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document/TextFlow.Document.csproj) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document.Sample/ViewModels/MainWindowViewModel.cs) · [Generic.axaml](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Editor/Themes/Generic.axaml)
