@@ -906,6 +906,14 @@ The experiment explores generating C# instead of IL with XamlX for Avalonia. Its
 
 [Compiler design](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/README.md) · [Avalonia integration](https://github.com/wieslawsoltes/XamlToCSharp/blob/f078ed1bf08222a1bb2328f8c78f8ce1f1d0cb6b/src/XamlToCSharp.Avalonia/XamlToCSharp.Avalonia.csproj)
 
+## XamlX
+
+**Compiler source project · not a control or installation guide**
+
+Avalonia uses XamlX as its XAML compiler. During a build, XAML documents are translated into instructions for creating and populating objects. XamlX is not tied to Avalonia: a host supplies language type mappings and compiler transformations as needed. The reviewed upstream source targets .NET 10, .NET 8 and .NET Standard 2.0; the separate Cecil backend references Mono.Cecil 0.11.5. MIT root license. No package was added and no compiler was run; integration with a specific Avalonia version requires separate verification.
+
+[Compiler documentation](https://github.com/kekekeks/XamlX/blob/f28a1415b91e1161e78f3caeee4705ba38e4f730/README.md) · [Compiler project](https://github.com/kekekeks/XamlX/blob/f28a1415b91e1161e78f3caeee4705ba38e4f730/src/XamlX/XamlX.csproj) · [Cecil backend](https://github.com/kekekeks/XamlX/blob/f28a1415b91e1161e78f3caeee4705ba38e4f730/src/XamlX.IL.Cecil/XamlX.IL.Cecil.csproj)
+
 ## ProGPU
 
 **NuGet preview · WebGPU rendering and desktop windowing**
