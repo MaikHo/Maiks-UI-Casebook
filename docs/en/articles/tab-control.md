@@ -35,3 +35,5 @@ Headless checks covered the initial object and visible detail, a click on the se
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: TabControl.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TabControl.cs)
+
+- Historical context, not a template to copy: [TabHeaderExample (Avalonia 0.10.7, 2021)](https://github.com/grokys/TabHeaderExample/blob/5604972ead91962ef05811ae9a9ef3723b4a2dba/MainWindow.axaml.cs) creates an explicit `TabItem` with a header object containing a title and image; the [application-level DataTemplate](https://github.com/grokys/TabHeaderExample/blob/5604972ead91962ef05811ae9a9ef3723b4a2dba/App.axaml) renders the header. This differs from the current `ItemsSource` sample above. No root license file or image rights verified; link only, no code or asset adopted.
