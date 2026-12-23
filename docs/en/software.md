@@ -1092,3 +1092,19 @@ The porting guide describes this as a C# port of anime.js 4.1.3. The repository 
 A historical WYSIWYG editor application with a property grid and resizing adorners. Its shared build configuration specifies Avalonia 11.0.9 and its main project targets .NET 8. The project illustrates the separation of the toolbox, property editor and design surface but explicitly uses the AGPL-3.0 license. It is an external software reference only, not material for the MIT example collection. No code, assets or packages were adopted, and current runtime compatibility was not established.
 
 [Project description](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/README.md) · [Version configuration](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/Directory.Build.props) · [Main project](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/AvaloniaBasicDemo/AvaloniaBasicDemo.csproj) · [AGPL license](https://github.com/wieslawsoltes/BasicDemo/blob/eb32b2acf8ef0c2d24ef8d886d43496aa584e7f5/LICENSE)
+
+## Diagnostics Visualizer
+
+**Source version 0.1.0-alpha.17 · .NET 8 / .NET 10 · Avalonia 11.3.22**
+
+A diagnostic tool for Avalonia applications: the source separates recording, transport, analysis, and visualization. The Avalonia agent references the runtime and transport libraries, while the desktop entry point uses .NET 10. According to the project documentation, instrumentation modifies application output copies; it is not a read-only viewer. The README describes the browser view as starting with synthetic example data rather than a live application. The official NuGet index did not confirm a package for `DiagnosticsVisualizer.Agent.Avalonia`; the version comes from the source, and the GitHub release list was empty. MIT source license; no instrumentation was run and no dependencies were installed or adopted.
+
+[Project description](https://github.com/wieslawsoltes/DisgnosticsVisualizer/blob/3d40de6dc74828ddbb5efd3ff9e00307629340cb/README.md) · [Version configuration](https://github.com/wieslawsoltes/DisgnosticsVisualizer/blob/3d40de6dc74828ddbb5efd3ff9e00307629340cb/Directory.Build.props) · [Avalonia agent](https://github.com/wieslawsoltes/DisgnosticsVisualizer/blob/3d40de6dc74828ddbb5efd3ff9e00307629340cb/src/DiagnosticsVisualizer.Agent.Avalonia/DiagnosticsVisualizer.Agent.Avalonia.csproj) · [Desktop project](https://github.com/wieslawsoltes/DisgnosticsVisualizer/blob/3d40de6dc74828ddbb5efd3ff9e00307629340cb/src/DiagnosticsVisualizer.Desktop/DiagnosticsVisualizer.Desktop.csproj) · [MIT license](https://github.com/wieslawsoltes/DisgnosticsVisualizer/blob/3d40de6dc74828ddbb5efd3ff9e00307629340cb/LICENSE)
+
+## DevToolsBannerRemover
+
+**Archived and deprecated NuGet package 11.3.6-beta.1 · .NET 8**
+
+A historical reference to an extension that uses Fody to modify the Avalonia diagnostics interface at build time and hide a promotional banner. The published NuGet manifest declares MIT, Avalonia 11.3.6, Fody 6.9.3, and source commit `29f939e`; the later archived repository marks the project as deprecated. Build modifications and the license terms of the affected components require separate review. Not a recommendation for use; no installation, execution, or code adoption.
+
+[NuGet package](https://www.nuget.org/packages/DevToolsBannerRemover/11.3.6-beta.1) · [Historical GitHub release](https://github.com/wieslawsoltes/DevToolsBannerRemover/releases/tag/v11.3.6-beta.1) · [Later project description](https://github.com/wieslawsoltes/DevToolsBannerRemover/blob/4835add30325c19a39f1a0c4954bd92376371fb2/README.md) · [MIT source license](https://github.com/wieslawsoltes/DevToolsBannerRemover/blob/4835add30325c19a39f1a0c4954bd92376371fb2/LICENSE)
