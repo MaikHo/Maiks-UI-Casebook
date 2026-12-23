@@ -1543,3 +1543,35 @@ A graphical interface for observing .NET counters. The example combines an OxyPl
 The desktop viewer displays managed heap dumps using a shared data model. Published tool 1.1.111 identifies a .NET 10/Avalonia 12.1.2 source revision; the newer upstream commit uses .NET 11 and Avalonia 12.2.1. The old community fork uses .NET 7/Avalonia 11.0.2. Desktop, web viewer and separately packaged MCP server are distinct entry points upstream. MIT source license; no tool installation, heap dumps, actual data flows or MCP permissions tested.
 
 [NuGet 1.1.111](https://www.nuget.org/packages/dotnet-heapview/1.1.111) · [Package source revision](https://github.com/1hub/dotnet-heapview/blob/06d803c2472e8285a50da4701ca9a6681e59852c/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Newer desktop source](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Shared architecture](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/README.md)
+
+## FITS-Rating-Tool
+
+**Historical desktop application · Prerelease 0.1.0 · .NET 6 / Avalonia 0.10.11**
+
+A viewer for astronomical FITS files with automated grading and export. The original and older community fork use Avalonia, DataGrid and ReactiveUI; the reviewed original source lists Windows runtime identifiers. GPL-3.0: external reference only, no code or assets adopted. FITS processing and Avalonia 12 compatibility were not tested.
+
+[Original release](https://github.com/TheCyberBrick/FITS-Rating-Tool/releases/tag/v0.1.0) · [GUI project](https://github.com/TheCyberBrick/FITS-Rating-Tool/blob/f456d2a66f648d09de8b2a45e2bb36386331cc50/GuiApp/GuiApp.csproj) · [License](https://github.com/TheCyberBrick/FITS-Rating-Tool/blob/f456d2a66f648d09de8b2a45e2bb36386331cc50/COPYING)
+
+## GPU Reshape
+
+**Diagnostics application · Release v0.9.0-beta2 · .NET 8 / Avalonia 11.1.1 (source)**
+
+The studio of a GPU instrumentation project uses TreeDataGrid, AvaloniaEdit, Dock and GraphControl, among other components. The older fork used .NET 5/Avalonia 0.10.22; the reviewed original uses .NET 8/Avalonia 11.1.1. The root license contains MIT text, but GitHub classifies the overall project as NOASSERTION; delivered dependencies were not assessed. Source reference only, no instrumentation or execution.
+
+[Original release](https://github.com/GPUOpen-Tools/GPU-Reshape/releases/tag/v0.9.0-beta2) · [Studio project](https://github.com/GPUOpen-Tools/GPU-Reshape/blob/e1d747a5660d38dfbcad5f987c68fe2da8db2733/Source/UIX/Studio/Studio.csproj) · [Root license](https://github.com/GPUOpen-Tools/GPU-Reshape/blob/e1d747a5660d38dfbcad5f987c68fe2da8db2733/License.md)
+
+## ILSpy
+
+**Desktop development tool · Release 11.3 · .NET 10 / Avalonia 12.2.1**
+
+The cross-platform .NET decompiler has an Avalonia interface with an assembly tree, search view and text editor. Both release 11.3 and the newer central package list specify Avalonia 12.2.1. MIT source license. Reference only; no decompiler installed, assemblies analyzed, plugins or delivered components adopted.
+
+[Release 11.3](https://github.com/icsharpcode/ILSpy/releases/tag/v11.3) · [Release package versions](https://github.com/icsharpcode/ILSpy/blob/v11.3/Directory.Packages.props) · [Desktop project](https://github.com/icsharpcode/ILSpy/blob/822183c2b55bc54a191725de212b3435653175ca/ILSpy/ILSpy.csproj) · [MIT license](https://github.com/icsharpcode/ILSpy/blob/822183c2b55bc54a191725de212b3435653175ca/LICENSE)
+
+## LightBulb
+
+**Windows desktop application · Release 2.7.3 · Avalonia 12.1.4**
+
+Adjusts screen gamma according to the time of day. The Avalonia interface includes settings, hotkeys and a dashboard; platform integration is separate. Release 2.7.3 targets .NET 10 for Windows/Avalonia 12.1.4; the newer original source targets .NET 11 for Windows/Avalonia 12.2.1. The older community fork uses Avalonia 11.0.9. MIT source license. No screen control, installation or distribution assessment.
+
+[Release 2.7.3](https://github.com/Tyrrrz/LightBulb/releases/tag/2.7.3) · [Release package list](https://github.com/Tyrrrz/LightBulb/blob/2.7.3/Directory.Packages.props) · [Newer source](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/Directory.Packages.props) · [MIT license](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/License.txt)
