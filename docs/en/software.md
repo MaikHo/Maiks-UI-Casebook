@@ -1339,3 +1339,20 @@ Overrides Control.Render and submits a custom ICustomDrawOperation to the histor
 FlowDocument model, renderer and RichTextBox editor. The sample view model creates a document through a factory and mutates it via ICommand; the editor connects Document through TemplateBinding to the RichTextPresenter inside a ScrollViewer. The document project enables unstable private Avalonia APIs, and no root license file is present in the inspected tree. Historical source reference only, no adoption.
 
 [README.md](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/README.md) · [TextFlow.Document.csproj](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document/TextFlow.Document.csproj) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document.Sample/ViewModels/MainWindowViewModel.cs) · [Generic.axaml](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Editor/Themes/Generic.axaml)
+
+## TypedJint
+
+**Archived source project · .NET 10 · Avalonia 12.0.5 in the playground**
+
+The playground builds its UI directly in C# and displays JavaScript source, generated C# code, diagnostics and results in separate text boxes. The library declares MIT in its package manifest; no root license file was found. After building its UI, the playground explicitly starts a background download of external libraries and type definitions. No offline, security or compatibility verification, execution, or adoption.
+
+[README.md](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/README.md) · [TypedJint.csproj](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/src/TypedJint/TypedJint.csproj) · [TypedJint.Playground.csproj](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/samples/TypedJint.Playground/TypedJint.Playground.csproj) · [MainWindow.cs](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/samples/TypedJint.Playground/MainWindow.cs)
+
+
+## VectorPaint
+
+**Archived drawing application · .NET 6 · Avalonia 11.0.6**
+
+Drawing editor with ReactiveUI and separate Drawing, DrawingEditor and MainWindowViewModel. App creates the DataContext for the desktop or single-view lifetime. MainView binds Drawing, Tools and CurrentTool to VectorCanvas; toolbar commands bind to the editor. A useful source reference for view models, DataContext and custom drawing controls. MIT source license; no adoption or runtime verification.
+
+[VectorPaint.csproj](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/VectorPaint.csproj) · [App.axaml.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/App.axaml.cs) · [MainView.axaml](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/Views/MainView.axaml) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/ViewModels/MainWindowViewModel.cs) · [LICENSE](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/LICENSE)
