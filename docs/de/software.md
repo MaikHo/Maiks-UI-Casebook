@@ -1295,3 +1295,47 @@ Frameworkübergreifende Layout-Bibliothek mit frameworkneutralem Core und Avalon
 Visualisierung einer federbasierten Animation: `SpringEasing` leitet von `Easing` ab und delegiert die Fortschrittsberechnung an ein Spring-Objekt. `SpringGraph` verwendet Styled Properties für Masse, Steifigkeit, Dämpfung und Startgeschwindigkeit; Änderungen erzeugen die Graph-Punkte neu. Der geprüfte Tree enthält keine Stamm-Lizenzdatei. Nur ein historischer Quellverweis, keine Codeübernahme oder Aussage zur physikalischen Genauigkeit.
 
 [Projekt](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringDemo.csproj) · [SpringEasing](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/Animation/SpringEasing.cs) · [SpringGraph](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringGraph.cs)
+
+## SqlExtensions
+
+**Archivierte Desktop-App · .NET 7 · Avalonia 11.0.0**
+
+Kleine SQLite-Lesezeichenanwendung mit Microsoft.Data.Sqlite 7.0.13. Die Framework-Initialisierung erzeugt das Hauptfenster direkt; dessen Code-behind ruft InitializeComponent auf. Eine historische Referenz für lokale Datenspeicherung, kein Nachweis für Produktionstauglichkeit. MIT-Quelllizenz; nicht ausgeführt.
+
+[README.md](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/README.md) · [SqlExtensions.csproj](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/SqlExtensions/SqlExtensions.csproj) · [App.axaml.cs](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/SqlExtensions/App.axaml.cs) · [LICENSE](https://github.com/wieslawsoltes/SqlExtensions/blob/7da52a7af72187cce16b7d0e37411f08f84cf5a6/LICENSE)
+
+
+## SvgML
+
+**Archiviertes Quellenprojekt · Avalonia 11.3.6**
+
+SVG-Elemente als XAML-Controls mit Styles und Keyframe-Animationen. Das Bibliotheksprojekt deklariert 11.3.6-alpha.9, die Demo referenziert dagegen 11.0.0-alpha.9; eine gemeinsame veröffentlichte Paketversion ist damit nicht belegt. README verweist auf Svg.Skia als Nachfolger. MIT-Quelllizenz, historischer Verweis, keine Paketübernahme.
+
+[README.md](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/README.md) · [SvgML.csproj](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/SvgML/SvgML.csproj) · [Demo.csproj](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/Demo/Demo.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/Demo/MainWindow.axaml) · [LICENSE.md](https://github.com/wieslawsoltes/SvgML/blob/cd416940d76db7ba9103a80b702b75e4935aa3d8/LICENSE.md)
+
+
+## Tessera
+
+**Desktop-Quellenprojekt · .NET 10 · Avalonia 12.1.1 · 0.2.0-preview.1**
+
+Terminal-Arbeitsplatz mit Docking, mehreren Fenstern und RoyalTerminal 0.5.2. MainWindow erzeugt ShellController und DockHost, setzt letzteren in DockSurface ein und bindet Kommandos an die Menüs. Quellstand für die UI-Architektur; ohne Stamm-Lizenzdatei im geprüften Tree. Keine Empfehlung zum Betrieb, keine Prüfung der SSH-, SFTP-, Schlüssel- oder Sicherheitsfunktionen.
+
+[README.md](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/README.md) · [Directory.Build.props](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/Directory.Build.props) · [Tessera.App.csproj](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/src/Tessera.App/Tessera.App.csproj) · [MainWindow.axaml.cs](https://github.com/wieslawsoltes/Tessera/blob/7db8e65b17321ed83ea991a44c86dd5fe1a764c9/src/Tessera.App/Views/MainWindow.axaml.cs)
+
+
+## TestCustomDrawing
+
+**Archivierter Rendering-Versuch · .NET 6 · Avalonia 0.10.999 CI-Beta**
+
+Überschreibt Control.Render und übergibt eine eigene ICustomDrawOperation an den damaligen DrawingContext. Der Renderpfad prüft auf den Skia-Kontext und zeichnet eine Ebene mit Unschärfefilter. Historische private beziehungsweise versionsabhängige Rendering-APIs; keine Stamm-Lizenzdatei und keine Aussage zur Kompatibilität mit aktuellen Controls.
+
+[TestCustomDrawing.csproj](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/TestCustomDrawing.csproj) · [CustomControl.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomControl.cs) · [CustomDrawOp.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomDrawOp.cs)
+
+
+## TextFlow
+
+**Archiviertes Quellenprojekt · .NET 9 · Avalonia 11.3.6**
+
+FlowDocument-Modell, Renderer und RichTextBox-Editor. Das Beispiel-ViewModel erzeugt ein Dokument über eine Factory und bearbeitet es über ICommand; der Editor verbindet Document per TemplateBinding mit dem RichTextPresenter im ScrollViewer. Das Dokumentprojekt aktiviert unstable private Avalonia APIs, und im geprüften Tree fehlt eine Stamm-Lizenzdatei. Nur historischer Quellverweis, keine Übernahme.
+
+[README.md](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/README.md) · [TextFlow.Document.csproj](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document/TextFlow.Document.csproj) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document.Sample/ViewModels/MainWindowViewModel.cs) · [Generic.axaml](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Editor/Themes/Generic.axaml)

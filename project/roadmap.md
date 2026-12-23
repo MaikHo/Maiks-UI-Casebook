@@ -215,3 +215,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Sieben weitere Katalogverweise (SimpleCad, SimpleDraw, Sketchpad, Skia3D, SkiaNative.Avalonia, SliverWidgets, SpringAnimator) in DE und EN, mit gepinnten Originaldateien und klaren Versions-/Lizenzgrenzen. Keine Übernahme von Code, Assets oder Abhängigkeiten; keine Fremdsoftware installiert oder ausgeführt. Solitaire-Profilstand geprüft, vorhandener offizieller Katalogeintrag bleibt ohne Dublette. Weitere Browser-, MewUI- und Analyseprojekte ohne Avalonia-Bezug abgegrenzt. Exakte Tests und öffentliche Abnahme im PR.
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): SqlExtensions, SvgML, Tessera, TestCustomDrawing und TextFlow als getrennte DE-/EN-Katalogverweise. Versionen, historische beziehungsweise private APIs sowie fehlende Stamm-Lizenzdateien und Paketnachweise abgegrenzt; keine Software, Assets oder Abhängigkeiten übernommen. Weitere Projekte ohne Avalonia-Bezug geprüft. Exakte Tests und öffentliche Abnahme im PR.
