@@ -914,6 +914,9 @@ Das Experiment erkundet, wie XamlX für Avalonia C#-Code statt IL erzeugen kann.
 
 [Rendering für Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/11.3.20-preview.70) · [Silk.NET für Avalonia 11](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/11.3.20-preview.70) · [Rendering für Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.Rendering/12.1.1-preview.70) · [Silk.NET für Avalonia 12](https://www.nuget.org/packages/ProGPU.Avalonia.SilkNet/12.1.1-preview.70)
 
+
+Der separat geprüfte aktuelle Repository-Stand enthält eine .NET-10-Smoke-Anwendung mit Avalonia 12.1.1 und dem voreingestellten Integrationspaket `12.1.1-preview.68`; das ist nicht der Quellnachweis für preview.70. [Smoke-Projekt](https://github.com/wieslawsoltes/ProGPU/blob/5054b4a4d57635571db0678a5d555e1cf9da7303/integration/ProGpuAvaloniaPackageSmoke/ProGpuAvaloniaPackageSmoke.csproj) · [MIT-Lizenz im Stamm](https://github.com/wieslawsoltes/ProGPU/blob/5054b4a4d57635571db0678a5d555e1cf9da7303/LICENSE)
+
 ## VelloSharp
 
 **Archiviertes Projekt · ältere NuGet-Alpha**
@@ -1388,3 +1391,28 @@ Das Hauptfenster kombiniert benannte Standardcontrols und einen DiagramViewer. D
 Zwei Dateipanels, Tabs, tastaturbasierte Navigation und Docking. Die Projektdatei verlangt .NET 10, obwohl das README .NET 8 oder neuer nennt. Das Hauptfenster verwendet typisierte DataTemplates für Panel-ViewModels, KeyBindings und Session-State-Behaviors. Lediglich ein Quellverweis auf komplexe Desktop-Navigation; Dateioperationen, Netzwerkzugriffe und Sicherheit wurden nicht praktisch geprüft. MIT-Quelllizenz; keine Übernahme oder Ausführung.
 
 [README.md](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/README.md) · [XCommander.csproj](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/src/XCommander/XCommander.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/src/XCommander/Views/MainWindow.axaml) · [LICENSE](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/LICENSE)
+
+## x11-wm-probe
+
+**Linux-Diagnosewerkzeug · .NET 8 · Avalonia 12.2.0**
+
+Das Quellprojekt untersucht das Verhalten eines X11-Window-Managers bei typischen Fensteroperationen einer Avalonia-Anwendung. Es trennt Protokollbeobachtung und eine Avalonia-Testanwendung; die Projektdatei erlaubt eine abweichende Avalonia-Version. Das Werkzeug kann den Window-Manager bewusst belasten und protokolliert auch Prozessinformationen. Nur für eine isolierte Testsession geeignet; keine Fehlerfreiheit eines Desktops, Wayland-Kompatibilität oder Eignung für produktive Sitzungen abgeleitet. Keine Stamm-Lizenzdatei festgestellt, keine Übernahme oder Ausführung.
+
+[Dokumentation](https://github.com/kekekeks/x11-wm-probe/blob/cdfb11e6faf82b514963c8de4793018ed10d30d9/README.md) · [Projektdatei](https://github.com/kekekeks/x11-wm-probe/blob/cdfb11e6faf82b514963c8de4793018ed10d30d9/X11WmProbe.csproj)
+
+## Ribbon (2025)
+
+**Historisches Control-Projekt · .NET 8 · Avalonia 11.3.8**
+
+Dieses eigenständige Menüband-Projekt bündelt Registerkarten, Befehlsgruppen und Themes. Die Gallery referenziert die Control-Bibliothek direkt im selben Projektverbund. Die zentrale Build-Datei legt Avalonia 11.3.8 und mehrere .NET-8-Ziele fest; mobile Ziele sind optional. Nicht mit [RibbonControl](#ribboncontrol) oder [AvaloniaUIRibbon](#avaloniauiribbon) verwechseln. Das Repository ist archiviert, GitHub-Releases sind nicht vorhanden. MIT-Quelllizenz; kein veröffentlichtes Paket dieses Projekts bestätigt und keine Laufzeit-/Barrierefreiheitsprüfung.
+
+[Build-Version](https://github.com/wieslawsoltes/Ribbon/blob/a03426688b8992b3334d26900981313035ec3d98/Directory.Build.props) · [Control-Projekt](https://github.com/wieslawsoltes/Ribbon/blob/a03426688b8992b3334d26900981313035ec3d98/src/Ribbon.Controls/Ribbon.Controls.csproj) · [Gallery-Projekt](https://github.com/wieslawsoltes/Ribbon/blob/a03426688b8992b3334d26900981313035ec3d98/samples/Ribbon.Gallery/Ribbon.Gallery.csproj) · [MIT-Lizenz](https://github.com/wieslawsoltes/Ribbon/blob/a03426688b8992b3334d26900981313035ec3d98/LICENSE)
+
+## SparseStrips (Vello.Avalonia)
+
+**Historisches Rendering-Quellenprojekt · .NET 9 · Avalonia 11.3.8**
+
+Der Avalonia-Adapter bindet den Vello-CPU-Renderer über getrennte .NET- und Rust-Komponenten ein. Das Desktop-Beispiel referenziert das gemeinsame Avalonia-Beispiel; die Adapter-Projektdatei zielt auf .NET 9, obwohl das README .NET 8 nennt. Der geprüfte zentrale Paketstand lautet 0.0.4-alpha.3, mit deklariertem `Apache-2.0 OR MIT`. Eine entsprechende GitHub-Release ist vorhanden; der NuGet-V3-Index für `Vello.Avalonia` antwortete am 23.12.2026 mit HTTP 404. Daher kein aktuell verfügbares NuGet-Paket versprechen. Nicht mit [VelloSharp](#vellosharp) gleichsetzen. Keine Stamm-Lizenzdatei bestätigt und keine nativen Lieferbestandteile geprüft; nur Quellverweis, keine Übernahme oder Ausführung.
+
+[Adapter-Projekt](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/src/Vello.Avalonia/Vello.Avalonia.csproj) · [Desktop-Projekt](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/samples/Vello.Samples/Avalonia.Desktop/Vello.Samples.Avalonia.Desktop.csproj) · [Paketmetadaten](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/Directory.Build.props) · [GitHub-Release 0.0.4-alpha.3](https://github.com/wieslawsoltes/SparseStrips/releases/tag/v0.0.4-alpha.3)
+
