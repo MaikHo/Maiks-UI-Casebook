@@ -1356,3 +1356,35 @@ The playground builds its UI directly in C# and displays JavaScript source, gene
 Drawing editor with ReactiveUI and separate Drawing, DrawingEditor and MainWindowViewModel. App creates the DataContext for the desktop or single-view lifetime. MainView binds Drawing, Tools and CurrentTool to VectorCanvas; toolbar commands bind to the editor. A useful source reference for view models, DataContext and custom drawing controls. MIT source license; no adoption or runtime verification.
 
 [VectorPaint.csproj](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/VectorPaint.csproj) · [App.axaml.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/App.axaml.cs) · [MainView.axaml](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/Views/MainView.axaml) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/ViewModels/MainWindowViewModel.cs) · [LICENSE](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/LICENSE)
+
+## VibeGit (Ledger.App)
+
+**Archived source project · .NET 10 · Avalonia 11.3.11**
+
+The Ledger.App project connects an Avalonia desktop application to separate Git, GitHub, plugin, AI and other projects. Its main window uses typed bindings and custom plugin hosts. It is a historical source reference for an extensible UI, not evidence that GitHub or model access is safe. MIT source license; no adoption or execution.
+
+[Ledger.App.csproj](https://github.com/wieslawsoltes/VibeGit/blob/5046b68b3f19dcfc4aa8aed400be541ba84b640d/ledger-avalonia/src/Ledger.App/Ledger.App.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/VibeGit/blob/5046b68b3f19dcfc4aa8aed400be541ba84b640d/ledger-avalonia/src/Ledger.App/Views/MainWindow.axaml) · [LICENSE](https://github.com/wieslawsoltes/VibeGit/blob/5046b68b3f19dcfc4aa8aed400be541ba84b640d/LICENSE)
+
+## VibeMemory
+
+**Archived diagnostics tool · .NET 10 · Avalonia 11.3.11**
+
+The memory diagnostics library has a dedicated IDE UI using AvaloniaEdit and Dock.Avalonia 11.3.9. The main window binds build, test, debugger and profiler commands. This is a source reference for connecting a tool to a complex UI; heap snapshots, debugging, profiling and the claimed API compatibility were not verified. MIT source license; no adoption.
+
+[README.md](https://github.com/wieslawsoltes/VibeMemory/blob/2bb937bb57e67f476e62732e2473de8d16318688/README.md) · [MemoryDiagnostics.Ide.csproj](https://github.com/wieslawsoltes/VibeMemory/blob/2bb937bb57e67f476e62732e2473de8d16318688/src/MemoryDiagnostics.Ide/MemoryDiagnostics.Ide.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/VibeMemory/blob/2bb937bb57e67f476e62732e2473de8d16318688/src/MemoryDiagnostics.Ide/MainWindow.axaml) · [LICENSE](https://github.com/wieslawsoltes/VibeMemory/blob/2bb937bb57e67f476e62732e2473de8d16318688/LICENSE)
+
+## VirtualAutomation
+
+**Example source project · .NET 8 · Avalonia 11.0.10**
+
+The main window combines named standard controls with a DiagramViewer. The custom control overrides OnCreateAutomationPeer, and DiagramAutomationPeer exposes fixed diagram entities as virtual AutomationPeer children. It illustrates the automation tree API, but does not prove working screen reader navigation, comprehensive accessibility or Avalonia 12 compatibility. MIT source license; no adoption.
+
+[VirtualAutomation.csproj](https://github.com/wieslawsoltes/VirtualAutomation/blob/415fd2231db33c8f484e527ff8b0f3fc85e7aa2d/VirtualAutomation/VirtualAutomation.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/VirtualAutomation/blob/415fd2231db33c8f484e527ff8b0f3fc85e7aa2d/VirtualAutomation/MainWindow.axaml) · [DiagramViewer.cs](https://github.com/wieslawsoltes/VirtualAutomation/blob/415fd2231db33c8f484e527ff8b0f3fc85e7aa2d/VirtualAutomation/Automation/Controls/DiagramViewer.cs) · [DiagramAutomationPeer.cs](https://github.com/wieslawsoltes/VirtualAutomation/blob/415fd2231db33c8f484e527ff8b0f3fc85e7aa2d/VirtualAutomation/Automation/Peers/DiagramAutomationPeer.cs) · [LICENSE](https://github.com/wieslawsoltes/VirtualAutomation/blob/415fd2231db33c8f484e527ff8b0f3fc85e7aa2d/LICENSE)
+
+## XCommander
+
+**Archived file manager · .NET 10 · Avalonia 11.3.11**
+
+Dual file panels, tabs, keyboard-oriented navigation and docking. The project requires .NET 10, although its README says .NET 8 or later. The main window uses typed DataTemplates for panel view models, KeyBindings and session-state behaviors. This is a source reference for complex desktop navigation; file operations, network access and security were not tested. MIT source license; no adoption or execution.
+
+[README.md](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/README.md) · [XCommander.csproj](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/src/XCommander/XCommander.csproj) · [MainWindow.axaml](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/src/XCommander/Views/MainWindow.axaml) · [LICENSE](https://github.com/wieslawsoltes/XCommander/blob/c401db562065458985dda2e4fb07d9a65c282ae7/LICENSE)
