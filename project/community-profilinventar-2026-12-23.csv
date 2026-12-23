@@ -1,0 +1,1063 @@
+Profil,Repository,URL,Letzter Push (UTC),Archivstatus,Fork,Erstklassifikation (13.12.; nicht heutiger Prüfnachweis)
+Dirkster99,Aehnlich,https://github.com/Dirkster99/Aehnlich,2025-02-10T19:59:14Z,nicht archiviert,nein,WPF-Diff-/Merge-App (.NET Framework 4.5.2)
+Dirkster99,AvalonDock,https://github.com/Dirkster99/AvalonDock,2026-12-18T13:45:03Z,nicht archiviert,nein,"WPF-Docking; LibreWPF-Ziel ebenfalls WPF, siehe vertiefte Prüfung"
+Dirkster99,AvalonEdit-Samples,https://github.com/Dirkster99/AvalonEdit-Samples,2021-01-29T20:45:15Z,nicht archiviert,nein,"WPF-Demos zu ICSharpCode.AvalonEdit, nicht zum Avalonia-Port"
+Dirkster99,AvalonEditHighlightingThemes,https://github.com/Dirkster99/AvalonEditHighlightingThemes,2020-05-24T16:47:35Z,nicht archiviert,nein,WPF-Editor- und Theme-Beispiele
+Dirkster99,bm,https://github.com/Dirkster99/bm,2021-01-29T20:21:18Z,nicht archiviert,nein,WPF-Breadcrumb-Control
+Dirkster99,ChessMatingPatterns,https://github.com/Dirkster99/ChessMatingPatterns,2026-02-19T18:16:03Z,nicht archiviert,nein,Notebook zur Schachanalyse
+Dirkster99,ColognePhoneticsSharp,https://github.com/Dirkster99/ColognePhoneticsSharp,2017-09-21T12:37:58Z,nicht archiviert,ja,"Algorithmus für Phonetik, kein UI-Beispiel"
+Dirkster99,ColorPickerLib,https://github.com/Dirkster99/ColorPickerLib,2021-01-29T20:05:23Z,nicht archiviert,nein,WPF-Farbwahl
+Dirkster99,DependencyFinder,https://github.com/Dirkster99/DependencyFinder,2020-06-04T22:15:18Z,nicht archiviert,ja,"Abhängigkeitsscanner, Avalonia-UI nicht belegt"
+Dirkster99,Docu,https://github.com/Dirkster99/Docu,2020-05-24T14:58:16Z,nicht archiviert,nein,"Dokumentationsbilder anderer Projekte, keine geprüfte UI-Quelle"
+Dirkster99,DropDownButtonLib,https://github.com/Dirkster99/DropDownButtonLib,2019-09-03T17:08:46Z,nicht archiviert,nein,WPF-Dropdown
+Dirkster99,Edi,https://github.com/Dirkster99/Edi,2022-04-10T17:47:54Z,nicht archiviert,nein,WPF-Editor aus AvalonDock/AvalonEdit; kein Avalonia-Original
+Dirkster99,Edi-Setup,https://github.com/Dirkster99/Edi-Setup,2017-06-05T22:51:12Z,nicht archiviert,nein,WiX-Setup des Editors
+Dirkster99,FilterTreeView,https://github.com/Dirkster99/FilterTreeView,2019-07-06T10:38:55Z,nicht archiviert,nein,WPF-Suchbaum
+Dirkster99,fsc,https://github.com/Dirkster99/fsc,2022-02-24T18:27:28Z,nicht archiviert,nein,WPF-Dateisystemcontrols
+Dirkster99,HistoryControlLib,https://github.com/Dirkster99/HistoryControlLib,2021-01-29T19:58:13Z,nicht archiviert,nein,WPF-Navigation
+Dirkster99,Information-Retrieval,https://github.com/Dirkster99/Information-Retrieval,2021-08-25T21:06:25Z,nicht archiviert,nein,Im gelesenen README keine Avalonia-Referenz belegt
+Dirkster99,InplaceEditBoxLib,https://github.com/Dirkster99/InplaceEditBoxLib,2022-05-12T15:59:42Z,nicht archiviert,nein,WPF-Inline-Editor
+Dirkster99,IR,https://github.com/Dirkster99/IR,2015-02-24T19:16:39Z,nicht archiviert,nein,Lucene.NET-Demo; keine Avalonia-UI belegt
+Dirkster99,KB,https://github.com/Dirkster99/KB,2015-02-24T18:14:52Z,nicht archiviert,nein,Historische CefSharp.Wpf-Beispiele (.NET Framework 4.5)
+Dirkster99,lila,https://github.com/Dirkster99/lila,2026-02-12T17:46:05Z,nicht archiviert,ja,Schachserver
+Dirkster99,Locult,https://github.com/Dirkster99/Locult,2018-05-02T16:28:41Z,nicht archiviert,nein,WPF-Anwendung (.NET Framework 4.5.1)
+Dirkster99,MachineLearningWithPython,https://github.com/Dirkster99/MachineLearningWithPython,2019-01-05T23:22:19Z,nicht archiviert,ja,Python-ML-Kurs
+Dirkster99,MahAppsMetroDemo,https://github.com/Dirkster99/MahAppsMetroDemo,2019-08-26T21:19:26Z,nicht archiviert,nein,MahApps/WPF-Desktopdemo
+Dirkster99,ML,https://github.com/Dirkster99/ML,2019-01-04T17:40:31Z,nicht archiviert,nein,ML.NET-Klassifizierungsbeispiele; keine Avalonia-UI belegt
+Dirkster99,ML.WikiDetox,https://github.com/Dirkster99/ML.WikiDetox,2020-01-03T22:48:25Z,nicht archiviert,nein,"ML.NET-Textklassifizierung, kein Avalonia-Control"
+Dirkster99,MLib,https://github.com/Dirkster99/MLib,2021-05-01T16:00:18Z,nicht archiviert,nein,WPF-Themes
+Dirkster99,MRULib,https://github.com/Dirkster99/MRULib,2019-09-03T17:10:16Z,nicht archiviert,nein,WPF-MRU-Control
+Dirkster99,MsgBox,https://github.com/Dirkster99/MsgBox,2019-09-07T13:14:23Z,nicht archiviert,nein,WPF-Dialogdemo (net451/netcoreapp3.0)
+Dirkster99,NextLevel,https://github.com/Dirkster99/NextLevel,2017-08-22T15:02:00Z,nicht archiviert,nein,C++-Datenbankwerkzeug
+Dirkster99,NumericUpDownLib,https://github.com/Dirkster99/NumericUpDownLib,2023-07-09T04:36:05Z,nicht archiviert,nein,WPF-Zahlenfeld; vorhandenes separates Casebook-Beispiel nicht ersetzen
+Dirkster99,PhraseTractor,https://github.com/Dirkster99/PhraseTractor,2022-01-26T21:20:26Z,nicht archiviert,nein,Java-Textanalyse
+Dirkster99,PyNotes,https://github.com/Dirkster99/PyNotes,2021-08-25T20:24:47Z,nicht archiviert,nein,Python-/Spark-Notebooks
+Dirkster99,SettingsModel,https://github.com/Dirkster99/SettingsModel,2017-08-22T11:13:01Z,nicht archiviert,nein,".NET-Einstellungsbibliothek, kein Avalonia-UI-Beispiel belegt"
+Dirkster99,Simple-Contacts,https://github.com/Dirkster99/Simple-Contacts,2018-09-07T15:49:27Z,nicht archiviert,ja,Android-Kontakte-App
+Dirkster99,SuggestBoxLib,https://github.com/Dirkster99/SuggestBoxLib,2021-08-24T17:26:19Z,nicht archiviert,nein,WPF-Autovervollständigung
+Dirkster99,TreeLib,https://github.com/Dirkster99/TreeLib,2019-07-05T17:42:39Z,nicht archiviert,nein,.NET-Baumalgorithmen ohne Avalonia-Nachweis
+Dirkster99,UnitComboLib,https://github.com/Dirkster99/UnitComboLib,2020-05-24T15:03:58Z,nicht archiviert,nein,WPF-Auswahl für Einheiten
+Dirkster99,UserNotifications,https://github.com/Dirkster99/UserNotifications,2019-08-31T16:59:26Z,nicht archiviert,nein,WPF-Benachrichtigungscontrol
+Dirkster99,WatermarkControlsLib,https://github.com/Dirkster99/WatermarkControlsLib,2019-09-03T17:17:08Z,nicht archiviert,nein,WPF-Text- und Kombinationsfelder
+Dirkster99,WirePeep,https://github.com/Dirkster99/WirePeep,2020-06-03T23:57:34Z,nicht archiviert,ja,Netzwerk-Monitor; keine Avalonia-UI belegt
+Dirkster99,WpfHexEditorControl,https://github.com/Dirkster99/WpfHexEditorControl,2019-04-23T00:45:49Z,nicht archiviert,ja,WPF/WinForms-Hexeditor
+Dirkster99,WpfRangeControls,https://github.com/Dirkster99/WpfRangeControls,2019-04-04T02:50:38Z,nicht archiviert,ja,WPF-Range-Controls
+Dirkster99,WSF,https://github.com/Dirkster99/WSF,2019-09-07T17:45:39Z,nicht archiviert,nein,"Windows-Shell-Datenquelle, kein Avalonia-Control belegt"
+Dirkster99,XAMLToPNG,https://github.com/Dirkster99/XAMLToPNG,2017-10-13T18:56:50Z,nicht archiviert,nein,CLI mit WPF-Referenzen (.NET Framework 4.0)
+Dirkster99,XmlExplorer,https://github.com/Dirkster99/XmlExplorer,2018-12-21T15:11:07Z,nicht archiviert,nein,WPF-XML-Viewer
+Dirkster99,YalvLib,https://github.com/Dirkster99/YalvLib,2018-11-27T19:05:34Z,nicht archiviert,nein,WPF-Logviewer (.NET Framework 4.0)
+kekekeks,acp-mcp-experiment,https://github.com/kekekeks/acp-mcp-experiment,2026-05-22T10:38:58Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,acryllic-skshader-attempt,https://github.com/kekekeks/acryllic-skshader-attempt,2020-05-17T19:46:15Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,action-result-bug,https://github.com/kekekeks/action-result-bug,2016-09-29T03:09:36Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,AggregatePackage.NuGet.Sdk,https://github.com/kekekeks/AggregatePackage.NuGet.Sdk,2018-11-30T18:25:34Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,akka.net,https://github.com/kekekeks/akka.net,2015-07-08T20:53:42Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,AvalonEdit,https://github.com/kekekeks/AvalonEdit,2023-10-26T09:57:55Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,avalonia-catalog,https://github.com/kekekeks/avalonia-catalog,2017-11-09T20:12:26Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,avalonia-dnd-example,https://github.com/kekekeks/avalonia-dnd-example,2020-05-13T19:44:18Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,avalonia-net-core-example,https://github.com/kekekeks/avalonia-net-core-example,2017-08-21T13:37:01Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,Avalonia-Silk.NET-Example,https://github.com/kekekeks/Avalonia-Silk.NET-Example,2024-01-30T05:31:55Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,Avalonia-unit-testing-with-headless-platform,https://github.com/kekekeks/Avalonia-unit-testing-with-headless-platform,2020-08-05T12:37:15Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,Avalonia.Alc.Testing.Example,https://github.com/kekekeks/Avalonia.Alc.Testing.Example,2023-09-18T15:58:18Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,Avalonia.BattleCity,https://github.com/kekekeks/Avalonia.BattleCity,2020-08-02T10:47:24Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,Avalonia.Ide,https://github.com/kekekeks/Avalonia.Ide,2024-10-31T08:41:57Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,Avalonia.Native,https://github.com/kekekeks/Avalonia.Native,2018-10-16T17:07:21Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,Avalonia.XamarinForms,https://github.com/kekekeks/Avalonia.XamarinForms,2018-02-13T15:04:24Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,AvalonialessXamlExample,https://github.com/kekekeks/AvalonialessXamlExample,2024-10-27T17:02:54Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,AvaloniaMonoDemo,https://github.com/kekekeks/AvaloniaMonoDemo,2021-02-19T07:04:21Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,AvaloniaRider,https://github.com/kekekeks/AvaloniaRider,2021-01-22T12:45:27Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,avaloniaui.net,https://github.com/kekekeks/avaloniaui.net,2019-04-07T19:16:01Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,AvalonStudio,https://github.com/kekekeks/AvalonStudio,2017-11-14T14:16:28Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,AvalonStudio.MSBuildHost,https://github.com/kekekeks/AvalonStudio.MSBuildHost,2017-11-08T23:25:45Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,AvAotBench,https://github.com/kekekeks/AvAotBench,2022-06-27T04:45:22Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,awesome-avalonia,https://github.com/kekekeks/awesome-avalonia,2020-02-28T07:06:12Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,awesome-dotnet-core,https://github.com/kekekeks/awesome-dotnet-core,2017-05-30T10:00:45Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,AxTest,https://github.com/kekekeks/AxTest,2025-02-24T20:49:31Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,baseimage-vnext,https://github.com/kekekeks/baseimage-vnext,2016-01-21T19:48:11Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,Blazor.Docs,https://github.com/kekekeks/Blazor.Docs,2019-03-26T22:22:09Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,bltoolkit,https://github.com/kekekeks/bltoolkit,2013-08-14T10:46:23Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,bravo-uniform-golf-001,https://github.com/kekekeks/bravo-uniform-golf-001,2021-04-21T08:07:55Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+kekekeks,Bridge,https://github.com/kekekeks/Bridge,2017-12-20T19:04:10Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,Bridge.Razor,https://github.com/kekekeks/Bridge.Razor,2018-02-06T05:52:21Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,cecil,https://github.com/kekekeks/cecil,2019-03-05T06:52:51Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,CefNet,https://github.com/kekekeks/CefNet,2024-08-12T17:42:59Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,cloudfuse,https://github.com/kekekeks/cloudfuse,2013-11-15T11:03:07Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,corefx,https://github.com/kekekeks/corefx,2018-02-21T15:41:40Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,CoreRPC,https://github.com/kekekeks/CoreRPC,2026-12-16T22:16:23Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,CoreRPC-React-MobX,https://github.com/kekekeks/CoreRPC-React-MobX,2023-01-07T13:13:56Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,CppAst.NET,https://github.com/kekekeks/CppAst.NET,2025-10-14T11:04:27Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,csharp-language-server-protocol,https://github.com/kekekeks/csharp-language-server-protocol,2017-11-08T20:57:32Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,CSSharp-OrangeData-official,https://github.com/kekekeks/CSSharp-OrangeData-official,2018-04-12T09:52:00Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,custom-tfm-experiment,https://github.com/kekekeks/custom-tfm-experiment,2022-04-09T06:33:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,DedicatedThreadPool,https://github.com/kekekeks/DedicatedThreadPool,2015-07-08T20:57:14Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,desktop,https://github.com/kekekeks/desktop,2016-01-30T22:50:52Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,DeviceId,https://github.com/kekekeks/DeviceId,2021-08-30T11:34:49Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,distributed-task-queue,https://github.com/kekekeks/distributed-task-queue,2014-08-11T06:34:11Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,dlwat,https://github.com/kekekeks/dlwat,2017-09-06T13:40:35Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,dotnet,https://github.com/kekekeks/dotnet,2014-11-25T15:42:00Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,dotnet-build-bug,https://github.com/kekekeks/dotnet-build-bug,2018-05-31T17:21:35Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,dotnet-packaging,https://github.com/kekekeks/dotnet-packaging,2024-08-15T16:07:01Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,dotnet-runtime,https://github.com/kekekeks/dotnet-runtime,2026-12-18T01:02:01Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,dotnext-akka-demo,https://github.com/kekekeks/dotnext-akka-demo,2015-06-04T21:15:24Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,dotnext2016spb,https://github.com/kekekeks/dotnext2016spb,2016-06-03T14:42:54Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,dotnext2018spb,https://github.com/kekekeks/dotnext2018spb,2018-06-04T15:09:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,dotnext2019spb,https://github.com/kekekeks/dotnext2019spb,2019-05-13T13:18:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,dummy-vsix,https://github.com/kekekeks/dummy-vsix,2026-06-12T10:18:33Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,DylibRepack,https://github.com/kekekeks/DylibRepack,2023-11-10T13:07:52Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,empty,https://github.com/kekekeks/empty,2014-08-06T19:59:27Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,evdev-sharp,https://github.com/kekekeks/evdev-sharp,2022-07-13T16:18:13Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,evhttp-sharp,https://github.com/kekekeks/evhttp-sharp,2016-03-30T11:31:34Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,example-avalonia-huge-tree,https://github.com/kekekeks/example-avalonia-huge-tree,2020-10-16T12:59:59Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,FamilyShow,https://github.com/kekekeks/FamilyShow,2023-03-02T20:26:46Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,fcmd,https://github.com/kekekeks/fcmd,2014-06-18T17:38:11Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,FluentAvalonia,https://github.com/kekekeks/FluentAvalonia,2022-06-21T03:52:19Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,fluentmigrator,https://github.com/kekekeks/fluentmigrator,2013-04-23T14:04:05Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,flutter,https://github.com/kekekeks/flutter,2025-10-18T06:09:21Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,flutter-builder,https://github.com/kekekeks/flutter-builder,2025-10-20T17:00:56Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,flutter-helper-tools,https://github.com/kekekeks/flutter-helper-tools,2025-10-18T09:43:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,FrameworkBenchmarks,https://github.com/kekekeks/FrameworkBenchmarks,2014-06-17T05:29:02Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,FreeRDP,https://github.com/kekekeks/FreeRDP,2021-12-09T14:39:18Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,gemini,https://github.com/kekekeks/gemini,2015-06-01T17:36:14Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,Getting-Started-With-OpenCore,https://github.com/kekekeks/Getting-Started-With-OpenCore,2020-01-27T21:25:52Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,gha-test,https://github.com/kekekeks/gha-test,2025-10-31T12:50:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,gitlabhq,https://github.com/kekekeks/gitlabhq,2013-09-14T18:48:56Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,grokys.github.com,https://github.com/kekekeks/grokys.github.com,2017-05-17T14:06:43Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,gsl-firmware,https://github.com/kekekeks/gsl-firmware,2021-07-17T22:36:33Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,hal-json-net,https://github.com/kekekeks/hal-json-net,2014-07-10T10:01:48Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,helix-toolkit,https://github.com/kekekeks/helix-toolkit,2023-10-23T07:46:23Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,how-skype-fix-vulnerabilities,https://github.com/kekekeks/how-skype-fix-vulnerabilities,2016-12-20T02:17:03Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,ISO-3166-Countries-with-Regional-Codes,https://github.com/kekekeks/ISO-3166-Countries-with-Regional-Codes,2022-10-26T05:37:14Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,julius,https://github.com/kekekeks/julius,2021-01-08T18:41:12Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,KestrelHttpServer,https://github.com/kekekeks/KestrelHttpServer,2018-02-23T15:49:43Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,LargeBson,https://github.com/kekekeks/LargeBson,2026-09-18T10:13:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,libvirt-bindings,https://github.com/kekekeks/libvirt-bindings,2015-09-03T03:36:29Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,libvirt-csharp,https://github.com/kekekeks/libvirt-csharp,2018-04-24T10:00:41Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,LightMvvm,https://github.com/kekekeks/LightMvvm,2023-09-03T18:09:05Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,linq2db,https://github.com/kekekeks/linq2db,2016-12-14T11:53:08Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,LinqToExcel,https://github.com/kekekeks/LinqToExcel,2014-07-28T14:33:21Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,linux-packaging-msbuild,https://github.com/kekekeks/linux-packaging-msbuild,2018-11-08T09:06:49Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+kekekeks,manos,https://github.com/kekekeks/manos,2012-06-26T12:40:57Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,material-ui,https://github.com/kekekeks/material-ui,2023-04-11T07:40:26Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,mesa-software-only-builds,https://github.com/kekekeks/mesa-software-only-builds,2026-07-22T11:11:10Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,MicroCom,https://github.com/kekekeks/MicroCom,2026-10-19T10:04:35Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,MiniProfiler-dotnet,https://github.com/kekekeks/MiniProfiler-dotnet,2018-09-14T16:54:39Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,mono,https://github.com/kekekeks/mono,2018-04-20T11:17:07Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,monodevelop,https://github.com/kekekeks/monodevelop,2013-02-21T17:09:00Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,monodevelop-appmenu,https://github.com/kekekeks/monodevelop-appmenu,2012-05-15T18:48:36Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,MonoLib,https://github.com/kekekeks/MonoLib,2014-03-04T07:24:29Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,msbuild-talk-2017-12-16,https://github.com/kekekeks/msbuild-talk-2017-12-16,2017-12-16T09:04:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,msk.net-2016-08-11,https://github.com/kekekeks/msk.net-2016-08-11,2016-08-11T11:23:28Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,Multisole,https://github.com/kekekeks/Multisole,2026-07-24T13:57:45Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,Nancy,https://github.com/kekekeks/Nancy,2014-01-10T06:12:22Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,Nancy.Hosting.Event.2,https://github.com/kekekeks/Nancy.Hosting.Event.2,2013-10-10T14:43:52Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,nano-bcl-experiment,https://github.com/kekekeks/nano-bcl-experiment,2022-04-09T11:46:22Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,netcoredbg-mcp,https://github.com/kekekeks/netcoredbg-mcp,2026-05-29T08:07:43Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+kekekeks,ngettext,https://github.com/kekekeks/ngettext,2015-02-17T14:18:47Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,ngit,https://github.com/kekekeks/ngit,2014-06-21T13:28:33Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,NObservable,https://github.com/kekekeks/NObservable,2019-06-06T14:08:16Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,NotifyHelper,https://github.com/kekekeks/NotifyHelper,2013-08-28T12:51:27Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,npoi,https://github.com/kekekeks/npoi,2014-11-06T08:52:51Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,nrfb,https://github.com/kekekeks/nrfb,2016-08-30T19:37:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,Nuke.Unreal,https://github.com/kekekeks/Nuke.Unreal,2021-12-21T11:21:42Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,Numerge,https://github.com/kekekeks/Numerge,2026-03-13T09:27:40Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,nvidia-external-objects-repro,https://github.com/kekekeks/nvidia-external-objects-repro,2025-10-29T18:58:30Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,OAuth2,https://github.com/kekekeks/OAuth2,2014-07-31T08:34:06Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,OmpMcp,https://github.com/kekekeks/OmpMcp,2026-10-19T12:29:32Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,OpenRA,https://github.com/kekekeks/OpenRA,2012-01-10T20:20:35Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,orca,https://github.com/kekekeks/orca,2026-11-13T19:16:18Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,packagereference-migrator-script,https://github.com/kekekeks/packagereference-migrator-script,2017-03-07T15:36:25Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,PageAlloc,https://github.com/kekekeks/PageAlloc,2022-07-27T22:26:27Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,payment-data-cryptography-dotnet,https://github.com/kekekeks/payment-data-cryptography-dotnet,2020-06-19T23:06:50Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,Pechka,https://github.com/kekekeks/Pechka,2026-11-28T16:29:09Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,Perspex,https://github.com/kekekeks/Perspex,2026-04-02T12:37:16Z,nicht archiviert,ja,Originaldatei geprüft
+kekekeks,perspex-skia-temp,https://github.com/kekekeks/perspex-skia-temp,2015-11-06T16:03:43Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,PerspexVS,https://github.com/kekekeks/PerspexVS,2017-05-16T10:42:25Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,PhoneWave,https://github.com/kekekeks/PhoneWave,2026-11-13T13:38:29Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,pipedrive-dotnet,https://github.com/kekekeks/pipedrive-dotnet,2025-03-31T17:18:20Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,pipedrive-net,https://github.com/kekekeks/pipedrive-net,2025-09-24T07:46:20Z,archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,playground,https://github.com/kekekeks/playground,2026-03-11T23:32:18Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,pngcs,https://github.com/kekekeks/pngcs,2018-11-26T11:10:43Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,Portable.Xaml,https://github.com/kekekeks/Portable.Xaml,2018-02-26T06:39:57Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,prowingen,https://github.com/kekekeks/prowingen,2015-01-02T22:45:36Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,proxygen,https://github.com/kekekeks/proxygen,2015-01-11T01:24:37Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,PushSharp,https://github.com/kekekeks/PushSharp,2014-10-15T07:00:34Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,qmlnet,https://github.com/kekekeks/qmlnet,2019-06-11T04:30:25Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,rabbitmq-web-stomp,https://github.com/kekekeks/rabbitmq-web-stomp,2014-02-09T11:46:26Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+kekekeks,Rapi,https://github.com/kekekeks/Rapi,2026-04-29T12:37:33Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,remcomp,https://github.com/kekekeks/remcomp,2026-12-02T10:41:29Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,remoteui,https://github.com/kekekeks/remoteui,2023-03-27T10:39:48Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,remoteviewing,https://github.com/kekekeks/remoteviewing,2019-06-26T14:21:44Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,ReplaceDllRepro,https://github.com/kekekeks/ReplaceDllRepro,2022-11-22T13:13:07Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,resharper-mulitargeting-bug-demo,https://github.com/kekekeks/resharper-mulitargeting-bug-demo,2017-03-06T22:57:23Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,rider-bug-repros,https://github.com/kekekeks/rider-bug-repros,2022-12-07T20:05:02Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,rider-design-time-issue,https://github.com/kekekeks/rider-design-time-issue,2017-12-14T10:19:23Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,rider-transitive-generated-content-bug,https://github.com/kekekeks/rider-transitive-generated-content-bug,2024-03-15T07:37:07Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,RiderSeleniumFreezeBug,https://github.com/kekekeks/RiderSeleniumFreezeBug,2018-02-14T11:42:50Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,ScaleWine,https://github.com/kekekeks/ScaleWine,2012-04-08T11:46:25Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,scgi-sharp,https://github.com/kekekeks/scgi-sharp,2013-08-29T14:57:51Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,setup-windows10-sdk-action,https://github.com/kekekeks/setup-windows10-sdk-action,2025-10-20T15:45:40Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,ShanWanTwin_2-4Ghz_Linux,https://github.com/kekekeks/ShanWanTwin_2-4Ghz_Linux,2024-04-11T01:55:14Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,simple-clr-host,https://github.com/kekekeks/simple-clr-host,2022-02-03T13:28:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,simple-managed-websocket-server,https://github.com/kekekeks/simple-managed-websocket-server,2019-09-26T12:00:55Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,simple-mobx-tree,https://github.com/kekekeks/simple-mobx-tree,2018-10-31T12:14:09Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,simple-settings-example,https://github.com/kekekeks/simple-settings-example,2022-12-08T05:59:12Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,SkaderToy,https://github.com/kekekeks/SkaderToy,2020-06-08T21:56:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,skia,https://github.com/kekekeks/skia,2017-02-13T07:21:39Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,skia-builder-sysroot,https://github.com/kekekeks/skia-builder-sysroot,2022-02-24T20:38:51Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,SkiaSharp,https://github.com/kekekeks/SkiaSharp,2017-05-10T20:08:20Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,skypetab-ng,https://github.com/kekekeks/skypetab-ng,2016-03-04T23:26:00Z,archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,SlimDock,https://github.com/kekekeks/SlimDock,2022-06-11T12:05:50Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,snoopwpf,https://github.com/kekekeks/snoopwpf,2023-11-15T13:52:38Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,SSH.NET,https://github.com/kekekeks/SSH.NET,2018-08-18T03:17:11Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,temp,https://github.com/kekekeks/temp,2014-04-10T15:04:51Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,test-repo-to-check-issue-discussion-interaction,https://github.com/kekekeks/test-repo-to-check-issue-discussion-interaction,2023-09-04T09:50:08Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,test-test,https://github.com/kekekeks/test-test,2025-10-31T12:24:10Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,testing-pr-workflows,https://github.com/kekekeks/testing-pr-workflows,2026-11-06T00:27:46Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,TgLlmBot,https://github.com/kekekeks/TgLlmBot,2026-10-12T19:59:54Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+kekekeks,Tmds.DBus,https://github.com/kekekeks/Tmds.DBus,2020-10-23T03:33:16Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,ts-code-build-tests,https://github.com/kekekeks/ts-code-build-tests,2025-03-21T14:39:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,wayland,https://github.com/kekekeks/wayland,2020-04-19T05:02:13Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,waynaptics,https://github.com/kekekeks/waynaptics,2026-04-08T22:15:42Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,webmerge,https://github.com/kekekeks/webmerge,2012-06-10T22:46:14Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,winssh-install-config,https://github.com/kekekeks/winssh-install-config,2026-12-09T14:46:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+kekekeks,wlr-protocols,https://github.com/kekekeks/wlr-protocols,2020-01-15T21:57:43Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,wpf,https://github.com/kekekeks/wpf,2019-02-09T19:56:43Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,wpf-point-editor-demo,https://github.com/kekekeks/wpf-point-editor-demo,2015-07-14T23:05:23Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,wpftoolkit,https://github.com/kekekeks/wpftoolkit,2020-12-08T14:11:06Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,wycheproof,https://github.com/kekekeks/wycheproof,2021-10-08T11:39:16Z,nicht archiviert,ja,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,x11-wm-probe,https://github.com/kekekeks/x11-wm-probe,2026-12-14T12:39:36Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+kekekeks,XamlX,https://github.com/kekekeks/XamlX,2026-11-11T20:36:14Z,nicht archiviert,nein,Originaldatei geprüft
+kekekeks,xf86-input-synaptics,https://github.com/kekekeks/xf86-input-synaptics,2026-04-07T04:38:30Z,nicht archiviert,nein,Kein Casebook-Bezug in Profilmetadaten belegt
+kekekeks,youtrack-docker,https://github.com/kekekeks/youtrack-docker,2015-10-13T17:54:03Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,aaaa1,https://github.com/grokys/aaaa1,2015-09-15T15:15:08Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+grokys,about,https://github.com/grokys/about,2018-05-09T02:14:50Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,AkavacheExplorer,https://github.com/grokys/AkavacheExplorer,2015-03-20T06:49:59Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,AlbumArt,https://github.com/grokys/AlbumArt,2021-02-21T18:09:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,Avalonia,https://github.com/grokys/Avalonia,2014-01-30T00:19:44Z,archiviert,nein,Originaldatei geprüft
+grokys,avalonia-backport,https://github.com/grokys/avalonia-backport,2024-08-05T08:10:16Z,nicht archiviert,nein,Originaldatei geprüft
+grokys,Avalonia.Ide,https://github.com/grokys/Avalonia.Ide,2019-05-29T14:28:01Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvaloniaApplication1,https://github.com/grokys/AvaloniaApplication1,2019-02-13T17:44:25Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvaloniaBenchmarks10vs11,https://github.com/grokys/AvaloniaBenchmarks10vs11,2024-02-16T15:47:00Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvaloniaSelectionModel,https://github.com/grokys/AvaloniaSelectionModel,2020-08-26T10:30:05Z,nicht archiviert,nein,Originaldatei geprüft
+grokys,AvaloniaThreadedTreeDataGrid,https://github.com/grokys/AvaloniaThreadedTreeDataGrid,2026-05-25T13:03:51Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvaloniaUnstableApis,https://github.com/grokys/AvaloniaUnstableApis,2024-01-02T09:28:24Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvaloniaZoomIssue,https://github.com/grokys/AvaloniaZoomIssue,2023-03-23T21:24:53Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,AvalonStudio,https://github.com/grokys/AvalonStudio,2017-01-27T12:10:33Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,changelog-generator,https://github.com/grokys/changelog-generator,2023-03-24T13:18:27Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ConsoleApp3,https://github.com/grokys/ConsoleApp3,2018-08-10T16:16:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ConsoleApplication12,https://github.com/grokys/ConsoleApplication12,2017-12-14T08:27:53Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,ConsoleApplication6,https://github.com/grokys/ConsoleApplication6,2017-03-02T16:39:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ContextMenuRepro,https://github.com/grokys/ContextMenuRepro,2020-09-22T09:46:23Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,coreclr,https://github.com/grokys/coreclr,2015-07-21T17:59:09Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,CSharpWin32HelloWorld,https://github.com/grokys/CSharpWin32HelloWorld,2021-02-05T12:03:05Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,css-treeview,https://github.com/grokys/css-treeview,2013-09-15T13:46:51Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,DataGridRowSelectionBinding,https://github.com/grokys/DataGridRowSelectionBinding,2024-09-10T08:10:15Z,nicht archiviert,nein,Originaldatei geprüft
+grokys,desktop,https://github.com/grokys/desktop,2026-02-04T10:20:22Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,DevTools,https://github.com/grokys/DevTools,2018-07-21T13:27:07Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,docs,https://github.com/grokys/docs,2020-03-10T06:02:30Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,EffectiveBoundsTestsUWP,https://github.com/grokys/EffectiveBoundsTestsUWP,2024-11-20T13:30:21Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,EngAllHands,https://github.com/grokys/EngAllHands,2017-10-06T14:01:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,FileDialogMvvm,https://github.com/grokys/FileDialogMvvm,2021-02-18T21:56:43Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,FlaUI.WebDriver,https://github.com/grokys/FlaUI.WebDriver,2026-09-07T13:49:10Z,nicht archiviert,ja,"Zweck unklar, keine Aufnahme"
+grokys,foo,https://github.com/grokys/foo,2017-11-23T17:01:12Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,foo1,https://github.com/grokys/foo1,2018-08-10T17:45:02Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,foo2,https://github.com/grokys/foo2,2018-08-10T19:22:01Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,GhfvsReleaseNotes,https://github.com/grokys/GhfvsReleaseNotes,2019-01-15T14:59:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,GitHubLogin,https://github.com/grokys/GitHubLogin,2017-02-14T15:21:35Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,gong-shell,https://github.com/grokys/gong-shell,2017-08-04T22:04:14Z,archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,gong-wpf-dragdrop,https://github.com/grokys/gong-wpf-dragdrop,2024-02-02T11:12:22Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,grokys.github.com,https://github.com/grokys/grokys.github.com,2018-02-18T13:56:46Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,HelloWorldExtension,https://github.com/grokys/HelloWorldExtension,2024-07-12T21:46:48Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,hough-test,https://github.com/grokys/hough-test,2020-02-07T12:16:41Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ILSpy,https://github.com/grokys/ILSpy,2023-10-12T20:23:42Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,LeapExtension,https://github.com/grokys/LeapExtension,2017-04-04T13:16:50Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,libgdiplus,https://github.com/grokys/libgdiplus,2023-08-07T13:14:31Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,MacChildWindowTest,https://github.com/grokys/MacChildWindowTest,2022-05-30T21:42:24Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,MahApps.Metro,https://github.com/grokys/MahApps.Metro,2014-02-13T17:05:27Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,markdig-wpf,https://github.com/grokys/markdig-wpf,2017-06-28T02:57:31Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,MultiSelectTreeView,https://github.com/grokys/MultiSelectTreeView,2013-07-24T22:36:01Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,MultiSelectTreeViewProblem,https://github.com/grokys/MultiSelectTreeViewProblem,2014-03-24T21:33:05Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,MyNewRepository,https://github.com/grokys/MyNewRepository,2017-03-30T13:36:56Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,new5,https://github.com/grokys/new5,2018-02-01T10:10:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,NGraphics,https://github.com/grokys/NGraphics,2015-04-24T19:57:38Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,ninject,https://github.com/grokys/ninject,2012-10-20T14:36:31Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,OmniXAML,https://github.com/grokys/OmniXAML,2015-09-15T22:22:31Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,PeekDefinitionSpike,https://github.com/grokys/PeekDefinitionSpike,2017-04-05T17:00:16Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,Pizzalonia,https://github.com/grokys/Pizzalonia,2018-03-05T10:10:12Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ProportionalStackPanelInWpf,https://github.com/grokys/ProportionalStackPanelInWpf,2020-04-14T15:31:40Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,PullRequestSandbox,https://github.com/grokys/PullRequestSandbox,2019-03-11T14:55:36Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ReactiveGitHubClient,https://github.com/grokys/ReactiveGitHubClient,2013-11-21T23:57:21Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,ReactiveUI,https://github.com/grokys/ReactiveUI,2014-02-03T21:16:22Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,sdfsd,https://github.com/grokys/sdfsd,2017-11-23T17:01:48Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,ShowDialogSyncAvalonia,https://github.com/grokys/ShowDialogSyncAvalonia,2021-05-14T15:04:05Z,nicht archiviert,nein,Originaldatei geprüft
+grokys,SkiaTest,https://github.com/grokys/SkiaTest,2021-11-09T13:53:18Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,StarRatingTutorial,https://github.com/grokys/StarRatingTutorial,2020-07-11T20:07:20Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,StringResources,https://github.com/grokys/StringResources,2021-02-02T15:02:38Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,StyleCopMagic,https://github.com/grokys/StyleCopMagic,2012-10-24T00:05:16Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,SvgMarkupExtension,https://github.com/grokys/SvgMarkupExtension,2021-05-12T16:19:05Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,TabHeaderExample,https://github.com/grokys/TabHeaderExample,2021-10-12T14:12:59Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,test,https://github.com/grokys/test,2018-11-02T14:45:03Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664730706263962,https://github.com/grokys/TestProject_636664730706263962,2018-07-06T09:24:32Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664730736982593,https://github.com/grokys/TestProject_636664730736982593,2018-07-06T09:24:35Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731093099373,https://github.com/grokys/TestProject_636664731093099373,2018-07-06T09:25:10Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731120955865,https://github.com/grokys/TestProject_636664731120955865,2018-07-06T09:25:13Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731153754954,https://github.com/grokys/TestProject_636664731153754954,2018-07-06T09:25:16Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731184205941,https://github.com/grokys/TestProject_636664731184205941,2018-07-06T09:25:20Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731744380664,https://github.com/grokys/TestProject_636664731744380664,2018-07-06T09:26:15Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664731771772053,https://github.com/grokys/TestProject_636664731771772053,2018-07-06T09:26:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664732230872269,https://github.com/grokys/TestProject_636664732230872269,2018-07-06T09:27:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664732262208708,https://github.com/grokys/TestProject_636664732262208708,2018-07-06T09:27:07Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664735619378487,https://github.com/grokys/TestProject_636664735619378487,2018-07-06T09:32:43Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664735647208356,https://github.com/grokys/TestProject_636664735647208356,2018-07-06T09:32:46Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664738104366800,https://github.com/grokys/TestProject_636664738104366800,2018-07-06T09:36:51Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664738107229144,https://github.com/grokys/TestProject_636664738107229144,2018-07-06T09:36:52Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739420596776,https://github.com/grokys/TestProject_636664739420596776,2018-07-06T09:39:03Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739451584284,https://github.com/grokys/TestProject_636664739451584284,2018-07-06T09:39:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739635393268,https://github.com/grokys/TestProject_636664739635393268,2018-07-06T09:39:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739667098523,https://github.com/grokys/TestProject_636664739667098523,2018-07-06T09:39:28Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739847855348,https://github.com/grokys/TestProject_636664739847855348,2018-07-06T09:39:46Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664739879959788,https://github.com/grokys/TestProject_636664739879959788,2018-07-06T09:39:49Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664743665065239,https://github.com/grokys/TestProject_636664743665065239,2018-07-06T09:46:08Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664743700399352,https://github.com/grokys/TestProject_636664743700399352,2018-07-06T09:46:11Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664743747418847,https://github.com/grokys/TestProject_636664743747418847,2018-07-06T09:46:16Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664743782797899,https://github.com/grokys/TestProject_636664743782797899,2018-07-06T09:46:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664743973418011,https://github.com/grokys/TestProject_636664743973418011,2018-07-06T09:46:39Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744008448646,https://github.com/grokys/TestProject_636664744008448646,2018-07-06T09:46:42Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744159140135,https://github.com/grokys/TestProject_636664744159140135,2018-07-06T09:46:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744189275671,https://github.com/grokys/TestProject_636664744189275671,2018-07-06T09:47:00Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744266533811,https://github.com/grokys/TestProject_636664744266533811,2018-07-06T09:47:08Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744399100742,https://github.com/grokys/TestProject_636664744399100742,2018-07-06T09:47:21Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744461140889,https://github.com/grokys/TestProject_636664744461140889,2018-07-06T09:47:27Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744495235268,https://github.com/grokys/TestProject_636664744495235268,2018-07-06T09:47:30Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744502141146,https://github.com/grokys/TestProject_636664744502141146,2018-07-06T09:47:31Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744528995207,https://github.com/grokys/TestProject_636664744528995207,2018-07-06T09:47:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744645577213,https://github.com/grokys/TestProject_636664744645577213,2018-07-06T09:47:46Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744681473628,https://github.com/grokys/TestProject_636664744681473628,2018-07-06T09:47:49Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744755256725,https://github.com/grokys/TestProject_636664744755256725,2018-07-06T09:47:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744787008275,https://github.com/grokys/TestProject_636664744787008275,2018-07-06T09:48:00Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744794096201,https://github.com/grokys/TestProject_636664744794096201,2018-07-06T09:48:01Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744822120172,https://github.com/grokys/TestProject_636664744822120172,2018-07-06T09:48:05Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664744976746846,https://github.com/grokys/TestProject_636664744976746846,2018-07-06T09:48:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745005537117,https://github.com/grokys/TestProject_636664745005537117,2018-07-06T09:48:22Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745228771129,https://github.com/grokys/TestProject_636664745228771129,2018-07-06T09:48:44Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745262076925,https://github.com/grokys/TestProject_636664745262076925,2018-07-06T09:48:47Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745302506974,https://github.com/grokys/TestProject_636664745302506974,2018-07-06T09:48:51Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745338586203,https://github.com/grokys/TestProject_636664745338586203,2018-07-06T09:48:55Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745394721499,https://github.com/grokys/TestProject_636664745394721499,2018-07-06T09:49:00Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745426334311,https://github.com/grokys/TestProject_636664745426334311,2018-07-06T09:49:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745570989931,https://github.com/grokys/TestProject_636664745570989931,2018-07-06T09:49:18Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745601039234,https://github.com/grokys/TestProject_636664745601039234,2018-07-06T09:49:21Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745694133593,https://github.com/grokys/TestProject_636664745694133593,2018-07-06T09:49:31Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745732697278,https://github.com/grokys/TestProject_636664745732697278,2018-07-06T09:49:34Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745819276272,https://github.com/grokys/TestProject_636664745819276272,2018-07-06T09:49:43Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745850008731,https://github.com/grokys/TestProject_636664745850008731,2018-07-06T09:49:46Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745889853568,https://github.com/grokys/TestProject_636664745889853568,2018-07-06T09:49:50Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664745919423220,https://github.com/grokys/TestProject_636664745919423220,2018-07-06T09:49:53Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664746021954476,https://github.com/grokys/TestProject_636664746021954476,2018-07-06T09:50:03Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664746053244291,https://github.com/grokys/TestProject_636664746053244291,2018-07-06T09:50:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664746720967395,https://github.com/grokys/TestProject_636664746720967395,2018-07-06T09:51:13Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664746747750907,https://github.com/grokys/TestProject_636664746747750907,2018-07-06T09:51:16Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664747188016145,https://github.com/grokys/TestProject_636664747188016145,2018-07-06T09:52:00Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664747193661000,https://github.com/grokys/TestProject_636664747193661000,2018-07-06T09:52:01Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664747234201233,https://github.com/grokys/TestProject_636664747234201233,2018-07-06T09:52:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664747256663425,https://github.com/grokys/TestProject_636664747256663425,2018-07-06T09:52:07Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664781403523166,https://github.com/grokys/TestProject_636664781403523166,2018-07-06T10:49:01Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664781433645296,https://github.com/grokys/TestProject_636664781433645296,2018-07-06T10:49:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664788553773805,https://github.com/grokys/TestProject_636664788553773805,2018-07-06T11:00:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636664788582404836,https://github.com/grokys/TestProject_636664788582404836,2018-07-06T11:00:59Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668135099823800,https://github.com/grokys/TestProject_636668135099823800,2018-07-10T07:58:32Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668135139420662,https://github.com/grokys/TestProject_636668135139420662,2018-07-10T07:58:35Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668511776353556,https://github.com/grokys/TestProject_636668511776353556,2018-07-10T18:26:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668511779648404,https://github.com/grokys/TestProject_636668511779648404,2018-07-10T18:26:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668512403808886,https://github.com/grokys/TestProject_636668512403808886,2018-07-10T18:27:21Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668512434584185,https://github.com/grokys/TestProject_636668512434584185,2018-07-10T18:27:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515291953940,https://github.com/grokys/TestProject_636668515291953940,2018-07-10T18:32:10Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515321960355,https://github.com/grokys/TestProject_636668515321960355,2018-07-10T18:32:13Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515379978099,https://github.com/grokys/TestProject_636668515379978099,2018-07-10T18:32:19Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515407036207,https://github.com/grokys/TestProject_636668515407036207,2018-07-10T18:32:22Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515593829875,https://github.com/grokys/TestProject_636668515593829875,2018-07-10T18:32:40Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668515603607463,https://github.com/grokys/TestProject_636668515603607463,2018-07-10T18:32:41Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668517535959481,https://github.com/grokys/TestProject_636668517535959481,2018-07-10T18:35:55Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668517545139972,https://github.com/grokys/TestProject_636668517545139972,2018-07-10T18:35:56Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668517838346973,https://github.com/grokys/TestProject_636668517838346973,2018-07-10T18:36:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668517852787333,https://github.com/grokys/TestProject_636668517852787333,2018-07-10T18:36:26Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668518008998153,https://github.com/grokys/TestProject_636668518008998153,2018-07-10T18:36:42Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636668518034612165,https://github.com/grokys/TestProject_636668518034612165,2018-07-10T18:36:44Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674370094926650,https://github.com/grokys/TestProject_636674370094926650,2018-07-17T13:10:13Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674370137882988,https://github.com/grokys/TestProject_636674370137882988,2018-07-17T13:10:17Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674380209986424,https://github.com/grokys/TestProject_636674380209986424,2018-07-17T13:27:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674380287678573,https://github.com/grokys/TestProject_636674380287678573,2018-07-17T13:27:13Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674971365092016,https://github.com/grokys/TestProject_636674971365092016,2018-07-18T05:52:17Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636674971392412986,https://github.com/grokys/TestProject_636674971392412986,2018-07-18T05:52:20Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636735633545986956,https://github.com/grokys/TestProject_636735633545986956,2018-09-26T10:55:57Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636735633576451252,https://github.com/grokys/TestProject_636735633576451252,2018-09-26T10:55:59Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762463553095726,https://github.com/grokys/TestProject_636762463553095726,2018-10-27T12:12:37Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762463573280497,https://github.com/grokys/TestProject_636762463573280497,2018-10-27T12:12:38Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762463993481550,https://github.com/grokys/TestProject_636762463993481550,2018-10-27T12:13:21Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762464037557812,https://github.com/grokys/TestProject_636762464037557812,2018-10-27T12:13:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762464637285450,https://github.com/grokys/TestProject_636762464637285450,2018-10-27T12:14:25Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762464661111311,https://github.com/grokys/TestProject_636762464661111311,2018-10-27T12:14:27Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762466695697763,https://github.com/grokys/TestProject_636762466695697763,2018-10-27T12:17:51Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762466719803692,https://github.com/grokys/TestProject_636762466719803692,2018-10-27T12:17:53Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762467397901762,https://github.com/grokys/TestProject_636762467397901762,2018-10-27T12:19:01Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762467421604275,https://github.com/grokys/TestProject_636762467421604275,2018-10-27T12:19:04Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762467506734588,https://github.com/grokys/TestProject_636762467506734588,2018-10-27T12:19:12Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636762467530766204,https://github.com/grokys/TestProject_636762467530766204,2018-10-27T12:19:14Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763278039442698,https://github.com/grokys/TestProject_636763278039442698,2018-10-28T11:50:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763278063050012,https://github.com/grokys/TestProject_636763278063050012,2018-10-28T11:50:08Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763284751645629,https://github.com/grokys/TestProject_636763284751645629,2018-10-28T12:01:17Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763284874837195,https://github.com/grokys/TestProject_636763284874837195,2018-10-28T12:01:30Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763285045940648,https://github.com/grokys/TestProject_636763285045940648,2018-10-28T12:01:46Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763290034295013,https://github.com/grokys/TestProject_636763290034295013,2018-10-28T12:10:05Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763290054576000,https://github.com/grokys/TestProject_636763290054576000,2018-10-28T12:10:07Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763296011628102,https://github.com/grokys/TestProject_636763296011628102,2018-10-28T12:20:03Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763296035381691,https://github.com/grokys/TestProject_636763296035381691,2018-10-28T12:20:06Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763296569118860,https://github.com/grokys/TestProject_636763296569118860,2018-10-28T12:20:59Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763296595475754,https://github.com/grokys/TestProject_636763296595475754,2018-10-28T12:21:02Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763377130841940,https://github.com/grokys/TestProject_636763377130841940,2018-10-28T14:35:15Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763377402831289,https://github.com/grokys/TestProject_636763377402831289,2018-10-28T14:35:42Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763377496693018,https://github.com/grokys/TestProject_636763377496693018,2018-10-28T14:35:52Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763383404306536,https://github.com/grokys/TestProject_636763383404306536,2018-10-28T14:45:43Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763383482454570,https://github.com/grokys/TestProject_636763383482454570,2018-10-28T14:45:50Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763384121388052,https://github.com/grokys/TestProject_636763384121388052,2018-10-28T14:46:54Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636763384124416982,https://github.com/grokys/TestProject_636763384124416982,2018-10-28T14:46:54Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636764834833224999,https://github.com/grokys/TestProject_636764834833224999,2018-10-30T07:04:47Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636764837765807059,https://github.com/grokys/TestProject_636764837765807059,2018-10-30T07:09:40Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,TestProject_636764838221615428,https://github.com/grokys/TestProject_636764838221615428,2018-10-30T07:10:26Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,testrun-2017-03-02,https://github.com/grokys/testrun-2017-03-02,2017-03-02T16:36:56Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,test_get_tracking_branch,https://github.com/grokys/test_get_tracking_branch,2016-09-09T15:49:43Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,todo-tutorial,https://github.com/grokys/todo-tutorial,2022-05-18T20:05:15Z,nicht archiviert,nein,Originaldatei geprüft
+grokys,Unity,https://github.com/grokys/Unity,2017-09-08T14:48:32Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,up-for-grabs.net,https://github.com/grokys/up-for-grabs.net,2015-12-22T10:56:14Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,ValueStoreExploration,https://github.com/grokys/ValueStoreExploration,2021-06-04T15:15:08Z,nicht archiviert,nein,"Zweck unklar, keine Aufnahme"
+grokys,VisualStudio,https://github.com/grokys/VisualStudio,2018-04-10T14:02:23Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,vs-threading,https://github.com/grokys/vs-threading,2018-12-14T02:55:44Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,VSSDK-Extensibility-Samples,https://github.com/grokys/VSSDK-Extensibility-Samples,2018-10-08T16:40:33Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,WalletWasabi,https://github.com/grokys/WalletWasabi,2024-10-08T13:22:27Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,Win2D,https://github.com/grokys/Win2D,2015-02-02T21:59:21Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,Win32ChildWindow,https://github.com/grokys/Win32ChildWindow,2021-12-17T08:30:11Z,nicht archiviert,nein,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,wpf,https://github.com/grokys/wpf,2022-02-03T11:25:49Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,WpfRenderTests,https://github.com/grokys/WpfRenderTests,2017-07-09T16:52:42Z,nicht archiviert,nein,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,WpfUnitTests,https://github.com/grokys/WpfUnitTests,2023-02-20T22:16:41Z,nicht archiviert,ja,"UI-/Avalonia-Hinweis, Vertiefung offen"
+grokys,XamlX,https://github.com/grokys/XamlX,2026-02-09T21:06:11Z,nicht archiviert,ja,Originaldatei geprüft
+grokys,XmlParser,https://github.com/grokys/XmlParser,2026-02-04T23:27:58Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+grokys,YWinAppDriver,https://github.com/grokys/YWinAppDriver,2022-08-17T19:58:00Z,nicht archiviert,ja,Kein Avalonia-Bezug in Profilmetadaten belegt
+wieslawsoltes,7guis-React,https://github.com/wieslawsoltes/7guis-React,2026-08-03T16:33:46Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ACadSharp,https://github.com/wieslawsoltes/ACadSharp,2026-10-15T09:27:15Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ACadSharp.Pdf,https://github.com/wieslawsoltes/ACadSharp.Pdf,2025-04-07T14:29:57Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ACadSharp.Python,https://github.com/wieslawsoltes/ACadSharp.Python,2026-10-29T06:55:45Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ACDParser,https://github.com/wieslawsoltes/ACDParser,2024-06-24T08:03:49Z,archiviert,nein,unklar
+wieslawsoltes,acornima,https://github.com/wieslawsoltes/acornima,2026-05-27T22:50:40Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ACSParser,https://github.com/wieslawsoltes/ACSParser,2025-08-06T10:24:26Z,archiviert,nein,unklar
+wieslawsoltes,ActivityMonitor,https://github.com/wieslawsoltes/ActivityMonitor,2026-09-15T12:39:54Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,AdornerDemo,https://github.com/wieslawsoltes/AdornerDemo,2023-01-16T22:18:36Z,archiviert,nein,unklar
+wieslawsoltes,AetherDiscovery,https://github.com/wieslawsoltes/AetherDiscovery,2026-09-07T12:32:28Z,nicht archiviert,nein,unklar
+wieslawsoltes,AetherField,https://github.com/wieslawsoltes/AetherField,2026-09-06T21:54:45Z,nicht archiviert,nein,unklar
+wieslawsoltes,AetherMotion,https://github.com/wieslawsoltes/AetherMotion,2026-09-07T11:18:13Z,nicht archiviert,nein,unklar
+wieslawsoltes,AetherOptics,https://github.com/wieslawsoltes/AetherOptics,2026-09-06T21:28:00Z,nicht archiviert,nein,unklar
+wieslawsoltes,AetherOrbOdyssey,https://github.com/wieslawsoltes/AetherOrbOdyssey,2026-10-01T15:11:30Z,nicht archiviert,nein,unklar
+wieslawsoltes,AftenWindowsBuilds,https://github.com/wieslawsoltes/AftenWindowsBuilds,2021-05-19T05:37:35Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,AlloyStudio,https://github.com/wieslawsoltes/AlloyStudio,2026-09-07T10:50:53Z,nicht archiviert,nein,unklar
+wieslawsoltes,Animator,https://github.com/wieslawsoltes/Animator,2022-11-17T21:48:52Z,archiviert,nein,unklar
+wieslawsoltes,animeNet,https://github.com/wieslawsoltes/animeNet,2025-10-22T19:47:30Z,archiviert,nein,unklar
+wieslawsoltes,ApertureCAD,https://github.com/wieslawsoltes/ApertureCAD,2026-09-21T12:04:58Z,nicht archiviert,nein,unklar
+wieslawsoltes,Artemis,https://github.com/wieslawsoltes/Artemis,2022-07-24T21:24:03Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ArtSpace,https://github.com/wieslawsoltes/ArtSpace,2026-12-20T05:32:14Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Asciistrator,https://github.com/wieslawsoltes/Asciistrator,2026-01-25T19:48:23Z,archiviert,nein,unklar
+wieslawsoltes,Aster,https://github.com/wieslawsoltes/Aster,2026-09-22T21:53:04Z,nicht archiviert,nein,Originaldatei geprüft
+wieslawsoltes,AsterCAS,https://github.com/wieslawsoltes/AsterCAS,2026-09-06T12:25:22Z,nicht archiviert,nein,unklar
+wieslawsoltes,Asteria,https://github.com/wieslawsoltes/Asteria,2026-09-06T20:09:37Z,nicht archiviert,nein,unklar
+wieslawsoltes,AsterionEDA,https://github.com/wieslawsoltes/AsterionEDA,2026-09-08T17:54:21Z,nicht archiviert,nein,unklar
+wieslawsoltes,AstrumStudio,https://github.com/wieslawsoltes/AstrumStudio,2026-09-20T22:55:14Z,nicht archiviert,nein,unklar
+wieslawsoltes,AttachedPropertyDemo,https://github.com/wieslawsoltes/AttachedPropertyDemo,2021-06-17T12:10:16Z,archiviert,nein,unklar
+wieslawsoltes,Auralis,https://github.com/wieslawsoltes/Auralis,2026-09-13T10:12:12Z,nicht archiviert,nein,unklar
+wieslawsoltes,AureliaProcess,https://github.com/wieslawsoltes/AureliaProcess,2026-09-07T21:33:44Z,nicht archiviert,nein,unklar
+wieslawsoltes,AureliaSlides,https://github.com/wieslawsoltes/AureliaSlides,2026-09-07T11:07:16Z,nicht archiviert,nein,unklar
+wieslawsoltes,AureonCAD,https://github.com/wieslawsoltes/AureonCAD,2026-09-06T21:59:48Z,nicht archiviert,nein,unklar
+wieslawsoltes,AureonStudio,https://github.com/wieslawsoltes/AureonStudio,2026-09-10T10:12:48Z,nicht archiviert,nein,unklar
+wieslawsoltes,AureonTerminal,https://github.com/wieslawsoltes/AureonTerminal,2026-09-08T09:14:43Z,nicht archiviert,nein,unklar
+wieslawsoltes,Auto-GPT,https://github.com/wieslawsoltes/Auto-GPT,2023-04-14T10:16:29Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,automatic-graph-layout,https://github.com/wieslawsoltes/automatic-graph-layout,2025-11-07T23:02:54Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,AvalonEdit,https://github.com/wieslawsoltes/AvalonEdit,2026-07-28T14:57:32Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia,https://github.com/wieslawsoltes/Avalonia,2026-11-29T10:53:03Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,avalonia-docs,https://github.com/wieslawsoltes/avalonia-docs,2026-10-26T09:27:43Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,avalonia-dotnet-templates,https://github.com/wieslawsoltes/avalonia-dotnet-templates,2022-09-05T06:52:45Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia.ConnectedAnimation,https://github.com/wieslawsoltes/Avalonia.ConnectedAnimation,2022-10-11T15:00:04Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia.HtmlRenderer,https://github.com/wieslawsoltes/Avalonia.HtmlRenderer,2024-09-17T23:56:27Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia.Ide,https://github.com/wieslawsoltes/Avalonia.Ide,2021-11-02T15:28:17Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia.ListBoxAnimation.Samples,https://github.com/wieslawsoltes/Avalonia.ListBoxAnimation.Samples,2022-08-31T22:05:14Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Avalonia.Markup.Declarative,https://github.com/wieslawsoltes/Avalonia.Markup.Declarative,2026-02-18T21:18:54Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaAnalyzers,https://github.com/wieslawsoltes/AvaloniaAnalyzers,2021-12-31T23:14:28Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaBasic,https://github.com/wieslawsoltes/AvaloniaBasic,2025-10-22T19:59:15Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaBook,https://github.com/wieslawsoltes/AvaloniaBook,2025-09-20T21:46:37Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaCodeOnlyDemo,https://github.com/wieslawsoltes/AvaloniaCodeOnlyDemo,2025-03-24T09:29:47Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaDialog,https://github.com/wieslawsoltes/AvaloniaDialog,2021-10-03T20:36:46Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaDockApplication,https://github.com/wieslawsoltes/AvaloniaDockApplication,2022-11-17T21:49:16Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaEdit,https://github.com/wieslawsoltes/AvaloniaEdit,2026-10-14T20:48:43Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaGraphControl,https://github.com/wieslawsoltes/AvaloniaGraphControl,2023-11-15T15:40:48Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaHeadlessSessionDemo,https://github.com/wieslawsoltes/AvaloniaHeadlessSessionDemo,2024-10-25T16:16:41Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaInside.MonoGame,https://github.com/wieslawsoltes/AvaloniaInside.MonoGame,2023-11-25T19:58:14Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaMinimized,https://github.com/wieslawsoltes/AvaloniaMinimized,2021-10-13T11:18:12Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaResizingDemo,https://github.com/wieslawsoltes/AvaloniaResizingDemo,2025-06-25T20:17:10Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaResponsiveLayout,https://github.com/wieslawsoltes/AvaloniaResponsiveLayout,2021-10-03T20:51:12Z,archiviert,nein,Originaldatei geprüft
+wieslawsoltes,AvaloniaRibbon,https://github.com/wieslawsoltes/AvaloniaRibbon,2023-11-04T12:48:58Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaSkiaSharpReproIOS,https://github.com/wieslawsoltes/AvaloniaSkiaSharpReproIOS,2026-06-03T13:21:24Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaTutorialSamples,https://github.com/wieslawsoltes/AvaloniaTutorialSamples,2021-10-03T20:49:59Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaVisualBasic6,https://github.com/wieslawsoltes/AvaloniaVisualBasic6,2025-04-14T12:12:05Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaVS,https://github.com/wieslawsoltes/AvaloniaVS,2024-11-15T07:51:25Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaVSCode,https://github.com/wieslawsoltes/AvaloniaVSCode,2024-11-22T01:43:49Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaWhatKey,https://github.com/wieslawsoltes/AvaloniaWhatKey,2022-09-03T19:00:47Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvaloniaXplatDemo,https://github.com/wieslawsoltes/AvaloniaXplatDemo,2023-12-28T20:13:16Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,AvalonStudio,https://github.com/wieslawsoltes/AvalonStudio,2024-01-23T11:35:35Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvalonStudio.Shell,https://github.com/wieslawsoltes/AvalonStudio.Shell,2021-11-01T15:18:01Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvalonStudio.TerminalEmulator,https://github.com/wieslawsoltes/AvalonStudio.TerminalEmulator,2023-03-07T15:15:12Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvenorMail,https://github.com/wieslawsoltes/AvenorMail,2026-09-12T19:58:37Z,nicht archiviert,nein,unklar
+wieslawsoltes,AvolithStudio,https://github.com/wieslawsoltes/AvolithStudio,2026-09-10T08:27:56Z,nicht archiviert,nein,unklar
+wieslawsoltes,AvRichTextBox,https://github.com/wieslawsoltes/AvRichTextBox,2024-05-20T08:43:34Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,AvsDec,https://github.com/wieslawsoltes/AvsDec,2019-03-05T07:09:59Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,AxiomCAD,https://github.com/wieslawsoltes/AxiomCAD,2026-09-06T10:47:37Z,nicht archiviert,nein,unklar
+wieslawsoltes,AxiomCAM,https://github.com/wieslawsoltes/AxiomCAM,2026-09-06T21:24:02Z,nicht archiviert,nein,unklar
+wieslawsoltes,AxiomPID,https://github.com/wieslawsoltes/AxiomPID,2026-09-06T20:41:07Z,nicht archiviert,nein,unklar
+wieslawsoltes,AxiomPlant,https://github.com/wieslawsoltes/AxiomPlant,2026-09-06T11:01:53Z,nicht archiviert,nein,unklar
+wieslawsoltes,AxiomStudio,https://github.com/wieslawsoltes/AxiomStudio,2026-09-06T11:39:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,AxiomWorksheet,https://github.com/wieslawsoltes/AxiomWorksheet,2026-09-06T12:27:58Z,nicht archiviert,nein,unklar
+wieslawsoltes,BasicDemo,https://github.com/wieslawsoltes/BasicDemo,2024-07-03T13:14:23Z,archiviert,nein,unklar
+wieslawsoltes,BatchEncoder,https://github.com/wieslawsoltes/BatchEncoder,2021-05-19T05:38:23Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,BatchEncoderWx,https://github.com/wieslawsoltes/BatchEncoderWx,2021-07-18T16:00:28Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,BlazorBindings.AvaloniaBindings,https://github.com/wieslawsoltes/BlazorBindings.AvaloniaBindings,2024-05-17T21:50:49Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,BlazorDemo,https://github.com/wieslawsoltes/BlazorDemo,2022-02-17T11:43:34Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,BlazorNativeFileReferenceMemoryUsageRepro,https://github.com/wieslawsoltes/BlazorNativeFileReferenceMemoryUsageRepro,2021-12-10T19:12:38Z,archiviert,nein,unklar
+wieslawsoltes,Branchglass,https://github.com/wieslawsoltes/Branchglass,2026-09-08T20:01:15Z,nicht archiviert,nein,unklar
+wieslawsoltes,Breakout,https://github.com/wieslawsoltes/Breakout,2023-01-03T10:15:40Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,BricCraft,https://github.com/wieslawsoltes/BricCraft,2026-12-10T19:55:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,BuildTemplates,https://github.com/wieslawsoltes/BuildTemplates,2024-03-09T12:15:05Z,nicht archiviert,nein,unklar
+wieslawsoltes,CadSpace,https://github.com/wieslawsoltes/CadSpace,2026-10-02T11:31:22Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Calc,https://github.com/wieslawsoltes/Calc,2022-09-03T18:00:49Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Calendar,https://github.com/wieslawsoltes/Calendar,2026-02-19T13:19:22Z,archiviert,nein,unklar
+wieslawsoltes,Caly,https://github.com/wieslawsoltes/Caly,2024-03-13T19:03:49Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,CatML,https://github.com/wieslawsoltes/CatML,2024-05-03T18:07:53Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,CDP,https://github.com/wieslawsoltes/CDP,2026-10-13T10:17:57Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,cecil,https://github.com/wieslawsoltes/cecil,2026-07-09T00:49:27Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,CelestaStudio,https://github.com/wieslawsoltes/CelestaStudio,2026-09-06T20:32:39Z,nicht archiviert,nein,unklar
+wieslawsoltes,Charts,https://github.com/wieslawsoltes/Charts,2026-05-22T07:58:20Z,nicht archiviert,nein,unklar
+wieslawsoltes,ChartScene,https://github.com/wieslawsoltes/ChartScene,2026-10-14T10:03:12Z,nicht archiviert,nein,unklar
+wieslawsoltes,ChatGPT,https://github.com/wieslawsoltes/ChatGPT,2024-12-30T17:35:36Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Checkers,https://github.com/wieslawsoltes/Checkers,2025-02-21T14:43:59Z,archiviert,nein,unklar
+wieslawsoltes,ChromaForgeMaterialStudio,https://github.com/wieslawsoltes/ChromaForgeMaterialStudio,2026-09-20T11:49:32Z,nicht archiviert,nein,unklar
+wieslawsoltes,CilDart,https://github.com/wieslawsoltes/CilDart,2025-11-17T13:00:33Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,CinderLab,https://github.com/wieslawsoltes/CinderLab,2026-09-20T11:39:26Z,nicht archiviert,nein,unklar
+wieslawsoltes,CirclePanelDemo,https://github.com/wieslawsoltes/CirclePanelDemo,2023-01-05T12:45:56Z,archiviert,nein,unklar
+wieslawsoltes,Civora,https://github.com/wieslawsoltes/Civora,2026-09-24T08:00:15Z,nicht archiviert,nein,unklar
+wieslawsoltes,Classic.Avalonia,https://github.com/wieslawsoltes/Classic.Avalonia,2025-01-30T19:11:34Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,ClassicToolkit.Maui,https://github.com/wieslawsoltes/ClassicToolkit.Maui,2025-07-22T10:59:11Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ClaudeCodeDesign,https://github.com/wieslawsoltes/ClaudeCodeDesign,2026-09-16T20:27:31Z,nicht archiviert,nein,unklar
+wieslawsoltes,ClearScript,https://github.com/wieslawsoltes/ClearScript,2026-07-20T17:53:06Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,CodeSpace,https://github.com/wieslawsoltes/CodeSpace,2026-09-29T16:55:53Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,CodexGui,https://github.com/wieslawsoltes/CodexGui,2026-08-17T09:49:03Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ColorBlender,https://github.com/wieslawsoltes/ColorBlender,2022-08-21T10:50:24Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ColorPicker,https://github.com/wieslawsoltes/ColorPicker,2026-04-10T14:37:08Z,nicht archiviert,nein,Originaldatei geprüft
+wieslawsoltes,CompositionEditor,https://github.com/wieslawsoltes/CompositionEditor,2024-05-03T17:39:53Z,archiviert,nein,unklar
+wieslawsoltes,CompositionScroll,https://github.com/wieslawsoltes/CompositionScroll,2023-12-28T11:42:33Z,nicht archiviert,ja,unklar
+wieslawsoltes,CompositorDemos,https://github.com/wieslawsoltes/CompositorDemos,2024-03-11T06:29:55Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ComputeShaders2D,https://github.com/wieslawsoltes/ComputeShaders2D,2025-11-09T11:36:24Z,archiviert,nein,unklar
+wieslawsoltes,ConduitCAD,https://github.com/wieslawsoltes/ConduitCAD,2026-09-27T21:51:36Z,nicht archiviert,nein,unklar
+wieslawsoltes,Consolonia,https://github.com/wieslawsoltes/Consolonia,2026-05-01T19:12:56Z,nicht archiviert,ja,unklar
+wieslawsoltes,ControlSpace,https://github.com/wieslawsoltes/ControlSpace,2026-12-01T01:49:24Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ConvergeStudio,https://github.com/wieslawsoltes/ConvergeStudio,2026-09-07T12:37:14Z,nicht archiviert,nein,unklar
+wieslawsoltes,Core2D,https://github.com/wieslawsoltes/Core2D,2026-09-27T17:10:00Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,CoreText.Avalonia,https://github.com/wieslawsoltes/CoreText.Avalonia,2026-08-18T08:35:45Z,nicht archiviert,nein,Originaldatei geprüft
+wieslawsoltes,CounterformStudio,https://github.com/wieslawsoltes/CounterformStudio,2026-09-20T20:29:01Z,nicht archiviert,nein,unklar
+wieslawsoltes,CPF,https://github.com/wieslawsoltes/CPF,2025-11-10T19:46:37Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,CrystalBall,https://github.com/wieslawsoltes/CrystalBall,2026-09-16T19:22:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,Csharp14Demos,https://github.com/wieslawsoltes/Csharp14Demos,2025-11-14T11:02:27Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,CSharpEditor,https://github.com/wieslawsoltes/CSharpEditor,2022-09-07T14:52:23Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,CssUno,https://github.com/wieslawsoltes/CssUno,2026-05-16T18:31:20Z,nicht archiviert,nein,unklar
+wieslawsoltes,cubica,https://github.com/wieslawsoltes/cubica,2026-11-04T12:49:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,CupertinoTheme,https://github.com/wieslawsoltes/CupertinoTheme,2026-01-31T12:28:15Z,archiviert,nein,unklar
+wieslawsoltes,CustomControlDemo,https://github.com/wieslawsoltes/CustomControlDemo,2021-10-03T20:37:42Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,CustomDrawingAvaloniaExamples,https://github.com/wieslawsoltes/CustomDrawingAvaloniaExamples,2025-10-15T09:38:28Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,CustomVirtualizingLayout,https://github.com/wieslawsoltes/CustomVirtualizingLayout,2022-01-04T12:35:30Z,archiviert,nein,unklar
+wieslawsoltes,dart2il,https://github.com/wieslawsoltes/dart2il,2025-11-24T22:14:38Z,archiviert,nein,unklar
+wieslawsoltes,DataBox,https://github.com/wieslawsoltes/DataBox,2026-01-31T12:22:08Z,archiviert,nein,Originaldatei geprüft
+wieslawsoltes,DataGridDemo,https://github.com/wieslawsoltes/DataGridDemo,2022-02-04T08:35:56Z,archiviert,nein,unklar
+wieslawsoltes,DataGridScene,https://github.com/wieslawsoltes/DataGridScene,2026-10-14T11:16:41Z,nicht archiviert,nein,unklar
+wieslawsoltes,DataSpace,https://github.com/wieslawsoltes/DataSpace,2026-10-02T17:22:15Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DbDemo,https://github.com/wieslawsoltes/DbDemo,2021-10-03T20:38:20Z,archiviert,nein,unklar
+wieslawsoltes,DemoCode,https://github.com/wieslawsoltes/DemoCode,2022-08-04T07:38:34Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Demos,https://github.com/wieslawsoltes/Demos,2021-12-21T07:42:38Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DesignSpace,https://github.com/wieslawsoltes/DesignSpace,2026-09-30T20:57:06Z,nicht archiviert,nein,unklar
+wieslawsoltes,DesktopNotifications,https://github.com/wieslawsoltes/DesktopNotifications,2023-11-04T16:46:18Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,development-plugin-for-avalonia,https://github.com/wieslawsoltes/development-plugin-for-avalonia,2026-03-27T11:39:26Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,DevToolsBannerRemover,https://github.com/wieslawsoltes/DevToolsBannerRemover,2026-01-31T12:20:50Z,archiviert,nein,unklar
+wieslawsoltes,DevToolsUno,https://github.com/wieslawsoltes/DevToolsUno,2026-08-18T08:37:15Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DiagnosticsTools,https://github.com/wieslawsoltes/DiagnosticsTools,2026-01-31T12:14:50Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Differ,https://github.com/wieslawsoltes/Differ,2026-01-29T10:23:48Z,archiviert,nein,unklar
+wieslawsoltes,DirectorySize,https://github.com/wieslawsoltes/DirectorySize,2023-01-06T11:34:15Z,archiviert,nein,unklar
+wieslawsoltes,DirectWrite.Avalonia,https://github.com/wieslawsoltes/DirectWrite.Avalonia,2026-08-18T08:35:29Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,DisgnosticsVisualizer,https://github.com/wieslawsoltes/DisgnosticsVisualizer,2026-10-13T21:33:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,DiskAnalyzer,https://github.com/wieslawsoltes/DiskAnalyzer,2026-01-09T19:21:36Z,archiviert,nein,unklar
+wieslawsoltes,DisposableGenerator,https://github.com/wieslawsoltes/DisposableGenerator,2026-08-17T19:20:19Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Dock,https://github.com/wieslawsoltes/Dock,2026-11-23T18:00:50Z,nicht archiviert,nein,Originaldatei geprüft
+wieslawsoltes,DockingScene,https://github.com/wieslawsoltes/DockingScene,2026-10-14T12:09:10Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Dockyard,https://github.com/wieslawsoltes/Dockyard,2026-09-20T05:14:01Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,dotnet-counters-ui,https://github.com/wieslawsoltes/dotnet-counters-ui,2022-08-19T08:41:13Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,dotnet-heapview,https://github.com/wieslawsoltes/dotnet-heapview,2023-08-10T10:37:28Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,DotNetCompress,https://github.com/wieslawsoltes/DotNetCompress,2025-11-19T18:06:32Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DoubleDribbleWeb,https://github.com/wieslawsoltes/DoubleDribbleWeb,2026-09-28T11:47:14Z,nicht archiviert,nein,unklar
+wieslawsoltes,Draftline,https://github.com/wieslawsoltes/Draftline,2026-09-06T08:01:17Z,nicht archiviert,nein,unklar
+wieslawsoltes,DraggableControls,https://github.com/wieslawsoltes/DraggableControls,2021-10-03T20:38:34Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Draw,https://github.com/wieslawsoltes/Draw,2022-11-17T21:49:57Z,archiviert,nein,unklar
+wieslawsoltes,Draw2D,https://github.com/wieslawsoltes/Draw2D,2023-12-18T09:55:20Z,archiviert,nein,unklar
+wieslawsoltes,DrawingSpace,https://github.com/wieslawsoltes/DrawingSpace,2026-12-20T12:53:41Z,nicht archiviert,nein,unklar
+wieslawsoltes,DrawingWeb,https://github.com/wieslawsoltes/DrawingWeb,2026-09-20T11:14:35Z,nicht archiviert,nein,unklar
+wieslawsoltes,DuoStudio,https://github.com/wieslawsoltes/DuoStudio,2026-09-21T11:51:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,DxfEditor,https://github.com/wieslawsoltes/DxfEditor,2025-03-11T22:34:30Z,archiviert,nein,unklar
+wieslawsoltes,dxfinspect,https://github.com/wieslawsoltes/dxfinspect,2025-02-09T22:37:22Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DxfMatrixSaver,https://github.com/wieslawsoltes/DxfMatrixSaver,2025-01-30T09:22:16Z,archiviert,nein,unklar
+wieslawsoltes,DxfParser,https://github.com/wieslawsoltes/DxfParser,2026-09-26T19:28:16Z,nicht archiviert,nein,unklar
+wieslawsoltes,DxfToCSharp,https://github.com/wieslawsoltes/DxfToCSharp,2026-01-19T10:13:42Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,DxfViewer,https://github.com/wieslawsoltes/DxfViewer,2025-02-25T07:26:33Z,archiviert,nein,unklar
+wieslawsoltes,DynamicDataWeb,https://github.com/wieslawsoltes/DynamicDataWeb,2026-09-14T12:32:42Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,EditorScene,https://github.com/wieslawsoltes/EditorScene,2026-10-16T05:33:13Z,nicht archiviert,nein,unklar
+wieslawsoltes,Effector,https://github.com/wieslawsoltes/Effector,2026-07-07T11:29:14Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,EffectsDemo,https://github.com/wieslawsoltes/EffectsDemo,2025-08-14T14:35:53Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,EffectsSpace,https://github.com/wieslawsoltes/EffectsSpace,2026-09-29T16:56:13Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,EnumBindingStylesDemo,https://github.com/wieslawsoltes/EnumBindingStylesDemo,2025-06-03T11:09:58Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,example-avalonia-huge-tree,https://github.com/wieslawsoltes/example-avalonia-huge-tree,2024-09-10T20:48:29Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,ExpressionCalc,https://github.com/wieslawsoltes/ExpressionCalc,2024-03-28T14:50:10Z,archiviert,nein,unklar
+wieslawsoltes,ezdxf,https://github.com/wieslawsoltes/ezdxf,2025-04-14T18:57:06Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,FadeOutControlDemo,https://github.com/wieslawsoltes/FadeOutControlDemo,2023-07-17T08:28:54Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,FamilyShow,https://github.com/wieslawsoltes/FamilyShow,2026-04-14T21:03:25Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,FastChartsScene,https://github.com/wieslawsoltes/FastChartsScene,2026-10-14T15:45:04Z,nicht archiviert,nein,unklar
+wieslawsoltes,FastDraw2D,https://github.com/wieslawsoltes/FastDraw2D,2025-09-18T13:45:01Z,archiviert,nein,unklar
+wieslawsoltes,FastSkiaSharp,https://github.com/wieslawsoltes/FastSkiaSharp,2026-05-11T20:19:27Z,nicht archiviert,nein,unklar
+wieslawsoltes,FastTreeDataGrid,https://github.com/wieslawsoltes/FastTreeDataGrid,2026-01-31T12:11:42Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,FastXamlCompiler,https://github.com/wieslawsoltes/FastXamlCompiler,2025-11-13T17:19:54Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Ferrite,https://github.com/wieslawsoltes/Ferrite,2026-10-12T18:50:36Z,nicht archiviert,nein,unklar
+wieslawsoltes,FerroUI,https://github.com/wieslawsoltes/FerroUI,2026-12-23T14:12:24Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,FerroUI-docs,https://github.com/wieslawsoltes/FerroUI-docs,2026-12-17T04:56:16Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,FerroUI.Dock,https://github.com/wieslawsoltes/FerroUI.Dock,2026-12-15T19:05:10Z,nicht archiviert,nein,neu seit Erstinventar
+wieslawsoltes,Fiddly,https://github.com/wieslawsoltes/Fiddly,2026-05-08T20:05:02Z,archiviert,nein,unklar
+wieslawsoltes,FigmaToAvalonia,https://github.com/wieslawsoltes/FigmaToAvalonia,2025-10-30T14:07:14Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,FireDisk,https://github.com/wieslawsoltes/FireDisk,2025-12-30T14:12:59Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,FireSpace,https://github.com/wieslawsoltes/FireSpace,2025-12-30T22:02:17Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,FITS-Rating-Tool,https://github.com/wieslawsoltes/FITS-Rating-Tool,2022-08-17T21:30:13Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,FlappyBird,https://github.com/wieslawsoltes/FlappyBird,2025-11-19T18:51:57Z,archiviert,nein,unklar
+wieslawsoltes,FlatStreamToHierarchy,https://github.com/wieslawsoltes/FlatStreamToHierarchy,2025-01-31T12:48:19Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,FluentAvalonia,https://github.com/wieslawsoltes/FluentAvalonia,2022-08-04T07:37:15Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,fluentui-system-icons,https://github.com/wieslawsoltes/fluentui-system-icons,2022-08-04T07:37:35Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,FlutterSharp,https://github.com/wieslawsoltes/FlutterSharp,2025-11-09T16:38:01Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,FluxLab,https://github.com/wieslawsoltes/FluxLab,2026-09-06T10:43:25Z,nicht archiviert,nein,unklar
+wieslawsoltes,Fluxweave,https://github.com/wieslawsoltes/Fluxweave,2026-09-06T21:24:09Z,nicht archiviert,nein,unklar
+wieslawsoltes,FluxWorksStudio,https://github.com/wieslawsoltes/FluxWorksStudio,2026-09-06T21:25:36Z,nicht archiviert,nein,unklar
+wieslawsoltes,FocusDemo,https://github.com/wieslawsoltes/FocusDemo,2024-03-05T19:28:39Z,archiviert,nein,unklar
+wieslawsoltes,Folio,https://github.com/wieslawsoltes/Folio,2026-09-12T09:29:30Z,nicht archiviert,nein,unklar
+wieslawsoltes,FolioForge,https://github.com/wieslawsoltes/FolioForge,2026-09-07T11:17:23Z,nicht archiviert,nein,unklar
+wieslawsoltes,FolioPro,https://github.com/wieslawsoltes/FolioPro,2026-09-07T17:56:53Z,nicht archiviert,nein,unklar
+wieslawsoltes,ForgeStudio,https://github.com/wieslawsoltes/ForgeStudio,2026-09-06T20:20:28Z,nicht archiviert,nein,unklar
+wieslawsoltes,Forma,https://github.com/wieslawsoltes/Forma,2026-09-06T11:10:34Z,nicht archiviert,nein,unklar
+wieslawsoltes,Formalyth,https://github.com/wieslawsoltes/Formalyth,2026-09-08T20:32:18Z,nicht archiviert,nein,unklar
+wieslawsoltes,Frameforge,https://github.com/wieslawsoltes/Frameforge,2026-09-07T11:16:42Z,nicht archiviert,nein,unklar
+wieslawsoltes,FuzzyXaml,https://github.com/wieslawsoltes/FuzzyXaml,2022-12-21T20:24:10Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,GesturesDemo,https://github.com/wieslawsoltes/GesturesDemo,2022-12-25T10:25:12Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ghostty,https://github.com/wieslawsoltes/ghostty,2026-04-01T20:11:27Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Gios.PSM,https://github.com/wieslawsoltes/Gios.PSM,2022-04-28T18:01:34Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,GitHubRepoCloner,https://github.com/wieslawsoltes/GitHubRepoCloner,2024-12-02T11:51:19Z,archiviert,nein,unklar
+wieslawsoltes,GitSpace,https://github.com/wieslawsoltes/GitSpace,2026-09-29T16:58:10Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Glass,https://github.com/wieslawsoltes/Glass,2026-04-15T17:52:04Z,archiviert,nein,unklar
+wieslawsoltes,GPU-Reshape,https://github.com/wieslawsoltes/GPU-Reshape,2024-01-24T23:25:48Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,GridDemo,https://github.com/wieslawsoltes/GridDemo,2021-10-03T20:38:45Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Gridline,https://github.com/wieslawsoltes/Gridline,2026-09-07T14:26:33Z,nicht archiviert,nein,unklar
+wieslawsoltes,GridSpace,https://github.com/wieslawsoltes/GridSpace,2026-09-30T20:34:21Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,GridWeb,https://github.com/wieslawsoltes/GridWeb,2026-09-20T09:13:33Z,nicht archiviert,nein,unklar
+wieslawsoltes,GroupBox.Avalonia,https://github.com/wieslawsoltes/GroupBox.Avalonia,2026-04-12T11:48:38Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,GummyCat,https://github.com/wieslawsoltes/GummyCat,2024-02-28T15:42:46Z,nicht archiviert,ja,unklar
+wieslawsoltes,HackerNews,https://github.com/wieslawsoltes/HackerNews,2024-10-31T18:02:53Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,HackerNewsReader,https://github.com/wieslawsoltes/HackerNewsReader,2025-02-19T09:51:29Z,archiviert,nein,unklar
+wieslawsoltes,HackerNewsTikTok,https://github.com/wieslawsoltes/HackerNewsTikTok,2025-02-09T11:31:16Z,archiviert,nein,unklar
+wieslawsoltes,HackerNewsWatch,https://github.com/wieslawsoltes/HackerNewsWatch,2025-11-08T10:45:11Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,HarborSSH,https://github.com/wieslawsoltes/HarborSSH,2026-09-14T08:45:09Z,nicht archiviert,nein,unklar
+wieslawsoltes,HelionUI,https://github.com/wieslawsoltes/HelionUI,2026-11-07T11:50:13Z,nicht archiviert,nein,unklar
+wieslawsoltes,HelloAvaloniaNdc,https://github.com/wieslawsoltes/HelloAvaloniaNdc,2022-05-05T19:38:08Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,HexView,https://github.com/wieslawsoltes/HexView,2026-04-12T11:20:05Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Home,https://github.com/wieslawsoltes/Home,2026-08-20T11:49:50Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,HostTerminal,https://github.com/wieslawsoltes/HostTerminal,2026-10-25T20:38:16Z,nicht archiviert,nein,unklar
+wieslawsoltes,HtmlDesigner,https://github.com/wieslawsoltes/HtmlDesigner,2025-02-12T22:31:24Z,archiviert,nein,unklar
+wieslawsoltes,Iciclecreek.Avalonia.SixelBuffer,https://github.com/wieslawsoltes/Iciclecreek.Avalonia.SixelBuffer,2026-04-29T19:52:30Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,ILScriptDemo,https://github.com/wieslawsoltes/ILScriptDemo,2023-11-04T12:34:06Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ILSpy,https://github.com/wieslawsoltes/ILSpy,2026-07-07T13:50:49Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ImageSpace,https://github.com/wieslawsoltes/ImageSpace,2026-12-20T15:52:12Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ImpellerSharp,https://github.com/wieslawsoltes/ImpellerSharp,2025-11-08T10:41:44Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ImplicitCanvasAnimations,https://github.com/wieslawsoltes/ImplicitCanvasAnimations,2023-07-05T19:32:02Z,archiviert,nein,unklar
+wieslawsoltes,ImplicitForge,https://github.com/wieslawsoltes/ImplicitForge,2026-09-20T11:37:53Z,nicht archiviert,nein,unklar
+wieslawsoltes,InertiaDemo,https://github.com/wieslawsoltes/InertiaDemo,2023-02-08T21:42:18Z,archiviert,nein,unklar
+wieslawsoltes,InlinesRepro,https://github.com/wieslawsoltes/InlinesRepro,2024-02-21T14:59:52Z,archiviert,nein,unklar
+wieslawsoltes,InpcFieldGenerator,https://github.com/wieslawsoltes/InpcFieldGenerator,2025-11-12T16:59:45Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Inspector,https://github.com/wieslawsoltes/Inspector,2026-03-12T10:52:10Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,IronDart,https://github.com/wieslawsoltes/IronDart,2026-01-09T19:21:57Z,archiviert,nein,unklar
+wieslawsoltes,IronJavaScript,https://github.com/wieslawsoltes/IronJavaScript,2026-07-13T18:39:43Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Jailbreak,https://github.com/wieslawsoltes/Jailbreak,2026-09-10T12:10:43Z,nicht archiviert,nein,unklar
+wieslawsoltes,JavaScriptSharp,https://github.com/wieslawsoltes/JavaScriptSharp,2026-08-04T19:33:56Z,archiviert,nein,unklar
+wieslawsoltes,jint,https://github.com/wieslawsoltes/jint,2026-07-13T21:38:25Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,JsXaml,https://github.com/wieslawsoltes/JsXaml,2025-12-10T20:19:28Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,KestrelCAD,https://github.com/wieslawsoltes/KestrelCAD,2026-09-08T22:12:05Z,nicht archiviert,nein,unklar
+wieslawsoltes,KineforgeStudio,https://github.com/wieslawsoltes/KineforgeStudio,2026-09-06T21:38:42Z,nicht archiviert,nein,unklar
+wieslawsoltes,KinetraStudio,https://github.com/wieslawsoltes/KinetraStudio,2026-09-07T10:47:35Z,nicht archiviert,nein,unklar
+wieslawsoltes,KnobControlDemo,https://github.com/wieslawsoltes/KnobControlDemo,2021-10-03T20:14:37Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,LabelsPanelDemo,https://github.com/wieslawsoltes/LabelsPanelDemo,2022-01-13T20:22:36Z,archiviert,nein,unklar
+wieslawsoltes,LabSpace,https://github.com/wieslawsoltes/LabSpace,2026-09-29T16:58:40Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,LanguageEditor,https://github.com/wieslawsoltes/LanguageEditor,2019-12-06T07:56:06Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,LatticeAnalytics,https://github.com/wieslawsoltes/LatticeAnalytics,2026-09-07T12:57:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,LayoutDemo,https://github.com/wieslawsoltes/LayoutDemo,2021-10-03T20:39:13Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,LeanTesting,https://github.com/wieslawsoltes/LeanTesting,2026-12-18T18:21:43Z,nicht archiviert,nein,neu seit Erstinventar
+wieslawsoltes,LeanUI,https://github.com/wieslawsoltes/LeanUI,2026-12-12T22:30:05Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,LearnUno,https://github.com/wieslawsoltes/LearnUno,2026-09-30T19:35:09Z,nicht archiviert,nein,unklar
+wieslawsoltes,LibreWinForms,https://github.com/wieslawsoltes/LibreWinForms,2026-11-05T06:48:50Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,LibreWPF,https://github.com/wieslawsoltes/LibreWPF,2026-11-05T07:45:55Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,LightBulb,https://github.com/wieslawsoltes/LightBulb,2024-03-28T03:15:30Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,LightSpace,https://github.com/wieslawsoltes/LightSpace,2026-12-01T03:24:55Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,LineEditor,https://github.com/wieslawsoltes/LineEditor,2021-10-03T20:39:18Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,LinuxComputerUse,https://github.com/wieslawsoltes/LinuxComputerUse,2026-08-17T18:17:14Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,LiquidGlassAvaloniaUI,https://github.com/wieslawsoltes/LiquidGlassAvaloniaUI,2025-08-11T08:57:49Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,ListBoxGrouping,https://github.com/wieslawsoltes/ListBoxGrouping,2024-03-01T18:47:24Z,archiviert,nein,unklar
+wieslawsoltes,LithicSculpt,https://github.com/wieslawsoltes/LithicSculpt,2026-09-06T21:05:22Z,nicht archiviert,nein,unklar
+wieslawsoltes,LogicEditor,https://github.com/wieslawsoltes/LogicEditor,2025-02-04T11:14:45Z,archiviert,nein,unklar
+wieslawsoltes,LogicSimulator,https://github.com/wieslawsoltes/LogicSimulator,2022-08-23T09:15:04Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,lols,https://github.com/wieslawsoltes/lols,2025-11-03T20:54:43Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Lottie,https://github.com/wieslawsoltes/Lottie,2026-04-12T11:59:35Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Lottie-Noesis,https://github.com/wieslawsoltes/Lottie-Noesis,2021-09-03T10:18:32Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,LRDP,https://github.com/wieslawsoltes/LRDP,2026-10-10T06:00:45Z,nicht archiviert,nein,unklar
+wieslawsoltes,LumaForge,https://github.com/wieslawsoltes/LumaForge,2026-09-07T19:33:27Z,nicht archiviert,nein,unklar
+wieslawsoltes,LumeraStudio,https://github.com/wieslawsoltes/LumeraStudio,2026-09-20T12:50:38Z,nicht archiviert,nein,unklar
+wieslawsoltes,lunet,https://github.com/wieslawsoltes/lunet,2026-03-04T07:56:06Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,lunet-skill,https://github.com/wieslawsoltes/lunet-skill,2026-03-04T21:18:27Z,nicht archiviert,nein,unklar
+wieslawsoltes,MacExplorer,https://github.com/wieslawsoltes/MacExplorer,2026-09-21T09:45:21Z,nicht archiviert,nein,unklar
+wieslawsoltes,MacOS9,https://github.com/wieslawsoltes/MacOS9,2026-10-04T12:22:34Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,MacWindowsManager,https://github.com/wieslawsoltes/MacWindowsManager,2026-01-09T19:21:16Z,archiviert,nein,unklar
+wieslawsoltes,MagicalYatzyXF,https://github.com/wieslawsoltes/MagicalYatzyXF,2023-08-24T19:11:27Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Mario,https://github.com/wieslawsoltes/Mario,2026-01-09T19:22:15Z,archiviert,nein,unklar
+wieslawsoltes,master-thesis,https://github.com/wieslawsoltes/master-thesis,2025-11-11T18:46:58Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,maui,https://github.com/wieslawsoltes/maui,2025-11-07T13:45:31Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,MauiAvalonia,https://github.com/wieslawsoltes/MauiAvalonia,2026-01-30T11:58:55Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,MediaPlayer,https://github.com/wieslawsoltes/MediaPlayer,2026-11-23T18:18:55Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,merge,https://github.com/wieslawsoltes/merge,2022-12-11T06:16:52Z,archiviert,nein,unklar
+wieslawsoltes,MeridianGISStudio,https://github.com/wieslawsoltes/MeridianGISStudio,2026-09-07T17:57:52Z,nicht archiviert,nein,unklar
+wieslawsoltes,MeridianOffice,https://github.com/wieslawsoltes/MeridianOffice,2026-09-07T10:50:59Z,nicht archiviert,nein,unklar
+wieslawsoltes,MeridianPlan,https://github.com/wieslawsoltes/MeridianPlan,2026-09-06T21:13:53Z,nicht archiviert,nein,unklar
+wieslawsoltes,MessageBox.Avalonia,https://github.com/wieslawsoltes/MessageBox.Avalonia,2025-01-30T19:11:44Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Metriclonia,https://github.com/wieslawsoltes/Metriclonia,2025-11-08T10:45:20Z,archiviert,nein,unklar
+wieslawsoltes,MewUI,https://github.com/wieslawsoltes/MewUI,2026-04-20T14:43:13Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,MewVG,https://github.com/wieslawsoltes/MewVG,2026-04-13T01:05:16Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,MfcToolkit,https://github.com/wieslawsoltes/MfcToolkit,2021-07-18T16:00:39Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,MicroCom,https://github.com/wieslawsoltes/MicroCom,2022-11-02T09:38:48Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,microsoft-ui-reactor,https://github.com/wieslawsoltes/microsoft-ui-reactor,2026-05-28T18:55:03Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,microsoft-ui-xaml,https://github.com/wieslawsoltes/microsoft-ui-xaml,2026-09-05T19:13:56Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,MicroStationTagExplorer,https://github.com/wieslawsoltes/MicroStationTagExplorer,2021-10-03T21:13:32Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,MigrateToWinUI,https://github.com/wieslawsoltes/MigrateToWinUI,2026-05-17T19:19:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,MindMap,https://github.com/wieslawsoltes/MindMap,2025-02-17T10:37:43Z,archiviert,nein,unklar
+wieslawsoltes,Minecraftonia,https://github.com/wieslawsoltes/Minecraftonia,2025-11-08T10:43:50Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,MirevaStudio,https://github.com/wieslawsoltes/MirevaStudio,2026-09-10T20:35:31Z,nicht archiviert,nein,unklar
+wieslawsoltes,ModelFlow,https://github.com/wieslawsoltes/ModelFlow,2025-10-07T18:13:18Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,MorphingDemo,https://github.com/wieslawsoltes/MorphingDemo,2021-10-03T20:40:12Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,MSPaint,https://github.com/wieslawsoltes/MSPaint,2025-02-24T12:07:22Z,archiviert,nein,unklar
+wieslawsoltes,NativeMessageBox,https://github.com/wieslawsoltes/NativeMessageBox,2026-04-30T05:11:08Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,NativeWebView,https://github.com/wieslawsoltes/NativeWebView,2026-12-01T14:32:20Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,NeonDemo,https://github.com/wieslawsoltes/NeonDemo,2026-11-23T21:52:03Z,nicht archiviert,nein,unklar
+wieslawsoltes,netDxf,https://github.com/wieslawsoltes/netDxf,2026-12-13T02:08:45Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,NexoraDiagram,https://github.com/wieslawsoltes/NexoraDiagram,2026-09-10T17:55:08Z,nicht archiviert,nein,unklar
+wieslawsoltes,NexoraEngineering,https://github.com/wieslawsoltes/NexoraEngineering,2026-09-07T10:45:49Z,nicht archiviert,nein,unklar
+wieslawsoltes,NodeEditor,https://github.com/wieslawsoltes/NodeEditor,2026-11-23T18:29:28Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,NonAffineImageTransform2,https://github.com/wieslawsoltes/NonAffineImageTransform2,2021-10-03T20:17:16Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,NotepadXP,https://github.com/wieslawsoltes/NotepadXP,2026-09-08T10:47:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,NoteSpace,https://github.com/wieslawsoltes/NoteSpace,2026-12-01T10:23:47Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,NRefactory,https://github.com/wieslawsoltes/NRefactory,2026-07-09T00:49:17Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,NullConditionalOperatorBindingsDemo,https://github.com/wieslawsoltes/NullConditionalOperatorBindingsDemo,2025-05-15T09:06:36Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,NurbsScene,https://github.com/wieslawsoltes/NurbsScene,2026-11-14T13:28:33Z,nicht archiviert,nein,unklar
+wieslawsoltes,NXUI,https://github.com/wieslawsoltes/NXUI,2026-08-28T19:38:58Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,old-wpf-blog,https://github.com/wieslawsoltes/old-wpf-blog,2021-08-13T01:50:44Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,Open-XML-SDK,https://github.com/wieslawsoltes/Open-XML-SDK,2025-12-25T19:06:46Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Orbitarium,https://github.com/wieslawsoltes/Orbitarium,2026-09-20T12:01:44Z,nicht archiviert,nein,unklar
+wieslawsoltes,Orivane,https://github.com/wieslawsoltes/Orivane,2026-09-10T20:43:49Z,nicht archiviert,nein,unklar
+wieslawsoltes,PackageReferenceEditor,https://github.com/wieslawsoltes/PackageReferenceEditor,2022-08-20T21:36:40Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PackingingTools,https://github.com/wieslawsoltes/PackingingTools,2026-04-30T05:11:32Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PageForgeStudio,https://github.com/wieslawsoltes/PageForgeStudio,2026-09-07T14:57:52Z,nicht archiviert,nein,unklar
+wieslawsoltes,Paint,https://github.com/wieslawsoltes/Paint,2021-10-03T20:40:38Z,archiviert,nein,unklar
+wieslawsoltes,PaintedKingdom,https://github.com/wieslawsoltes/PaintedKingdom,2026-09-10T06:11:22Z,nicht archiviert,nein,unklar
+wieslawsoltes,Painter,https://github.com/wieslawsoltes/Painter,2021-10-03T20:40:44Z,archiviert,nein,unklar
+wieslawsoltes,PaintXP,https://github.com/wieslawsoltes/PaintXP,2026-09-07T22:03:40Z,nicht archiviert,nein,unklar
+wieslawsoltes,PaletteGenerator,https://github.com/wieslawsoltes/PaletteGenerator,2024-06-24T05:48:03Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PanAndZoom,https://github.com/wieslawsoltes/PanAndZoom,2026-11-24T03:45:12Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ParallelsSkill,https://github.com/wieslawsoltes/ParallelsSkill,2026-08-17T20:30:03Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PatinaStudio,https://github.com/wieslawsoltes/PatinaStudio,2026-09-20T12:32:32Z,nicht archiviert,nein,unklar
+wieslawsoltes,PdfConverter,https://github.com/wieslawsoltes/PdfConverter,2025-02-12T09:25:38Z,archiviert,nein,unklar
+wieslawsoltes,PdfDemo,https://github.com/wieslawsoltes/PdfDemo,2024-05-03T17:50:03Z,archiviert,nein,unklar
+wieslawsoltes,PdfPig,https://github.com/wieslawsoltes/PdfPig,2024-03-14T18:17:28Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,PdfPig.Rendering.Skia,https://github.com/wieslawsoltes/PdfPig.Rendering.Skia,2026-05-04T12:14:49Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,PDFsharp,https://github.com/wieslawsoltes/PDFsharp,2023-11-07T13:51:50Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,PdfSharpTextExtractor,https://github.com/wieslawsoltes/PdfSharpTextExtractor,2023-11-17T22:37:19Z,nicht archiviert,ja,unklar
+wieslawsoltes,PdfSpace,https://github.com/wieslawsoltes/PdfSpace,2026-09-30T19:04:42Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PdfStudio,https://github.com/wieslawsoltes/PdfStudio,2026-12-11T07:06:30Z,nicht archiviert,nein,unklar
+wieslawsoltes,Performance-Skill,https://github.com/wieslawsoltes/Performance-Skill,2026-07-28T09:33:25Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PerspectiveDemo,https://github.com/wieslawsoltes/PerspectiveDemo,2021-11-21T20:57:49Z,archiviert,nein,unklar
+wieslawsoltes,PhotosSharp,https://github.com/wieslawsoltes/PhotosSharp,2025-12-10T20:27:43Z,archiviert,nein,unklar
+wieslawsoltes,PigmentLab,https://github.com/wieslawsoltes/PigmentLab,2026-09-20T11:37:41Z,nicht archiviert,nein,unklar
+wieslawsoltes,PlanforgeReview,https://github.com/wieslawsoltes/PlanforgeReview,2026-09-06T21:14:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,Pong,https://github.com/wieslawsoltes/Pong,2023-01-01T12:25:03Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Power-Fx,https://github.com/wieslawsoltes/Power-Fx,2022-08-04T07:39:13Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,PowerShell,https://github.com/wieslawsoltes/PowerShell,2026-09-28T14:28:15Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,PrefixSum,https://github.com/wieslawsoltes/PrefixSum,2025-11-04T17:42:23Z,archiviert,nein,unklar
+wieslawsoltes,PresentationSpace,https://github.com/wieslawsoltes/PresentationSpace,2026-12-13T18:27:13Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,pretext,https://github.com/wieslawsoltes/pretext,2026-04-12T21:21:35Z,nicht archiviert,ja,unklar
+wieslawsoltes,PretextSharp,https://github.com/wieslawsoltes/PretextSharp,2026-08-18T08:37:15Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PrintingTools,https://github.com/wieslawsoltes/PrintingTools,2026-04-11T21:23:26Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,PriorityChart,https://github.com/wieslawsoltes/PriorityChart,2021-10-03T20:17:49Z,archiviert,nein,unklar
+wieslawsoltes,PrismForge,https://github.com/wieslawsoltes/PrismForge,2026-09-07T14:33:47Z,nicht archiviert,nein,unklar
+wieslawsoltes,PrismStudio,https://github.com/wieslawsoltes/PrismStudio,2026-09-07T14:41:08Z,nicht archiviert,nein,unklar
+wieslawsoltes,ProCad,https://github.com/wieslawsoltes/ProCad,2026-06-30T09:45:02Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProDataGrid,https://github.com/wieslawsoltes/ProDataGrid,2026-12-01T16:52:03Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProDesigner,https://github.com/wieslawsoltes/ProDesigner,2026-09-27T19:42:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,ProEdit,https://github.com/wieslawsoltes/ProEdit,2026-06-29T20:27:59Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ProGPU,https://github.com/wieslawsoltes/ProGPU,2026-12-23T00:27:59Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProItemsRepeater,https://github.com/wieslawsoltes/ProItemsRepeater,2026-04-10T11:14:20Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProMarkdown,https://github.com/wieslawsoltes/ProMarkdown,2026-12-18T13:16:02Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProMvvm,https://github.com/wieslawsoltes/ProMvvm,2026-08-19T09:28:35Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ProPDF,https://github.com/wieslawsoltes/ProPDF,2026-10-14T21:13:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,PropertyChangesBugRepro,https://github.com/wieslawsoltes/PropertyChangesBugRepro,2021-10-03T20:41:14Z,archiviert,nein,unklar
+wieslawsoltes,ProTest,https://github.com/wieslawsoltes/ProTest,2026-12-21T02:35:08Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProText,https://github.com/wieslawsoltes/ProText,2026-05-11T19:32:30Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProTranslate,https://github.com/wieslawsoltes/ProTranslate,2026-05-21T11:19:03Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ProXaml,https://github.com/wieslawsoltes/ProXaml,2025-11-25T10:12:32Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,PublishAotDemo,https://github.com/wieslawsoltes/PublishAotDemo,2023-11-24T16:18:06Z,archiviert,nein,unklar
+wieslawsoltes,PulsegridStudio,https://github.com/wieslawsoltes/PulsegridStudio,2026-09-06T21:20:23Z,nicht archiviert,nein,unklar
+wieslawsoltes,PythonDemo,https://github.com/wieslawsoltes/PythonDemo,2025-02-24T21:19:52Z,archiviert,nein,unklar
+wieslawsoltes,QuestPDF,https://github.com/wieslawsoltes/QuestPDF,2022-06-15T20:15:47Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,QuikGraphWeb,https://github.com/wieslawsoltes/QuikGraphWeb,2026-09-14T12:37:14Z,nicht archiviert,nein,unklar
+wieslawsoltes,Quire,https://github.com/wieslawsoltes/Quire,2026-09-07T19:25:48Z,nicht archiviert,nein,unklar
+wieslawsoltes,Railbound,https://github.com/wieslawsoltes/Railbound,2026-09-06T08:46:20Z,nicht archiviert,nein,unklar
+wieslawsoltes,RailboundAdventures,https://github.com/wieslawsoltes/RailboundAdventures,2026-09-08T13:43:34Z,nicht archiviert,nein,unklar
+wieslawsoltes,RBushWeb,https://github.com/wieslawsoltes/RBushWeb,2026-10-17T15:42:47Z,nicht archiviert,nein,unklar
+wieslawsoltes,RDP,https://github.com/wieslawsoltes/RDP,2026-10-09T20:22:40Z,nicht archiviert,nein,unklar
+wieslawsoltes,ReactiveGenerator,https://github.com/wieslawsoltes/ReactiveGenerator,2025-01-16T18:27:45Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ReactiveHistory,https://github.com/wieslawsoltes/ReactiveHistory,2022-08-21T11:13:13Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,ReactiveNavigation,https://github.com/wieslawsoltes/ReactiveNavigation,2024-12-23T20:14:20Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ReactiveWeb,https://github.com/wieslawsoltes/ReactiveWeb,2026-10-16T20:16:11Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RefStructDisposable,https://github.com/wieslawsoltes/RefStructDisposable,2025-05-04T19:28:14Z,archiviert,nein,unklar
+wieslawsoltes,RegexStudio,https://github.com/wieslawsoltes/RegexStudio,2026-11-04T14:51:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,RelayForgeAutomation,https://github.com/wieslawsoltes/RelayForgeAutomation,2026-09-06T21:56:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,RelayForgeElectrical,https://github.com/wieslawsoltes/RelayForgeElectrical,2026-09-20T23:03:48Z,nicht archiviert,nein,unklar
+wieslawsoltes,RemoteFlutterSharp,https://github.com/wieslawsoltes/RemoteFlutterSharp,2025-11-11T23:04:06Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,RemoteSpace,https://github.com/wieslawsoltes/RemoteSpace,2026-10-14T14:42:32Z,nicht archiviert,nein,unklar
+wieslawsoltes,RenderLoopTaskDemo,https://github.com/wieslawsoltes/RenderLoopTaskDemo,2022-07-07T09:39:26Z,archiviert,nein,unklar
+wieslawsoltes,ReoGrid,https://github.com/wieslawsoltes/ReoGrid,2022-12-20T00:28:46Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,ReportScene,https://github.com/wieslawsoltes/ReportScene,2026-11-14T13:47:22Z,nicht archiviert,nein,unklar
+wieslawsoltes,ResizableGridDemo,https://github.com/wieslawsoltes/ResizableGridDemo,2021-10-03T20:15:06Z,archiviert,nein,unklar
+wieslawsoltes,ResizingAdornerDemo,https://github.com/wieslawsoltes/ResizingAdornerDemo,2024-05-05T16:07:13Z,archiviert,nein,unklar
+wieslawsoltes,ResizingControlDemo,https://github.com/wieslawsoltes/ResizingControlDemo,2025-10-22T19:59:57Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,resvg,https://github.com/wieslawsoltes/resvg,2026-05-24T16:27:02Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,resvg-test-suite,https://github.com/wieslawsoltes/resvg-test-suite,2022-08-04T07:37:36Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,RevectorStudio,https://github.com/wieslawsoltes/RevectorStudio,2026-09-20T20:09:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,rewavi,https://github.com/wieslawsoltes/rewavi,2019-03-05T07:12:03Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,ReXaml,https://github.com/wieslawsoltes/ReXaml,2026-05-14T20:53:25Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Ribbon,https://github.com/wieslawsoltes/Ribbon,2025-11-09T14:07:43Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RibbonControl,https://github.com/wieslawsoltes/RibbonControl,2026-04-10T13:47:24Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RibbonSpace,https://github.com/wieslawsoltes/RibbonSpace,2026-12-17T03:29:39Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RibbonWeb,https://github.com/wieslawsoltes/RibbonWeb,2026-09-14T12:32:58Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RichTextKit,https://github.com/wieslawsoltes/RichTextKit,2023-10-24T14:52:09Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,RichTextWeb,https://github.com/wieslawsoltes/RichTextWeb,2026-12-13T15:18:10Z,nicht archiviert,nein,unklar
+wieslawsoltes,rive-renderer,https://github.com/wieslawsoltes/rive-renderer,2025-11-04T21:05:06Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,RivePlayer,https://github.com/wieslawsoltes/RivePlayer,2026-04-30T05:10:14Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,RiveSharp,https://github.com/wieslawsoltes/RiveSharp,2025-11-08T10:41:54Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,roslyn,https://github.com/wieslawsoltes/roslyn,2026-05-17T20:09:46Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,RoslynWeb,https://github.com/wieslawsoltes/RoslynWeb,2026-09-12T13:13:32Z,nicht archiviert,nein,unklar
+wieslawsoltes,RoutingDemo,https://github.com/wieslawsoltes/RoutingDemo,2021-10-03T20:41:30Z,archiviert,nein,unklar
+wieslawsoltes,runtimelab,https://github.com/wieslawsoltes/runtimelab,2022-08-04T07:37:30Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SafeSharp,https://github.com/wieslawsoltes/SafeSharp,2026-11-16T22:51:00Z,nicht archiviert,nein,unklar
+wieslawsoltes,ScadaSpace,https://github.com/wieslawsoltes/ScadaSpace,2026-10-14T11:14:57Z,nicht archiviert,nein,unklar
+wieslawsoltes,scion,https://github.com/wieslawsoltes/scion,2026-12-21T21:37:02Z,nicht archiviert,nein,unklar
+wieslawsoltes,Scratch,https://github.com/wieslawsoltes/Scratch,2026-03-09T19:13:06Z,archiviert,nein,unklar
+wieslawsoltes,ScreenKeyboardControl,https://github.com/wieslawsoltes/ScreenKeyboardControl,2026-12-15T04:15:24Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SelectedItemBugRepro,https://github.com/wieslawsoltes/SelectedItemBugRepro,2021-10-03T20:41:39Z,archiviert,nein,unklar
+wieslawsoltes,SELVEDGEStudio,https://github.com/wieslawsoltes/SELVEDGEStudio,2026-09-07T14:39:20Z,nicht archiviert,nein,unklar
+wieslawsoltes,SemanticDiff,https://github.com/wieslawsoltes/SemanticDiff,2026-05-08T20:10:10Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,SharedPanelSize,https://github.com/wieslawsoltes/SharedPanelSize,2025-07-25T18:49:07Z,archiviert,nein,unklar
+wieslawsoltes,SharpDevelop,https://github.com/wieslawsoltes/SharpDevelop,2026-09-10T12:10:18Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SharpForge,https://github.com/wieslawsoltes/SharpForge,2026-12-19T19:32:21Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Shell,https://github.com/wieslawsoltes/Shell,2023-08-04T10:18:25Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,shxparser,https://github.com/wieslawsoltes/shxparser,2024-01-08T21:58:05Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SignalForgeStudio,https://github.com/wieslawsoltes/SignalForgeStudio,2026-09-06T21:05:35Z,nicht archiviert,nein,unklar
+wieslawsoltes,SilicoreStudio,https://github.com/wieslawsoltes/SilicoreStudio,2026-09-06T21:52:00Z,nicht archiviert,nein,unklar
+wieslawsoltes,Silk.NET,https://github.com/wieslawsoltes/Silk.NET,2026-08-25T15:15:37Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,SimpleCad,https://github.com/wieslawsoltes/SimpleCad,2025-08-08T20:51:20Z,archiviert,nein,unklar
+wieslawsoltes,SimpleDataGrid,https://github.com/wieslawsoltes/SimpleDataGrid,2026-01-31T12:16:49Z,archiviert,nein,unklar
+wieslawsoltes,SimpleDraw,https://github.com/wieslawsoltes/SimpleDraw,2022-08-21T11:24:38Z,archiviert,nein,unklar
+wieslawsoltes,SimpleExpressionEngine,https://github.com/wieslawsoltes/SimpleExpressionEngine,2024-03-23T15:52:19Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SimpleWavSplitter,https://github.com/wieslawsoltes/SimpleWavSplitter,2022-08-21T18:47:11Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Sketchpad,https://github.com/wieslawsoltes/Sketchpad,2026-01-09T19:22:33Z,archiviert,nein,unklar
+wieslawsoltes,SketchpadLab,https://github.com/wieslawsoltes/SketchpadLab,2026-10-11T20:48:44Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,skia,https://github.com/wieslawsoltes/skia,2025-11-02T17:49:11Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Skia.MewUI,https://github.com/wieslawsoltes/Skia.MewUI,2026-04-20T14:34:06Z,nicht archiviert,nein,unklar
+wieslawsoltes,Skia3D,https://github.com/wieslawsoltes/Skia3D,2026-03-01T10:21:44Z,archiviert,nein,unklar
+wieslawsoltes,SkiaCharts,https://github.com/wieslawsoltes/SkiaCharts,2026-01-29T08:57:41Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SkiaMarkdown,https://github.com/wieslawsoltes/SkiaMarkdown,2026-01-29T08:57:51Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SkiaNative,https://github.com/wieslawsoltes/SkiaNative,2026-04-30T20:46:59Z,nicht archiviert,nein,unklar
+wieslawsoltes,SkiaSharp,https://github.com/wieslawsoltes/SkiaSharp,2025-10-30T21:23:03Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SkiaSharpFiddle,https://github.com/wieslawsoltes/SkiaSharpFiddle,2020-04-01T16:19:27Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SkiaSharpWeb,https://github.com/wieslawsoltes/SkiaSharpWeb,2026-09-22T18:48:48Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,SkiJumpWeb,https://github.com/wieslawsoltes/SkiJumpWeb,2026-09-23T11:27:18Z,nicht archiviert,nein,unklar
+wieslawsoltes,SliverWidgets,https://github.com/wieslawsoltes/SliverWidgets,2026-05-22T07:28:36Z,nicht archiviert,nein,unklar
+wieslawsoltes,SmoothPanelSample,https://github.com/wieslawsoltes/SmoothPanelSample,2021-12-30T12:34:51Z,archiviert,nein,unklar
+wieslawsoltes,Snake,https://github.com/wieslawsoltes/Snake,2026-09-15T17:08:12Z,nicht archiviert,nein,unklar
+wieslawsoltes,Solitaire,https://github.com/wieslawsoltes/Solitaire,2024-11-15T04:32:50Z,nicht archiviert,ja,unklar
+wieslawsoltes,SomeCharts,https://github.com/wieslawsoltes/SomeCharts,2022-08-09T14:21:09Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,SonoraStudio,https://github.com/wieslawsoltes/SonoraStudio,2026-09-07T11:07:40Z,nicht archiviert,nein,unklar
+wieslawsoltes,SourceGenerators,https://github.com/wieslawsoltes/SourceGenerators,2021-05-19T06:07:23Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,sourcegit,https://github.com/wieslawsoltes/sourcegit,2024-03-22T22:23:37Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Spacewar,https://github.com/wieslawsoltes/Spacewar,2023-01-03T20:27:51Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SparseStrips,https://github.com/wieslawsoltes/SparseStrips,2025-11-16T21:39:20Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SpiroNet,https://github.com/wieslawsoltes/SpiroNet,2022-08-20T20:07:31Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Spline,https://github.com/wieslawsoltes/Spline,2026-09-09T09:48:26Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,spline-research,https://github.com/wieslawsoltes/spline-research,2025-08-14T20:06:14Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,SplineInterpolationDemo,https://github.com/wieslawsoltes/SplineInterpolationDemo,2021-10-03T20:42:09Z,archiviert,nein,unklar
+wieslawsoltes,SplitViewDemo,https://github.com/wieslawsoltes/SplitViewDemo,2023-10-13T06:43:01Z,archiviert,nein,unklar
+wieslawsoltes,Sprawozdania,https://github.com/wieslawsoltes/Sprawozdania,2026-01-19T13:22:48Z,archiviert,nein,unklar
+wieslawsoltes,Spreadsheet,https://github.com/wieslawsoltes/Spreadsheet,2023-07-05T19:26:21Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,SpringAnimator,https://github.com/wieslawsoltes/SpringAnimator,2023-07-05T20:10:59Z,archiviert,nein,unklar
+wieslawsoltes,SqlExtensions,https://github.com/wieslawsoltes/SqlExtensions,2025-10-22T20:11:59Z,archiviert,nein,unklar
+wieslawsoltes,StaticViewLocator,https://github.com/wieslawsoltes/StaticViewLocator,2026-11-06T10:42:06Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,StockPlot,https://github.com/wieslawsoltes/StockPlot,2023-05-29T08:15:27Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,StrataForge,https://github.com/wieslawsoltes/StrataForge,2026-09-06T21:48:04Z,nicht archiviert,nein,unklar
+wieslawsoltes,StratumBIM,https://github.com/wieslawsoltes/StratumBIM,2026-09-06T21:26:27Z,nicht archiviert,nein,unklar
+wieslawsoltes,StratumCAD,https://github.com/wieslawsoltes/StratumCAD,2026-09-07T14:19:16Z,nicht archiviert,nein,unklar
+wieslawsoltes,StratumFrame,https://github.com/wieslawsoltes/StratumFrame,2026-09-06T21:09:12Z,nicht archiviert,nein,unklar
+wieslawsoltes,StratumFX,https://github.com/wieslawsoltes/StratumFX,2026-09-20T12:21:47Z,nicht archiviert,nein,unklar
+wieslawsoltes,StratumIntelligence,https://github.com/wieslawsoltes/StratumIntelligence,2026-09-10T09:18:02Z,nicht archiviert,nein,unklar
+wieslawsoltes,StylingParentRepro,https://github.com/wieslawsoltes/StylingParentRepro,2021-11-24T12:27:21Z,archiviert,nein,unklar
+wieslawsoltes,SVG,https://github.com/wieslawsoltes/SVG,2026-08-27T21:17:08Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,Svg.Maui,https://github.com/wieslawsoltes/Svg.Maui,2025-01-10T06:35:35Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Svg.Skia,https://github.com/wieslawsoltes/Svg.Skia,2026-12-19T21:24:27Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,SvgGradientsDemo,https://github.com/wieslawsoltes/SvgGradientsDemo,2021-10-03T20:18:34Z,archiviert,nein,unklar
+wieslawsoltes,SvgML,https://github.com/wieslawsoltes/SvgML,2026-04-20T20:01:54Z,archiviert,nein,unklar
+wieslawsoltes,SvgML.Maui,https://github.com/wieslawsoltes/SvgML.Maui,2026-04-20T20:02:16Z,archiviert,nein,unklar
+wieslawsoltes,SvgML_Demo,https://github.com/wieslawsoltes/SvgML_Demo,2026-04-20T20:03:04Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,SvgToDxf,https://github.com/wieslawsoltes/SvgToDxf,2024-05-27T07:12:24Z,archiviert,nein,unklar
+wieslawsoltes,SvgToXaml,https://github.com/wieslawsoltes/SvgToXaml,2026-04-30T05:09:14Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Syndiesis,https://github.com/wieslawsoltes/Syndiesis,2024-05-27T14:49:36Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,TemplatedDataGrid,https://github.com/wieslawsoltes/TemplatedDataGrid,2026-01-31T12:18:18Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TEON,https://github.com/wieslawsoltes/TEON,2025-11-17T18:33:33Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,TerraWeave,https://github.com/wieslawsoltes/TerraWeave,2026-09-20T11:48:29Z,nicht archiviert,nein,unklar
+wieslawsoltes,Tessera,https://github.com/wieslawsoltes/Tessera,2026-09-15T11:30:03Z,nicht archiviert,nein,unklar
+wieslawsoltes,TesseraStudio,https://github.com/wieslawsoltes/TesseraStudio,2026-09-20T11:58:38Z,nicht archiviert,nein,unklar
+wieslawsoltes,TestCustomDrawing,https://github.com/wieslawsoltes/TestCustomDrawing,2022-02-16T09:53:01Z,archiviert,nein,unklar
+wieslawsoltes,TextBoxInlinesDemo,https://github.com/wieslawsoltes/TextBoxInlinesDemo,2023-08-30T09:24:43Z,archiviert,nein,unklar
+wieslawsoltes,TextEdit,https://github.com/wieslawsoltes/TextEdit,2025-11-09T12:17:40Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TextFlow,https://github.com/wieslawsoltes/TextFlow,2025-11-08T10:45:33Z,archiviert,nein,unklar
+wieslawsoltes,TextSpace,https://github.com/wieslawsoltes/TextSpace,2026-09-30T19:32:44Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ThemeManager.Avalonia,https://github.com/wieslawsoltes/ThemeManager.Avalonia,2025-05-24T22:31:50Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,ThrowsAnalyzer,https://github.com/wieslawsoltes/ThrowsAnalyzer,2025-11-08T10:44:37Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,TicTacToeAI,https://github.com/wieslawsoltes/TicTacToeAI,2023-03-06T12:04:16Z,archiviert,nein,unklar
+wieslawsoltes,TilePanelDemo,https://github.com/wieslawsoltes/TilePanelDemo,2021-10-03T20:42:51Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TimelineAnimations,https://github.com/wieslawsoltes/TimelineAnimations,2026-03-08T20:06:19Z,archiviert,nein,unklar
+wieslawsoltes,TimelineControl,https://github.com/wieslawsoltes/TimelineControl,2026-01-09T19:22:51Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TimelineDemo,https://github.com/wieslawsoltes/TimelineDemo,2022-11-17T22:16:49Z,archiviert,nein,unklar
+wieslawsoltes,Trace,https://github.com/wieslawsoltes/Trace,2024-10-31T18:17:56Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Transpiler,https://github.com/wieslawsoltes/Transpiler,2026-09-20T08:01:09Z,nicht archiviert,nein,unklar
+wieslawsoltes,TreeDataGrid,https://github.com/wieslawsoltes/TreeDataGrid,2026-11-23T18:49:36Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TreeDataGridEx,https://github.com/wieslawsoltes/TreeDataGridEx,2026-01-31T12:21:35Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,TreeDataGridWeb,https://github.com/wieslawsoltes/TreeDataGridWeb,2026-09-14T12:32:14Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,TreeDemo,https://github.com/wieslawsoltes/TreeDemo,2022-09-30T06:13:03Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,TupleDemo,https://github.com/wieslawsoltes/TupleDemo,2024-11-14T08:38:09Z,archiviert,nein,unklar
+wieslawsoltes,TurboXml,https://github.com/wieslawsoltes/TurboXml,2024-02-09T17:43:48Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,TwinForge,https://github.com/wieslawsoltes/TwinForge,2026-09-08T19:31:58Z,nicht archiviert,nein,unklar
+wieslawsoltes,TypeArgumentsDemo,https://github.com/wieslawsoltes/TypeArgumentsDemo,2022-08-03T10:27:34Z,archiviert,nein,unklar
+wieslawsoltes,TypedJint,https://github.com/wieslawsoltes/TypedJint,2026-07-09T12:31:52Z,archiviert,nein,unklar
+wieslawsoltes,TypefaceUtil,https://github.com/wieslawsoltes/TypefaceUtil,2024-12-23T20:48:24Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,uno,https://github.com/wieslawsoltes/uno,2026-12-09T18:39:51Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,UnoCsx,https://github.com/wieslawsoltes/UnoCsx,2026-05-17T21:11:40Z,archiviert,nein,unklar
+wieslawsoltes,UnoDock,https://github.com/wieslawsoltes/UnoDock,2026-12-16T22:36:57Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,UnoEdit,https://github.com/wieslawsoltes/UnoEdit,2026-10-08T20:29:13Z,nicht archiviert,nein,unklar
+wieslawsoltes,UnoPixelMap,https://github.com/wieslawsoltes/UnoPixelMap,2026-11-15T01:45:44Z,nicht archiviert,nein,unklar
+wieslawsoltes,UnoPlay,https://github.com/wieslawsoltes/UnoPlay,2026-11-03T09:55:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,UnoSpace,https://github.com/wieslawsoltes/UnoSpace,2026-12-21T04:54:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,UnoUML,https://github.com/wieslawsoltes/UnoUML,2026-11-13T09:45:34Z,nicht archiviert,nein,unklar
+wieslawsoltes,VantaForge,https://github.com/wieslawsoltes/VantaForge,2026-09-06T21:07:52Z,nicht archiviert,nein,unklar
+wieslawsoltes,VaporaProcessStudio,https://github.com/wieslawsoltes/VaporaProcessStudio,2026-09-06T21:15:12Z,nicht archiviert,nein,unklar
+wieslawsoltes,VariableSizedWrapGrid,https://github.com/wieslawsoltes/VariableSizedWrapGrid,2023-07-05T18:29:16Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,VB6,https://github.com/wieslawsoltes/VB6,2026-10-30T19:55:36Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Vectora,https://github.com/wieslawsoltes/Vectora,2026-09-07T14:25:54Z,nicht archiviert,nein,unklar
+wieslawsoltes,VectorPaint,https://github.com/wieslawsoltes/VectorPaint,2023-12-31T16:50:08Z,archiviert,nein,unklar
+wieslawsoltes,VectorSpace,https://github.com/wieslawsoltes/VectorSpace,2026-12-20T12:12:12Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,VectorStudio,https://github.com/wieslawsoltes/VectorStudio,2026-09-21T06:01:55Z,nicht archiviert,nein,unklar
+wieslawsoltes,Veldra3D,https://github.com/wieslawsoltes/Veldra3D,2026-09-10T06:13:32Z,nicht archiviert,nein,unklar
+wieslawsoltes,vello,https://github.com/wieslawsoltes/vello,2026-10-04T19:36:40Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,VelloSharp,https://github.com/wieslawsoltes/VelloSharp,2026-01-31T12:15:46Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Vellum,https://github.com/wieslawsoltes/Vellum,2026-11-21T16:52:54Z,nicht archiviert,nein,unklar
+wieslawsoltes,Velora,https://github.com/wieslawsoltes/Velora,2026-09-12T11:18:03Z,nicht archiviert,nein,unklar
+wieslawsoltes,Velsign,https://github.com/wieslawsoltes/Velsign,2026-09-12T11:22:23Z,nicht archiviert,nein,unklar
+wieslawsoltes,VertexForge,https://github.com/wieslawsoltes/VertexForge,2026-09-07T10:58:05Z,nicht archiviert,nein,unklar
+wieslawsoltes,Veyra,https://github.com/wieslawsoltes/Veyra,2026-09-21T12:45:45Z,nicht archiviert,nein,unklar
+wieslawsoltes,VeyraStudio,https://github.com/wieslawsoltes/VeyraStudio,2026-09-20T21:14:54Z,nicht archiviert,nein,unklar
+wieslawsoltes,VeyraWorkspace,https://github.com/wieslawsoltes/VeyraWorkspace,2026-10-04T19:12:40Z,nicht archiviert,nein,unklar
+wieslawsoltes,VibeGit,https://github.com/wieslawsoltes/VibeGit,2026-01-29T10:25:23Z,archiviert,nein,unklar
+wieslawsoltes,VibeMemory,https://github.com/wieslawsoltes/VibeMemory,2026-01-29T10:23:14Z,archiviert,nein,unklar
+wieslawsoltes,VideoSpace,https://github.com/wieslawsoltes/VideoSpace,2026-09-29T16:52:38Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,VirtualAutomation,https://github.com/wieslawsoltes/VirtualAutomation,2026-07-06T13:55:47Z,nicht archiviert,nein,unklar
+wieslawsoltes,VirtualizingObservableCollection,https://github.com/wieslawsoltes/VirtualizingObservableCollection,2024-09-20T19:50:24Z,nicht archiviert,ja,unklar
+wieslawsoltes,VirtualPanel,https://github.com/wieslawsoltes/VirtualPanel,2022-01-01T15:00:04Z,archiviert,nein,unklar
+wieslawsoltes,VisualEditor,https://github.com/wieslawsoltes/VisualEditor,2025-11-18T10:16:45Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,VisualizeScene,https://github.com/wieslawsoltes/VisualizeScene,2026-10-14T11:17:36Z,nicht archiviert,nein,unklar
+wieslawsoltes,VoltWeave,https://github.com/wieslawsoltes/VoltWeave,2026-09-07T14:33:51Z,nicht archiviert,nein,unklar
+wieslawsoltes,VoltWeaveCircuitStudio,https://github.com/wieslawsoltes/VoltWeaveCircuitStudio,2026-09-09T10:27:02Z,nicht archiviert,nein,unklar
+wieslawsoltes,VoltWeaveStudio,https://github.com/wieslawsoltes/VoltWeaveStudio,2026-09-06T21:34:39Z,nicht archiviert,nein,unklar
+wieslawsoltes,VortexFX,https://github.com/wieslawsoltes/VortexFX,2026-09-06T21:50:26Z,nicht archiviert,nein,unklar
+wieslawsoltes,VtNetCore.Avalonia,https://github.com/wieslawsoltes/VtNetCore.Avalonia,2022-07-10T21:41:17Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,W3C_SVG_11_TestSuite,https://github.com/wieslawsoltes/W3C_SVG_11_TestSuite,2025-07-15T10:28:38Z,nicht archiviert,nein,unklar
+wieslawsoltes,WalletWasabi,https://github.com/wieslawsoltes/WalletWasabi,2026-09-15T07:46:18Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WalletWasabiSandbox,https://github.com/wieslawsoltes/WalletWasabiSandbox,2021-10-03T20:48:06Z,archiviert,nein,unklar
+wieslawsoltes,wasmbrowser,https://github.com/wieslawsoltes/wasmbrowser,2022-10-12T13:06:32Z,archiviert,nein,unklar
+wieslawsoltes,wavtoac3encoder,https://github.com/wieslawsoltes/wavtoac3encoder,2021-05-19T05:37:51Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Wayline,https://github.com/wieslawsoltes/Wayline,2026-09-06T19:54:07Z,nicht archiviert,nein,unklar
+wieslawsoltes,WebComponents,https://github.com/wieslawsoltes/WebComponents,2026-09-26T19:20:47Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,WebDemos,https://github.com/wieslawsoltes/WebDemos,2021-12-21T23:11:55Z,archiviert,nein,unklar
+wieslawsoltes,Weblonia,https://github.com/wieslawsoltes/Weblonia,2026-09-24T09:03:20Z,nicht archiviert,nein,unklar
+wieslawsoltes,Win2000,https://github.com/wieslawsoltes/Win2000,2026-10-04T16:55:35Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Win31,https://github.com/wieslawsoltes/Win31,2026-10-04T16:55:28Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Win95,https://github.com/wieslawsoltes/Win95,2026-10-04T16:55:30Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,Win98,https://github.com/wieslawsoltes/Win98,2026-10-04T16:55:32Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,windirstat,https://github.com/wieslawsoltes/windirstat,2026-08-20T16:25:33Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,winforms-datavisualization,https://github.com/wieslawsoltes/winforms-datavisualization,2022-08-04T07:37:42Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,WinMe,https://github.com/wieslawsoltes/WinMe,2026-10-04T16:55:37Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,WinVista,https://github.com/wieslawsoltes/WinVista,2026-10-04T16:56:31Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,WinXp,https://github.com/wieslawsoltes/WinXp,2026-10-04T16:56:28Z,nicht archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,wmf,https://github.com/wieslawsoltes/wmf,2023-04-10T11:57:17Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,WorkspacesDemo,https://github.com/wieslawsoltes/WorkspacesDemo,2022-11-17T22:12:44Z,archiviert,nein,unklar
+wieslawsoltes,WPF-Samples,https://github.com/wieslawsoltes/WPF-Samples,2026-07-14T22:45:40Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WpfControlTestbench,https://github.com/wieslawsoltes/WpfControlTestbench,2022-09-14T09:28:44Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WpfDesigner,https://github.com/wieslawsoltes/WpfDesigner,2026-07-28T14:57:34Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WPFordle,https://github.com/wieslawsoltes/WPFordle,2022-02-22T17:22:46Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WpfToAvalonia,https://github.com/wieslawsoltes/WpfToAvalonia,2025-10-25T10:03:37Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,WpfToAvaloniaAnalyzer,https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer,2025-11-08T10:43:25Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,wpftoolkit,https://github.com/wieslawsoltes/wpftoolkit,2025-09-09T13:19:12Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,WpfUnitTests,https://github.com/wieslawsoltes/WpfUnitTests,2021-10-03T20:44:11Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,wrpc,https://github.com/wieslawsoltes/wrpc,2024-03-18T22:18:41Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,wskia,https://github.com/wieslawsoltes/wskia,2022-01-25T21:42:49Z,nicht archiviert,ja,unklar
+wieslawsoltes,xaml-csharp-development-skill-for-uno,https://github.com/wieslawsoltes/xaml-csharp-development-skill-for-uno,2026-03-20T22:06:29Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,Xaml.Behaviors,https://github.com/wieslawsoltes/Xaml.Behaviors,2026-12-22T00:23:53Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlAdorner,https://github.com/wieslawsoltes/XamlAdorner,2022-09-29T11:53:29Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlAst,https://github.com/wieslawsoltes/XamlAst,2025-10-22T19:46:33Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlBehaviorsWpf,https://github.com/wieslawsoltes/XamlBehaviorsWpf,2022-08-04T07:36:58Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,XamlCodeGen,https://github.com/wieslawsoltes/XamlCodeGen,2026-05-08T20:05:10Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlDart,https://github.com/wieslawsoltes/XamlDart,2026-01-19T10:59:28Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlG,https://github.com/wieslawsoltes/XamlG,2026-10-13T19:58:48Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlGenerator,https://github.com/wieslawsoltes/XamlGenerator,2025-11-17T11:06:38Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlPlayground,https://github.com/wieslawsoltes/XamlPlayground,2026-06-21T20:08:25Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XAMLStudio,https://github.com/wieslawsoltes/XAMLStudio,2026-01-07T07:52:22Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,XamlToCSharp,https://github.com/wieslawsoltes/XamlToCSharp,2025-11-13T14:29:23Z,archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlToCSharpGenerator,https://github.com/wieslawsoltes/XamlToCSharpGenerator,2026-08-18T08:36:25Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlVisualEditor,https://github.com/wieslawsoltes/XamlVisualEditor,2026-10-28T20:04:39Z,nicht archiviert,nein,"UI-Hinweis, offen"
+wieslawsoltes,XamlX,https://github.com/wieslawsoltes/XamlX,2026-02-07T10:34:13Z,nicht archiviert,ja,"UI-Hinweis, offen"
+wieslawsoltes,XamoraStudio,https://github.com/wieslawsoltes/XamoraStudio,2026-09-20T20:09:02Z,nicht archiviert,nein,unklar
+wieslawsoltes,XCommander,https://github.com/wieslawsoltes/XCommander,2026-01-29T21:48:23Z,archiviert,nein,unklar
+wieslawsoltes,XmlParser,https://github.com/wieslawsoltes/XmlParser,2021-10-03T20:44:20Z,archiviert,nein,kein Avalonia-Nachweis
+wieslawsoltes,XmlParser-Roslyn,https://github.com/wieslawsoltes/XmlParser-Roslyn,2026-02-07T10:32:54Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,XmlSyntaxVisualizer,https://github.com/wieslawsoltes/XmlSyntaxVisualizer,2022-07-20T08:41:17Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,XmlSyntaxVisualizerUWP,https://github.com/wieslawsoltes/XmlSyntaxVisualizerUWP,2021-01-11T22:32:29Z,nicht archiviert,ja,kein Avalonia-Nachweis
+wieslawsoltes,YawPitchRollTransform,https://github.com/wieslawsoltes/YawPitchRollTransform,2022-05-27T20:58:26Z,archiviert,nein,"UI-Hinweis, offen"

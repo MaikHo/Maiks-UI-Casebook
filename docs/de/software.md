@@ -1416,3 +1416,18 @@ Der Avalonia-Adapter bindet den Vello-CPU-Renderer über getrennte .NET- und Rus
 
 [Adapter-Projekt](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/src/Vello.Avalonia/Vello.Avalonia.csproj) · [Desktop-Projekt](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/samples/Vello.Samples/Avalonia.Desktop/Vello.Samples.Avalonia.Desktop.csproj) · [Paketmetadaten](https://github.com/wieslawsoltes/SparseStrips/blob/922a9abd206ccb8ab680bbb19d5efbc842ab2912/dotnet/Directory.Build.props) · [GitHub-Release 0.0.4-alpha.3](https://github.com/wieslawsoltes/SparseStrips/releases/tag/v0.0.4-alpha.3)
 
+## GummyCat
+
+**.NET-Diagnosewerkzeug (NuGet-Tool) · .NET 8 · Avalonia 11.0.8**
+
+Visualisiert Garbage-Collector-Aktivität einer .NET-Anwendung in einer Avalonia-Oberfläche mit DataGrid. Das Paket `GummyCat` 0.3.0 ist ein DotnetTool, keine Control-Bibliothek. Das Paketmanifest verweist auf den geprüften Commit im Originalrepository; dessen Projektdatei nennt noch 0.2.4, sodass allein diese Datei die veröffentlichte Paketversion nicht beweist. MIT-Lizenz im Quellrepository, kein Lizenzfeld im geprüften Paketmanifest. Nur Quellen- und Paketverweis; kein Prozess untersucht, keine Software installiert, keine Lieferbestandteile oder Assets übernommen.
+
+[NuGet-Tool 0.3.0](https://www.nuget.org/packages/GummyCat/0.3.0) · [Projektdatei am Paketcommit](https://github.com/kevingosse/GummyCat/blob/472265d1c555c621a2b44519187e6b64a5716120/src/GummyCat/GummyCat.csproj) · [MIT-Lizenz](https://github.com/kevingosse/GummyCat/blob/472265d1c555c621a2b44519187e6b64a5716120/LICENSE)
+
+## Wasabi Wallet
+
+**Desktop-Anwendung · Quellverweis auf Avalonia-Architektur**
+
+Die getrennten Projekte Fluent Desktop und Fluent enthalten Desktop-Host, Oberfläche, ReactiveUI-Anbindung, XAML-Behaviors und einen getrennten Generator. Der aktuelle geprüfte Quellstand verwendet zentral .NET 11 und Avalonia 11.3.23; die TreeDataGrid-Abhängigkeit ist separat versioniert. Die letzte gefundene GitHub-Release v2.8.5 liegt vor diesem Commit, deshalb sind die Quellen nicht als Nachweis des exakten Release-Inhalts zu verstehen. Das Originalrepository hat eine MIT-Lizenz; native und weitere Lieferbestandteile sind nicht geprüft. Nur technische Architekturquelle, keine Empfehlung zur Finanznutzung, keine Sicherheitsprüfung, keine Ausführung oder Übernahme.
+
+[Desktop-Host](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/WalletWasabi.Fluent.Desktop/WalletWasabi.Fluent.Desktop.csproj) · [UI-Projekt](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/WalletWasabi.Fluent/WalletWasabi.Fluent.csproj) · [Zentrale Pakete](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/Directory.Packages.props) · [Zielframework](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/Directory.Build.props) · [MIT-Lizenz](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/LICENSE.md) · [Release v2.8.5](https://github.com/WalletWasabi/WalletWasabi/releases/tag/v2.8.5)
