@@ -1431,3 +1431,27 @@ Visualisiert Garbage-Collector-Aktivität einer .NET-Anwendung in einer Avalonia
 Die getrennten Projekte Fluent Desktop und Fluent enthalten Desktop-Host, Oberfläche, ReactiveUI-Anbindung, XAML-Behaviors und einen getrennten Generator. Der aktuelle geprüfte Quellstand verwendet zentral .NET 11 und Avalonia 11.3.23; die TreeDataGrid-Abhängigkeit ist separat versioniert. Die letzte gefundene GitHub-Release v2.8.5 liegt vor diesem Commit, deshalb sind die Quellen nicht als Nachweis des exakten Release-Inhalts zu verstehen. Das Originalrepository hat eine MIT-Lizenz; native und weitere Lieferbestandteile sind nicht geprüft. Nur technische Architekturquelle, keine Empfehlung zur Finanznutzung, keine Sicherheitsprüfung, keine Ausführung oder Übernahme.
 
 [Desktop-Host](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/WalletWasabi.Fluent.Desktop/WalletWasabi.Fluent.Desktop.csproj) · [UI-Projekt](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/WalletWasabi.Fluent/WalletWasabi.Fluent.csproj) · [Zentrale Pakete](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/Directory.Packages.props) · [Zielframework](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/Directory.Build.props) · [MIT-Lizenz](https://github.com/WalletWasabi/WalletWasabi/blob/b7840895ef1e001dacbba9f8adf5b21cbf12b7b7/LICENSE.md) · [Release v2.8.5](https://github.com/WalletWasabi/WalletWasabi/releases/tag/v2.8.5)
+
+## AvalonStudio
+
+**Historische Desktop-IDE · .NET 5 · LGPL-3.0-Quellprojekt**
+
+AvalonStudio trennt Desktop-Host, Editor, Shell, Debugging und Erweiterungen. Das geprüfte Studio-Modul zielt auf .NET Standard 2.0 und verwendet Avalonia, ReactiveUI und Dock; der Desktop-Host verwendet .NET 5. Der Community-Fork zeigt denselben Commit wie das Original vom 21.02.2022. Die LGPL-3.0-Lizenz macht das Projekt zu einer reinen Lesequelle für dieses MIT-Casebook. Nicht mit [AvalonStudio.Shell](#avalonstudio-shell) als eigenständigem Paket verwechseln. Keine Installation oder Kompatibilität mit Avalonia 12 nachgewiesen.
+
+[Desktop-Host](https://github.com/VitalElement/AvalonStudio/blob/2ee2adbf1772c54531f0d5b0bc96a4789d6b826f/AvalonStudio/AvalonStudio/AvalonStudio.csproj) · [Studio-Modul](https://github.com/VitalElement/AvalonStudio/blob/2ee2adbf1772c54531f0d5b0bc96a4789d6b826f/AvalonStudio/AvalonStudio.Studio/AvalonStudio.Studio.csproj) · [Quelllizenz](https://github.com/VitalElement/AvalonStudio/blob/2ee2adbf1772c54531f0d5b0bc96a4789d6b826f/LICENSE.md)
+
+## CefNet.Avalonia
+
+**Historisches NuGet-Paket · Chromium-Integration**
+
+Ein Avalonia-Control für das Chromium Embedded Framework (CEF). Die geprüfte Fork-Projektdatei nutzt Avalonia 0.10.0; das deutlich spätere Paket 105.3.22248.142 vom September 2022 deklariert hingegen Avalonia ab 0.10.17 und CefNet ab derselben Paketversion. Der Fork-Commit ist nicht der nachgewiesene Paketquellstand. Die Chromium-Binärdateien sind ein eigener Lieferbestandteil; das MIT-Paketlabel belegt nicht deren vollständige Lizenz- oder Sicherheitsanforderungen. Nur historischer Verweis, keine Installationsempfehlung oder Aussage zu Avalonia 12 und aktueller Browser-Sicherheit.
+
+[NuGet 105.3.22248.142](https://www.nuget.org/packages/CefNet.Avalonia/105.3.22248.142) · [Historisches Control-Projekt](https://github.com/kekekeks/CefNet/blob/6aec26c6e95ad8d9a97a686e0e74163936650948/CefNet.Avalonia/CefNet.Avalonia.csproj) · [Historische Demo](https://github.com/kekekeks/CefNet/blob/6aec26c6e95ad8d9a97a686e0e74163936650948/AvaloniaApp/AvaloniaApp.csproj)
+
+## MicroCom
+
+**NuGet-Paketfamilie · Native Interop und Build-Werkzeug · 0.11.7**
+
+MicroCom erzeugt C#-Interop und C++-Header aus Schnittstellenbeschreibungen (IDL). Das ist kein visuelles Control. Avalonia 12.2.1 bindet im Native-Projekt eine IDL-Datei und den Roslyn-Generator ein; die zentral festgelegte Version 0.11.7 gilt auch für das Runtime-Paket. Die Generator-Referenz ist im Build-Import mit `PrivateAssets="all"` gekennzeichnet und von der Runtime getrennt. Das erklärt einen Teil der plattformnahen Framework-Architektur, ist aber keine zusätzliche Abhängigkeit für eine gewöhnliche Avalonia-App. Nur Quell- und Paketverweise; keine Installation, native Laufzeit oder Lieferkette geprüft.
+
+[Runtime 0.11.7](https://www.nuget.org/packages/MicroCom.Runtime/0.11.7) · [Roslyn-Generator 0.11.7](https://www.nuget.org/packages/MicroCom.CodeGenerator.Roslyn/0.11.7) · [MicroCom-Quellstand](https://github.com/kekekeks/MicroCom/blob/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815/README.md) · [Avalonia Native](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Native/Avalonia.Native.csproj) · [Build-Import](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/build/MicroCOM.props) · [Paketversionen](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/Directory.Packages.props)
