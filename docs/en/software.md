@@ -1463,3 +1463,43 @@ An Avalonia control for the Chromium Embedded Framework (CEF). The reviewed fork
 MicroCom generates C# interop and C++ headers from interface descriptions (IDL). It is not a visual control. Avalonia 12.2.1 includes an IDL file and the Roslyn generator in its Native project; the central version 0.11.7 also applies to the runtime package. The build import marks the generator reference with `PrivateAssets="all"`, separately from the runtime. This explains part of the platform-facing framework architecture, not an additional dependency that ordinary Avalonia apps should add. Source and package links only; no installation, native runtime or supply-chain verification.
 
 [Runtime 0.11.7](https://www.nuget.org/packages/MicroCom.Runtime/0.11.7) · [Roslyn generator 0.11.7](https://www.nuget.org/packages/MicroCom.CodeGenerator.Roslyn/0.11.7) · [MicroCom source](https://github.com/kekekeks/MicroCom/blob/cd2fa3c89525fbe7b46bd13f9ec8c77bd829e815/README.md) · [Avalonia Native](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Native/Avalonia.Native.csproj) · [Build import](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/build/MicroCOM.props) · [Package versions](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/Directory.Packages.props)
+
+## ModelFlow.NET
+
+**NuGet library · version 1.0.2 · data virtualization**
+
+Framework-independent paging library for models and view models. Its separate Avalonia demo includes a TreeDataGrid, ListBox and ComboBox bound to data and loading states. The demo targets .NET 9 and Avalonia 11.1.5 (TreeDataGrid 11.0.2); the NuGet package declares .NET Standard 2.0 and System.Reactive 5.0.0 or later. The reviewed fork matches the original commit, but the 2024 package publication predates it. MIT source license; package contents and Avalonia 12 runtime compatibility have not been verified.
+
+[NuGet 1.0.2](https://www.nuget.org/packages/ModelFlow.NET/1.0.2) · [Library project](https://github.com/ModelFlow-NET/ModelFlow/blob/b58550e859c78204b05e8f836e40726ef4f80ba9/ModelFlow/ModelFlow.csproj) · [Avalonia demo](https://github.com/ModelFlow-NET/ModelFlow/blob/b58550e859c78204b05e8f836e40726ef4f80ba9/ModelFlowDemo/ModelFlowDemo.csproj) · [View](https://github.com/ModelFlow-NET/ModelFlow/blob/b58550e859c78204b05e8f836e40726ef4f80ba9/ModelFlowDemo/Views/MainWindow.axaml)
+
+## PaletteGenerator
+
+**Archived desktop application · .NET 6 · Avalonia 0.10.18**
+
+Extracts colour palettes from images using K-means clustering. Its view combines a file picker, a NumericUpDown for the cluster count, and coloured rectangles for the results. It references Material.Avalonia 2.5.1. MIT source license, historical snapshot; no evidence of Avalonia 12 compatibility or current delivery dependencies. Source reference only.
+
+[Project](https://github.com/wieslawsoltes/PaletteGenerator/blob/501dd42b7a56a5016f4f77a3e65fe592e131d25a/PaletteGenerator/PaletteGenerator.csproj) · [View](https://github.com/wieslawsoltes/PaletteGenerator/blob/501dd42b7a56a5016f4f77a3e65fe592e131d25a/PaletteGenerator/MainView.axaml)
+
+## PackageReferenceEditor
+
+**Archived application · .NET 6 · Avalonia 11.0.0-preview1**
+
+Tool for MSBuild package references in csproj and props files. Its older Avalonia view connects the search path, grouped results, selection and update commands; the base, desktop and web hosts are separate. The framework import is a preview, not a current Avalonia version. MIT source license; no package files, source projects or updates were executed.
+
+[Desktop project](https://github.com/wieslawsoltes/PackageReferenceEditor/blob/32822e8f0a4d0c03df877b21930fc3e5cac20cac/src/PackageReferenceEditor.Desktop/PackageReferenceEditor.Desktop.csproj) · [Avalonia version](https://github.com/wieslawsoltes/PackageReferenceEditor/blob/32822e8f0a4d0c03df877b21930fc3e5cac20cac/build/Avalonia.props) · [View](https://github.com/wieslawsoltes/PackageReferenceEditor/blob/32822e8f0a4d0c03df877b21930fc3e5cac20cac/src/PackageReferenceEditor.Base/Views/MainView.axaml)
+
+## SimpleWavSplitter
+
+**Archived application · .NET 6 · Avalonia 11.0.0-preview1**
+
+Splits multichannel WAV files into individual channels. The shared view exposes file operations, progress and cancellation; event handlers reside in code-behind, not a complete MVVM example. Desktop, console and web entry points are separate. MIT source license, historical reference; no audio was processed and current compatibility was not verified.
+
+[Avalonia version](https://github.com/wieslawsoltes/SimpleWavSplitter/blob/9215ddd2c22fa390871cffb0e5ad9e31b97c5086/build/Avalonia.props) · [View](https://github.com/wieslawsoltes/SimpleWavSplitter/blob/9215ddd2c22fa390871cffb0e5ad9e31b97c5086/src/SimpleWavSplitter.Base/MainView.axaml) · [Code-behind](https://github.com/wieslawsoltes/SimpleWavSplitter/blob/9215ddd2c22fa390871cffb0e5ad9e31b97c5086/src/SimpleWavSplitter.Base/MainView.axaml.cs)
+
+## Svg.Skia SourceGenerators
+
+**Archived build tool · Avalonia 0.10.0-preview5**
+
+Historical Roslyn generator for C# code from SVG. Its .NET Core 3.1 Avalonia demo supplies SVG as AdditionalFiles and references the generator as an analyzer. The XAML view uses a statically generated SKPicture through an image object. The old NuGet demo references 0.1.0-preview6; current package availability and asset licenses are unverified. MIT repository source license, no adoption.
+
+[Avalonia demo](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/samples/AvaloniaSample/AvaloniaSample.csproj) · [XAML view](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/samples/AvaloniaSample/MainWindow.axaml) · [Generator](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/src/Svg.Skia.SourceGenerator/Svg.Skia.SourceGenerator.csproj)
