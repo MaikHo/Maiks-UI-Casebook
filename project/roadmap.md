@@ -212,3 +212,6 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 
 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): RichTextWeb (WebView-Adapter, 0.5.0) und Scratch (archiviertes Avalonia-Experiment, 0.6.0) als versionsgebundene Katalogverweise in [DE](../docs/de/software.md#richtextweb) und [EN](../docs/en/software.md#richtextweb). Keine Fremdsoftware oder Assets übernommen; Quellenprüfung, kein Laufzeitnachweis.
+
+
+Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): Sieben weitere Katalogverweise (SimpleCad, SimpleDraw, Sketchpad, Skia3D, SkiaNative.Avalonia, SliverWidgets, SpringAnimator) in DE und EN, mit gepinnten Originaldateien und klaren Versions-/Lizenzgrenzen. Keine Übernahme von Code, Assets oder Abhängigkeiten; keine Fremdsoftware installiert oder ausgeführt. Solitaire-Profilstand geprüft, vorhandener offizieller Katalogeintrag bleibt ohne Dublette. Weitere Browser-, MewUI- und Analyseprojekte ohne Avalonia-Bezug abgegrenzt. Exakte Tests und öffentliche Abnahme im PR.
