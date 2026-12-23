@@ -1232,3 +1232,66 @@ A JavaScript rich-text editor with a C# adapter for `NativeWebView`. The sample 
 An experiment in a Scratch-compatible visual programming environment. The actual app creates a serializer, runtime and community service in `App`, passes them to `MainWindowViewModel` and assigns the view model as the window's DataContext. Its AXAML uses typed DataTemplates and CompiledBinding for editor areas. Separate projects contain the block model, serialization and rendering, among other components. This makes the repository a useful source reference for separating UI and application logic, not proof of complete Scratch compatibility. MIT source license, empty GitHub release list. Historical snapshot; native behavior, foreign-format compatibility, assets and transitive licenses were not verified or adopted.
 
 [App project](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/src/Scratch.App/Scratch.App.csproj) · [Package versions](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/Directory.Packages.props) · [DataContext construction](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/src/Scratch.App/App.axaml.cs) · [Window with DataTemplates](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/src/Scratch.App/MainWindow.axaml) · [Architecture plan](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/docs/scratch-avalonia-implementation-plan.md) · [MIT license](https://github.com/wieslawsoltes/Scratch/blob/7527a41108f1c22c8f61786405f19c39c066726f/LICENSE)
+
+
+## SimpleCad
+
+**Archived source project · .NET 9 · Avalonia 11.2.5**
+
+CAD interface experiment with three columns: document tree, drawing surface and layer panel. `App` creates the `MainWindowViewModel` and assigns it to the window; the side panels bind to their own parts of the view model. This illustrates how one window view model can coordinate multiple bound views. The inspected tree has no root license file; no source is adopted and no claim is made about CAD completeness or runtime.
+
+[project](https://github.com/wieslawsoltes/SimpleCad/blob/25aed3503a1f22f9ebde48a6cef68eda79651392/SimpleCad/SimpleCad.csproj) · [DataContext](https://github.com/wieslawsoltes/SimpleCad/blob/25aed3503a1f22f9ebde48a6cef68eda79651392/SimpleCad/App.axaml.cs) · [Layout](https://github.com/wieslawsoltes/SimpleCad/blob/25aed3503a1f22f9ebde48a6cef68eda79651392/SimpleCad/Views/MainWindow.axaml)
+
+
+## SimpleDraw
+
+**Archived source project · Avalonia 11.0.0-preview1 · .NET Standard 2.0**
+
+Drawing application with separate Avalonia and Skia renderers. The Avalonia renderer maps its own color, point and brush models to Avalonia types and immutable gradient stops. Useful for separating the drawing model from framework rendering, not a recommendation to use the old preview packages. MIT source license; no adoption or execution.
+
+[Manifest](https://github.com/wieslawsoltes/SimpleDraw/blob/6023d90d70169748ae75fb38eeaa5b72ce9db91e/SimpleDraw/SimpleDraw.csproj) · [AvaloniaRenderer](https://github.com/wieslawsoltes/SimpleDraw/blob/6023d90d70169748ae75fb38eeaa5b72ce9db91e/SimpleDraw/Renderer/AvaloniaRenderer.cs) · [SkiaRenderer](https://github.com/wieslawsoltes/SimpleDraw/blob/6023d90d70169748ae75fb38eeaa5b72ce9db91e/SimpleDraw/Skia/SkiaRenderer.cs) · [license](https://github.com/wieslawsoltes/SimpleDraw/blob/6023d90d70169748ae75fb38eeaa5b72ce9db91e/LICENSE.TXT)
+
+
+## Sketchpad
+
+**Archived source project · .NET 8 · Avalonia 11.3.10**
+
+Historically inspired drawing experiment with a separate Sketchpad.Core. The window creates a demo scene, builds its display file and passes it to `SketchpadViewport`. Code-behind wires controls and pointer events; a `DispatcherTimer` advances frame indices. The AXAML explicitly labels part of the controls as stubs. A reference for graphics state and UI wiring, not a complete CAD or MVVM example. MIT source license; runtime not verified.
+
+[app project](https://github.com/wieslawsoltes/Sketchpad/blob/f4025f04b634ec6facf3a41b628e7bfaea393856/src/Sketchpad.App/Sketchpad.App.csproj) · [window](https://github.com/wieslawsoltes/Sketchpad/blob/f4025f04b634ec6facf3a41b628e7bfaea393856/src/Sketchpad.App/MainWindow.axaml) · [events](https://github.com/wieslawsoltes/Sketchpad/blob/f4025f04b634ec6facf3a41b628e7bfaea393856/src/Sketchpad.App/MainWindow.axaml.cs) · [license](https://github.com/wieslawsoltes/Sketchpad/blob/f4025f04b634ec6facf3a41b628e7bfaea393856/LICENSE)
+
+
+## Skia3D
+
+**Archived source project · .NET 8 · Avalonia 11.3.11**
+
+SkiaSharp-based 3D-oriented renderer with separate geometry, scene, rendering and an Avalonia editor sample. `EditorViewportControl` finds the `SkiaView`, detaches the old viewport service when changing services and attaches the new one. Useful for separating rendering services from UI controls. The sample references Dock.Avalonia and a preview of ProDataGrid, among other packages. MIT source license; no claims about 3D performance, native compatibility or transitive distribution licenses.
+
+[README](https://github.com/wieslawsoltes/Skia3D/blob/a8332ccddb4c775934ba12f021938422f16005cd/README.md) · [sample project](https://github.com/wieslawsoltes/Skia3D/blob/a8332ccddb4c775934ba12f021938422f16005cd/samples/Skia3D.Sample/Skia3D.Sample.csproj) · [Viewport-Control](https://github.com/wieslawsoltes/Skia3D/blob/a8332ccddb4c775934ba12f021938422f16005cd/samples/Skia3D.Sample/Controls/EditorViewportControl.axaml.cs) · [license](https://github.com/wieslawsoltes/Skia3D/blob/a8332ccddb4c775934ba12f021938422f16005cd/LICENSE)
+
+
+## SkiaNative.Avalonia
+
+**Experimental source snapshot · .NET 10 · Avalonia version value 12.0.999**
+
+Experimental rendering backend connecting native C++ Skia. The MeshParticles sample registers `UseSkiaNative` on its app builder and configures CPU fallback and a GPU resource budget. The project manifest enables private Avalonia APIs and conditionally packages native macOS artifacts. This snapshot focuses on macOS; the manifest version value is not proof of a stable released Avalonia version or a usable package. GitHub release list empty. MIT source license; not recommended as a replacement for Avalonia.Skia, no native or performance tests.
+
+[README](https://github.com/wieslawsoltes/SkiaNative/blob/f092731a820c80eb53bc05211552070eb15519e5/README.md) · [Versionsmanifest](https://github.com/wieslawsoltes/SkiaNative/blob/f092731a820c80eb53bc05211552070eb15519e5/Directory.Build.props) · [package project](https://github.com/wieslawsoltes/SkiaNative/blob/f092731a820c80eb53bc05211552070eb15519e5/src/SkiaNative.Avalonia/SkiaNative.Avalonia.csproj) · [AppBuilder](https://github.com/wieslawsoltes/SkiaNative/blob/f092731a820c80eb53bc05211552070eb15519e5/samples/MeshParticles.SkiaNative.Avalonia/Program.cs) · [license](https://github.com/wieslawsoltes/SkiaNative/blob/f092731a820c80eb53bc05211552070eb15519e5/LICENSE)
+
+
+## SliverWidgets
+
+**Source project · .NET 10 · Avalonia 11.3.12**
+
+Cross-framework layout library with a framework-neutral core and Avalonia adapter. `SliverItemsControl` implements `ILogicalScrollable`, forwards scroll offset, viewport and navigation to the logical items panel, and disconnects on leaving the visual tree. The gallery demonstrates native Avalonia controls and bindings. Useful for virtualized lists, grids and persistent headers. MIT source license; GitHub release list empty, no proof of a published NuGet version, performance or accessibility. No dependency adopted.
+
+[README](https://github.com/wieslawsoltes/SliverWidgets/blob/d14bc480a0453d5409a2843884a8f5ca680902d6/README.md) · [Avalonia project](https://github.com/wieslawsoltes/SliverWidgets/blob/d14bc480a0453d5409a2843884a8f5ca680902d6/src/SliverWidgets.Avalonia/SliverWidgets.Avalonia.csproj) · [SliverItemsControl](https://github.com/wieslawsoltes/SliverWidgets/blob/d14bc480a0453d5409a2843884a8f5ca680902d6/src/SliverWidgets.Avalonia/SliverItemsControl.cs) · [Gallery](https://github.com/wieslawsoltes/SliverWidgets/blob/d14bc480a0453d5409a2843884a8f5ca680902d6/samples/AvaloniaGallery/MainWindow.axaml) · [license](https://github.com/wieslawsoltes/SliverWidgets/blob/d14bc480a0453d5409a2843884a8f5ca680902d6/LICENSE)
+
+
+## SpringAnimator
+
+**Archived source project · .NET 7 · Avalonia 11.0.0**
+
+Spring animation visualization: `SpringEasing` derives from `Easing` and delegates progress calculation to a Spring object. `SpringGraph` uses styled properties for mass, stiffness, damping and initial velocity; changes regenerate the graph points. The inspected tree does not contain a root license file. Historical source reference only, no code adoption or claim of physical accuracy.
+
+[project](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringDemo.csproj) · [SpringEasing](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/Animation/SpringEasing.cs) · [SpringGraph](https://github.com/wieslawsoltes/SpringAnimator/blob/9f612c5758e8fdf91088a202c6f3ea9cda7b96e5/SpringDemo/SpringGraph.cs)
