@@ -1339,3 +1339,20 @@ Terminal-Arbeitsplatz mit Docking, mehreren Fenstern und RoyalTerminal 0.5.2. Ma
 FlowDocument-Modell, Renderer und RichTextBox-Editor. Das Beispiel-ViewModel erzeugt ein Dokument über eine Factory und bearbeitet es über ICommand; der Editor verbindet Document per TemplateBinding mit dem RichTextPresenter im ScrollViewer. Das Dokumentprojekt aktiviert unstable private Avalonia APIs, und im geprüften Tree fehlt eine Stamm-Lizenzdatei. Nur historischer Quellverweis, keine Übernahme.
 
 [README.md](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/README.md) · [TextFlow.Document.csproj](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document/TextFlow.Document.csproj) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document.Sample/ViewModels/MainWindowViewModel.cs) · [Generic.axaml](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Editor/Themes/Generic.axaml)
+
+## TypedJint
+
+**Archiviertes Quellenprojekt · .NET 10 · Avalonia 12.0.5 im Playground**
+
+Der Playground baut seine Oberfläche direkt in C# auf und zeigt JavaScript-Quelltext, generierten C#-Code, Diagnosen und Resultate in getrennten TextBoxen. Die Bibliothek deklariert MIT im Paketmanifest; eine Stamm-Lizenzdatei wurde nicht gefunden. Der Playground startet nach dem Aufbau ausdrücklich einen Hintergrund-Download externer Bibliotheken und Typdefinitionen. Deshalb kein Offline-, Sicherheits- oder Kompatibilitätsnachweis und keine Ausführung oder Übernahme.
+
+[README.md](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/README.md) · [TypedJint.csproj](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/src/TypedJint/TypedJint.csproj) · [TypedJint.Playground.csproj](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/samples/TypedJint.Playground/TypedJint.Playground.csproj) · [MainWindow.cs](https://github.com/wieslawsoltes/TypedJint/blob/80f24616eb638d161cbd8f8e2a8471a227e16390/samples/TypedJint.Playground/MainWindow.cs)
+
+
+## VectorPaint
+
+**Archiviertes Zeichenprogramm · .NET 6 · Avalonia 11.0.6**
+
+Zeicheneditor mit ReactiveUI und getrenntem Drawing, DrawingEditor und MainWindowViewModel. App erzeugt den DataContext für Desktop oder SingleView-Lifetime. MainView bindet Drawing, Tools und CurrentTool an VectorCanvas; die Werkzeugleiste bindet Commands an den Editor. Damit ein anschaulicher Quellverweis für ViewModel, DataContext und eigene Zeichencontrols. MIT-Quelllizenz; keine Übernahme oder Laufzeitprüfung.
+
+[VectorPaint.csproj](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/VectorPaint.csproj) · [App.axaml.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/App.axaml.cs) · [MainView.axaml](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/Views/MainView.axaml) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/VectorPaint/ViewModels/MainWindowViewModel.cs) · [LICENSE](https://github.com/wieslawsoltes/VectorPaint/blob/43b73764663bd7837da65092710d29abb8f55d85/LICENSE)
