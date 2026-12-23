@@ -1543,3 +1543,35 @@ Grafische Oberfläche zur Beobachtung von .NET-Countern. Das Beispiel verbindet 
 Der Desktop-Viewer zeigt verwaltete Heap-Dumps mit einem gemeinsamen Datenmodell. Das veröffentlichte Tool 1.1.111 verweist auf einen .NET-10/Avalonia-12.1.2-Quellstand; der neuere Original-Commit nutzt .NET 11 und Avalonia 12.2.1. Der alte Community-Fork nutzt .NET 7/Avalonia 11.0.2. Desktop, Web-Viewer und ein separat gepackter MCP-Server sind im Original unterschiedliche Einstiegspunkte. MIT-Quelllizenz; kein Tool installiert und keine Speicherabbilder, tatsächliche Datenflüsse oder MCP-Freigaben getestet.
 
 [NuGet 1.1.111](https://www.nuget.org/packages/dotnet-heapview/1.1.111) · [Paket-Quellstand](https://github.com/1hub/dotnet-heapview/blob/06d803c2472e8285a50da4701ca9a6681e59852c/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Neuerer Desktop-Quellstand](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Gemeinsame Architektur](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/README.md)
+
+## FITS-Rating-Tool
+
+**Historische Desktop-Anwendung · Prerelease 0.1.0 · .NET 6 / Avalonia 0.10.11**
+
+Ein Viewer für astronomische FITS-Dateien mit automatischer Bewertung und Export. Das Original und der ältere Community-Fork nutzen Avalonia, DataGrid und ReactiveUI; der geprüfte Original-Stand führt Windows-Runtimes auf. GPL-3.0: ausschließlich externer Quellenverweis, kein Code oder Asset übernommen. Keine FITS-Verarbeitung oder Kompatibilität mit Avalonia 12 geprüft.
+
+[Original-Release](https://github.com/TheCyberBrick/FITS-Rating-Tool/releases/tag/v0.1.0) · [GUI-Projekt](https://github.com/TheCyberBrick/FITS-Rating-Tool/blob/f456d2a66f648d09de8b2a45e2bb36386331cc50/GuiApp/GuiApp.csproj) · [Lizenz](https://github.com/TheCyberBrick/FITS-Rating-Tool/blob/f456d2a66f648d09de8b2a45e2bb36386331cc50/COPYING)
+
+## GPU Reshape
+
+**Diagnoseanwendung · Release v0.9.0-beta2 · .NET 8 / Avalonia 11.1.1 (Quellstand)**
+
+Das Studio eines GPU-Instrumentierungsprojekts nutzt unter anderem TreeDataGrid, AvaloniaEdit, Dock und GraphControl. Der ältere Fork nutzte .NET 5/Avalonia 0.10.22; der geprüfte Original-Stand nutzt .NET 8/Avalonia 11.1.1. Die Stamm-Lizenzdatei enthält MIT, GitHub klassifiziert das Gesamtprojekt als NOASSERTION; Lieferabhängigkeiten nicht geprüft. Nur Quelle, keine Instrumentierung oder Ausführung.
+
+[Original-Release](https://github.com/GPUOpen-Tools/GPU-Reshape/releases/tag/v0.9.0-beta2) · [Studio-Projekt](https://github.com/GPUOpen-Tools/GPU-Reshape/blob/e1d747a5660d38dfbcad5f987c68fe2da8db2733/Source/UIX/Studio/Studio.csproj) · [Stamm-Lizenz](https://github.com/GPUOpen-Tools/GPU-Reshape/blob/e1d747a5660d38dfbcad5f987c68fe2da8db2733/License.md)
+
+## ILSpy
+
+**Desktop-Entwicklungswerkzeug · Release 11.3 · .NET 10 / Avalonia 12.2.1**
+
+Der plattformübergreifende .NET-Decompiler besitzt eine Avalonia-Oberfläche mit Assembly-Baum, Suchansicht und einem Texteditor. Der Paketstand aus Release 11.3 und die neuere zentrale Paketliste enthalten Avalonia 12.2.1. MIT-Quelllizenz. Nur Quellverweis; kein Decompiler installiert, keine Assemblies analysiert, keine Plugins oder Lieferbestandteile übernommen.
+
+[Release 11.3](https://github.com/icsharpcode/ILSpy/releases/tag/v11.3) · [Paketversionen im Release](https://github.com/icsharpcode/ILSpy/blob/v11.3/Directory.Packages.props) · [Desktop-Projekt](https://github.com/icsharpcode/ILSpy/blob/822183c2b55bc54a191725de212b3435653175ca/ILSpy/ILSpy.csproj) · [MIT-Lizenz](https://github.com/icsharpcode/ILSpy/blob/822183c2b55bc54a191725de212b3435653175ca/LICENSE)
+
+## LightBulb
+
+**Windows-Desktop-Anwendung · Release 2.7.3 · Avalonia 12.1.4**
+
+Passt die Bildschirm-Gammawerte zeitabhängig an. Die Avalonia-Oberfläche umfasst Einstellungen, Hotkeys und ein Dashboard; die Plattformanbindung ist getrennt. Release 2.7.3 zielt auf .NET 10 für Windows/Avalonia 12.1.4, der neuere Original-Quellstand auf .NET 11 für Windows/Avalonia 12.2.1. Der alte Community-Fork nutzt Avalonia 11.0.9. MIT-Quelllizenz. Keine Bildschirmsteuerung, Installation oder Auslieferungsprüfung.
+
+[Release 2.7.3](https://github.com/Tyrrrz/LightBulb/releases/tag/2.7.3) · [Release-Paketliste](https://github.com/Tyrrrz/LightBulb/blob/2.7.3/Directory.Packages.props) · [Neuerer Quellstand](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/Directory.Packages.props) · [MIT-Lizenz](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/License.txt)
