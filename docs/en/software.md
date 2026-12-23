@@ -1503,3 +1503,43 @@ Splits multichannel WAV files into individual channels. The shared view exposes 
 Historical Roslyn generator for C# code from SVG. Its .NET Core 3.1 Avalonia demo supplies SVG as AdditionalFiles and references the generator as an analyzer. The XAML view uses a statically generated SKPicture through an image object. The old NuGet demo references 0.1.0-preview6; current package availability and asset licenses are unverified. MIT repository source license, no adoption.
 
 [Avalonia demo](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/samples/AvaloniaSample/AvaloniaSample.csproj) · [XAML view](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/samples/AvaloniaSample/MainWindow.axaml) · [Generator](https://github.com/wieslawsoltes/SourceGenerators/blob/dc5e4129624da4dafb425ec18b28b9a54c94c2ac/src/Svg.Skia.SourceGenerator/Svg.Skia.SourceGenerator.csproj)
+
+## Artemis RGB
+
+**External application · .NET 10 · Avalonia 11.3.10**
+
+Configurable RGB lighting for supported peripherals. The old community fork uses WPF on .NET 5; the current upstream separates platform-specific hosts from shared Avalonia UI and ReactiveUI. The upstream source pins package versions centrally. PolyForm Noncommercial 1.0.0, not MIT: external architecture reference only, no code or asset adoption. Hardware, plugin behaviour and runtime were not tested.
+
+[Upstream project](https://github.com/Artemis-RGB/Artemis) · [UI project](https://github.com/Artemis-RGB/Artemis/blob/30eb23f302765cf643c886f7c95de9c15307f164/src/Artemis.UI/Artemis.UI.csproj) · [Package versions](https://github.com/Artemis-RGB/Artemis/blob/30eb23f302765cf643c886f7c95de9c15307f164/src/Directory.Packages.props) · [License](https://github.com/Artemis-RGB/Artemis/blob/30eb23f302765cf643c886f7c95de9c15307f164/LICENSE)
+
+## Calc (PBoleander)
+
+**Historical example application · .NET 6 · Avalonia 0.10.18**
+
+A calculator with XAML key bindings and commands for entering numbers. The source project also uses a historical nightly version of Material.Avalonia. No current release or license file was found in the reviewed upstream tree; external source reference only, with no adoption. No execution or current compatibility was tested.
+
+[Project file](https://github.com/PBoleander/Calc/blob/5787104bb53a5da1a356923bba4d7cace84e3341/Calc.csproj) · [View](https://github.com/PBoleander/Calc/blob/5787104bb53a5da1a356923bba4d7cace84e3341/Views/MainWindow.axaml)
+
+## Caly PDF Reader
+
+**Desktop application · Alpha · Release 0.5.1.0 · Avalonia 12.2.1 (source revision)**
+
+A PDF reader whose current upstream combines .NET 10, Avalonia 12.2.1, SkiaSharp and CommunityToolkit.Mvvm. The 3D view lives in a separate Avalonia control project. The older 2024 community fork was GPL-3.0 licensed and used Avalonia 11.1.0-beta1; the MIT license applies to the newer upstream source revision linked here. The release and later source commit are distinct. No PDF processing, rendering, plugin or security testing, and no third-party deliverables adopted.
+
+[Release 0.5.1.0](https://github.com/CalyPdf/CalyPdf/releases/tag/0.5.1.0) · [Core project](https://github.com/CalyPdf/CalyPdf/blob/8b33709a84bc737593e376eba34f64c47933a88a/Caly.Core/Caly.Core.csproj) · [3D control](https://github.com/CalyPdf/CalyPdf/blob/8b33709a84bc737593e376eba34f64c47933a88a/Caly.3d/Caly.Scene3D.Avalonia/Caly.Scene3D.Avalonia.csproj) · [License](https://github.com/CalyPdf/CalyPdf/blob/8b33709a84bc737593e376eba34f64c47933a88a/LICENSE)
+
+## dotnet-counters-ui
+
+**Historical diagnostics tool · Alpha · .NET 6 · Avalonia 0.10.17**
+
+A graphical interface for observing .NET counters. The example combines an OxyPlot PlotView with a bound DataGrid and GridSplitter. The original alpha release dates from 2022; the upstream commit reviewed from 2023 still uses the older Avalonia version. MIT source license. No process monitoring, installation or Avalonia 12 compatibility was tested.
+
+[Alpha release](https://github.com/kkokosa/dotnet-counters-ui/releases/tag/v0.1.0-alpha) · [Project](https://github.com/kkokosa/dotnet-counters-ui/blob/16fca237a21c9b7e0fbf00f098350c7d5ed561cd/src/dotnet-counters-ui/dotnet-counters-ui/dotnet-counters-ui.csproj) · [Graph view](https://github.com/kkokosa/dotnet-counters-ui/blob/16fca237a21c9b7e0fbf00f098350c7d5ed561cd/src/dotnet-counters-ui/dotnet-counters-ui/Views/CounterGraph.axaml)
+
+## dotnet-heapview
+
+**.NET tool · NuGet 1.1.111 · Desktop heap analysis**
+
+The desktop viewer displays managed heap dumps using a shared data model. Published tool 1.1.111 identifies a .NET 10/Avalonia 12.1.2 source revision; the newer upstream commit uses .NET 11 and Avalonia 12.2.1. The old community fork uses .NET 7/Avalonia 11.0.2. Desktop, web viewer and separately packaged MCP server are distinct entry points upstream. MIT source license; no tool installation, heap dumps, actual data flows or MCP permissions tested.
+
+[NuGet 1.1.111](https://www.nuget.org/packages/dotnet-heapview/1.1.111) · [Package source revision](https://github.com/1hub/dotnet-heapview/blob/06d803c2472e8285a50da4701ca9a6681e59852c/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Newer desktop source](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) · [Shared architecture](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/README.md)

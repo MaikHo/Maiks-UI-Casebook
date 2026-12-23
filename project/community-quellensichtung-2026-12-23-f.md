@@ -1,0 +1,25 @@
+# Quellensichtung wieslawsoltes – 23.12.2026, F
+
+Fortsetzung von [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137). 15 rekursive Fork-Trees ohne Truncation, konkrete Projekt-/README-Dateien und aktuelle Parent-Commits geprüft. Die ursprüngliche Einstufung „kein Avalonia-Nachweis“ ist keine verlässliche Ausschlussentscheidung: vier Forks enthalten XAML und Avalonia-Projekte, Artemis wechselte im Original von WPF zu Avalonia. Kein vollständiger Dateiaudit, keine Fremdübernahme.
+
+| Fork-Quellenstand | Letzter Push (UTC) | Entscheidung |
+| --- | --- | --- |
+| [7guis-React](https://github.com/wieslawsoltes/7guis-React/blob/9110e0f43e70cb301f2f9a22543e912492670dc1/Counter/package.json) | 2026-08-03 | ReactJS/Mocha; identischer Commit zum Original, kein Avalonia. |
+| [ACadSharp](https://github.com/wieslawsoltes/ACadSharp/blob/cce48e65db41348b3a846f34130a4c1e733770db/src/ACadSharp/ACadSharp.csproj) | 2026-10-15 | C#-CAD-Dateibibliothek, kein Avalonia-UI-Projekt belegt. |
+| [acornima](https://github.com/wieslawsoltes/acornima/blob/75a4718104ad49022342ffe328ee85c95ff26e73/src/Acornima/Acornima.csproj) | 2026-05-27 | JavaScript-Parser, kein UI-Framework. |
+| [Artemis](https://github.com/wieslawsoltes/Artemis/blob/2c61aa8a2cfdd6e1477b535729c92190a23dca4a/src/Artemis.UI/Artemis.UI.csproj) | 2022-07-24 | WPF .NET 5 im Fork; [Original](https://github.com/Artemis-RGB/Artemis/blob/30eb23f302765cf643c886f7c95de9c15307f164/src/Directory.Packages.props) Avalonia 11.3.10, nicht MIT. |
+| [Auto-GPT](https://github.com/wieslawsoltes/Auto-GPT/blob/98efd264560983ed1d383222e3d5d22ed87169be/README.md) | 2023-04-14 | Historisches Agentenprojekt, kein Avalonia-Beispiel. |
+| [automatic-graph-layout](https://github.com/wieslawsoltes/automatic-graph-layout/blob/8d7c4a1f33c38b81056ec65b7a32da1d936232ff/GraphLayout/MSAGL/AutomaticGraphLayout.csproj) | 2025-11-07 | MSAGL netstandard2.0; WPF-/GDI-/UWP-Beispiele, kein Avalonia-Control im Fork oder Parent-Tree. |
+| [Calc](https://github.com/wieslawsoltes/Calc/blob/81aa588cb29f32e6c8611ab630ffa0cedbf92d13/Calc.csproj) | 2022-09-03 | Avalonia 0.10.18; [Original](https://github.com/PBoleander/Calc/blob/5787104bb53a5da1a356923bba4d7cace84e3341/Calc.csproj) ohne Lizenzdatei, externer Quellenverweis. |
+| [Caly](https://github.com/wieslawsoltes/Caly/blob/95ebb425485acee26a3847ad9c37f0b3d09a053e/Caly.Core/Caly.Core.csproj) | 2024-03-13 | GPL-3.0 im alten Fork, Avalonia 11.1.0-beta1; [Original](https://github.com/CalyPdf/CalyPdf/blob/8b33709a84bc737593e376eba34f64c47933a88a/Caly.Core/Caly.Core.csproj) MIT, Avalonia 12.2.1. |
+| [cecil](https://github.com/wieslawsoltes/cecil/blob/882ca5eedda1e62eb41bd5869aeb15d8f1538e51/Mono.Cecil.csproj) | 2026-07-09 | IL-/Assembly-Bibliothek, kein Avalonia-Control. |
+| [ClearScript](https://github.com/wieslawsoltes/ClearScript/blob/6d4abd6b699ca7c94b87fc3b2b7cf1aa1bd4ff87/ReadMe.md) | 2026-07-20 | .NET-Scripting-Runtime, kein UI-Framework. |
+| [DemoCode](https://github.com/wieslawsoltes/DemoCode/blob/69c7a918fbeee98e9e9d75125613b513c9294ff8/AsyncIntro/Code/StockViewer/StockViewer.csproj) | 2022-08-04 | Allgemeine C#-Demos, StockViewer WinForms. |
+| [dotnet-counters-ui](https://github.com/wieslawsoltes/dotnet-counters-ui/blob/1e557a15ec444856f44a59d0ad7aa0a1d7538db0/src/dotnet-counters-ui/dotnet-counters-ui/dotnet-counters-ui.csproj) | 2022-08-19 | Avalonia 0.10.17; [Original](https://github.com/kkokosa/dotnet-counters-ui/blob/16fca237a21c9b7e0fbf00f098350c7d5ed561cd/src/dotnet-counters-ui/dotnet-counters-ui/dotnet-counters-ui.csproj) ebenfalls historisch, MIT. |
+| [dotnet-heapview](https://github.com/wieslawsoltes/dotnet-heapview/blob/744be212e25ec0379b7261d090b4f077c24ed44d/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) | 2023-08-10 | .NET 7, Avalonia 11.0.2 im Fork; [Original](https://github.com/1hub/dotnet-heapview/blob/c0fd228adb83e0a95d91e48970fc6b6c28fd56fa/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) .NET 11/Avalonia 12.2.1, MIT. |
+| [ezdxf](https://github.com/wieslawsoltes/ezdxf/blob/474ccc998fa2bed9224be2b1ac5894093c38d47f/pyproject.toml) | 2025-04-14 | Python-DXF-Bibliothek, kein Avalonia-C#. |
+| [FamilyShow](https://github.com/wieslawsoltes/FamilyShow/blob/df5ae5e30433a8e7036da212228778d948a3dbf7/FamilyShow/FamilyShow.csproj) | 2026-04-14 | .NET 8 Windows, WPF/WinForms, kein Avalonia. |
+
+Paketnachweis: [dotnet-heapview 1.1.111](https://api.nuget.org/v3-flatcontainer/dotnet-heapview/1.1.111/dotnet-heapview.nuspec) ist ein DotnetTool und verweist auf Commit 06d803c2472e8285a50da4701ca9a6681e59852c, dessen [Projektdatei](https://github.com/1hub/dotnet-heapview/blob/06d803c2472e8285a50da4701ca9a6681e59852c/src/OneHub.Tools.HeapView/OneHub.Tools.HeapView.csproj) .NET 10 und Avalonia 12.1.2 ausweist. Nicht mit dem neueren Hauptzweig verwechseln.
+
+Katalog: fünf Referenzen in getrennten DE/EN-Fassungen. Keine Aussage über die vollständige Lieferkette, tatsächlich unterstützte Hardware, PDF-Sicherheit oder Heap-Datenflüsse. Kein Fremdcode, Paket, Asset oder Programm übernommen bzw. ausgeführt.
