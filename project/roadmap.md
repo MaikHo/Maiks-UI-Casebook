@@ -203,3 +203,5 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 
 
 - **23.12.2026, #137:** Jailbreak als experimentelle C#/Avalonia-XAML/MSIL-zu-JavaScript-Toolchain mit ausdrücklich unvollständiger Gesamt-Abnahme einordnen; JavaScriptSharp als historisches C#/Avalonia-Playground-Projekt mit separater ProGPU-Referenz und eindeutig abgegrenztem gleichnamigem NuGet-Paket dokumentieren. DE und EN mit gepinnten Originaldateien und jeweiliger Quelllizenz. Keine Fremdsoftware installiert oder übernommen und keine Compiler-, Runtime- oder Sicherheitsabnahme.
+
+- **23.12.2026, #137:** Mario (Desktop & Editor) und Metriclonia als historische C#/Avalonia-Quellenprojekte mit getrennten DE/EN-Katalogeinträgen dokumentieren. Beim Spiel sind Rechte an Namen, Levels und Assets nicht belegt; beim Metrikmonitor sind UDP-Bindung an alle IPv4-Adressen und verlustbehafteter Channel ausdrücklich kein Nachweis einer lokalen oder vollständigen Erfassung. Gepinnte Originaldateien und MIT-Quelllizenzen, keine Fremdsoftware installiert oder übernommen und keine Laufzeit-/Sicherheitsprüfung.
