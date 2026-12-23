@@ -200,3 +200,6 @@ Katalogpflege [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): NX
 
 
 - **23.12.2026, #137:** Glass als archivierte Quelle für Attached Properties und plattformspezifische Fenstermaterialien einordnen; GridWeb als WebView-Adapter mit getrennten JavaScript- und .NET-Versionsständen dokumentieren. Beide in DE und EN mit gepinnten Originaldateien, Quelllizenz und nicht nachgewiesenem NuGet-Adapterpaket. Keine Fremdsoftware installiert oder übernommen; keine native Ausführung oder Transitivlizenzprüfung.
+
+
+- **23.12.2026, #137:** Jailbreak als experimentelle C#/Avalonia-XAML/MSIL-zu-JavaScript-Toolchain mit ausdrücklich unvollständiger Gesamt-Abnahme einordnen; JavaScriptSharp als historisches C#/Avalonia-Playground-Projekt mit separater ProGPU-Referenz und eindeutig abgegrenztem gleichnamigem NuGet-Paket dokumentieren. DE und EN mit gepinnten Originaldateien und jeweiliger Quelllizenz. Keine Fremdsoftware installiert oder übernommen und keine Compiler-, Runtime- oder Sicherheitsabnahme.
