@@ -1575,3 +1575,11 @@ Der plattformübergreifende .NET-Decompiler besitzt eine Avalonia-Oberfläche mi
 Passt die Bildschirm-Gammawerte zeitabhängig an. Die Avalonia-Oberfläche umfasst Einstellungen, Hotkeys und ein Dashboard; die Plattformanbindung ist getrennt. Release 2.7.3 zielt auf .NET 10 für Windows/Avalonia 12.1.4, der neuere Original-Quellstand auf .NET 11 für Windows/Avalonia 12.2.1. Der alte Community-Fork nutzt Avalonia 11.0.9. MIT-Quelllizenz. Keine Bildschirmsteuerung, Installation oder Auslieferungsprüfung.
 
 [Release 2.7.3](https://github.com/Tyrrrz/LightBulb/releases/tag/2.7.3) · [Release-Paketliste](https://github.com/Tyrrrz/LightBulb/blob/2.7.3/Directory.Packages.props) · [Neuerer Quellstand](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/Directory.Packages.props) · [MIT-Lizenz](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/License.txt)
+
+## QuestPDF Previewer
+
+**Historisches .NET-Tool · Quellstand 2022.6.0 · .NET 6 / Avalonia 0.10.10**
+
+Das frühere Vorschauwerkzeug zu QuestPDF zeigt eine Avalonia-Desktop-Oberfläche für die PDF-Vorschau. Die Projektdatei definiert ein eigenständiges .NET-Tool (`questpdf-previewer`), kein einbettbares PDF-Control. Der damalige Quellstand deklariert MIT; die neuere PDF-Bibliothek QuestPDF 2026.9.2 verwendet dagegen eigene Community-/Professional-/Enterprise-Lizenzbedingungen. Historischer Quellverweis, keine Empfehlung zur Installation. Keine Paketübernahme, keine Prüfung der Lieferabhängigkeiten oder Laufzeit.
+
+[Historisches Previewer-Projekt](https://github.com/wieslawsoltes/QuestPDF/blob/b87e8d5d4e47325d7843931ef00a394c368e810f/QuestPDF.Previewer/QuestPDF.Previewer.csproj) · [Damals deklarierte MIT-Lizenz](https://github.com/wieslawsoltes/QuestPDF/blob/b87e8d5d4e47325d7843931ef00a394c368e810f/LICENSE) · [Neuere Lizenzbedingungen](https://github.com/QuestPDF/QuestPDF/blob/051e96ce8660c966476e49d04a540dec1218035b/LICENSE.md)
