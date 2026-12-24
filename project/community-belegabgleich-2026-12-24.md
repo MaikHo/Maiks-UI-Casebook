@@ -8,11 +8,11 @@ Der [Belegindex](community-belegindex-2026-12-24.csv) enthält jede der 1.062 In
 
 | Profil | Gesamt | PUB | PIN | EMPTY | CAT | META |
 |---|---:|---:|---:|---:|---:|---:|
-| Dirkster99 | 47 | 12 | 0 | 0 | 0 | 35 |
+| Dirkster99 | 47 | 26 | 0 | 0 | 0 | 21 |
 | kekekeks | 182 | 61 | 52 | 2 | 0 | 67 |
 | grokys | 213 | 69 | 17 | 127 | 0 | 0 |
 | wieslawsoltes | 620 | 327 | 199 | 1 | 26 | 67 |
-| **Gesamt** | **1.062** | **469** | **268** | **130** | **26** | **169** |
+| **Gesamt** | **1.062** | **483** | **268** | **130** | **26** | **155** |
 
 - **PUB**: SHA-gepinnter Link in einem veröffentlichten Bericht oder einem der 104 gelesenen Issue-Kommentare; der Nachweisanker `#137:comment:<ID>` bedeutet `https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-<ID>`. Ein Link kann auch eine Vergleichsquelle sein; die dortige konkrete Entscheidung muss beim Abschluss geprüft werden. Keine automatische Übernahme.
 - **PIN**: ergänzender öffentlicher SHA-gepinnter Original-Link aus früherer Sichtung; fachliche Zuordnung/Entscheidung separat abgleichen. Nur öffentliche Links, keine internen Notizen oder personenbezogenen Arbeitsdaten.
@@ -20,7 +20,7 @@ Der [Belegindex](community-belegindex-2026-12-24.csv) enthält jede der 1.062 In
 - **CAT**: Repo-URL steht im vorhandenen deutschen Softwarekatalog am Ausgangscommit, aber kein Treffer eines exakten SHA-Links im Belegabgleich. Kein zweiter Eintrag; konkreten Quellstand und Entscheidung später zuordnen.
 - **META**: nur Erstklassifikation und Repo-Link verknüpft. Nicht automatisch Ausschluss, insbesondere bei offenem/unklarem UI-Hinweis. Das ursprüngliche Inventar enthält Archivstatus, Fork und Pushdatum. Metadaten sind keine aktuelle Wartungszusage.
 
-Die Kategorien sind disjunkt; Mehrfachquellen bleiben beim kanonischen Repo verbunden. Ein scheinbar fehlender Link beweist nicht fehlende Vorarbeit. 169 META-Zeilen und 26 CAT-Verweise sind die nächste gezielte Abgleichgruppe, nicht die Zahl offener Akzeptanzkriterien. Auch bei PUB/PIN werden konkrete Entscheidungen vor Abschluss überprüft. Keine vollständige Dateiinhalts-, Laufzeit- oder Lieferlizenzprüfung behauptet.
+Die Kategorien sind disjunkt; Mehrfachquellen bleiben beim kanonischen Repo verbunden. Ein scheinbar fehlender Link beweist nicht fehlende Vorarbeit. 155 META-Zeilen und 26 CAT-Verweise sind die nächste gezielte Abgleichgruppe, nicht die Zahl offener Akzeptanzkriterien. Auch bei PUB/PIN werden konkrete Entscheidungen vor Abschluss überprüft. Keine vollständige Dateiinhalts-, Laufzeit- oder Lieferlizenzprüfung behauptet.
 
 ## Neun neue Einzelentscheidungen
 
@@ -63,6 +63,30 @@ Zuvor im Belegindex nur als META verknüpfte Nicht-Forks konkret zugeordnet (24.
 | WpfUnitTests | 2021-10-03 · archiviert | Archiviertes WPF-Testprojekt, net5.0-windows, UseWPF=true; historischer Testvergleich, keine Avalonia-Bibliothek. | [Quelle 1](https://github.com/wieslawsoltes/WpfUnitTests/blob/593a5b04eb58b9cade72cfb2782dbc75b1c81cb6/tests/WpfUnitTests/WpfUnitTests.csproj) |
 
 VisualizeScene ist ein C#-Vergleich für Graph-Editoren auf Uno, WpfUnitTests ein historischer WPF-Testvergleich. Die Browser-Projekte bleiben mögliche Gestaltungsreferenzen, nicht Avalonia-C#-Software. Keine neue Katalogaufnahme und keine Übernahme von Code, Assets oder Abhängigkeiten.
+
+
+## Vierzehn Dirkster99-Einzelentscheidungen
+
+24.12.2026: 14 zuvor nur als META verknüpfte Repositories, dazu die beiden Fork-Originale. Alle 16 rekursiven Default-Branch-Bäume vollständig (nicht abgeschnitten); keine Avalonia-/AXAML-Dateipfade in diesen Bäumen. Die konkret gelesenen Projekt-/README-Dateien belegen die Einordnung. Letztes Commitdatum der jeweils geprüften Revision, nicht Wartungszusage. Alle 14 waren zum Prüfzeitpunkt nicht archiviert; keine Ausführung, kein Lizenz-/Liefernachweis und keine Übernahme.
+
+| Repository | Commitdatum (UTC) · gegebenenfalls Original | Entscheidung | Konkreter Beleg |
+|---|---|---|---|
+| AvalonEditHighlightingThemes | 2020-05-24 | Historische WPF-Theme- und Syntax-Highlighting-Demo; netcoreapp3.0/net4.5.2, UseWPF und AvalonEdit 6.0.1. Kein AvaloniaEdit/Avalonia-Beispiel. | [Quelle](https://github.com/Dirkster99/AvalonEditHighlightingThemes/blob/2f124c2e5989b717c2be89106b96b658476eb6d9/source/ThemedDemo/ThemedDemo.csproj) |
+| bm | 2019-09-07 | Historische Breadcrumbs-/AutoComplete-Bibliothek für WPF (net451/netcoreapp3.0); Gestaltungsreferenz, kein Avalonia-Control. | [Quelle](https://github.com/Dirkster99/bm/blob/3ed1e42d420a0898d2d07a88c35002545b110798/BmLib/BmLib.csproj) |
+| ChessMatingPatterns | 2026-02-19 | Python/Jupyter-PGN-Auswertung mit PyChess und Spark, keine Avalonia-C#-UI. | [Quelle](https://github.com/Dirkster99/ChessMatingPatterns/blob/011aeb1ab61c890273b66c553010000b20902968/README.md) |
+| ColognePhoneticsSharp | 2017-09-21 / 2026-10-09 | Allgemeiner Kölner-Phonetik-Algorithmus (netstandard1.0, Original netstandard2.0); keine UI-Bibliothek. | [Quelle](https://github.com/Dirkster99/ColognePhoneticsSharp/blob/7cf8042272ef450bb2ba5fbbdb7348c5533ea1f5/ColognePhoneticsSharp/ColognePhoneticsSharp.csproj) · [Original](https://github.com/ThomasPe/ColognePhoneticsSharp/blob/c398a4d08874e0bd1c5c68fe0728e653bcdbf011/ColognePhoneticsSharp/ColognePhoneticsSharp.csproj) |
+| ColorPickerLib | 2020-11-13 | Themefähiger WPF-Farbauswahldialog für HSV/RGB (net4/netcoreapp3.0); Vergleichsidee, nicht Avalonia-Control. | [Quelle](https://github.com/Dirkster99/ColorPickerLib/blob/9af9f0ba1f262eed85ea0b949b5be2dcf099032c/source/ColorPickerLib/ColorPickerLib.csproj) |
+| DependencyFinder | 2020-06-04 / 2023-08-02 | .NET-Abhängigkeitsanalyse mit WPF-Desktop-UI (netcoreapp3.1, UseWPF, AvalonEdit/AvalonDock), kein Avalonia-Produkt. | [Quelle](https://github.com/Dirkster99/DependencyFinder/blob/70ca875edf17275dfd12b569ee16a12f95789ea8/Sources/DependencyFinder.UI/DependencyFinder.UI.csproj) · [Original](https://github.com/dominikjeske/DependencyFinder/blob/3027c9464ed374c3d5c1f8541ef62f23923b5904/Sources/DependencyFinder.UI/DependencyFinder.UI.csproj) |
+| Docu | 2020-05-24 | Dokumentations- und Screenshotablage für WPF-Projekte; keine eigenständige Avalonia-Software, keine Assets übernommen. | [Quelle](https://github.com/Dirkster99/Docu/blob/9e76618adcf07a48d31f992a7d100ea9e8b0152a/README.md) |
+| DropDownButtonLib | 2019-09-03 | WPF-DropdownButton, MVVM (net4/netcoreapp3.0); kein Avalonia-Control. | [Quelle](https://github.com/Dirkster99/DropDownButtonLib/blob/8b5d34e8e13350069530a1423b56c72f4113de00/source/DropDownButtonLib/DropDownButtonLib.csproj) |
+| Edi | 2022-01-06 | Historischer WPF-Texteditor/IDE, .NET Framework 4.5.2, PresentationFramework; AvalonDock/AvalonEdit nicht Avalonia. | [Quelle](https://github.com/Dirkster99/Edi/blob/2f82afb846ddc5e4e03fd358c2dc02ac00aa20c9/Edi/Edi/Edi.csproj) |
+| Edi-Setup | 2017-06-05 | WiX-Setup-Dateien für den WPF-Editor Edi; kein eigenständiges Avalonia-Produkt. | [Quelle](https://github.com/Dirkster99/Edi-Setup/blob/99d659efc851d5d63fd932a0ff379c349946a154/README.md) |
+| FilterTreeView | 2019-07-06 | WPF/MVVM-Such-/Filterbaum, .NET Framework 4.5.2 und PresentationFramework; Vergleichsidee, keine Avalonia-Implementierung. | [Quelle](https://github.com/Dirkster99/FilterTreeView/blob/71c690e00af040e64b4d6f0cb9270565e59789de/source/FilterTreeView/FilterTreeView.csproj) |
+| fsc | 2022-02-24 | WPF-Dateisystem-/Explorer-Controls, FolderBrowser .NET Framework 4.5.2/PresentationFramework; keine Avalonia-Controls. | [Quelle](https://github.com/Dirkster99/fsc/blob/c890795c47c2ade0a950a16bc919e50d06a00401/source/FSC_Components/FolderBrowser/FolderBrowser.csproj) |
+| InplaceEditBoxLib | 2022-02-26 | WPF-Inplace-Overlay-Textbox (net452/netcoreapp3.0), historische Bearbeitungsmuster, keine Avalonia-Implementierung. | [Quelle](https://github.com/Dirkster99/InplaceEditBoxLib/blob/d987f597c4d713a6238a872393609aa9d00b4177/source/InplaceEditBoxLib/InplaceEditBoxLib.csproj) |
+| IR | 2015-02-24 | Lucene.Net-3.0.3-Suchbeispiel, Konsolenprogramm .NET Framework 4.5; keine Avalonia-UI. | [Quelle](https://github.com/Dirkster99/IR/blob/e1c0a76d18b49f9ef0466b81e21d7ec219b1d092/Sample1/20_SearchFiles/SearchFiles/SearchFiles.csproj) |
+
+Die WPF-Projekte sind mögliche historische Vergleichs- oder Gestaltungsideen, keine Avalonia-Software oder NuGet-Pakete für den Casebook-Katalog. Keine Übernahme von Code oder Assets. `lila` bleibt META: gelesene README bezeichnet den Scala-Schachserver, aber der große rekursive Baum war über den Connector nicht vollständig verfügbar; keine voreilige Vollständigkeitsbehauptung.
 
 ## Nächster Schritt
 
