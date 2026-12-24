@@ -931,7 +931,7 @@ The separately checked current repository snapshot includes a .NET 10 smoke appl
 
 The integration package connects the VelloSharp renderer to Avalonia and has separate dependencies for shared Avalonia components and the Winit host. `VelloSharp.Avalonia.Vello` and `VelloSharp.Avalonia.Core` are published as `0.5.0-alpha.3` for .NET 8 and list Avalonia 11.3.6. The Core manifest declares MIT; the Vello adapter manifest has no license field. The repository license alone does not clear the package and its native distribution components for adoption. Historical reference, not tested with Avalonia 12.
 
-[Vello adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core package](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archived repository](https://github.com/wieslawsoltes/VelloSharp)
+[Vello adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core package](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archived repository](https://github.com/wieslawsoltes/VelloSharp) · [Adapter source](https://github.com/wieslawsoltes/VelloSharp/blob/c2df9faf8592b4032a0314bf362e58a0f9489c3c/bindings/VelloSharp.Avalonia.Vello/VelloSharp.Avalonia.Vello.csproj) · [Core source](https://github.com/wieslawsoltes/VelloSharp/blob/c2df9faf8592b4032a0314bf362e58a0f9489c3c/bindings/VelloSharp.Avalonia.Core/VelloSharp.Avalonia.Core.csproj)
 
 ## XamlG
 
@@ -955,7 +955,7 @@ The integration package connects the VelloSharp renderer to Avalonia and has sep
 
 CDP provides diagnostics integration for Avalonia. The Avalonia 12 package, `Chrome.DevTools.Avalonia` version `0.1.0`, targets .NET 10 and lists Avalonia 12.0.5 in its manifest. The separate Avalonia 11 preview, `Chrome.DevTools.Avalonia.v11` version `0.1.0-preview.34`, also targets .NET 10 and requires Avalonia 11.0.13 or later, but below 12.0.0. Both manifests declare MIT. Catalog reference only: no installation, runtime testing, or recommendation to enable it in shipped applications.
 
-[Avalonia 12 package](https://www.nuget.org/packages/Chrome.DevTools.Avalonia/0.1.0) · [Avalonia 11 preview](https://www.nuget.org/packages/Chrome.DevTools.Avalonia.v11/0.1.0-preview.34) · [Repository](https://github.com/wieslawsoltes/CDP)
+[Avalonia 12 package](https://www.nuget.org/packages/Chrome.DevTools.Avalonia/0.1.0) · [Avalonia 11 preview](https://www.nuget.org/packages/Chrome.DevTools.Avalonia.v11/0.1.0-preview.34) · [Repository](https://github.com/wieslawsoltes/CDP) · [Avalonia 12 source](https://github.com/wieslawsoltes/CDP/blob/8c2f5837787a366e41fe0ebfce8bd794c0deb779/src/Avalonia.Diagnostics.Cdp/Avalonia.Diagnostics.Cdp.csproj) · [Avalonia 11 source](https://github.com/wieslawsoltes/CDP/blob/72a7515e468304391b578946b98cc2b98d175903/src/Avalonia.Diagnostics.Cdp.v11/Avalonia.Diagnostics.Cdp.v11.csproj)
 
 ## CatML
 
