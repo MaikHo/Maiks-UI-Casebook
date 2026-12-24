@@ -931,7 +931,7 @@ Der separat geprüfte aktuelle Repository-Stand enthält eine .NET-10-Smoke-Anwe
 
 Das Integrationspaket bindet den VelloSharp-Renderer an Avalonia an und hat getrennte Abhängigkeiten für die gemeinsamen Avalonia-Bausteine und den Winit-Host. `VelloSharp.Avalonia.Vello` und `VelloSharp.Avalonia.Core` sind als `0.5.0-alpha.3` für .NET 8 veröffentlicht und nennen Avalonia 11.3.6. Das Core-Manifest deklariert MIT; das Manifest des Vello-Adapters hat kein Lizenzfeld. Aus der Repository-Lizenz allein folgt keine Freigabe zur Übernahme des Pakets und seiner nativen Lieferbestandteile. Historischer Verweis, kein Test mit Avalonia 12.
 
-[Vello-Adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core-Paket](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archiviertes Repository](https://github.com/wieslawsoltes/VelloSharp)
+[Vello-Adapter](https://www.nuget.org/packages/VelloSharp.Avalonia.Vello/0.5.0-alpha.3) · [Core-Paket](https://www.nuget.org/packages/VelloSharp.Avalonia.Core/0.5.0-alpha.3) · [Archiviertes Repository](https://github.com/wieslawsoltes/VelloSharp) · [Adapter-Quellstand](https://github.com/wieslawsoltes/VelloSharp/blob/c2df9faf8592b4032a0314bf362e58a0f9489c3c/bindings/VelloSharp.Avalonia.Vello/VelloSharp.Avalonia.Vello.csproj) · [Core-Quellstand](https://github.com/wieslawsoltes/VelloSharp/blob/c2df9faf8592b4032a0314bf362e58a0f9489c3c/bindings/VelloSharp.Avalonia.Core/VelloSharp.Avalonia.Core.csproj)
 
 ## XamlG
 
@@ -955,7 +955,7 @@ Das Integrationspaket bindet den VelloSharp-Renderer an Avalonia an und hat getr
 
 CDP bietet eine Diagnoseanbindung für Avalonia. Für Avalonia 12 gibt es `Chrome.DevTools.Avalonia` als Version `0.1.0` für .NET 10; das Manifest nennt Avalonia 12.0.5. Die getrennte Vorschau für Avalonia 11, `Chrome.DevTools.Avalonia.v11` in Version `0.1.0-preview.34`, zielt ebenfalls auf .NET 10 und verlangt Avalonia ab 11.0.13, aber unter 12.0.0. Beide Manifeste deklarieren MIT. Nur ein Katalogverweis: keine Installation, keine Laufzeitprüfung und keine Empfehlung zur Aktivierung in ausgelieferten Apps.
 
-[Avalonia-12-Paket](https://www.nuget.org/packages/Chrome.DevTools.Avalonia/0.1.0) · [Avalonia-11-Vorschau](https://www.nuget.org/packages/Chrome.DevTools.Avalonia.v11/0.1.0-preview.34) · [Repository](https://github.com/wieslawsoltes/CDP)
+[Avalonia-12-Paket](https://www.nuget.org/packages/Chrome.DevTools.Avalonia/0.1.0) · [Avalonia-11-Vorschau](https://www.nuget.org/packages/Chrome.DevTools.Avalonia.v11/0.1.0-preview.34) · [Repository](https://github.com/wieslawsoltes/CDP) · [Quellstand Avalonia 12](https://github.com/wieslawsoltes/CDP/blob/8c2f5837787a366e41fe0ebfce8bd794c0deb779/src/Avalonia.Diagnostics.Cdp/Avalonia.Diagnostics.Cdp.csproj) · [Quellstand Avalonia 11](https://github.com/wieslawsoltes/CDP/blob/72a7515e468304391b578946b98cc2b98d175903/src/Avalonia.Diagnostics.Cdp.v11/Avalonia.Diagnostics.Cdp.v11.csproj)
 
 ## CatML
 
