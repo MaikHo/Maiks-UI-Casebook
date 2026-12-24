@@ -259,3 +259,6 @@ Community-Belegabgleich #137 (24.12.2026): 15 weitere Originalquellen; ColorBlen
 
 
 Community-Belegabgleich #137 (24.12.2026): 21 weitere Dirkster99-Entscheidungen, 20 vollständige Dateibäume, 81 Manifeste und lila-Stamm/Originaldateien. Überwiegend WPF, allgemeine Bibliotheken oder fachfremde Projekte; kein neuer Avalonia-Katalogeintrag und keine Fremdübernahme. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#einundzwanzig-weitere-dirkster99-einzelentscheidungen), 104 META und 26 CAT offen.
+
+
+Community-Belegabgleich #137 (24.12.2026): 15 weitere wieslawsoltes-Entscheidungen; Functional CRM, DisposableGenerator, DxfToCSharp und HackerNews als getrennte DE-/EN-Katalogprofile. Historische BlazorDemo nur Quellverweis mangels belegter Lizenz. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-weitere-quellenentscheidungen), 89 META und 26 CAT offen. Keine Fremdübernahme.
