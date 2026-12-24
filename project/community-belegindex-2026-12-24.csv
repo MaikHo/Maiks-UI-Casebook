@@ -50,7 +50,7 @@ kekekeks,acp-mcp-experiment,PIN,https://github.com/kekekeks/acp-mcp-experiment/b
 kekekeks,acryllic-skshader-attempt,PIN,https://github.com/kekekeks/acryllic-skshader-attempt/blob/b2b1beb099e09ee761c0a2fea5318881ac3daa7a/Program.cs,,
 kekekeks,action-result-bug,PIN,https://github.com/kekekeks/action-result-bug/blob/dd80f4e29437e48609945eee2a5b12e833a6722b/src/ActionResultBug/project.json,,
 kekekeks,AggregatePackage.NuGet.Sdk,PUB,https://github.com/kekekeks/AggregatePackage.NuGet.Sdk/tree/aef0e04f270f247d68cc78ae7d63d76ed2a87b19,#137:comment:8004030157,
-kekekeks,akka.net,META,https://github.com/kekekeks/akka.net,,
+kekekeks,akka.net,PUB,https://github.com/kekekeks/akka.net/blob/d2d205c97404327f2ab4440f93335e23e49ad1b1/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,Historischer .NET-Aktor-Framework-Fork von 2015; 88 Projekt-/NuGet-/XAML-Manifeste ohne Avalonia-Nachweis. Nicht als Avalonia-Paket katalogisieren.
 kekekeks,AvalonEdit,PUB,https://github.com/kekekeks/AvalonEdit/blob/fedfb2f1ac55b17a9de03b48e1dce696ec082f07/ICSharpCode.AvalonEdit/ICSharpCode.AvalonEdit.csproj,#137:comment:7871542757,
 kekekeks,avalonia-catalog,PUB,https://github.com/kekekeks/avalonia-catalog/blob/d7605b26c7cab1b2bc8d9843685e9cf44a43449a/src/ControlCatalog/ControlCatalog.csproj,#137:comment:7871542757,
 kekekeks,avalonia-dnd-example,PUB,https://github.com/kekekeks/avalonia-dnd-example/blob/37b19dd3c09ec79492f6b1e5bf73b0c5fee9be46/DndExample/DndExample.csproj,#137:comment:7684154305,
@@ -70,40 +70,40 @@ kekekeks,AvalonStudio,PUB,https://github.com/kekekeks/AvalonStudio/blob/d2b7cb91
 kekekeks,AvalonStudio.MSBuildHost,PUB,https://github.com/kekekeks/AvalonStudio.MSBuildHost/blob/f7d9ca7fef5354bf03bd88d4996cdad2af2b1af3/AvalonStudio.MSBuildHost.csproj,#137:comment:7871542757,
 kekekeks,AvAotBench,PUB,https://github.com/kekekeks/AvAotBench/blob/0e1d73e5f0f84dc33beb594b49b7d1236d2b2f66/AvaloniaAotBench/AvaloniaAotBench.csproj,#137:comment:7682653560,
 kekekeks,awesome-avalonia,PUB,https://github.com/kekekeks/awesome-avalonia/blob/26b579c205a5c4285d05b63708a33eebbd650e72/README.md,#137:comment:7907641916,
-kekekeks,awesome-dotnet-core,META,https://github.com/kekekeks/awesome-dotnet-core,,
+kekekeks,awesome-dotnet-core,PUB,https://github.com/kekekeks/awesome-dotnet-core/blob/bbc5fe0156187e303c3327b3d3cd4cf17a75fc43/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historische allgemeine .NET-Linkliste, keine Software. Die zwei Avalonia-Verweise (Framework und AvaloniaEdit) sind im bestehenden Katalog bereits vorhanden; keine Dublette."
 kekekeks,AxTest,PIN,https://github.com/kekekeks/AxTest/blob/030e22332fc158c6c525859679dcec4ae624ad23/MonoMacTest/MonoMacTest.csproj,,
 kekekeks,baseimage-vnext,PIN,https://github.com/kekekeks/baseimage-vnext/blob/aca245a5ca30b8ba5010c25ec1c9ebbf93485464/Dockerfile,,
-kekekeks,Blazor.Docs,META,https://github.com/kekekeks/Blazor.Docs,,
+kekekeks,Blazor.Docs,PUB,https://github.com/kekekeks/Blazor.Docs/blob/fc8944f02d3d7d58df17023775ae0908f22942e8/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Archiviertes Original der frühen Blazor-Dokumentation; beide Beispielprojekte nutzen Blazor.Browser/Build 0.7.0 und netstandard2.0, kein Avalonia."
 kekekeks,bltoolkit,PUB,https://github.com/kekekeks/bltoolkit/blob/bb29a1a4371f62e88c76646643d16785ca04d259/Source/BLToolkit.3.csproj,#137:comment:7907641916,
 kekekeks,bravo-uniform-golf-001,PIN,https://github.com/kekekeks/bravo-uniform-golf-001/blob/0f9c6fb23d4109e0b99395313d744809df46f104/LibVLC_VideoView_Bug_Repro/LibVLC_VideoView_Bug_Repro.csproj,,
-kekekeks,Bridge,META,https://github.com/kekekeks/Bridge,,
+kekekeks,Bridge,PUB,https://github.com/kekekeks/Bridge/blob/a9ac129ff46ae6d555ae008d2df6d96f62fb7a68/Bridge/Bridge.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer C#-zu-JavaScript-Compiler (Bridge 16.5.0), HTML5-Bindings, .NET Framework 4.0/4.6.1; vier relevante Subtrees und ausgewählte Projektdateien statt Gesamtaudit geprüft. Kein Avalonia-Projekt."
 kekekeks,Bridge.Razor,PUB,https://github.com/kekekeks/Bridge.Razor/blob/5838de6c91303106d75503a96f6110f3d390ce51/samples/SimpleExample/SimpleExample.csproj,community-quellensichtung-2026-12-23-b.md,
-kekekeks,cecil,META,https://github.com/kekekeks/cecil,,
+kekekeks,cecil,PUB,https://github.com/kekekeks/cecil/blob/1b79b96d29f1e8e9ba832191b1b42ea9cb750d20/Mono.Cecil.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Bibliothek zur Analyse/Änderung von ECMA-CIL und Debugsymbolen, netstandard2.0/net40; kein Avalonia-spezifisches Control oder Beispiel in den geprüften Manifesten."
 kekekeks,CefNet,PUB,https://github.com/kekekeks/CefNet/blob/6aec26c6e95ad8d9a97a686e0e74163936650948/CefNet.Avalonia/CefNet.Avalonia.csproj,community-quellensichtung-2026-12-23-b.md,
-kekekeks,cloudfuse,META,https://github.com/kekekeks/cloudfuse,,
-kekekeks,corefx,META,https://github.com/kekekeks/corefx,,
+kekekeks,cloudfuse,PUB,https://github.com/kekekeks/cloudfuse/blob/0a51180973ee825defa557a40c343c2b40f83b04/README,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer C-/FUSE-Dateisystemadapter für Rackspace Cloud Files/Swift, keine C#-/Avalonia-Oberfläche."
+kekekeks,corefx,PUB,https://github.com/kekekeks/corefx/blob/01326e68830e090f8b3cbc78b3e087ba7b80766b/src/Common/src/CoreLib/System/Runtime/InteropServices/MemoryMarshal.cs,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer Fork der .NET-Basisbibliotheken, aktueller Fork-Head 2018 ändert MemoryMarshal-Dokumentation. Stamminhalt, src-Übersicht und konkrete geänderte Datei geprüft; kein vollständiger Dateiaudit, kein Avalonia-Projekt belegt."
 kekekeks,CoreRPC,PUB,https://github.com/kekekeks/CoreRPC/blob/324c0734cd02bd6610351650be7167511a707b9d/CoreRPC/CoreRPC.csproj,community-quellensichtung-2026-12-23-b.md,
 kekekeks,CoreRPC-React-MobX,PIN,https://github.com/kekekeks/CoreRPC-React-MobX/blob/33ee02f45f28c2201422ed08d6b8d85e106e5309/MiniApp/MiniApp.csproj,,
-kekekeks,CppAst.NET,META,https://github.com/kekekeks/CppAst.NET,,
-kekekeks,csharp-language-server-protocol,META,https://github.com/kekekeks/csharp-language-server-protocol,,
-kekekeks,CSSharp-OrangeData-official,META,https://github.com/kekekeks/CSSharp-OrangeData-official,,
+kekekeks,CppAst.NET,PUB,https://github.com/kekekeks/CppAst.NET/blob/308127737bc4ad4a0d20e431ebb453c96175293c/src/CppAst/CppAst.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,.NET-8-Bibliothek zur Analyse von C/C++-Headern über ClangSharp 18.1.0.4; kein Avalonia-UI-Projekt. BSD-2-Clause-Metadatum ist keine MIT-Übernahmefreigabe.
+kekekeks,csharp-language-server-protocol,PUB,https://github.com/kekekeks/csharp-language-server-protocol/blob/772397d076e4fd7c3253d74b95f8711529f896a0/src/Lsp/Lsp.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer JSON-RPC-/Language-Server-Protocol-Fork (net46/netstandard1.6, Beispiel netcoreapp2.0; Atom/VS Code), kein Avalonia-Control."
+kekekeks,CSSharp-OrangeData-official,PUB,https://github.com/kekekeks/CSSharp-OrangeData-official/blob/259aff943346a8f5e5269262339417d52f193753/OrangedataRequest/OrangedataRequest.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historische API-Bibliothek (netstandard1.3, Newtonsoft.Json 10.0.3) und Konsolenbeispiel netcoreapp2.0; keine Avalonia-Oberfläche, keine Nutzungsempfehlung."
 kekekeks,custom-tfm-experiment,PIN,https://github.com/kekekeks/custom-tfm-experiment/blob/c0f57b2eae03521c263ac0f8c15af3a20cb7fc83/tfm.csproj,,
 kekekeks,DedicatedThreadPool,PUB,https://github.com/kekekeks/DedicatedThreadPool/tree/334e3f26f1e0235dc93d19a2ec999d46f649eb1d,#137:comment:8004030157,
 kekekeks,desktop,PUB,https://github.com/kekekeks/desktop/tree/3cacf7774525975c4d0a9becd1e1910aa9c5c46f,#137:comment:8004030157,
 kekekeks,DeviceId,PUB,https://github.com/kekekeks/DeviceId/blob/b4bd237a7c93a9896e27e69f7ff2f4cbdabb148d/src/DeviceId/DeviceId.csproj,community-quellensichtung-2026-12-23-b.md,
-kekekeks,distributed-task-queue,META,https://github.com/kekekeks/distributed-task-queue,,
+kekekeks,distributed-task-queue,PUB,https://github.com/kekekeks/distributed-task-queue/blob/39bb53dacc983b8bcde82d24588834d1e2d62c8d/DistributedTaskQueue.RabbitMQ/DistributedTaskQueue.RabbitMQ.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer RabbitMQ-Aufgabenwrapper für .NET Framework 4.5; Bibliothek/Testprojekt, kein Avalonia-Bezug. Keine klare SPDX-Lizenzdeklaration belegt."
 kekekeks,dlwat,PIN,https://github.com/kekekeks/dlwat/blob/e45b1b11713c7802d8fdf56bd11485b735aa36de/README,,
-kekekeks,dotnet,META,https://github.com/kekekeks/dotnet,,
+kekekeks,dotnet,PUB,https://github.com/kekekeks/dotnet/blob/5c18c2a232a9807792ead5b01f95065be72c5fc4/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer .NET-Projektwegweiser von 2014, reine allgemeine Dokumentation; kein Avalonia-Softwarepaket."
 kekekeks,dotnet-build-bug,PIN,https://github.com/kekekeks/dotnet-build-bug/blob/89c1fee36d2983334df9dce8fcb2002f3bb06217/linux-build.csproj,,
 kekekeks,dotnet-packaging,PUB,https://github.com/kekekeks/dotnet-packaging/tree/14f2bd2db4beaec82676f501f62137863358473c,#137:comment:8004030157,
-kekekeks,dotnet-runtime,META,https://github.com/kekekeks/dotnet-runtime,,
-kekekeks,dotnext-akka-demo,META,https://github.com/kekekeks/dotnext-akka-demo,,
+kekekeks,dotnet-runtime,PUB,https://github.com/kekekeks/dotnet-runtime/blob/838491d0baf7922e159c2aafdf0c6b2859a86de2/src/coreclr/runtime/portable/AllocFast.cpp,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Aktuellerer Runtime-Fork, dessen geprüfter Head portable RhpNew-Allocator-Änderungen in CoreCLR enthält; Stamm/src-Übersicht und zwei geänderte C++-Dateien geprüft, kein rekursiver Vollbaum. Kein Avalonia-Control."
+kekekeks,dotnext-akka-demo,PUB,https://github.com/kekekeks/dotnext-akka-demo/blob/73dc9c3b46168199e91edd7bb2f8945017597da9/AkkaDemo/AkkaDemo.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen,"Historischer .NEXT/Akka-Demoquellstand mit .NET Framework 4.6, Akka 1.0.2.9 und Web-/Actor-Code, kein Avalonia-UI-Projekt."
 kekekeks,dotnext2016spb,PIN,https://github.com/kekekeks/dotnext2016spb/blob/4b711165ad1a687a3b84e0aa17f0849f8f8707f1/README.md,,
 kekekeks,dotnext2018spb,PIN,https://github.com/kekekeks/dotnext2018spb/blob/ecb0b494a8d3a93d02af7de8e3c8a556fd8475ad/Demos/Ooui.Shared/Ooui.Shared.csproj,,
 kekekeks,dotnext2019spb,PIN,https://github.com/kekekeks/dotnext2019spb/blob/793c5a9b5fe425cdbfda35eea47a1b01409706bb/InteropDemos/CoreDemos/CoreDemos.csproj,,
 kekekeks,dummy-vsix,PIN,https://github.com/kekekeks/dummy-vsix/blob/f6400a260b89c0159080ba433a28efd1e9121527/DummyVsix.csproj,,
 kekekeks,DylibRepack,PIN,https://github.com/kekekeks/DylibRepack/blob/ab177f691b3c79521e57cdb26d887a95af2d8de0/DylibRepack/LibraryRepackager.cs,,
-kekekeks,empty,META,https://github.com/kekekeks/empty,,
+kekekeks,empty,EMPTY,https://api.github.com/repos/kekekeks/empty/branches,2026-12-24,API-Größe 0; keine Branches beim erneuten Aufruf. Keine Quell- oder Lizenzprüfung möglich; kein Katalogeintrag.
 kekekeks,evdev-sharp,META,https://github.com/kekekeks/evdev-sharp,,
 kekekeks,evhttp-sharp,META,https://github.com/kekekeks/evhttp-sharp,,
 kekekeks,example-avalonia-huge-tree,PUB,https://github.com/kekekeks/example-avalonia-huge-tree/blob/c77f1c32721dfa2ef8da1c65c0cce909b3b33eb2/AvaloniaHugeTree/AvaloniaHugeTree.csproj,#137:comment:7684154305,
