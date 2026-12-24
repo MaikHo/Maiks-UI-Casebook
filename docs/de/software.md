@@ -1647,3 +1647,66 @@ Quellenprojekt für einen einfachen Linieneditor mit getrennten WPF- und Avaloni
 Älterer Chart-Renderer mit einer Avalonia-Anbindung; `AvaloniaGlChartsCanvas` verbindet den Canvas mit einem OpenGL-Backend und der UI-Steuerung. Quell-README warnt, dass der Deferred Renderer defekt ist. Das Projekt verwendet historische Vorab-Abhängigkeiten; MIT im Quellrepository, keine GitHub-Releases und kein NuGet-Versionsindex unter `SomeChartsUiAvalonia` gefunden. Keine aktuelle Wartungszusage, keine Laufzeit- oder Lieferlizenzprüfung, keine Übernahme.
 
 [Quellprojekt](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/SomeChartsUiAvalonia/SomeChartsUiAvalonia.csproj) · [OpenGL-Canvas](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/SomeChartsUiAvalonia/src/controls/opengl/AvaloniaGlChartsCanvas.cs) · [README](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/README.md) · [MIT-Lizenz](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/LICENSE)
+
+
+## ColorBlender
+
+**Historisches NuGet-Paket · 0.2.0 · archiviert**
+
+Palette erstellen und Farben kombinieren: Das historische Avalonia-Sample verwendet das eigene `ColorBlender`-Control. Die veröffentlichte Paketversion `Avalonia.Controls.ColorBlender` 0.2.0 deklariert Avalonia 0.7.0; der deutlich spätere archivierte Quellstand verwendet 11.0.0-preview1. MIT-Quelllizenz, kein SPDX-Lizenzausdruck im geprüften Paketmanifest. Paket und Quellstand sind deshalb getrennte Referenzen, keine Aussage zur Kompatibilität mit Avalonia 12. Keine Übernahme oder Laufzeitprüfung.
+
+[NuGet 0.2.0](https://www.nuget.org/packages/Avalonia.Controls.ColorBlender/0.2.0) · [Beispiel-XAML](https://github.com/wieslawsoltes/ColorBlender/blob/b96ca46caa7c4888bcc5be983ccdd45e352eab5e/samples/ColorBlenderAvalonia/MainWindow.axaml) · [Quell-Paketstand](https://github.com/wieslawsoltes/ColorBlender/blob/b96ca46caa7c4888bcc5be983ccdd45e352eab5e/build/Avalonia.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/ColorBlender/blob/b96ca46caa7c4888bcc5be983ccdd45e352eab5e/LICENSE.TXT)
+
+
+## ReactiveGenerator
+
+**NuGet-Entwicklungswerkzeug · 0.12.0 · Avalonia-Beispiel 11.2.2/.NET 9**
+
+Roslyn Source Generator für Property-Change-Benachrichtigungen mit INotifyPropertyChanged beziehungsweise ReactiveUI; kein UI-Control. Das Avalonia-Sample zeigt die erzeugten Properties mit Binding. Release 0.12.0 und Original-Quellstand stimmen überein; das Paket deklariert MIT. C#-Sprachversion und Generator-/IDE-Kompatibilität vor Anwendung prüfen. Keine Installation oder Lieferlizenzprüfung.
+
+[NuGet 0.12.0](https://www.nuget.org/packages/ReactiveGenerator/0.12.0) · [Release](https://github.com/wieslawsoltes/ReactiveGenerator/releases/tag/0.12.0) · [Beispielprojekt](https://github.com/wieslawsoltes/ReactiveGenerator/blob/201aa265166865f94d410f6af2e67029ce57ef2d/ReactiveGeneratorDemo/ReactiveGeneratorDemo.csproj) · [Beispiel-XAML](https://github.com/wieslawsoltes/ReactiveGenerator/blob/201aa265166865f94d410f6af2e67029ce57ef2d/ReactiveGeneratorDemo/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/ReactiveGenerator/blob/201aa265166865f94d410f6af2e67029ce57ef2d/LICENSE.TXT)
+
+
+## ReactiveHistory
+
+**Historisches NuGet-Paket · 0.10.7 · archiviert**
+
+Reaktiver Undo/Redo-Verlauf für .NET. Das Release 0.10.7 (2021) deklariert System.Reactive 5.0.0, das damalige UI-Beispiel Avalonia 0.10.7. Der neuere archivierte Branch zeigt ein .NET-6-Sample mit Avalonia 11.0.0-preview1. Quell- und Paketlizenz MIT; es handelt sich um eine Zustandsbibliothek, kein Avalonia-Control. Historischer Architekturverweis, nicht als aktuell oder kompatibel garantiert.
+
+[NuGet 0.10.7](https://www.nuget.org/packages/ReactiveHistory/0.10.7) · [Release](https://github.com/wieslawsoltes/ReactiveHistory/releases/tag/0.10.7) · [Release-Avalonia-Version](https://github.com/wieslawsoltes/ReactiveHistory/blob/7414905f13684cca76bbc619e605c2ba6c3b279f/build/Avalonia.props) · [Spätere Beispiel-View](https://github.com/wieslawsoltes/ReactiveHistory/blob/5328d70aff0ca332a88803d37be4efb381082074/samples/ReactiveHistorySample.Base/Views/MainView.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/ReactiveHistory/blob/5328d70aff0ca332a88803d37be4efb381082074/LICENSE.TXT)
+
+
+## TypefaceUtil
+
+**Schriftwerkzeuge · Release 11.2.0 · .NET 8 / Avalonia 11.2.0**
+
+OpenType-Schriftinformationen und grafische Inspektion über eine Avalonia-Desktop-Oberfläche mit Skia. `TypefaceUtil.OpenType` 11.2.0 ist die separate MIT-Bibliothek; der GitHub-Release enthält daneben eigenständige Desktop-Archive. Späterer Default-Branch und Release sind unterschiedliche Commits, beide UI-Projektstände verwenden Avalonia 11.2.0. Keine Ausführung, Paketübernahme oder Font-/Asset-Lizenzprüfung.
+
+[NuGet OpenType 11.2.0](https://www.nuget.org/packages/TypefaceUtil.OpenType/11.2.0) · [Release und Desktop-Archive](https://github.com/wieslawsoltes/TypefaceUtil/releases/tag/11.2.0) · [Release-UI-Projekt](https://github.com/wieslawsoltes/TypefaceUtil/blob/57afe38aa262dd7e348a7f17113e0fd158fc620b/src/TypefaceUtilAvalonia.Base/TypefaceUtilAvalonia.Base.csproj) · [Spätere Beispiel-View](https://github.com/wieslawsoltes/TypefaceUtil/blob/10b646285e7d26e55e63e6f33d4de1fac870c36d/src/TypefaceUtilAvalonia.Base/Views/MainView.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/TypefaceUtil/blob/10b646285e7d26e55e63e6f33d4de1fac870c36d/LICENSE.TXT)
+
+
+## dxfinspect
+
+**Archivierte Desktop-Anwendung · Release 0.1.0 · .NET 9 / Avalonia 11.2.3**
+
+DXF-Dateiinspektion mit Baumansicht und eigener Darstellung. Release und späterer archivierter Branch verwenden Avalonia 11.2.3 und TreeDataGrid 11.1.0; Release bietet eigenständige Desktop-Archive, keine Behauptung eines NuGet-Controls. MIT-Quelllizenz. Keine DXF-Ausführung, Lieferprüfung oder Übernahme von Code.
+
+[Release 0.1.0](https://github.com/wieslawsoltes/dxfinspect/releases/tag/0.1.0) · [Release-Paketliste](https://github.com/wieslawsoltes/dxfinspect/blob/0dd36cf2408d36f8e138539527e5553af6b93f13/Directory.Packages.props) · [UI-Quelle](https://github.com/wieslawsoltes/dxfinspect/blob/116ac8b534fe977d38563e8bf4b6be6ab9a0cbe0/src/dxfInspect/Views/DxfMainView.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/dxfinspect/blob/116ac8b534fe977d38563e8bf4b6be6ab9a0cbe0/LICENSE.TXT)
+
+
+## Trace
+
+**Externe Desktop-Anwendung · GPL-3.0 · Quellstand .NET 8/Avalonia 11.2.0**
+
+Vektorisiert Bitmap-Bilder über `BitmapToVector` und präsentiert Einstellungen sowie Ergebnis in Avalonia. Der geprüfte neuere Quellstand ist nicht der historische Desktop-Release 0.2.0. **GPL-3.0**, daher ausschließlich externer Quellverweis; kein Beispielcode, Asset oder Auslieferungsbestandteil im MIT-Casebook. Keine Installation oder Laufzeitprüfung.
+
+[Historischer Release](https://github.com/wieslawsoltes/Trace/releases/tag/0.2.0) · [UI-Quellprojekt](https://github.com/wieslawsoltes/Trace/blob/95ce581af25349b2b6e434cc51d9eea3cabf3ee3/src/TraceGui.Base/TraceGui.Base.csproj) · [Avalonia-Version](https://github.com/wieslawsoltes/Trace/blob/95ce581af25349b2b6e434cc51d9eea3cabf3ee3/Directory.Build.props) · [GPL-3.0-Lizenz](https://github.com/wieslawsoltes/Trace/blob/95ce581af25349b2b6e434cc51d9eea3cabf3ee3/LICENSE)
+
+
+## InpcFieldGenerator
+
+**NuGet-Entwicklungswerkzeug · 1.0.0-alpha.2 · Avalonia-Beispiel 11.1.3**
+
+Inkrementeller Source Generator für INotifyPropertyChanged in ReactiveUI-ViewModels. Das .NET-10-Beispiel nutzt C# 14 `field` und Avalonia 11.1.3. Generator und Abstraktionen sind separate MIT-NuGets; der Release-Tag entspricht dem geprüften Quellstand. Alpha-Version, Generator-/Compiler-Versionen separat prüfen. Keine Übernahme, Ausführung oder Lieferlizenzprüfung.
+
+[Generator auf NuGet](https://www.nuget.org/packages/InpcFieldGenerator/1.0.0-alpha.2) · [Abstraktionen auf NuGet](https://www.nuget.org/packages/InpcFieldGenerator.Abstractions/1.0.0-alpha.2) · [Release](https://github.com/wieslawsoltes/InpcFieldGenerator/releases/tag/v1.0.0-alpha.2) · [Avalonia-Beispiel](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/samples/ReactiveUiSample/ReactiveUiSample.csproj) · [Beispiel-XAML](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/samples/ReactiveUiSample/Views/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/LICENSE)
