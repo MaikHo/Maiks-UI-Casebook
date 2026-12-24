@@ -1591,3 +1591,19 @@ The former QuestPDF preview tool provides an Avalonia desktop interface for PDF 
 The library organizes pages using `ShellView`, `Host`, `Route` and a URI-based `INavigator` interface. Its example shows grouped tabs, modal routes and a size-dependent side menu in XAML. The older community fork 1.0.0 used .NET 6/Avalonia 11.0.0. The published MIT package 1.3.3 declares Avalonia, Avalonia.Diagnostics and FluentTheme 11.3.12 dependencies; the associated source explicitly uses unstable private Avalonia APIs. The maintainers discontinued development and recommend the native Avalonia 12 navigation controls, including `ContentPage`, `NavigationPage`, `TabbedPage` and `DrawerPage`. For existing applications this is a historical migration and architecture reference, not a recommendation for new installations. No runtime, Avalonia 12 compatibility or delivered-license testing, and no adoption.
 
 [NuGet 1.3.3](https://www.nuget.org/packages/AvaloniaInside.Shell/1.3.3) · [Package source project](https://github.com/AvaloniaInside/Shell/blob/cbcd48cddb2fc16ff13b00ee2db01296fcc14c33/src/AvaloniaInside.Shell/AvaloniaInside.Shell.csproj) · [Example view](https://github.com/AvaloniaInside/Shell/blob/e8556b030e981bef47533ecf66b9b3b9cdd7559d/src/Example/ShellExample/ShellExample/Views/MainView.axaml) · [Discontinuation and migration](https://github.com/AvaloniaInside/Shell/blob/e8556b030e981bef47533ecf66b9b3b9cdd7559d/README.md) · [Native navigation in Avalonia](https://github.com/AvaloniaUI/Avalonia/pull/20794)
+
+## SourceGit
+
+**Standalone desktop software · release 2026.26 · .NET 10 / Avalonia 11.3.22**
+
+Git client for Windows, macOS and Linux. The reviewed release-commit `CommitDetail.axaml` demonstrates typed bindings, separation of commit information and changes, and a bounded change list. The older community fork 8.4 uses .NET 8 and Avalonia 11.0.10. The upstream source repository declares MIT and the release references additional components including AvaloniaEdit and provider SDKs. No third-party software was run; delivered dependencies, assets, network traffic and Avalonia 12 compatibility were not audited. Not a NuGet control and no adoption.
+
+[Release 2026.26](https://github.com/sourcegit-org/sourcegit/releases/tag/v2026.26) · [Reviewed project file](https://github.com/sourcegit-org/sourcegit/blob/50d7101d461be04c6871f8fbe9a2ed53c7633689/src/SourceGit.csproj) · [Commit detail view](https://github.com/sourcegit-org/sourcegit/blob/50d7101d461be04c6871f8fbe9a2ed53c7633689/src/Views/CommitDetail.axaml) · [MIT license](https://github.com/sourcegit-org/sourcegit/blob/50d7101d461be04c6871f8fbe9a2ed53c7633689/LICENSE)
+
+## Syndiesis
+
+**Standalone desktop software · release 1.2.3 (2025) · .NET 9 / Avalonia 11.3.0**
+
+Visualizes C# and Visual Basic syntax and semantic information through Roslyn 4.14.0 and an AvaloniaEdit-based code editor. The main view shows how CodeEditor, GridSplitter and analysis views are connected. The older fork 1.1.0 used .NET 8/Avalonia 11.0.10 and Roslyn 4.9.2. Both reviewed source revisions contain an MIT license. Historical architecture and UI source reference, not an embeddable NuGet control; current maintenance, Avalonia 12 compatibility, runtime and delivered-license compliance are not verified. No adoption.
+
+[Release 1.2.3](https://github.com/Rekkonnect/Syndiesis/releases/tag/v1.2.3) · [Reviewed project file](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/Syndiesis/Syndiesis.csproj) · [Main view](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/Syndiesis/Views/MainView.axaml) · [MIT license](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/LICENSE)
