@@ -168,11 +168,13 @@ class BuildTests(unittest.TestCase):
                                       "lang": other, "hreflang": other}), page.tags)
                 self.assertIn(("a", {"href": builder.current_release("../software/"),
                                       "aria-current": "page"}), page.tags)
-                for anchor in ("avalonia", "solitaire"):
+                for anchor in ("avalonia", "solitaire", "changelog-generator"):
                     self.assertIn(("h2", {"id": anchor}), page.tags)
                     self.assertIn(("a", {"href": f"#{anchor}"}), page.tags)
                 self.assertIn(("a", {"href": "https://www.nuget.org/packages/Avalonia/12.2.1"}), page.tags)
                 self.assertIn(("a", {"href": "https://github.com/AvaloniaUI/Solitaire"}), page.tags)
+                self.assertIn(("a", {"href": "https://github.com/grokys/changelog-generator"}), page.tags)
+                self.assertIn(("a", {"href": "https://github.com/grokys/changelog-generator/blob/a27a78f4184a95cf8875c5b989b55d764031521c/changelog-generator.cs"}), page.tags)
                 search = Page(self.out / lang / "search" / "index.html")
                 self.assertIn(builder.current_release("../software/"), search.search_links)
                 html = (self.out / lang / "software" / "index.html").read_text(encoding="utf-8")

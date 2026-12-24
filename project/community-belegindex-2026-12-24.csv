@@ -228,7 +228,7 @@ kekekeks,x11-wm-probe,PUB,https://github.com/kekekeks/x11-wm-probe/blob/cdfb11e6
 kekekeks,XamlX,PUB,https://github.com/kekekeks/XamlX/blob/f28a1415b91e1161e78f3caeee4705ba38e4f730/README.md,#137:comment:7682653560,
 kekekeks,xf86-input-synaptics,PUB,https://github.com/kekekeks/xf86-input-synaptics/blob/15feae7189017cb8ac225bfbde2ed33cad6e668d/README.md,community-belegabgleich-2026-12-24.md#sieben-letzte-kekekeks-einzelentscheidungen,"X.Org-Touchpad-Treiber, C und X11-Treiber-Properties; MIT laut README/Metadaten. Keine Avalonia-UI oder Treiberübernahme."
 kekekeks,youtrack-docker,PUB,https://github.com/kekekeks/youtrack-docker/blob/4c2c335b2cf941e564a2b2d532be9ad9a27224f7/youtrack/Dockerfile,#137:comment:7907641916,
-grokys,aaaa1,PIN,https://github.com/grokys/aaaa1/blob/d64c48b6983eda569f64bd26f790dd48230c2324/README.md,,
+grokys,aaaa1,PUB,https://github.com/grokys/aaaa1/blob/d64c48b6983eda569f64bd26f790dd48230c2324/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: Fork evilshana/aaaa1 mit exakt identischem Default-HEAD; nur .gitignore und README-Platzhalter, keine Beispielimplementierung."
 grokys,about,PUB,https://github.com/grokys/about/blob/1a52868b5fccb7d15bd8a3d3211da67931ce798b/README.md,community-quellensichtung-2026-12-23-d.md,
 grokys,AkavacheExplorer,PUB,https://github.com/grokys/AkavacheExplorer/blob/d2f72fa4b70092f527ce7939596c04b2c0b1e028/AkavacheExplorer/AkavacheExplorer.csproj,community-quellensichtung-2026-12-23-b.md,
 grokys,AlbumArt,PUB,https://github.com/grokys/AlbumArt/blob/e2d625249176cb813b675073d56b573b69048cdb/AlbumArt/AlbumArt.csproj,#137:comment:7876726628,
@@ -242,10 +242,10 @@ grokys,AvaloniaThreadedTreeDataGrid,PUB,https://github.com/grokys/AvaloniaThread
 grokys,AvaloniaUnstableApis,PUB,https://github.com/grokys/AvaloniaUnstableApis/blob/79030273e687ff939c16c196a1e908c679d43595/AvaloniaUnstableApis.csproj,#137:comment:7812933926,
 grokys,AvaloniaZoomIssue,PUB,https://github.com/grokys/AvaloniaZoomIssue/blob/727d3e8bdcddb1ff848b6481824f6fdd6a905ca5/AvaloniaZoomIssue/AvaloniaZoomIssue.csproj,#137:comment:7860900452,
 grokys,AvalonStudio,PUB,https://github.com/grokys/AvalonStudio/blob/afb293031baee034c1244aebca0ad74437a9b9c5/AvalonStudio/AvalonStudio.Controls.Standard/AvalonStudio.Controls.Standard.csproj,#137:comment:7876726628,
-grokys,changelog-generator,PIN,https://github.com/grokys/changelog-generator/blob/a27a78f4184a95cf8875c5b989b55d764031521c/changelog-generator.csproj,,
-grokys,ConsoleApp3,PIN,https://github.com/grokys/ConsoleApp3/blob/0d0b8e6893b7804995d834eebb430f2479f679b7/ConsoleApp3/ConsoleApp3.csproj,,
+grokys,changelog-generator,PUB,https://github.com/grokys/changelog-generator/blob/a27a78f4184a95cf8875c5b989b55d764031521c/changelog-generator.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Katalog: historisches .NET-6-Konsolenwerkzeug für Avalonia-Release-Notizen; Octokit 5.0.2 und System.CommandLine 2.0.0-beta1.21308.1; Default AvaloniaUI/Avalonia, PR-Nummern aus Merge-Meldungen, Gruppierung nach Labels. Kein Control; Lizenzdatei mit MIT-Text und nicht ausgefülltem Urheberplatzhalter, keine Übernahme oder Ausführung."
+grokys,ConsoleApp3,PUB,https://github.com/grokys/ConsoleApp3/blob/0d0b8e6893b7804995d834eebb430f2479f679b7/ConsoleApp3/ConsoleApp3.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Core 2.0-Konsolenprojekt mit Hello World, keine UI."
 grokys,ConsoleApplication12,PUB,https://github.com/grokys/ConsoleApplication12/blob/50531366bebb3c7c9ae2fd64b8896715655ccec6/ConsoleApplication12/ConsoleApplication12.csproj,community-quellensichtung-2026-12-23-c.md,
-grokys,ConsoleApplication6,PIN,https://github.com/grokys/ConsoleApplication6/blob/bb81023c2c492bfcb3b51c15d6cff96cf13aa255/ConsoleApplication6/ConsoleApplication6.csproj,,
+grokys,ConsoleApplication6,PUB,https://github.com/grokys/ConsoleApplication6/blob/bb81023c2c492bfcb3b51c15d6cff96cf13aa255/ConsoleApplication6/ConsoleApplication6.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Framework 4.5.2-Konsolenprojekt mit leerer Main-Methode, keine Avalonia-Referenz."
 grokys,ContextMenuRepro,PUB,https://github.com/grokys/ContextMenuRepro/blob/670cd1a1e4a66d1524adea783f3b6a18f7a5251b/ContextMenuRepro/MainWindow.axaml,#137:comment:7876118135,
 grokys,coreclr,PUB,https://github.com/grokys/coreclr/blob/d7aff0c9c00d3595fb3d437fd6171dd4ee187a3d/src/pal/src/arch/i386/context.cpp,community-quellensichtung-2026-12-23-d.md,
 grokys,CSharpWin32HelloWorld,PUB,https://github.com/grokys/CSharpWin32HelloWorld/blob/5dff1aa574d361f6430b3abd595bea6469a4754d/CSharpWin32HelloWorld/CSharpWin32HelloWorld.csproj,community-quellensichtung-2026-12-23-b.md,
@@ -255,39 +255,39 @@ grokys,desktop,PUB,https://github.com/grokys/desktop/blob/5f91e5e75458ed5a53fc5d
 grokys,DevTools,PUB,https://github.com/grokys/DevTools/blob/1434e5e8c4df648d0ab728edc872626e195d686c/Avalonia.DevTools/Avalonia.DevTools.csproj#L3-L22,#137:comment:7867038441,
 grokys,docs,PUB,https://github.com/grokys/docs/blob/805fdeb5f20d5583578cedda7c733d9584d464cd/docs/core/project-sdk/msbuild-props.md,community-quellensichtung-2026-12-23-d.md,
 grokys,EffectiveBoundsTestsUWP,PUB,https://github.com/grokys/EffectiveBoundsTestsUWP/blob/9b9edd22ef73b408030eaf101c86b9344560b8de/EffectiveBoundsTestsUWP/EffectiveBoundsTestsUWP.csproj,#137:comment:7876726628,
-grokys,EngAllHands,PIN,https://github.com/grokys/EngAllHands/blob/088182d3b48c097a636dd1e38c3006e4bd828fa9/EngAllHands/EngAllHands.csproj,,
+grokys,EngAllHands,PUB,https://github.com/grokys/EngAllHands/blob/088182d3b48c097a636dd1e38c3006e4bd828fa9/EngAllHands/EngAllHands.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: historisches ASP.NET MVC/Web-Projekt (.NET Framework 4.6.1, IIS Express), keine Avalonia-Oberfläche."
 grokys,FileDialogMvvm,PUB,https://github.com/grokys/FileDialogMvvm/blob/00d2411a0f5522ae66b75e7f846cd3f4b1460617/FileDialogMvvm/FileDialogMvvm.csproj,#137:comment:7832400326,
 grokys,FlaUI.WebDriver,PUB,https://github.com/grokys/FlaUI.WebDriver/blob/3cd26e6f205cf650f4c6e4c84de195effb986173/src/TestApplications/WpfApplication/WpfApplication.csproj,#137:comment:7876118135,
 grokys,foo,PUB,https://github.com/grokys/foo/blob/3ceafa615c820a8adca182034f901a2785e55664/README.md,community-quellensichtung-2026-12-23-c.md,
-grokys,foo1,PIN,https://github.com/grokys/foo1/blob/a7b7c2c8083a99c9884d31dcf2fb9adfbde93229/README.md,,
-grokys,foo2,PIN,https://github.com/grokys/foo2/blob/925a4b5ace4271ab51731a3cd79ad2de068a4096/README.md,,
-grokys,GhfvsReleaseNotes,PIN,https://github.com/grokys/GhfvsReleaseNotes/blob/80441584d62f9404ceeaf6394ca5feaf0bab9a17/GhfvsReleaseNotes/GhfvsReleaseNotes.csproj,,
-grokys,GitHubLogin,PIN,https://github.com/grokys/GitHubLogin/blob/baf6288689e9d410418424a5aae002c87a8051d6/GitHubLogin/GitHubLogin.csproj,,
+grokys,foo1,PUB,https://github.com/grokys/foo1/blob/a7b7c2c8083a99c9884d31dcf2fb9adfbde93229/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
+grokys,foo2,PUB,https://github.com/grokys/foo2/blob/925a4b5ace4271ab51731a3cd79ad2de068a4096/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
+grokys,GhfvsReleaseNotes,PUB,https://github.com/grokys/GhfvsReleaseNotes/blob/80441584d62f9404ceeaf6394ca5feaf0bab9a17/GhfvsReleaseNotes/GhfvsReleaseNotes.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Core 2.0/Octokit.GraphQL-Konsolengenerator für GitHub for Visual Studio, nicht Avalonia-Release-Notizen; Octokit.GraphQL als Submodul, nicht übernommen."
+grokys,GitHubLogin,PUB,https://github.com/grokys/GitHubLogin/blob/baf6288689e9d410418424a5aae002c87a8051d6/GitHubLogin/GitHubLogin.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Framework 4.6.1-Login-/Credential-Bibliotheken und Konsolenclient mit Akavache/Octokit, keine Avalonia-Oberfläche; nicht ausgeführt."
 grokys,gong-shell,PUB,https://github.com/grokys/gong-shell/blob/ac86289bb0b784d2c4ebd40bdd37bb6094ce5ec8/README.md,community-quellensichtung-2026-12-23-c.md,
 grokys,gong-wpf-dragdrop,PUB,https://github.com/grokys/gong-wpf-dragdrop/blob/f9ee7a0c31e24df57885e0865a3b562bfe0affc8/GongSolutions.Wpf.DragDrop/GongSolutions.Wpf.DragDrop%20(NET4,#137:comment:7867038441,
 grokys,grokys.github.com,PUB,https://github.com/grokys/grokys.github.com/blob/078cfcb0615b680ef4e436143fa469493846d919/_posts/2016-09-03-logical-tree-weirdness.md,community-quellensichtung-2026-12-23-c.md,
-grokys,HelloWorldExtension,PIN,https://github.com/grokys/HelloWorldExtension/blob/2ca78959aa92d022f326ab9705e4e61d1424065a/readme.md,,
-grokys,hough-test,PIN,https://github.com/grokys/hough-test/blob/a123d90e26b37c261e9b147a797c3add05b61e41/hough-test.py,,
+grokys,HelloWorldExtension,PUB,https://github.com/grokys/HelloWorldExtension/blob/2ca78959aa92d022f326ab9705e4e61d1424065a/readme.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Framework 4.8/VSIX für Visual Studio 2022, Sprachservice für .hello-Dateien, kein Avalonia-Control."
+grokys,hough-test,PUB,https://github.com/grokys/hough-test/blob/a123d90e26b37c261e9b147a797c3add05b61e41/hough-test.py,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: Python-Vergleich von Canny/Hough-Linienerkennung mit scikit-image/OpenCV, kein C#/Avalonia; keine Bilder übernommen."
 grokys,ILSpy,PUB,https://github.com/grokys/ILSpy/blob/3b062becff32c8b33f6a696a0776aeb2e723d47d/ILSpy/ILSpy.csproj,community-quellensichtung-2026-12-23-b.md,
-grokys,LeapExtension,PIN,https://github.com/grokys/LeapExtension/blob/f3528b979e15a2303f1cfb3da8ce919a0c95c188/readme.md,,
+grokys,LeapExtension,PUB,https://github.com/grokys/LeapExtension/blob/f3528b979e15a2303f1cfb3da8ce919a0c95c188/readme.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: historisches Visual Studio 2015-Leaps-Collaboration-Spike, WPF-XAML-Caret-Control. Keine Avalonia-Implementierung; keine Übernahme."
 grokys,libgdiplus,PUB,https://github.com/grokys/libgdiplus/blob/94a49875487e296376f209fe64b921c6020f74c0/LICENSE,community-quellensichtung-2026-12-23-d.md,
 grokys,MacChildWindowTest,PUB,https://github.com/grokys/MacChildWindowTest/blob/76d1fd99f9db6505367e7ed06e882dfd3d53ead5/ChildWindowTest/ChildWindowTestApp.swift,#137:comment:7876118135,
 grokys,MahApps.Metro,PUB,https://github.com/grokys/MahApps.Metro/blob/a5428bbf2876382b71c67fe884900da3499a5bfd/MahApps.Metro/MahApps.Metro.csproj#L14-L80,#137:comment:7867038441,
 grokys,markdig-wpf,PUB,https://github.com/grokys/markdig-wpf/blob/17df2ed53941b465e3c9851bfd73e3fb92afabad/src/Markdig.Wpf/Markdig.Wpf.csproj#L12-L43,#137:comment:7867038441,
 grokys,MultiSelectTreeView,PUB,https://github.com/grokys/MultiSelectTreeView/blob/9fc62317d39f5ce27d942705be07fa129ab546fd/MultiSelectTreeView/MultiSelectTreeView.csproj,#137:comment:7860900452,
 grokys,MultiSelectTreeViewProblem,PUB,https://github.com/grokys/MultiSelectTreeViewProblem/blob/9fd8537ef88ec69dce65bbe10ad77fdf430757a1/MultiSelectTreeViewProblem/MultiSelectTreeViewProblem.csproj,#137:comment:7876726628,
-grokys,MyNewRepository,PIN,https://github.com/grokys/MyNewRepository/blob/827a2d8370d1f4ddd4fe8bf85e280eb32e76c74b/README.md,,
-grokys,new5,PIN,https://github.com/grokys/new5/blob/4081edf69d838f21ae14edbd99b8d7027bc96338/README.md,,
+grokys,MyNewRepository,PUB,https://github.com/grokys/MyNewRepository/blob/827a2d8370d1f4ddd4fe8bf85e280eb32e76c74b/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
+grokys,new5,PUB,https://github.com/grokys/new5/blob/4081edf69d838f21ae14edbd99b8d7027bc96338/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
 grokys,NGraphics,PUB,https://github.com/grokys/NGraphics/blob/8370f92425fa1a19196578d4aa40a3db3dee9eb1/NGraphics.Editor/NGraphics.Editor.csproj,community-quellensichtung-2026-12-23-b.md,
 grokys,ninject,PUB,https://github.com/grokys/ninject/blob/8d4775f6975215f15de4224a52b6c0c364e89b13/README.markdown,community-quellensichtung-2026-12-23-d.md,
 grokys,OmniXAML,PUB,https://github.com/grokys/OmniXAML/blob/60bd84c4a45196187e2692146db19089db0e4a7a/Source/OmniXaml.Wpf/OmniXaml.Wpf.csproj#L12-L47,#137:comment:7867038441,
 grokys,PeekDefinitionSpike,PUB,https://github.com/grokys/PeekDefinitionSpike/blob/a0fbb1a64ef3bcaaf302baeb11857dcc540e499c/PeekDefinitionSpike/PeekDefinitionSpike.csproj,#137:comment:7876726628,
 grokys,Pizzalonia,PUB,https://github.com/grokys/Pizzalonia/blob/0b3ce10cfe380857c0802cfe897d959db41d132c/src/Pizzalonia/ViewModels/MenuViewModel.cs,#137:comment:7876118135,
 grokys,ProportionalStackPanelInWpf,PUB,https://github.com/grokys/ProportionalStackPanelInWpf/blob/bfdf331dbbff316d75c4c9941fee8c2988693359/WpfApp1/WpfApp1.csproj#L11-L93,#137:comment:7867038441,
-grokys,PullRequestSandbox,PIN,https://github.com/grokys/PullRequestSandbox/blob/f913399f7803a33c16087fd89485bbbcae2f74ab/PullRequestSandbox/PullRequestSandbox.csproj,,
+grokys,PullRequestSandbox,PUB,https://github.com/grokys/PullRequestSandbox/blob/f913399f7803a33c16087fd89485bbbcae2f74ab/PullRequestSandbox/PullRequestSandbox.csproj,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,"Nicht relevant: .NET Framework 4.5.2-Konsolen-Sandbox mit praktisch leerer Main-Methode, keine Avalonia-UI."
 grokys,ReactiveGitHubClient,PUB,https://github.com/grokys/ReactiveGitHubClient/blob/c86275023afa76042b0b4e7078d4966fff8c4588/ReactiveGitHubClient/ReactiveGitHubClient.csproj#L12-L74,#137:comment:7867038441,
 grokys,ReactiveUI,PUB,https://github.com/grokys/ReactiveUI/blob/2fa65b2b363d6bbfee3ac23b2da13235d0cbbd2c/COPYING,community-quellensichtung-2026-12-23-c.md,
-grokys,sdfsd,PIN,https://github.com/grokys/sdfsd/blob/a534570bb580bd7242a0ad2b673e37c6b991204b/README.md,,
+grokys,sdfsd,PUB,https://github.com/grokys/sdfsd/blob/a534570bb580bd7242a0ad2b673e37c6b991204b/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
 grokys,ShowDialogSyncAvalonia,PUB,https://github.com/grokys/ShowDialogSyncAvalonia/blob/bbd55e954df4294806fb818f9f464a6c7a7e60f2/ShowDialogSyncAvalonia/ShowDialogSyncAvalonia.csproj,#137:comment:7684693243,
 grokys,SkiaTest,PUB,https://github.com/grokys/SkiaTest/blob/39a0e54bef0e70d524d3791d9921fa43268d19cd/SkiaTest/SkiaTest/SkiaTest.csproj,#137:comment:7876726628,
 grokys,StarRatingTutorial,PUB,https://github.com/grokys/StarRatingTutorial/blob/65d748fc5e27ecb07b42b72513c00b6d05b9e93c/StarRatingTutorial/StarRating.cs,#137:comment:7876118135,
@@ -423,7 +423,7 @@ grokys,TestProject_636763384124416982,EMPTY,https://api.github.com/repos/grokys/
 grokys,TestProject_636764834833224999,EMPTY,https://api.github.com/repos/grokys/TestProject_636764834833224999/branches,2026-12-22,
 grokys,TestProject_636764837765807059,EMPTY,https://api.github.com/repos/grokys/TestProject_636764837765807059/branches,2026-12-22,
 grokys,TestProject_636764838221615428,EMPTY,https://api.github.com/repos/grokys/TestProject_636764838221615428/branches,2026-12-22,
-grokys,testrun-2017-03-02,PIN,https://github.com/grokys/testrun-2017-03-02/blob/13e107d0b72b83b13835361d6c6d36dcd58cac32/README.md,,
+grokys,testrun-2017-03-02,PUB,https://github.com/grokys/testrun-2017-03-02/blob/13e107d0b72b83b13835361d6c6d36dcd58cac32/README.md,community-belegabgleich-2026-12-24.md#siebzehn-grokys-pin-entscheidungen,Nicht relevant: nur .gitignore und README-Platzhalter ohne Code.
 grokys,test_get_tracking_branch,PUB,https://github.com/grokys/test_get_tracking_branch/blob/b66a90d419ab48462b58ff1fa019cb1bd6334b78/readme.md,community-quellensichtung-2026-12-23-c.md,
 grokys,todo-tutorial,PUB,https://github.com/grokys/todo-tutorial/blob/9f82a56acb73f50ce967b5042ecc78514ee60a1d/Todo/Todo.csproj,#137:comment:7684693243,
 grokys,Unity,PUB,https://github.com/grokys/Unity/blob/2235fb3e6b3e67e2903d788715911c0226ca34e0/README.md,community-quellensichtung-2026-12-23-d.md,
