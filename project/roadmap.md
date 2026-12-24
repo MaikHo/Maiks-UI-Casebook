@@ -265,3 +265,5 @@ Community-Belegabgleich #137 (24.12.2026): 15 weitere wieslawsoltes-Entscheidung
 
 
 Community-Belegabgleich #137 (24.12.2026): 22 weitere wieslawsoltes-Einzelentscheidungen; 21 vollständige Bäume, 66 Manifeste, SharpForge gezielt geprüft. PackagingTools, wrpc und XmlParser Diagnostics als DE-/EN-Katalogprofile. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen); 67 META (kekekeks) und 26 CAT offen. Keine Fremdübernahme.
+
+Community-Belegabgleich #137 (24.12.2026): 15 neue kekekeks-Einzelentscheidungen, 11 vollständige Bäume, drei große Forks gezielt und ein leeres Repo geprüft. 141 konkrete Dateien, 12 Parent-HEADs. Kein neuer Katalogeintrag (Avalonia und AvaloniaEdit bereits erfasst), keine Fremdübernahme. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen), 52 META und 26 CAT offen.
