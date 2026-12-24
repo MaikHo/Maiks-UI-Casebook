@@ -253,3 +253,6 @@ Community-Belegabgleich #137 (24.12.2026): 14 weitere Dirkster99-META-Einträge 
 
 
 Community-Belegabgleich #137 (24.12.2026): 15 wieslawsoltes-Originalquellen belegt; PrintingTools, NativeMessageBox, ProEdit, LineEditor und SomeCharts als fünf getrenntsprachige Katalogprofile, TreeDemo/LogicSimulator als historische Beispielquellen. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-einzelentscheidungen), 140 META/26 CAT bleiben.
+
+
+Community-Belegabgleich #137 (24.12.2026): 15 weitere Originalquellen; ColorBlender, ReactiveGenerator, ReactiveHistory, TypefaceUtil, dxfinspect, Trace (GPL-3.0, nur Link) und InpcFieldGenerator in beiden Katalogen. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen). 125 META/26 CAT bleiben; keine Fremdübernahme.

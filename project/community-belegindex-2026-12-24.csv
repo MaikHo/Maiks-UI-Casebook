@@ -553,7 +553,7 @@ wieslawsoltes,ClaudeCodeDesign,PIN,https://github.com/wieslawsoltes/ClaudeCodeDe
 wieslawsoltes,ClearScript,PUB,https://github.com/wieslawsoltes/ClearScript/blob/6d4abd6b699ca7c94b87fc3b2b7cf1aa1bd4ff87/ReadMe.md,community-quellensichtung-2026-12-23-f.md,
 wieslawsoltes,CodeSpace,PUB,https://github.com/wieslawsoltes/CodeSpace/blob/add8a1a61fbeeed75cb54d2f664efd0a865918e1/src/CodeSpace.App/CodeSpace.App.csproj,#137:comment:7927435993,
 wieslawsoltes,CodexGui,CAT,https://github.com/wieslawsoltes/CodexGui,CodexGui,
-wieslawsoltes,ColorBlender,META,https://github.com/wieslawsoltes/ColorBlender,,
+wieslawsoltes,ColorBlender,PUB,https://github.com/wieslawsoltes/ColorBlender/blob/b96ca46caa7c4888bcc5be983ccdd45e352eab5e/src/Avalonia.Controls.ColorBlender/Avalonia.Controls.ColorBlender.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,ColorPicker,PUB,https://github.com/wieslawsoltes/ColorPicker/blob/04d9baf87b0b6fb81ecc04c1ae016b497bcd8631/README.md,#137:comment:7685172298,
 wieslawsoltes,CompositionEditor,PUB,https://github.com/wieslawsoltes/CompositionEditor/blob/445bdee32fd9f1aca5d1e4099d230a82904461b4/CompositionEditor/CompositionEditor.csproj,#137:comment:7874175581,
 wieslawsoltes,CompositionScroll,PUB,https://github.com/wieslawsoltes/CompositionScroll/blob/b2359fb49278d8f184491c630cc82cb5d6230c6b/CompositionScroll.DesktopExample/CompositionScroll.DesktopExample.csproj,#137:comment:7909227945,
@@ -583,12 +583,12 @@ wieslawsoltes,DataGridScene,PUB,https://github.com/wieslawsoltes/DataGridScene/b
 wieslawsoltes,DataSpace,PUB,https://github.com/wieslawsoltes/DataSpace/tree/858a55a7bda25125c09c6ed0cd341103c091ac7b,community-quellensichtung-2026-12-23-e.md,
 wieslawsoltes,DbDemo,PUB,https://github.com/wieslawsoltes/DbDemo/blob/977c9a2b17a1a45a28d62f45b2f15e926e1d750f/DbDemo.csproj,#137:comment:7919239739,
 wieslawsoltes,DemoCode,PUB,https://github.com/wieslawsoltes/DemoCode/blob/69c7a918fbeee98e9e9d75125613b513c9294ff8/AsyncIntro/Code/StockViewer/StockViewer.csproj,community-quellensichtung-2026-12-23-f.md,
-wieslawsoltes,Demos,META,https://github.com/wieslawsoltes/Demos,,
+wieslawsoltes,Demos,PUB,https://github.com/wieslawsoltes/Demos/blob/d5aaa9d50d71f8394ec7f145226830656c910d9f/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,DesignSpace,PUB,https://github.com/wieslawsoltes/DesignSpace/blob/1b675920db83407f13e7ba8ba41f19864430d2f8/src/DesignSpace.App/DesignSpace.App.csproj,#137:comment:7925816225,
 wieslawsoltes,DesktopNotifications,PUB,https://github.com/wieslawsoltes/DesktopNotifications/blob/87210913337abfa25b790e75a9f2560e7c438a42/DesktopNotifications.Avalonia/DesktopNotifications.Avalonia.csproj,#137:comment:7930352994,
 wieslawsoltes,development-plugin-for-avalonia,PUB,https://github.com/wieslawsoltes/development-plugin-for-avalonia/tree/95cccf7118f42d9e7fbd479ccedeb3b012f4d421,#137:comment:7889464028,
 wieslawsoltes,DevToolsBannerRemover,PIN,https://github.com/wieslawsoltes/DevToolsBannerRemover/tree/4835add30325c19a39f1a0c4954bd92376371fb2,,
-wieslawsoltes,DevToolsUno,META,https://github.com/wieslawsoltes/DevToolsUno,,
+wieslawsoltes,DevToolsUno,PUB,https://github.com/wieslawsoltes/DevToolsUno/blob/58efdc6a0a0264f180357b623df82b3ccfe80be1/src/DevToolsUno/DevToolsUno.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,DiagnosticsTools,CAT,https://github.com/wieslawsoltes/DiagnosticsTools,DiagnosticsTools,
 wieslawsoltes,Differ,PUB,https://github.com/wieslawsoltes/Differ/tree/befa860e7c1077eb6d7dad15532ee09859532f95,#137:comment:7924327174,
 wieslawsoltes,DirectorySize,PUB,https://github.com/wieslawsoltes/DirectorySize/blob/efa6f76dd35d0279dabced860149271a6013a906/DirectorySize/DirectorySize.csproj,#137:comment:7924327174,
@@ -611,7 +611,7 @@ wieslawsoltes,DrawingSpace,PIN,https://github.com/wieslawsoltes/DrawingSpace/tre
 wieslawsoltes,DrawingWeb,PIN,https://github.com/wieslawsoltes/DrawingWeb/tree/adcb04c7537ff3bc85e09294dcc8abec895c8342,,
 wieslawsoltes,DuoStudio,PIN,https://github.com/wieslawsoltes/DuoStudio/tree/b12a9e08460fc9764fdb6b52f4811d68e13bd109,,
 wieslawsoltes,DxfEditor,PIN,https://github.com/wieslawsoltes/DxfEditor/tree/0f9fde6cfdb66f48e270db6b297b6798fcaf2678,,
-wieslawsoltes,dxfinspect,META,https://github.com/wieslawsoltes/dxfinspect,,
+wieslawsoltes,dxfinspect,PUB,https://github.com/wieslawsoltes/dxfinspect/blob/116ac8b534fe977d38563e8bf4b6be6ab9a0cbe0/src/dxfInspect/dxfInspect.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,DxfMatrixSaver,PIN,https://github.com/wieslawsoltes/DxfMatrixSaver/tree/5c8dad393160a876dd4aef044be46e38f49cb31f,,
 wieslawsoltes,DxfParser,PIN,https://github.com/wieslawsoltes/DxfParser/tree/0611c2568e536ebb9ce090236a0afecf8e3c7c41,,
 wieslawsoltes,DxfToCSharp,META,https://github.com/wieslawsoltes/DxfToCSharp,,
@@ -691,7 +691,7 @@ wieslawsoltes,ImplicitCanvasAnimations,PIN,https://github.com/wieslawsoltes/Impl
 wieslawsoltes,ImplicitForge,PIN,https://github.com/wieslawsoltes/ImplicitForge/tree/1b97643ffb92a1ce0fdc273a5b07d775b6ae7b5c,,
 wieslawsoltes,InertiaDemo,PUB,https://github.com/wieslawsoltes/InertiaDemo/blob/d278964e9a2a711d5647c9bda51f462c8e821e4b/InertiaDemo/MainWindow.axaml.cs,#137:comment:7915392436,
 wieslawsoltes,InlinesRepro,PUB,https://github.com/wieslawsoltes/InlinesRepro/blob/956f1c6f2542f35e77b9ddba666465d066801d67/InlinesRepro/InlinesRepro.csproj,#137:comment:7920910089,
-wieslawsoltes,InpcFieldGenerator,META,https://github.com/wieslawsoltes/InpcFieldGenerator,,
+wieslawsoltes,InpcFieldGenerator,PUB,https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/src/InpcFieldGenerator/InpcFieldGenerator.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,Inspector,PUB,https://github.com/wieslawsoltes/Inspector/tree/887ac581ae66fac355e3020b17dda283177af4d2,#137:comment:7886060359,
 wieslawsoltes,IronDart,PIN,https://github.com/wieslawsoltes/IronDart/tree/2013b442d5cf4a7f1810d53b2088de1515582837,,
 wieslawsoltes,IronJavaScript,PUB,https://github.com/wieslawsoltes/IronJavaScript/tree/ba8cf4281550862e387dfca369af290bd6e12de2,#137:comment:7905025902,
@@ -807,7 +807,7 @@ wieslawsoltes,PowerShell,PUB,https://github.com/wieslawsoltes/PowerShell/blob/0b
 wieslawsoltes,PrefixSum,PIN,https://github.com/wieslawsoltes/PrefixSum/tree/661527c897947d1a51a64021ca39b89ca2529e97,,
 wieslawsoltes,PresentationSpace,PUB,https://github.com/wieslawsoltes/PresentationSpace/tree/b8d6988dd5d5b320dd5782aa52a6b1169c13da30,community-quellensichtung-2026-12-23-e.md,
 wieslawsoltes,pretext,PUB,https://github.com/wieslawsoltes/pretext/blob/b0b86e11ae72c56ee5f4182ce51c2698b15d204a/package.json,community-profilabgleich-2026-12-23.md,
-wieslawsoltes,PretextSharp,META,https://github.com/wieslawsoltes/PretextSharp,,
+wieslawsoltes,PretextSharp,PUB,https://github.com/wieslawsoltes/PretextSharp/blob/e70a544e43f7ecffee76d2d22a0224213d7fbba3/src/Pretext.SkiaSharp/Pretext.SkiaSharp.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,PrintingTools,PUB,https://github.com/wieslawsoltes/PrintingTools/blob/c96de6e424974d65a8c0037d71137f31582dbd56/src/PrintingTools.UI/PrintingTools.UI.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-einzelentscheidungen,"PrintingTools und PrintingTools.UI 0.1.0-alpha.1, Release-Tag = geprüfter Commit, NuGet-Pakete bestätigt; net10.0/Avalonia 11.3.6. Katalog, keine Druck-/Lieferprüfung."
 wieslawsoltes,PriorityChart,PUB,https://github.com/wieslawsoltes/PriorityChart/blob/a1e18fcb0569f69ed952cce7ac5fc94acfd2870a/WalletWasabi.Fluent/WalletWasabi.Fluent.csproj,#137:comment:7929230521,
 wieslawsoltes,PrismForge,PIN,https://github.com/wieslawsoltes/PrismForge/tree/532881a3f7d47f12a44d3be740cef963c4f0b34b,,
@@ -836,8 +836,8 @@ wieslawsoltes,Railbound,PIN,https://github.com/wieslawsoltes/Railbound/tree/9bce
 wieslawsoltes,RailboundAdventures,PIN,https://github.com/wieslawsoltes/RailboundAdventures/tree/f187c0e1c36bb95a535dd84a004472d49598c09f,,
 wieslawsoltes,RBushWeb,PIN,https://github.com/wieslawsoltes/RBushWeb/tree/963819e8e8d34a12012efec9980bfd711a0f00da,,
 wieslawsoltes,RDP,PIN,https://github.com/wieslawsoltes/RDP/tree/e99693149640378f8f13cdc0dc2e75156fa2e4c1,,
-wieslawsoltes,ReactiveGenerator,META,https://github.com/wieslawsoltes/ReactiveGenerator,,
-wieslawsoltes,ReactiveHistory,META,https://github.com/wieslawsoltes/ReactiveHistory,,
+wieslawsoltes,ReactiveGenerator,PUB,https://github.com/wieslawsoltes/ReactiveGenerator/blob/201aa265166865f94d410f6af2e67029ce57ef2d/ReactiveGenerator/ReactiveGenerator.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
+wieslawsoltes,ReactiveHistory,PUB,https://github.com/wieslawsoltes/ReactiveHistory/blob/5328d70aff0ca332a88803d37be4efb381082074/src/ReactiveHistory/ReactiveHistory.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,ReactiveNavigation,CAT,https://github.com/wieslawsoltes/ReactiveNavigation,ReactiveNavigation,
 wieslawsoltes,ReactiveWeb,PUB,https://github.com/wieslawsoltes/ReactiveWeb/blob/de265a21b4c25f151ba6927064b2071eaa1b10d2/README.md,#137:comment:7903799195,
 wieslawsoltes,RefStructDisposable,PIN,https://github.com/wieslawsoltes/RefStructDisposable/tree/f50fb4f4fdb851950188fc0b0879180cd102c27e,,
@@ -877,7 +877,7 @@ wieslawsoltes,Scratch,PIN,https://github.com/wieslawsoltes/Scratch/tree/7527a411
 wieslawsoltes,ScreenKeyboardControl,PUB,https://github.com/wieslawsoltes/ScreenKeyboardControl/blob/3694995fabbebc45a801a455880e3d31888367f1/src/ScreenKeyboard.Uno/ScreenKeyboard.Uno.csproj,#137:comment:7863162333,
 wieslawsoltes,SelectedItemBugRepro,PUB,https://github.com/wieslawsoltes/SelectedItemBugRepro/blob/f3a1a5e13fdf162e0527206986f3f6c70973a155/SelectedItemBugRepro/SelectedItemBugRepro.csproj,#137:comment:7920910089,
 wieslawsoltes,SELVEDGEStudio,PIN,https://github.com/wieslawsoltes/SELVEDGEStudio/tree/85f0419c1c1ea77bd5f462df610ba4fd53df51c5,,
-wieslawsoltes,SemanticDiff,META,https://github.com/wieslawsoltes/SemanticDiff,,
+wieslawsoltes,SemanticDiff,PUB,https://github.com/wieslawsoltes/SemanticDiff/blob/b8498b2783c9ca9b5ec8b7357f5c0019d37d2258/src/SemanticDiff.App/SemanticDiff.App.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,SharedPanelSize,PUB,https://github.com/wieslawsoltes/SharedPanelSize/blob/c6f85cc392b3a60ef751d5c7baf7c96566070312/SharedSizePanel.Core/SharedSizePanel.Core.csproj,#137:comment:7920910089,
 wieslawsoltes,SharpDevelop,PUB,https://github.com/wieslawsoltes/SharpDevelop/blob/3351a4c62c77611da7119c0a04e75faca224bc77/samples/AvalonEdit.Sample/AvalonEdit.Sample.csproj,community-quellensichtung-2026-12-24-b.md,
 wieslawsoltes,SharpForge,META,https://github.com/wieslawsoltes/SharpForge,,
@@ -937,7 +937,7 @@ wieslawsoltes,Svg.Skia,CAT,https://github.com/wieslawsoltes/Svg.Skia,Svg.Skia (A
 wieslawsoltes,SvgGradientsDemo,PUB,https://github.com/wieslawsoltes/SvgGradientsDemo/blob/a2759f589ea13cff23b14c0d85acdc230458884d/SvgGradientsDemo/SvgGradientsDemo.csproj,#137:comment:7915392436,
 wieslawsoltes,SvgML,PIN,https://github.com/wieslawsoltes/SvgML/tree/cd416940d76db7ba9103a80b702b75e4935aa3d8,,
 wieslawsoltes,SvgML.Maui,PIN,https://github.com/wieslawsoltes/SvgML.Maui/tree/19eb7d9facd4dfb274f0b44a7738955e092d3d15,,
-wieslawsoltes,SvgML_Demo,META,https://github.com/wieslawsoltes/SvgML_Demo,,
+wieslawsoltes,SvgML_Demo,PUB,https://github.com/wieslawsoltes/SvgML_Demo/blob/cb4d91681197a42cad7c4ee377177ec9e8a488dc/SvgML_Demo/SvgML_Demo.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,SvgToDxf,PIN,https://github.com/wieslawsoltes/SvgToDxf/tree/a85c8c0abfd84d58fc292bbb192b13763f9faf5d,,
 wieslawsoltes,SvgToXaml,PUB,https://github.com/wieslawsoltes/SvgToXaml/tree/1beb52777c564c218f460ee0510f73cba21c6d69,#137:comment:7885106470,
 wieslawsoltes,Syndiesis,PUB,https://github.com/wieslawsoltes/Syndiesis/blob/f9308f261a27095a85421fdf1b328ea7d409490d/Syndiesis/Syndiesis.csproj,community-quellensichtung-2026-12-24-c.md,
@@ -958,7 +958,7 @@ wieslawsoltes,TilePanelDemo,PUB,https://github.com/wieslawsoltes/TilePanelDemo/b
 wieslawsoltes,TimelineAnimations,PUB,https://github.com/wieslawsoltes/TimelineAnimations/blob/f32d6f6bcfb88e162e2a78f0c8b62699ad2b96bb/src/TimelineAnimations.App/TimelineAnimations.App.csproj,#137:comment:7927435993,
 wieslawsoltes,TimelineControl,PUB,https://github.com/wieslawsoltes/TimelineControl/tree/c83512373d0d922693559bc16b5265f8ea3718a7,#137:comment:7893177100,
 wieslawsoltes,TimelineDemo,PUB,https://github.com/wieslawsoltes/TimelineDemo/blob/b9b5ee516d896f861fd9d84cd4f9cc38afe76ec3/TimelineDemo/TimelineDemo.csproj,#137:comment:7917448919,
-wieslawsoltes,Trace,META,https://github.com/wieslawsoltes/Trace,,
+wieslawsoltes,Trace,PUB,https://github.com/wieslawsoltes/Trace/blob/95ce581af25349b2b6e434cc51d9eea3cabf3ee3/src/TraceGui.Base/TraceGui.Base.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,Transpiler,PIN,https://github.com/wieslawsoltes/Transpiler/tree/1ba10199666ce3fab0c86bb4eac4932d03c62907,,
 wieslawsoltes,TreeDataGrid,PIN,https://github.com/wieslawsoltes/TreeDataGrid/blob/7bc51164fb13f496b6f17f44d4400773960c4932/docs/avalonia-package.md,,
 wieslawsoltes,TreeDataGridEx,CAT,https://github.com/wieslawsoltes/TreeDataGridEx,TreeDataGridEx,
@@ -969,7 +969,7 @@ wieslawsoltes,TurboXml,PUB,https://github.com/wieslawsoltes/TurboXml/blob/1dc483
 wieslawsoltes,TwinForge,PIN,https://github.com/wieslawsoltes/TwinForge/tree/3aa545597ac6725686a109b97354d887b41d516c,,
 wieslawsoltes,TypeArgumentsDemo,PUB,https://github.com/wieslawsoltes/TypeArgumentsDemo/blob/70ffc6f07977e70a7cfb5b69a01c5d5ea1b56273/TypeArgumentsDemo/TypeArgumentsDemo.csproj,#137:comment:7913702197,
 wieslawsoltes,TypedJint,PIN,https://github.com/wieslawsoltes/TypedJint/tree/80f24616eb638d161cbd8f8e2a8471a227e16390,,
-wieslawsoltes,TypefaceUtil,META,https://github.com/wieslawsoltes/TypefaceUtil,,
+wieslawsoltes,TypefaceUtil,PUB,https://github.com/wieslawsoltes/TypefaceUtil/blob/10b646285e7d26e55e63e6f33d4de1fac870c36d/src/TypefaceUtilAvalonia.Base/TypefaceUtilAvalonia.Base.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Katalogverweis; kein Fremdcode/keine Paketübernahme
 wieslawsoltes,uno,PUB,https://github.com/wieslawsoltes/uno/blob/a480ab79d14137e656f2335c8a1c024376b8a1d9/README.md,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,UnoCsx,PIN,https://github.com/wieslawsoltes/UnoCsx/tree/ab805256a092feeabb790871bf04cd5ab3194f63,,
 wieslawsoltes,UnoDock,PUB,https://github.com/wieslawsoltes/UnoDock/blob/6511bfba8427697ad90fa021f57ed34ad19ac9e9/src/UnoDock/UnoDock.csproj,#137:comment:7901552994,
@@ -998,7 +998,7 @@ wieslawsoltes,VeyraStudio,PUB,https://github.com/wieslawsoltes/VeyraStudio/blob/
 wieslawsoltes,VeyraWorkspace,PUB,https://github.com/wieslawsoltes/VeyraWorkspace/blob/c76644555e2841e46c5127ce20a72269a90bac99/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.1.0; frameworkfreier Browser-Arbeitsbereich mit WebGPU/WebRTC und Node-SQLite, keine Avalonia-UI."
 wieslawsoltes,VibeGit,CAT,https://github.com/wieslawsoltes/VibeGit,VibeGit (Ledger.App),
 wieslawsoltes,VibeMemory,CAT,https://github.com/wieslawsoltes/VibeMemory,VibeMemory,
-wieslawsoltes,VideoSpace,META,https://github.com/wieslawsoltes/VideoSpace,,
+wieslawsoltes,VideoSpace,PUB,https://github.com/wieslawsoltes/VideoSpace/blob/1a585a385cadf24670f822e284d1cbb3f5c2e225/src/VideoSpace.App/VideoSpace.App.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,VirtualAutomation,CAT,https://github.com/wieslawsoltes/VirtualAutomation,VirtualAutomation,
 wieslawsoltes,VirtualizingObservableCollection,PUB,https://github.com/wieslawsoltes/VirtualizingObservableCollection/blob/70fee429a9216fe6f0e518efad0b83fce1ff8573/ModelFlow/ModelFlow.csproj,#137:comment:7922487296,
 wieslawsoltes,VirtualPanel,PUB,https://github.com/wieslawsoltes/VirtualPanel/blob/e4c65d3ec7d94ffa7a37f5779cccb4b01d2ab245/src/VirtualPanel/VirtualPanel.csproj,#137:comment:7922487296,
@@ -1012,10 +1012,10 @@ wieslawsoltes,VtNetCore.Avalonia,PUB,https://github.com/wieslawsoltes/VtNetCore.
 wieslawsoltes,W3C_SVG_11_TestSuite,META,https://github.com/wieslawsoltes/W3C_SVG_11_TestSuite,,
 wieslawsoltes,WalletWasabi,PUB,https://github.com/wieslawsoltes/WalletWasabi/blob/37285eeb8b0ebc6f4aeeb7ba94f1e0c61606589c/WalletWasabi.Fluent.Desktop/WalletWasabi.Fluent.Desktop.csproj,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,WalletWasabiSandbox,META,https://github.com/wieslawsoltes/WalletWasabiSandbox,,
-wieslawsoltes,wasmbrowser,META,https://github.com/wieslawsoltes/wasmbrowser,,
+wieslawsoltes,wasmbrowser,PUB,https://github.com/wieslawsoltes/wasmbrowser/blob/3f9e7250899615bc6b0812587fcda1b10ea1ec11/wasmbrowser.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,wavtoac3encoder,META,https://github.com/wieslawsoltes/wavtoac3encoder,,
 wieslawsoltes,Wayline,PUB,https://github.com/wieslawsoltes/Wayline/blob/2daf21459bb0db5814fbf94a3988e4c63aeef613/package.json,#137:comment:7927435993,
-wieslawsoltes,WebComponents,META,https://github.com/wieslawsoltes/WebComponents,,
+wieslawsoltes,WebComponents,PUB,https://github.com/wieslawsoltes/WebComponents/blob/756f218a515155162b36f55538f7bbec8726f150/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,WebDemos,PUB,https://github.com/wieslawsoltes/WebDemos/blob/9d6298b9c1c8042f0795fa096c7b55d85c269ba4/Core2D.Web/Core2D.Web.csproj,#137:comment:7919239739,
 wieslawsoltes,Weblonia,PUB,https://github.com/wieslawsoltes/Weblonia/blob/b98187b9bd08185511bc51bb270d7c1f5ee72f89/dist/packages/avalonia/package.json,#137:comment:7927435993,
 wieslawsoltes,Win2000,META,https://github.com/wieslawsoltes/Win2000,,
