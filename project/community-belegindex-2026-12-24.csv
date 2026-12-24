@@ -455,7 +455,7 @@ wieslawsoltes,AetherField,PIN,https://github.com/wieslawsoltes/AetherField/blob/
 wieslawsoltes,AetherMotion,PIN,https://github.com/wieslawsoltes/AetherMotion/blob/153cae00be4616b5a5ca12bd54580419fbcc4e98/README.md,,
 wieslawsoltes,AetherOptics,PIN,https://github.com/wieslawsoltes/AetherOptics/blob/da60b01687b59762d47b8b3122978d78f542d2fc/README.md,,
 wieslawsoltes,AetherOrbOdyssey,PIN,https://github.com/wieslawsoltes/AetherOrbOdyssey/blob/e0bc92bdb878a9f1a182d82244c5f84101817d0f/README.md,,
-wieslawsoltes,AftenWindowsBuilds,META,https://github.com/wieslawsoltes/AftenWindowsBuilds,,
+wieslawsoltes,AftenWindowsBuilds,PUB,https://github.com/wieslawsoltes/AftenWindowsBuilds/blob/356657f923d6f71065ff7696aea207a8d0f5dfe5/vs2010-cl-DLL/aften.vcxproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,Archivierte Windows-Builds für den nativen Aften-Audioencoder (Visual C++ und LGPL-2.1); kein Avalonia/C#-Schnitt.
 wieslawsoltes,AlloyStudio,PIN,https://github.com/wieslawsoltes/AlloyStudio/blob/6387ddcbdb67b7ade24765a9fb880d1a9479bbca/README.md,,
 wieslawsoltes,Animator,PUB,https://github.com/wieslawsoltes/Animator/blob/5fa77a99393268bee3c1766db3698ce666e50b83/Animator/Animator.csproj,#137:comment:7925816225,
 wieslawsoltes,animeNet,PIN,https://github.com/wieslawsoltes/animeNet/blob/1fbc607a676d5f3885286d8d0d4c3f3aa3cdbed1/PORTING_GUIDE.md,,
@@ -513,7 +513,7 @@ wieslawsoltes,AvalonStudio.TerminalEmulator,PUB,https://github.com/wieslawsoltes
 wieslawsoltes,AvenorMail,PIN,https://github.com/wieslawsoltes/AvenorMail/blob/664c6938cf4be26599ad0165218867f1b51c737d/README.md,,
 wieslawsoltes,AvolithStudio,PUB,https://github.com/wieslawsoltes/AvolithStudio/blob/d91304cc80070fe77eea36268719dfd3f90fa96e/package.json,#137:comment:7929230521,
 wieslawsoltes,AvRichTextBox,PUB,https://github.com/wieslawsoltes/AvRichTextBox/blob/296359b899ad5a0c1aa90ab788b5d62f0e9a4e09/AvRichTextBox.csproj,#137:comment:7879819729,
-wieslawsoltes,AvsDec,META,https://github.com/wieslawsoltes/AvsDec,,
+wieslawsoltes,AvsDec,PUB,https://github.com/wieslawsoltes/AvsDec/blob/64c5a82c9a6a97af2238fba42f7333f3635bbe44/src/AvsDec/AvsDec.vcxproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,Archiviertes C++-Werkzeug zum Dekodieren und Aufteilen von Audiodateien; keine Avalonia-Oberfläche.
 wieslawsoltes,AxiomCAD,PUB,https://github.com/wieslawsoltes/AxiomCAD/blob/817b75edfd330cb4346d941528928b7ef0c46eef/package.json,#137:comment:7929230521,
 wieslawsoltes,AxiomCAM,PIN,https://github.com/wieslawsoltes/AxiomCAM/blob/1b7a2e49ed5e1b1cefd2cf942ee204d9b5813e2f/README.md,,
 wieslawsoltes,AxiomPID,PIN,https://github.com/wieslawsoltes/AxiomPID/blob/be672c62c64cdb458fa280347d6922617e057f56/README.md,,
@@ -722,7 +722,7 @@ wieslawsoltes,ListBoxGrouping,PUB,https://github.com/wieslawsoltes/ListBoxGroupi
 wieslawsoltes,LithicSculpt,PIN,https://github.com/wieslawsoltes/LithicSculpt/tree/a280a8c1ab33056bae9402e48358e961bcfe2d1c,,
 wieslawsoltes,LogicEditor,PIN,https://github.com/wieslawsoltes/LogicEditor/tree/ab8f6a05cc685581f013ba94239ffa5e88983f52,,
 wieslawsoltes,LogicSimulator,PUB,https://github.com/wieslawsoltes/LogicSimulator/blob/770ca5784cb99ddedf731ec62e2d907030eeb9da/src/LogicSimulator.Base/LogicSimulator.Base.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-einzelentscheidungen,"Archivierter LogicSimulator, net6.0/Avalonia 11.0.0-preview1, DiagramView und Desktop-Host. Historische Quelle für HMI-/Diagrammideen; keine Root-Lizenz/Release belegt, kein Code übernommen."
-wieslawsoltes,lols,META,https://github.com/wieslawsoltes/lols,,
+wieslawsoltes,lols,PUB,https://github.com/wieslawsoltes/lols/blob/ad63baef1f45ac27ad3f500d62934651a3676222/lols/lols.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Archivierter Avalonia-11.3.8/.NET-9-Port eines Performancetests mit Desktop-, Browser- und Mobilhosts. Kein Lizenzfile im geprüften Baum; nur Quellenverweis."
 wieslawsoltes,Lottie,CAT,https://github.com/wieslawsoltes/Lottie,Lottie,
 wieslawsoltes,Lottie-Noesis,PUB,https://github.com/wieslawsoltes/Lottie-Noesis/blob/a5a660a4f92e3cc1d7843205d34477b9fa4cf563/README.md,community-quellensichtung-2026-12-23-g.md,
 wieslawsoltes,LRDP,PIN,https://github.com/wieslawsoltes/LRDP/tree/84224d798c0d0e839b960bfbb05e9f3d610e202a,,
@@ -778,7 +778,7 @@ wieslawsoltes,Open-XML-SDK,PUB,https://github.com/wieslawsoltes/Open-XML-SDK/blo
 wieslawsoltes,Orbitarium,PIN,https://github.com/wieslawsoltes/Orbitarium/tree/196eb21eb0849abc65b6d286d4db0ff32774e833,,
 wieslawsoltes,Orivane,PIN,https://github.com/wieslawsoltes/Orivane/tree/af71000f3b44aab5bc7638b21cfee3e1733df233,,
 wieslawsoltes,PackageReferenceEditor,PUB,https://github.com/wieslawsoltes/PackageReferenceEditor/tree/32822e8f0a4d0c03df877b21930fc3e5cac20cac,community-quellensichtung-2026-12-23-e.md,
-wieslawsoltes,PackingingTools,META,https://github.com/wieslawsoltes/PackingingTools,,
+wieslawsoltes,PackingingTools,PUB,https://github.com/wieslawsoltes/PackingingTools/blob/a93df191dbabfce7cc97e8c5f037d09e2408eb34/src/PackagingTools.App/PackagingTools.App.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"PackagingTools: .NET 10/Avalonia 12.0.0, Desktop-Werkzeug für Installer sowie CLI und sieben MIT-NuGets 12.0.0; Release und Paketcommit identisch. Katalog."
 wieslawsoltes,PageForgeStudio,PIN,https://github.com/wieslawsoltes/PageForgeStudio/tree/f60cacebdd1e982c6179c36e57f0732b9edfd955,,
 wieslawsoltes,Paint,PIN,https://github.com/wieslawsoltes/Paint/tree/b850c31aad3f30d0e8993517b85c27223decbb90,,
 wieslawsoltes,PaintedKingdom,PIN,https://github.com/wieslawsoltes/PaintedKingdom/tree/4c29c06c2fc1f0bdf6fb549a922ce9cc45d9a562,,
@@ -786,7 +786,7 @@ wieslawsoltes,Painter,PIN,https://github.com/wieslawsoltes/Painter/tree/bf5d9683
 wieslawsoltes,PaintXP,PIN,https://github.com/wieslawsoltes/PaintXP/tree/8a9be8b85bdaf60da8ef3e2a219840a2e267195c,,
 wieslawsoltes,PaletteGenerator,PUB,https://github.com/wieslawsoltes/PaletteGenerator/tree/501dd42b7a56a5016f4f77a3e65fe592e131d25a,community-quellensichtung-2026-12-23-e.md,
 wieslawsoltes,PanAndZoom,PUB,https://github.com/wieslawsoltes/PanAndZoom/blob/d96c57c4d87d89e5534a6c89acf2ae3abf846e27/samples/AvaloniaDemo.Base/Views/CoordinateConversionView.axaml,#137:comment:7864750095,
-wieslawsoltes,ParallelsSkill,META,https://github.com/wieslawsoltes/ParallelsSkill,,
+wieslawsoltes,ParallelsSkill,PUB,https://github.com/wieslawsoltes/ParallelsSkill/blob/a1434b6e604845eaa113a6a2c2cc0906f8653350/README.md,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"CLI-Automatisierungshilfe für Parallels-VMs, kein C#/Avalonia-Control; nicht ausgeführt."
 wieslawsoltes,PatinaStudio,PIN,https://github.com/wieslawsoltes/PatinaStudio/tree/1315b067e2fc01f0032ea972817ee01f3f0b0da6,,
 wieslawsoltes,PdfConverter,PIN,https://github.com/wieslawsoltes/PdfConverter/tree/4c274e487fec29f62debb18474cbd72c17177e6b,,
 wieslawsoltes,PdfDemo,PUB,https://github.com/wieslawsoltes/PdfDemo/blob/c6bb592ccbf266bd4ee2f12da566c5f817808fde/PdfViewer/PdfViewer.csproj,#137:comment:7917448919,
@@ -796,7 +796,7 @@ wieslawsoltes,PDFsharp,PUB,https://github.com/wieslawsoltes/PDFsharp/blob/b74863
 wieslawsoltes,PdfSharpTextExtractor,PUB,https://github.com/wieslawsoltes/PdfSharpTextExtractor/blob/fef50e4359c868037df89ba66c6645c3ddf05a7f/PdfSharpTextExtractor.csproj,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,PdfSpace,PUB,https://github.com/wieslawsoltes/PdfSpace/tree/fe72ce8a27f9d49f757705d8e3238a1300bfbde5,community-quellensichtung-2026-12-23-e.md,
 wieslawsoltes,PdfStudio,PIN,https://github.com/wieslawsoltes/PdfStudio/tree/113f0f8f17d53a0ba105ba5ff7605b70dab4c1f1,,
-wieslawsoltes,Performance-Skill,META,https://github.com/wieslawsoltes/Performance-Skill,,
+wieslawsoltes,Performance-Skill,PUB,https://github.com/wieslawsoltes/Performance-Skill/blob/cef013dc2cadc48f29457172c6f5a5daf6cd0791/README.md,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,Allgemeine .NET-Performance-Anleitung für Coding Agents; kein eigenständiges Avalonia-UI-Projekt.
 wieslawsoltes,PerspectiveDemo,PUB,https://github.com/wieslawsoltes/PerspectiveDemo/blob/62d291181519de0e0c733e8cde747d345e536360/PerspectiveDemo/MainWindow.axaml.cs,#137:comment:7915392436,
 wieslawsoltes,PhotosSharp,PIN,https://github.com/wieslawsoltes/PhotosSharp/tree/3704b3fb4bf74c1f55f72a3ae6106f4020f81218,,
 wieslawsoltes,PigmentLab,PIN,https://github.com/wieslawsoltes/PigmentLab/tree/ac2e12ee978350f8be0610a8ac4d0d3e513a17af,,
@@ -844,7 +844,7 @@ wieslawsoltes,RefStructDisposable,PIN,https://github.com/wieslawsoltes/RefStruct
 wieslawsoltes,RegexStudio,PUB,https://github.com/wieslawsoltes/RegexStudio/blob/6baf17562c81664696d8eac6dba4ffb2a4fb3a6b/engine/README.md,#137:comment:7924327174,
 wieslawsoltes,RelayForgeAutomation,PIN,https://github.com/wieslawsoltes/RelayForgeAutomation/tree/e9e98b25387843c7b19df17bd1b4c0b23c084f95,,
 wieslawsoltes,RelayForgeElectrical,PIN,https://github.com/wieslawsoltes/RelayForgeElectrical/tree/c0600811087f48f4908c9c411885212e3a3579d8,,
-wieslawsoltes,RemoteFlutterSharp,META,https://github.com/wieslawsoltes/RemoteFlutterSharp,,
+wieslawsoltes,RemoteFlutterSharp,PUB,https://github.com/wieslawsoltes/RemoteFlutterSharp/blob/f51e8a2282d46065c50d7a53792e5995d76f9e6d/src/RemoteFlutterSharp.Xaml/RemoteFlutterSharp.Xaml.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Archivierter .NET-8-Remote-Flutter-Widget-/XAML-Prototyp, nicht Avalonia."
 wieslawsoltes,RemoteSpace,PIN,https://github.com/wieslawsoltes/RemoteSpace/tree/764a4603d65e7868d32855dbf4329b9f0d592374,,
 wieslawsoltes,RenderLoopTaskDemo,PUB,https://github.com/wieslawsoltes/RenderLoopTaskDemo/blob/fd9c558b896ac91c317f775be36b103cc4ea84d2/RenderLoopTaskDemo/MainWindow.axaml.cs,#137:comment:7915392436,
 wieslawsoltes,ReoGrid,PUB,https://github.com/wieslawsoltes/ReoGrid/blob/658c8e0940c9c13804be5cadf73773e4c6341639/ReoGrid/ReoGridWPF.csproj,community-quellensichtung-2026-12-24.md,
@@ -880,7 +880,7 @@ wieslawsoltes,SELVEDGEStudio,PIN,https://github.com/wieslawsoltes/SELVEDGEStudio
 wieslawsoltes,SemanticDiff,PUB,https://github.com/wieslawsoltes/SemanticDiff/blob/b8498b2783c9ca9b5ec8b7357f5c0019d37d2258/src/SemanticDiff.App/SemanticDiff.App.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,SharedPanelSize,PUB,https://github.com/wieslawsoltes/SharedPanelSize/blob/c6f85cc392b3a60ef751d5c7baf7c96566070312/SharedSizePanel.Core/SharedSizePanel.Core.csproj,#137:comment:7920910089,
 wieslawsoltes,SharpDevelop,PUB,https://github.com/wieslawsoltes/SharpDevelop/blob/3351a4c62c77611da7119c0a04e75faca224bc77/samples/AvalonEdit.Sample/AvalonEdit.Sample.csproj,community-quellensichtung-2026-12-24-b.md,
-wieslawsoltes,SharpForge,META,https://github.com/wieslawsoltes/SharpForge,,
+wieslawsoltes,SharpForge,PUB,https://github.com/wieslawsoltes/SharpForge/blob/25714416080a645b2fe55a6a10ea11ecfe120ff0/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter JavaScript-C#-Compiler/IDE 0.14.0 mit WinUI-artiger eigener UI, kein belegtes Avalonia-Projekt. Stamm und drei gezielte Quellpfade geprüft; kein vollständiger rekursiver Baum."
 wieslawsoltes,Shell,PUB,https://github.com/wieslawsoltes/Shell/blob/61206d141c7755935018dc2077089da0e17065c2/src/AvaloniaInside.Shell/AvaloniaInside.Shell.csproj,community-quellensichtung-2026-12-24-b.md,
 wieslawsoltes,shxparser,PUB,https://github.com/wieslawsoltes/shxparser/blob/798660114c9d43a09d68bfd73f47e00fc4ba8151/README.md,community-quellensichtung-2026-12-24-b.md,
 wieslawsoltes,SignalForgeStudio,PIN,https://github.com/wieslawsoltes/SignalForgeStudio/tree/199e66b32e143bf7f51c026700e03183a1504cee,,
@@ -901,7 +901,7 @@ wieslawsoltes,SkiaMarkdown,PIN,https://github.com/wieslawsoltes/SkiaMarkdown/blo
 wieslawsoltes,SkiaNative,PIN,https://github.com/wieslawsoltes/SkiaNative/tree/f092731a820c80eb53bc05211552070eb15519e5,,
 wieslawsoltes,SkiaSharp,PUB,https://github.com/wieslawsoltes/SkiaSharp/blob/5f0c7df22f360ae1b4394a241a3678e6af098698/README.md,community-quellensichtung-2026-12-24-b.md,
 wieslawsoltes,SkiaSharpFiddle,PUB,https://github.com/wieslawsoltes/SkiaSharpFiddle/blob/6837557309a402772eb65febed3ccf0e1b26377f/SkiaSharpFiddle/SkiaSharpFiddle.csproj,community-quellensichtung-2026-12-24-b.md,
-wieslawsoltes,SkiaSharpWeb,META,https://github.com/wieslawsoltes/SkiaSharpWeb,,
+wieslawsoltes,SkiaSharpWeb,PUB,https://github.com/wieslawsoltes/SkiaSharpWeb/blob/d5a9e8573c747804930eb76a81d05d2c5dde2d3a/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"JavaScript/TypeScript-Skia-API 0.5.1 mit WASM, WebGPU/WebGL und Canvas; .NET-Projekte sind Referenz-/Testwerkzeuge. Kein Avalonia-Control und keine Lizenzannahme für Lieferbestandteile."
 wieslawsoltes,SkiJumpWeb,PIN,https://github.com/wieslawsoltes/SkiJumpWeb/tree/22535fd984f7e66628f9b68c3cacb8f49f136df3,,
 wieslawsoltes,SliverWidgets,PIN,https://github.com/wieslawsoltes/SliverWidgets/tree/d14bc480a0453d5409a2843884a8f5ca680902d6,,
 wieslawsoltes,SmoothPanelSample,PUB,https://github.com/wieslawsoltes/SmoothPanelSample/blob/9c402377dc6fea7173195a70e008b6a20669e256/SmoothPanelSample.csproj,#137:comment:7922487296,
@@ -942,7 +942,7 @@ wieslawsoltes,SvgToDxf,PIN,https://github.com/wieslawsoltes/SvgToDxf/tree/a85c8c
 wieslawsoltes,SvgToXaml,PUB,https://github.com/wieslawsoltes/SvgToXaml/tree/1beb52777c564c218f460ee0510f73cba21c6d69,#137:comment:7885106470,
 wieslawsoltes,Syndiesis,PUB,https://github.com/wieslawsoltes/Syndiesis/blob/f9308f261a27095a85421fdf1b328ea7d409490d/Syndiesis/Syndiesis.csproj,community-quellensichtung-2026-12-24-c.md,
 wieslawsoltes,TemplatedDataGrid,CAT,https://github.com/wieslawsoltes/TemplatedDataGrid,TemplatedDataGrid,
-wieslawsoltes,TEON,META,https://github.com/wieslawsoltes/TEON,,
+wieslawsoltes,TEON,PUB,https://github.com/wieslawsoltes/TEON/blob/2568154ea706b52b057bf745d13915f2cd1f1f3e/src/Teon/Teon.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,Archivierte .NET-10-Serialisierung (Manifest Teon 0.1.0); kein Avalonia-Bezug.
 wieslawsoltes,TerraWeave,PIN,https://github.com/wieslawsoltes/TerraWeave/tree/a3074d31ac3e86e02b340981868646795166f46d,,
 wieslawsoltes,Tessera,PIN,https://github.com/wieslawsoltes/Tessera/tree/7db8e65b17321ed83ea991a44c86dd5fe1a764c9,,
 wieslawsoltes,TesseraStudio,PIN,https://github.com/wieslawsoltes/TesseraStudio/tree/c5db1f3ddfbb04c1e1dee7347644ba771398c5ab,,
@@ -952,7 +952,7 @@ wieslawsoltes,TextEdit,CAT,https://github.com/wieslawsoltes/TextEdit,TextEdit,
 wieslawsoltes,TextFlow,PIN,https://github.com/wieslawsoltes/TextFlow/tree/ffb3fdd587b17d6ab7836e6b17ed95591f49d251,,
 wieslawsoltes,TextSpace,PUB,https://github.com/wieslawsoltes/TextSpace/tree/b5e3cce87b4b672ecfc7aa6adbb3ed7cd79fd176,#137:comment:7892290068,
 wieslawsoltes,ThemeManager.Avalonia,PUB,https://github.com/wieslawsoltes/ThemeManager.Avalonia/blob/394000839c0c206de22cbc3c153e8a687c17f71e/src/ThemeManager/FluentThemeManager.cs,#137:comment:7877565189,
-wieslawsoltes,ThrowsAnalyzer,META,https://github.com/wieslawsoltes/ThrowsAnalyzer,,
+wieslawsoltes,ThrowsAnalyzer,PUB,https://github.com/wieslawsoltes/ThrowsAnalyzer/blob/286f79a35d0d64c540851eb29f0833eb9a100234/src/ThrowsAnalyzer/ThrowsAnalyzer.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Roslyn-Analyzer für Exception-/Dispose-Verträge, netstandard2.0; keine Avalonia-spezifische UI oder Beispiele im geprüften Baum."
 wieslawsoltes,TicTacToeAI,PIN,https://github.com/wieslawsoltes/TicTacToeAI/tree/f29a6416498f424dd381a0911340ff1a873803a8,,
 wieslawsoltes,TilePanelDemo,PUB,https://github.com/wieslawsoltes/TilePanelDemo/blob/03deb74cf6b34c70bf409dceb4a9706fdf0db402/TilePanelDemo/TilePanel.cs,#137:comment:7887738994,
 wieslawsoltes,TimelineAnimations,PUB,https://github.com/wieslawsoltes/TimelineAnimations/blob/f32d6f6bcfb88e162e2a78f0c8b62699ad2b96bb/src/TimelineAnimations.App/TimelineAnimations.App.csproj,#137:comment:7927435993,
@@ -1009,24 +1009,24 @@ wieslawsoltes,VoltWeaveCircuitStudio,PUB,https://github.com/wieslawsoltes/VoltWe
 wieslawsoltes,VoltWeaveStudio,PUB,https://github.com/wieslawsoltes/VoltWeaveStudio/blob/580693be95da646ca19b77d4298172ee3ea1f1f4/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; WebGPU/Web-Worker für grafische Programmierung/virtuelle Instrumente, keine Avalonia-UI."
 wieslawsoltes,VortexFX,PUB,https://github.com/wieslawsoltes/VortexFX/blob/499731d50e33d1e1750c92c1222f423902414c13/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; JavaScript/WebGPU-Editor für prozedurale 3D-Szenen, kein Avalonia-Projekt."
 wieslawsoltes,VtNetCore.Avalonia,PUB,https://github.com/wieslawsoltes/VtNetCore.Avalonia/tree/ffe292c0f09193d3da24bad8ad8464878421464f,#137:comment:7884313531,
-wieslawsoltes,W3C_SVG_11_TestSuite,META,https://github.com/wieslawsoltes/W3C_SVG_11_TestSuite,,
+wieslawsoltes,W3C_SVG_11_TestSuite,PUB,https://github.com/wieslawsoltes/W3C_SVG_11_TestSuite/blob/5f7edc99e373e862b138913304fdc57cecd2d1a0/README.md,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"SVG-1.1-Testmaterial, kein C#/Avalonia-Projekt; nur möglicher Vergleichsbeleg für Rendering, keine Übernahme."
 wieslawsoltes,WalletWasabi,PUB,https://github.com/wieslawsoltes/WalletWasabi/blob/37285eeb8b0ebc6f4aeeb7ba94f1e0c61606589c/WalletWasabi.Fluent.Desktop/WalletWasabi.Fluent.Desktop.csproj,community-profilabgleich-2026-12-23.md,
-wieslawsoltes,WalletWasabiSandbox,META,https://github.com/wieslawsoltes/WalletWasabiSandbox,,
+wieslawsoltes,WalletWasabiSandbox,PUB,https://github.com/wieslawsoltes/WalletWasabiSandbox/blob/3330da627266a7ce7a3d76baa5854ca849b83c26/WalletWasabi.Fluent/WalletWasabi.Fluent.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Archivierte Avalonia-0.10-Vorabversion/.NET-5-UI-Sandbox mit Wallet-Views; historische Beispielquelle, keine eigenständige veröffentlichte Wallet nachgewiesen."
 wieslawsoltes,wasmbrowser,PUB,https://github.com/wieslawsoltes/wasmbrowser/blob/3f9e7250899615bc6b0812587fcda1b10ea1ec11/wasmbrowser.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
-wieslawsoltes,wavtoac3encoder,META,https://github.com/wieslawsoltes/wavtoac3encoder,,
+wieslawsoltes,wavtoac3encoder,PUB,https://github.com/wieslawsoltes/wavtoac3encoder/blob/6e225181306ee9c49854569fe60f1608628c08c8/src/EncWAVtoAC3.vcxproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Archivierter C++-AC3-Audioencoder (GPL-2.0), kein Avalonia/C#."
 wieslawsoltes,Wayline,PUB,https://github.com/wieslawsoltes/Wayline/blob/2daf21459bb0db5814fbf94a3988e4c63aeef613/package.json,#137:comment:7927435993,
 wieslawsoltes,WebComponents,PUB,https://github.com/wieslawsoltes/WebComponents/blob/756f218a515155162b36f55538f7bbec8726f150/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-wieslawsoltes-einzelentscheidungen,Quellentscheidung; keine Katalogaufnahme
 wieslawsoltes,WebDemos,PUB,https://github.com/wieslawsoltes/WebDemos/blob/9d6298b9c1c8042f0795fa096c7b55d85c269ba4/Core2D.Web/Core2D.Web.csproj,#137:comment:7919239739,
 wieslawsoltes,Weblonia,PUB,https://github.com/wieslawsoltes/Weblonia/blob/b98187b9bd08185511bc51bb270d7c1f5ee72f89/dist/packages/avalonia/package.json,#137:comment:7927435993,
-wieslawsoltes,Win2000,META,https://github.com/wieslawsoltes/Win2000,,
-wieslawsoltes,Win31,META,https://github.com/wieslawsoltes/Win31,,
-wieslawsoltes,Win95,META,https://github.com/wieslawsoltes/Win95,,
-wieslawsoltes,Win98,META,https://github.com/wieslawsoltes/Win98,,
+wieslawsoltes,Win2000,PUB,https://github.com/wieslawsoltes/Win2000/blob/1a3cd1219da30d42d30c7283a00af4a5953c6ba0/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-2000-Desktop-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
+wieslawsoltes,Win31,PUB,https://github.com/wieslawsoltes/Win31/blob/edb2f417f8281a7afb44d8338e3902597ae76d6c/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-3.1-Desktop-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
+wieslawsoltes,Win95,PUB,https://github.com/wieslawsoltes/Win95/blob/eee7ff3a7db1765bc567b49cc9ec8bafb53f3765/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-95-Desktop-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
+wieslawsoltes,Win98,PUB,https://github.com/wieslawsoltes/Win98/blob/bf27d8ab215bc4ba16d0a36a063854c4deb03c3b/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-98-Desktop-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
 wieslawsoltes,windirstat,PUB,https://github.com/wieslawsoltes/windirstat/blob/03d324198a1de33ee865a252d4173eb973ab80f7/README.md,community-belegabgleich-2026-12-24.md,"Windows-Datenträgeranalyse; Treemap-Idee, keine Avalonia/C#-Übernahme."
 wieslawsoltes,winforms-datavisualization,PUB,https://github.com/wieslawsoltes/winforms-datavisualization/blob/0c5cd04e59ebbd19022f6547b30f64b39808cc62/src/System.Windows.Forms.DataVisualization/ChartWin.csproj,community-belegabgleich-2026-12-24.md,WinForms-Chart-Bibliothek netcoreapp3.0; kein Avalonia-Control.
 wieslawsoltes,WinMe,PUB,https://github.com/wieslawsoltes/WinMe/blob/4bec5c1fe7773add8fb396846e35d5198221aa00/package.json,#137:comment:7903799195,
-wieslawsoltes,WinVista,META,https://github.com/wieslawsoltes/WinVista,,
-wieslawsoltes,WinXp,META,https://github.com/wieslawsoltes/WinXp,,
+wieslawsoltes,WinVista,PUB,https://github.com/wieslawsoltes/WinVista/blob/47853a43261a27ec26225f16b8cabd8fe986bce2/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-Vista-Aero-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
+wieslawsoltes,WinXp,PUB,https://github.com/wieslawsoltes/WinXp/blob/f4e58850b8e147433b7a0052dc178892778cd1c4/package.json,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Browserbasierter Windows-XP-Desktop-Nachbau, JavaScript/HTML/CSS, kein Avalonia."
 wieslawsoltes,wmf,PUB,https://github.com/wieslawsoltes/wmf/blob/a99e43a470ea0d14cfc9b437dc3606921c83dba2/src/library/Library.csproj,community-belegabgleich-2026-12-24.md,"WMF-Reader/Writer ohne Avalonia-UI; Fork netstandard2.0/net6/net7/net461, Original .NET 3.5."
 wieslawsoltes,WorkspacesDemo,PUB,https://github.com/wieslawsoltes/WorkspacesDemo/blob/dc2af8d4099183803c597e51f9eff8d7d6279bc5/XamlPreview/XamlPreview.csproj,#137:comment:7917448919,
 wieslawsoltes,WPF-Samples,PUB,https://github.com/wieslawsoltes/WPF-Samples/blob/ecd9529fb6941272eff1ee1e7e2554e3ecb2f1e4/Accessibility/FetchTimer/FetchTimer.csproj,#137:comment:7900656273,
@@ -1037,7 +1037,7 @@ wieslawsoltes,WpfToAvalonia,PUB,https://github.com/wieslawsoltes/WpfToAvalonia/b
 wieslawsoltes,WpfToAvaloniaAnalyzer,PUB,https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/61ffb762c431cd6dee583a3c61b4d037d794f9e8/samples/WpfToAvaloniaAnalyzers.Sample.Wpf/WpfToAvaloniaAnalyzers.Sample.Wpf.csproj,#137:comment:7867996648,
 wieslawsoltes,wpftoolkit,PUB,https://github.com/wieslawsoltes/wpftoolkit/blob/f44566d7516826407042c797d0d1cecf766305b2/README.md,#137:comment:7906443123,
 wieslawsoltes,WpfUnitTests,PUB,https://github.com/wieslawsoltes/WpfUnitTests/blob/593a5b04eb58b9cade72cfb2782dbc75b1c81cb6/tests/WpfUnitTests/WpfUnitTests.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"Archiviertes WPF-Testprojekt, net5.0-windows, UseWPF=true; historischer Testvergleich, keine Avalonia-Bibliothek."
-wieslawsoltes,wrpc,META,https://github.com/wieslawsoltes/wrpc,,
+wieslawsoltes,wrpc,PUB,https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/wrpc.ui/wrpc.ui.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,"Archivierte grafische Wasabi-RPC-Oberfläche für .NET 8/Avalonia 11.0.10. Zwei NuGets beta1, späterer Quellstand beta2; Paketcommit und Release-Tag getrennt, keine Paketlizenz in Nuspec. Katalog, rein technischer historischer Verweis."
 wieslawsoltes,wskia,PUB,https://github.com/wieslawsoltes/wskia/blob/69e1f60e0451a7689d39e4836e2d9c1ed3448485/wskia.csproj,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,xaml-csharp-development-skill-for-uno,PUB,https://github.com/wieslawsoltes/xaml-csharp-development-skill-for-uno/blob/0a2f27aa5e28a00d63c836d86ae3757926e8a8fd/SKILL.md,#137:comment:7901552994,
 wieslawsoltes,Xaml.Behaviors,PIN,https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj,,
@@ -1056,7 +1056,7 @@ wieslawsoltes,XamlVisualEditor,PUB,https://github.com/wieslawsoltes/XamlVisualEd
 wieslawsoltes,XamlX,PUB,https://github.com/wieslawsoltes/XamlX/blob/2597a8da228a45539b210546f7094b2f2285471f/src/XamlX/XamlX.csproj,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,XamoraStudio,PUB,https://github.com/wieslawsoltes/XamoraStudio/blob/65e5382d8aa44dbf54d23aed372f63b5d297bc42/README.md,#137:comment:7927435993,
 wieslawsoltes,XCommander,CAT,https://github.com/wieslawsoltes/XCommander,XCommander,
-wieslawsoltes,XmlParser,META,https://github.com/wieslawsoltes/XmlParser,,
+wieslawsoltes,XmlParser,PUB,https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/XmlParser.Diagnostics/XmlParser.Diagnostics.csproj,community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen,Archiviertes experimentelles .NET-XML-Projekt mit separater Avalonia-0.10.0/.NET-5-Diagnoseanwendung (Baum/Attribute). Gleichnamiger NuGet-Eintrag XMLParser 1.0.0 hat abweichende Autoren-/Commit-Metadaten und ist nicht diesem Projekt zugeordnet. Katalog der Diagnose-Anwendung.
 wieslawsoltes,XmlParser-Roslyn,PUB,https://github.com/wieslawsoltes/XmlParser-Roslyn/blob/8ae78cc7ae08e968e44758910ade7ef44e8e3420/src/Microsoft.Language.Xml/Microsoft.Language.Xml.csproj,community-belegabgleich-2026-12-24.md,"XML-Parser net8/netstandard2.0; Visual-Studio-WPF-Editor net472, kein Avalonia-Control."
 wieslawsoltes,XmlSyntaxVisualizer,PUB,https://github.com/wieslawsoltes/XmlSyntaxVisualizer/blob/201d6703ddc9b29d1ce4094b421e32f933343017/package.json,community-belegabgleich-2026-12-24.md,"React-16-Webanwendung, identischer Fork/Original-Commit; kein C#/Avalonia."
 wieslawsoltes,XmlSyntaxVisualizerUWP,PUB,https://github.com/wieslawsoltes/XmlSyntaxVisualizerUWP/blob/c54d15d9f06f0f3f098c7c1882321431ba96b1e3/XmlSyntaxVisualizerUwp.csproj,community-belegabgleich-2026-12-24.md,"UWP-Projekt (UAP 10.0.18362.0), identischer Commit; keine Avalonia-UI."

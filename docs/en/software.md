@@ -1746,3 +1746,30 @@ Converts DXF into C# and provides DXF/code editors and configuration options in 
 A Hacker News reader with shared Avalonia views and separate desktop, browser, Android, and iOS entry points. The main view connects `SplitView`, navigation, and bound view models; project files declare CommunityToolkit.Mvvm and different Avalonia platform packages. No GitHub release was found at the reviewed revision. MIT source license; distinct from the author's SwiftUI watch reader. No installation or platform/asset license verification.
 
 [Shared UI project](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/HackerNews.csproj) · [Main view](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/Views/MainView.axaml) · [Version properties](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/Directory.Build.props) · [MIT license](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/LICENSE.md)
+
+
+## PackagingTools
+
+**Desktop tool and NuGet packages · 12.0.0 · .NET 10 / Avalonia 12.0.0**
+
+A cross-platform packaging workspace with a setup wizard, project configuration and dashboard. Its desktop project is not itself a NuGet package; separate Core, platform engines, CLI, SDK and Plugins packages are published. All seven package manifests declare MIT and the same release commit. The older 11.x badge in the README is not the actual app dependency. Installer signing and distribution are outside the Casebook's tested scope; no package adoption, execution, or shipped-license audit.
+
+[Release v12.0.0](https://github.com/wieslawsoltes/PackingingTools/releases/tag/v12.0.0) · [Core](https://www.nuget.org/packages/PackagingTools.Core/12.0.0) · [Windows engine](https://www.nuget.org/packages/PackagingTools.Core.Windows/12.0.0) · [macOS engine](https://www.nuget.org/packages/PackagingTools.Core.Mac/12.0.0) · [Linux engine](https://www.nuget.org/packages/PackagingTools.Core.Linux/12.0.0) · [CLI](https://www.nuget.org/packages/PackagingTools.Cli/12.0.0) · [SDK](https://www.nuget.org/packages/PackagingTools.Sdk/12.0.0) · [Plugins](https://www.nuget.org/packages/PackagingTools.Plugins/12.0.0) · [App manifest](https://github.com/wieslawsoltes/PackingingTools/blob/a93df191dbabfce7cc97e8c5f037d09e2408eb34/src/PackagingTools.App/PackagingTools.App.csproj) · [MIT license](https://github.com/wieslawsoltes/PackingingTools/blob/a93df191dbabfce7cc97e8c5f037d09e2408eb34/LICENSE)
+
+
+## wrpc
+
+**Archived external application and beta NuGet packages · .NET 8 / Avalonia 11.0.10**
+
+A graphical interface for an existing Wasabi Wallet RPC endpoint, with shared compiled XAML bindings and separate desktop, browser, Android and iOS hosts. The two NuGet packages are 1.0.0-beta1; their repository commit differs from both the release tag and the later archived source (manifest beta2). The source is MIT, but the inspected nuspec files lack a license declaration. This is a historical UI architecture reference, not wallet setup or transaction advice; no package installation, network access, or security/runtime verification.
+
+[Core on NuGet](https://www.nuget.org/packages/wrpc.core/1.0.0-beta1) · [UI on NuGet](https://www.nuget.org/packages/wrpc.ui/1.0.0-beta1) · [Historical release](https://github.com/wieslawsoltes/wrpc/releases/tag/1.0.0-beta1) · [Later shared UI project](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/wrpc.ui/wrpc.ui.csproj) · [Source version properties](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/Directory.Build.props) · [MIT source license](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/LICENSE.txt)
+
+
+## XmlParser Diagnostics
+
+**Archived example application · .NET 5 / Avalonia 0.10.0**
+
+The experimental XML-parser repository contains a separate diagnostic window with a bound TreeView, a GridSplitter and inspection of selected-node attributes. It uses old Avalonia APIs; review the current control and binding references before adapting the idea. No GitHub release found. The identically named XMLParser NuGet entry could not be tied to this repository; it is not presented as this application's package. MIT source license; no code or font assets adopted.
+
+[Diagnostics project](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/XmlParser.Diagnostics/XmlParser.Diagnostics.csproj) · [Window XAML](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/XmlParser.Diagnostics/MainWindow.axaml) · [MIT license](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/LICENSE.TXT)

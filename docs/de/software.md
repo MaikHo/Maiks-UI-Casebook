@@ -1746,3 +1746,30 @@ Konvertiert DXF in C# und stellt DXF-/Code-Editoren sowie Konfigurationsmöglich
 Hacker-News-Reader mit gemeinsamen Avalonia-Views und getrennten Einstiegspunkten für Desktop, Browser, Android und iOS. Die Haupt-View verbindet `SplitView`, Navigation und gebundene ViewModels; die Projektdateien deklarieren CommunityToolkit.Mvvm und verschiedene Avalonia-Plattformpakete. Kein GitHub-Release am geprüften Stand. MIT-Quelllizenz; nicht mit dem SwiftUI-Watch-Reader desselben Autors verwechseln. Keine Installation oder Plattform-/Asset-Lizenzprüfung.
 
 [Gemeinsames UI-Projekt](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/HackerNews.csproj) · [Haupt-View](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/Views/MainView.axaml) · [Versionsdatei](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/Directory.Build.props) · [MIT-Lizenz](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/LICENSE.md)
+
+
+## PackagingTools
+
+**Desktop-Werkzeug und NuGet-Pakete · 12.0.0 · .NET 10 / Avalonia 12.0.0**
+
+Plattformübergreifende Arbeitsumgebung zum Erstellen von Installern mit Einrichtungsassistent, Projektkonfiguration und Dashboard. Die Desktop-Anwendung ist selbst kein NuGet-Paket; Core, Plattformmodule, CLI, SDK und Plugins werden getrennt angeboten. Alle sieben Paketmanifeste nennen MIT und denselben Release-Commit. Das ältere 11.x-Badge in der README entspricht nicht der tatsächlichen App-Abhängigkeit. Signierung und Auslieferung von Installern sind im Casebook nicht geprüft; keine Paketübernahme, Ausführung oder vollständige Prüfung der Lieferlizenzen.
+
+[Release v12.0.0](https://github.com/wieslawsoltes/PackingingTools/releases/tag/v12.0.0) · [Core](https://www.nuget.org/packages/PackagingTools.Core/12.0.0) · [Windows-Modul](https://www.nuget.org/packages/PackagingTools.Core.Windows/12.0.0) · [macOS-Modul](https://www.nuget.org/packages/PackagingTools.Core.Mac/12.0.0) · [Linux-Modul](https://www.nuget.org/packages/PackagingTools.Core.Linux/12.0.0) · [CLI](https://www.nuget.org/packages/PackagingTools.Cli/12.0.0) · [SDK](https://www.nuget.org/packages/PackagingTools.Sdk/12.0.0) · [Plugins](https://www.nuget.org/packages/PackagingTools.Plugins/12.0.0) · [App-Manifest](https://github.com/wieslawsoltes/PackingingTools/blob/a93df191dbabfce7cc97e8c5f037d09e2408eb34/src/PackagingTools.App/PackagingTools.App.csproj) · [MIT-Lizenz](https://github.com/wieslawsoltes/PackingingTools/blob/a93df191dbabfce7cc97e8c5f037d09e2408eb34/LICENSE)
+
+
+## wrpc
+
+**Archivierte externe Anwendung und Beta-NuGets · .NET 8 / Avalonia 11.0.10**
+
+Grafische Oberfläche für einen bestehenden Wasabi-Wallet-RPC-Endpunkt mit gemeinsamem XAML und kompilierten Bindings sowie getrennten Hosts für Desktop, Browser, Android und iOS. Die beiden NuGets haben den Stand 1.0.0-beta1; ihr Repository-Commit unterscheidet sich sowohl vom Release-Tag als auch vom späteren archivierten Quellstand (Manifest beta2). Der Quellcode steht unter MIT, die geprüften Nuspec-Dateien enthalten jedoch keine Lizenzangabe. Historischer Verweis zur UI-Architektur, keine Wallet-Einrichtungs- oder Transaktionsempfehlung. Keine Installation, kein Netzwerkzugriff und keine Sicherheits- oder Laufzeitprüfung.
+
+[Core auf NuGet](https://www.nuget.org/packages/wrpc.core/1.0.0-beta1) · [UI auf NuGet](https://www.nuget.org/packages/wrpc.ui/1.0.0-beta1) · [Historisches Release](https://github.com/wieslawsoltes/wrpc/releases/tag/1.0.0-beta1) · [Späteres gemeinsames UI-Projekt](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/wrpc.ui/wrpc.ui.csproj) · [Versionen im Quellstand](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/Directory.Build.props) · [MIT-Quelllizenz](https://github.com/wieslawsoltes/wrpc/blob/1d590eab35300c1aefa6ab9bafdab7ddb7ed51f2/LICENSE.txt)
+
+
+## XmlParser Diagnostics
+
+**Archivierte Beispielanwendung · .NET 5 / Avalonia 0.10.0**
+
+Das experimentelle XML-Parser-Repository enthält ein eigenes Diagnosefenster mit gebundener TreeView, GridSplitter und Attributanzeige für den ausgewählten Knoten. Es verwendet ältere Avalonia-APIs; vor einer eigenen Umsetzung die aktuellen Control- und Binding-Referenzen prüfen. Kein GitHub-Release gefunden. Der gleichnamige XMLParser-NuGet-Eintrag ließ sich diesem Repository nicht zuordnen und wird daher nicht als Paket dieser Anwendung ausgewiesen. MIT-Quelllizenz; kein Code und keine Schriftdateien übernommen.
+
+[Diagnoseprojekt](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/XmlParser.Diagnostics/XmlParser.Diagnostics.csproj) · [Fenster-XAML](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/XmlParser.Diagnostics/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/XmlParser/blob/cc27a3cf8857d6fe86ae9179d0971140403bcb1b/LICENSE.TXT)
