@@ -157,29 +157,29 @@ kekekeks,NObservable,PUB,https://github.com/kekekeks/NObservable/tree/bcfe976248
 kekekeks,NotifyHelper,PUB,https://github.com/kekekeks/NotifyHelper/tree/1a6daebff6f9fb6a025d0cbcb6530c8f15b1fa34,#137:comment:8004030157,
 kekekeks,npoi,PUB,https://github.com/kekekeks/npoi/blob/bcc2d8e0b762889af1f4b92db0c64b2ad4f641a4/main/main.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-bibliotheken-und-werkzeugen,"Historischer .NET-Port von Apache POI für Office-Dateien; Bibliothek mit WinForms-Referenz, keine Avalonia-Oberfläche auf den gezielt geprüften Stamm-/main-Belegen."
 kekekeks,nrfb,EMPTY,https://api.github.com/repos/kekekeks/nrfb/branches,2026-12-24,
-kekekeks,Nuke.Unreal,META,https://github.com/kekekeks/Nuke.Unreal,,
+kekekeks,Nuke.Unreal,PUB,https://github.com/kekekeks/Nuke.Unreal/blob/79c7bce10f95a601a471e9929e753600c1002fd1/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische .NET-5-/Nuke-Buildautomatisierung für Unreal Engine 4/5, mit Roslyn-Generatoren; kein Avalonia-Control und keine Paketausführung."
 kekekeks,Numerge,PUB,https://github.com/kekekeks/Numerge/blob/caa3416bf780e1d786e685e1124c41ac45a0ec71/Numerge/Numerge.csproj,community-quellensichtung-2026-12-23-b.md,
 kekekeks,nvidia-external-objects-repro,PIN,https://github.com/kekekeks/nvidia-external-objects-repro/blob/6722c3b8b399319aeb2f719e5a2f74b9e15840c4/CMakeLists.txt,,
-kekekeks,OAuth2,META,https://github.com/kekekeks/OAuth2,,
+kekekeks,OAuth2,PUB,https://github.com/kekekeks/OAuth2/blob/f5f44e62c8586f9d438ab8249135b71d3b7d1a29/readme.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische OAuth2-Clientbibliothek für .NET Framework 4.0 mit RestSharp/Newtonsoft.Json und MVC-Beispiel; kein Avalonia-Control, Lizenz nicht ausgewiesen."
 kekekeks,OmpMcp,PIN,https://github.com/kekekeks/OmpMcp/blob/47b0f899f89d1c21bf02790177aa7f996de7c120/src/OmpMcp/OmpMcp.csproj,,
-kekekeks,OpenRA,META,https://github.com/kekekeks/OpenRA,,
-kekekeks,orca,META,https://github.com/kekekeks/orca,,
-kekekeks,packagereference-migrator-script,META,https://github.com/kekekeks/packagereference-migrator-script,,
+kekekeks,OpenRA,PUB,https://github.com/kekekeks/OpenRA/blob/e01d04fcddfb371e23036274d3b024cc910e27e6/README,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historischer OpenRA-Game-Engine-Fork für .NET/Mono 3.5, OpenGL/SDL und WinForms-Verweis im Makefile; kein Avalonia-Spiel oder -Control. Stamm und Game-Projekt gezielt geprüft."
+kekekeks,orca,PUB,https://github.com/kekekeks/orca/blob/a36d1ddafdadebfacb18e2076c8a3fa8c494b077/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Agenten-Arbeitsumgebung mit Electron-/TypeScript-/JavaScript-Paketstruktur, kein Avalonia/C#-Desktop-Projekt auf den geprüften Stammdateien; keine Installation."
+kekekeks,packagereference-migrator-script,PUB,https://github.com/kekekeks/packagereference-migrator-script/blob/55b9e66e0242f0873211855e5a4840fda7424011/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,Historischer .NET-Framework-4.5.2-Kommandozeilenmigrator von packages.config zu PackageReference; keine Avalonia-Oberfläche oder belegte Lizenz.
 kekekeks,PageAlloc,PIN,https://github.com/kekekeks/PageAlloc/blob/622b9b648b1256043a22591fe12a886cb02ef347/src/PageAlloc.Memory/PageAlloc.Memory.csproj,,
-kekekeks,payment-data-cryptography-dotnet,META,https://github.com/kekekeks/payment-data-cryptography-dotnet,,
+kekekeks,payment-data-cryptography-dotnet,PUB,https://github.com/kekekeks/payment-data-cryptography-dotnet/blob/3b9a6d31d05a8081ec36827a00e3f595be284491/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"C#-Beispielbibliothek für Google-Pay-Datenkryptografie (.NET Standard 2.0, Bouncy Castle), keine Avalonia-UI; keine Ausführung."
 kekekeks,Pechka,PIN,https://github.com/kekekeks/Pechka/blob/328e2ffaa5669a183757e3f57dba89fdc538fd5c/src/Pechka.AspNet/Pechka.AspNet.csproj,,
 kekekeks,Perspex,PUB,https://github.com/kekekeks/Perspex/blob/bf0112b1f82531e28b751aa65ec43d7709dcc283/readme.md,#137:comment:7684154305,
 kekekeks,perspex-skia-temp,PUB,https://github.com/kekekeks/perspex-skia-temp/blob/3263630bc71c95da850509fa6abf9882d7ff5fbe/TestApp/TestApp.csproj,#137:comment:7873417956,
 kekekeks,PerspexVS,PUB,https://github.com/kekekeks/PerspexVS/blob/bb59119581da7b6bb65e41bb68553aa4ba170cec/src/AvaloniaVS/source.extension.vsixmanifest,#137:comment:7873417956,
 kekekeks,PhoneWave,PIN,https://github.com/kekekeks/PhoneWave/blob/750d0ec55d3fd1b974fc34ff8945b9005eb1053d/README.md,,
-kekekeks,pipedrive-dotnet,META,https://github.com/kekekeks/pipedrive-dotnet,,
-kekekeks,pipedrive-net,META,https://github.com/kekekeks/pipedrive-net,,
+kekekeks,pipedrive-dotnet,PUB,https://github.com/kekekeks/pipedrive-dotnet/blob/b2cfd572888c21ea908fa69d36ebf89d9dd33d8c/readme.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Async-.NET-Standard-2.0-API-Client für Pipedrive; allgemeine API-Bibliothek, kein Avalonia-Control."
+kekekeks,pipedrive-net,PUB,https://github.com/kekekeks/pipedrive-net/blob/514b1a10b243d1073b60cf2e286896376e812dd9/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Archivierter Pipedrive-API-Client für .NET Framework 4.5 mit Newtonsoft.Json und Sandbox; verweist auf pipedrive-dotnet, kein Avalonia-Control."
 kekekeks,playground,PIN,https://github.com/kekekeks/playground/tree/f2cb2c2d7206f3d36fc91a42e8417eea74275195,,
-kekekeks,pngcs,META,https://github.com/kekekeks/pngcs,,
+kekekeks,pngcs,PUB,https://github.com/kekekeks/pngcs/blob/7f447a40bb4bbfd08a96e56bc9b1a5822d06b41d/readme.txt,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische C#-PNG-Lese-/Schreibbibliothek (.NET 2.0/4.5; SharpZipLib-Variante), Apache-2.0-Lizenzdatei; keine Avalonia-Oberfläche, keine Lieferlizenzprüfung."
 kekekeks,Portable.Xaml,PUB,https://github.com/kekekeks/Portable.Xaml/blob/b47b2c162e867e5533d1b8d6029d9c175cca08bb/src/Portable.Xaml/Portable.Xaml.nuspec,#137:comment:7873417956,
-kekekeks,prowingen,META,https://github.com/kekekeks/prowingen,,
-kekekeks,proxygen,META,https://github.com/kekekeks/proxygen,,
-kekekeks,PushSharp,META,https://github.com/kekekeks/PushSharp,,
+kekekeks,prowingen,PUB,https://github.com/kekekeks/prowingen/blob/35585859cca66c2b1c4d865570b6ca1debf7ff60/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische C#-Mono-Bindings zu C++ proxygen/OWIN-Host, .NET Framework 4.5 und CMake; kein Avalonia-Control."
+kekekeks,proxygen,PUB,https://github.com/kekekeks/proxygen/blob/b216d093036559e033c5f88eda482252f772908c/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische C++-HTTP-Serverbibliothek, BSD-Lizenzdatei und getrennte PATENTS-Datei; gezielte Stammprüfung, kein Avalonia/C#-UI."
+kekekeks,PushSharp,PUB,https://github.com/kekekeks/PushSharp/blob/baf5e3ad2e4eaa267c019939b049c5fb76ca1173/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historische serverseitige C#-Push-Benachrichtigungsbibliothek für mobile Plattformen und Windows; keine Avalonia-Implementierung, keine Fremdübernahme."
 kekekeks,qmlnet,PUB,https://github.com/kekekeks/qmlnet/blob/c8fac8fd9700588c6fc1dd8e984e7f6a4f27dbb6/README.md,#137:comment:7873417956,
 kekekeks,rabbitmq-web-stomp,PIN,https://github.com/kekekeks/rabbitmq-web-stomp/blob/e0c81ec656dbdf21da677655651d10f73b1ec1ff/README.md,,
 kekekeks,Rapi,PIN,https://github.com/kekekeks/Rapi/blob/72d5e9e15ab2de88cb6e75942503eb77b3be2569/Rapi/Rapi.csproj,,
@@ -192,9 +192,9 @@ kekekeks,rider-bug-repros,PIN,https://github.com/kekekeks/rider-bug-repros/blob/
 kekekeks,rider-design-time-issue,PIN,https://github.com/kekekeks/rider-design-time-issue/blob/2637518a5c180fd03f7bd8173e7f5c41efa2aa52/design-time.csproj,,
 kekekeks,rider-transitive-generated-content-bug,PIN,https://github.com/kekekeks/rider-transitive-generated-content-bug/blob/44e7c351e7223734d71442694fdad5356260c103/DepLib/DepLib.csproj,,
 kekekeks,RiderSeleniumFreezeBug,PIN,https://github.com/kekekeks/RiderSeleniumFreezeBug/blob/66b7f7430b67a78c0374afafb8d4aa1505c8cca2/SimpleTests.csproj,,
-kekekeks,ScaleWine,META,https://github.com/kekekeks/ScaleWine,,
-kekekeks,scgi-sharp,META,https://github.com/kekekeks/scgi-sharp,,
-kekekeks,setup-windows10-sdk-action,META,https://github.com/kekekeks/setup-windows10-sdk-action,,
+kekekeks,ScaleWine,PUB,https://github.com/kekekeks/ScaleWine/blob/a5de15abd626a0113b593df9f0ef1da4e419b9e9/ScaleWine.pro,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historisches Qt/C++-Werkzeug für Skalierung von Wine/X11-Fenstern, Qt-UI-Formular und XComposite, GPL-3.0; keine Avalonia-Software."
+kekekeks,scgi-sharp,PUB,https://github.com/kekekeks/scgi-sharp/blob/9f38cce83f1eba7b9ba06ed01ad74d030711a885/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"Historischer C#-SCGI-Server für .NET Framework 4.0 mit NancyFx-Host; keine Avalonia-Oberfläche, Lizenz nicht ausgewiesen."
+kekekeks,setup-windows10-sdk-action,PUB,https://github.com/kekekeks/setup-windows10-sdk-action/blob/6ac60b2b8d726a678f625f8223f9730e457d0312/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-kekekeks-einzelentscheidungen-zu-werkzeugen-und-legacy-bibliotheken,"GitHub Action für Windows-SDK-Installation (Node20), Buildwerkzeug und keine Avalonia-Software; Stammdateien gezielt geprüft, keine Aktion ausgeführt."
 kekekeks,ShanWanTwin_2-4Ghz_Linux,META,https://github.com/kekekeks/ShanWanTwin_2-4Ghz_Linux,,
 kekekeks,simple-clr-host,PIN,https://github.com/kekekeks/simple-clr-host/blob/068de1d452c86248b613010e8710914f05c01c38/CMakeLists.txt,,
 kekekeks,simple-managed-websocket-server,PIN,https://github.com/kekekeks/simple-managed-websocket-server/blob/32ce7110ffcd98802443bca9782746ff45225371/SimpleHttpServer/SimpleHttpServer.csproj,,
