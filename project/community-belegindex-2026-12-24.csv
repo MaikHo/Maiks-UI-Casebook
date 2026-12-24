@@ -2,22 +2,22 @@ Profil,Repository,Status,Beleg,Nachweisanker,Neue Entscheidung
 Dirkster99,Aehnlich,PUB,https://github.com/Dirkster99/Aehnlich/blob/8264b5613b91014242048d91df213adf58a0df05/source/Aehnlich/Aehnlich/Aehnlich.csproj,#137:comment:7682197409,
 Dirkster99,AvalonDock,PUB,https://github.com/Dirkster99/AvalonDock/blob/77f7bd55860e299fa2a2dde1db70a6fd75aacd6c/README.md,#137:comment:7682197409,
 Dirkster99,AvalonEdit-Samples,PUB,https://github.com/Dirkster99/AvalonEdit-Samples/blob/830d2fcfbb8d133ada78fff6a3b902f354e4ea77/source/00_MVVMDemo/Apps/AEDemo/AEDemo.csproj,#137:comment:7682197409,
-Dirkster99,AvalonEditHighlightingThemes,META,https://github.com/Dirkster99/AvalonEditHighlightingThemes,,
-Dirkster99,bm,META,https://github.com/Dirkster99/bm,,
-Dirkster99,ChessMatingPatterns,META,https://github.com/Dirkster99/ChessMatingPatterns,,
-Dirkster99,ColognePhoneticsSharp,META,https://github.com/Dirkster99/ColognePhoneticsSharp,,
-Dirkster99,ColorPickerLib,META,https://github.com/Dirkster99/ColorPickerLib,,
-Dirkster99,DependencyFinder,META,https://github.com/Dirkster99/DependencyFinder,,
-Dirkster99,Docu,META,https://github.com/Dirkster99/Docu,,
-Dirkster99,DropDownButtonLib,META,https://github.com/Dirkster99/DropDownButtonLib,,
-Dirkster99,Edi,META,https://github.com/Dirkster99/Edi,,
-Dirkster99,Edi-Setup,META,https://github.com/Dirkster99/Edi-Setup,,
-Dirkster99,FilterTreeView,META,https://github.com/Dirkster99/FilterTreeView,,
-Dirkster99,fsc,META,https://github.com/Dirkster99/fsc,,
+Dirkster99,AvalonEditHighlightingThemes,PUB,https://github.com/Dirkster99/AvalonEditHighlightingThemes/blob/2f124c2e5989b717c2be89106b96b658476eb6d9/source/ThemedDemo/ThemedDemo.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Historische WPF-Theme- und Syntax-Highlighting-Demo; netcoreapp3.0/net4.5.2, UseWPF und AvalonEdit 6.0.1. Kein AvaloniaEdit/Avalonia-Beispiel."
+Dirkster99,bm,PUB,https://github.com/Dirkster99/bm/blob/3ed1e42d420a0898d2d07a88c35002545b110798/BmLib/BmLib.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Historische Breadcrumbs-/AutoComplete-Bibliothek für WPF (net451/netcoreapp3.0); Gestaltungsreferenz, kein Avalonia-Control."
+Dirkster99,ChessMatingPatterns,PUB,https://github.com/Dirkster99/ChessMatingPatterns/blob/011aeb1ab61c890273b66c553010000b20902968/README.md,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Python/Jupyter-PGN-Auswertung mit PyChess und Spark, keine Avalonia-C#-UI."
+Dirkster99,ColognePhoneticsSharp,PUB,https://github.com/Dirkster99/ColognePhoneticsSharp/blob/7cf8042272ef450bb2ba5fbbdb7348c5533ea1f5/ColognePhoneticsSharp/ColognePhoneticsSharp.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Allgemeiner Kölner-Phonetik-Algorithmus (netstandard1.0, Original netstandard2.0); keine UI-Bibliothek."
+Dirkster99,ColorPickerLib,PUB,https://github.com/Dirkster99/ColorPickerLib/blob/9af9f0ba1f262eed85ea0b949b5be2dcf099032c/source/ColorPickerLib/ColorPickerLib.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Themefähiger WPF-Farbauswahldialog für HSV/RGB (net4/netcoreapp3.0); Vergleichsidee, nicht Avalonia-Control."
+Dirkster99,DependencyFinder,PUB,https://github.com/Dirkster99/DependencyFinder/blob/70ca875edf17275dfd12b569ee16a12f95789ea8/Sources/DependencyFinder.UI/DependencyFinder.UI.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,".NET-Abhängigkeitsanalyse mit WPF-Desktop-UI (netcoreapp3.1, UseWPF, AvalonEdit/AvalonDock), kein Avalonia-Produkt."
+Dirkster99,Docu,PUB,https://github.com/Dirkster99/Docu/blob/9e76618adcf07a48d31f992a7d100ea9e8b0152a/README.md,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Dokumentations- und Screenshotablage für WPF-Projekte; keine eigenständige Avalonia-Software, keine Assets übernommen."
+Dirkster99,DropDownButtonLib,PUB,https://github.com/Dirkster99/DropDownButtonLib/blob/8b5d34e8e13350069530a1423b56c72f4113de00/source/DropDownButtonLib/DropDownButtonLib.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"WPF-DropdownButton, MVVM (net4/netcoreapp3.0); kein Avalonia-Control."
+Dirkster99,Edi,PUB,https://github.com/Dirkster99/Edi/blob/2f82afb846ddc5e4e03fd358c2dc02ac00aa20c9/Edi/Edi/Edi.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Historischer WPF-Texteditor/IDE, .NET Framework 4.5.2, PresentationFramework; AvalonDock/AvalonEdit nicht Avalonia."
+Dirkster99,Edi-Setup,PUB,https://github.com/Dirkster99/Edi-Setup/blob/99d659efc851d5d63fd932a0ff379c349946a154/README.md,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,WiX-Setup-Dateien für den WPF-Editor Edi; kein eigenständiges Avalonia-Produkt.
+Dirkster99,FilterTreeView,PUB,https://github.com/Dirkster99/FilterTreeView/blob/71c690e00af040e64b4d6f0cb9270565e59789de/source/FilterTreeView/FilterTreeView.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"WPF/MVVM-Such-/Filterbaum, .NET Framework 4.5.2 und PresentationFramework; Vergleichsidee, keine Avalonia-Implementierung."
+Dirkster99,fsc,PUB,https://github.com/Dirkster99/fsc/blob/c890795c47c2ade0a950a16bc919e50d06a00401/source/FSC_Components/FolderBrowser/FolderBrowser.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"WPF-Dateisystem-/Explorer-Controls, FolderBrowser .NET Framework 4.5.2/PresentationFramework; keine Avalonia-Controls."
 Dirkster99,HistoryControlLib,PUB,https://github.com/Dirkster99/HistoryControlLib/blob/f6337e6a7ed10ef04c21efc255925ceef06199e4/source/HistoryControlLib/HistoryControlLib.csproj,#137:comment:7912119791,
 Dirkster99,Information-Retrieval,PUB,https://github.com/Dirkster99/Information-Retrieval/blob/6ec403d76db1788b02503955ac2a5510988e6194/README.md,#137:comment:7682197409,
-Dirkster99,InplaceEditBoxLib,META,https://github.com/Dirkster99/InplaceEditBoxLib,,
-Dirkster99,IR,META,https://github.com/Dirkster99/IR,,
+Dirkster99,InplaceEditBoxLib,PUB,https://github.com/Dirkster99/InplaceEditBoxLib/blob/d987f597c4d713a6238a872393609aa9d00b4177/source/InplaceEditBoxLib/InplaceEditBoxLib.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"WPF-Inplace-Overlay-Textbox (net452/netcoreapp3.0), historische Bearbeitungsmuster, keine Avalonia-Implementierung."
+Dirkster99,IR,PUB,https://github.com/Dirkster99/IR/blob/e1c0a76d18b49f9ef0466b81e21d7ec219b1d092/Sample1/20_SearchFiles/SearchFiles/SearchFiles.csproj,community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen,"Lucene.Net-3.0.3-Suchbeispiel, Konsolenprogramm .NET Framework 4.5; keine Avalonia-UI."
 Dirkster99,KB,PUB,https://github.com/Dirkster99/KB/blob/800fc41d4aa1fe251153c75a3acc26a023bc39d8/00_HelloWorld/KnowledgeBase%20-%20Sample%201/KnowledgeBase/KnowledgeBase.csproj,#137:comment:7682197409,
 Dirkster99,lila,META,https://github.com/Dirkster99/lila,,
 Dirkster99,Locult,PUB,https://github.com/Dirkster99/Locult/blob/94d5c51ba1fa0aeba6ac7afc95cb3ed241ed86ba/1.0/WPFApp/Locult/Locult.csproj,#137:comment:7682197409,

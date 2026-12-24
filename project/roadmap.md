@@ -247,3 +247,6 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 [#137: Belegindex und noch nicht zugeordnete Quellen](community-belegabgleich-2026-12-24.md) verbindet die 1.062 Profilinventarzeilen mit konkreten Quellbelegen, leeren Repositories und bereits vorhandenen Katalogverweisen. Kein Abschluss des Profils; offene Einzelentscheidungen bleiben zu prüfen.
 
 [#137: Belegindex fortgeführt](community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen): 15 bisher nur als Metadaten verknüpfte Positionen mit konkreten Originaldateien und leerem Repo abgeglichen; 169 META und 26 CAT verbleiben. Keine neue Katalogaufnahme, keine Fremdübernahme.
+
+
+Community-Belegabgleich #137 (24.12.2026): 14 weitere Dirkster99-META-Einträge mit exakten Originaldateien und zwei Fork-Vergleichen belegt; überwiegend WPF, keine Avalonia-Übernahme. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen), 155 META und 26 CAT offen.
