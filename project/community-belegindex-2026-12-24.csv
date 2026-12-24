@@ -104,30 +104,30 @@ kekekeks,dotnext2019spb,PIN,https://github.com/kekekeks/dotnext2019spb/blob/793c
 kekekeks,dummy-vsix,PIN,https://github.com/kekekeks/dummy-vsix/blob/f6400a260b89c0159080ba433a28efd1e9121527/DummyVsix.csproj,,
 kekekeks,DylibRepack,PIN,https://github.com/kekekeks/DylibRepack/blob/ab177f691b3c79521e57cdb26d887a95af2d8de0/DylibRepack/LibraryRepackager.cs,,
 kekekeks,empty,EMPTY,https://api.github.com/repos/kekekeks/empty/branches,2026-12-24,API-Größe 0; keine Branches beim erneuten Aufruf. Keine Quell- oder Lizenzprüfung möglich; kein Katalogeintrag.
-kekekeks,evdev-sharp,META,https://github.com/kekekeks/evdev-sharp,,
-kekekeks,evhttp-sharp,META,https://github.com/kekekeks/evhttp-sharp,,
+kekekeks,evdev-sharp,PUB,https://github.com/kekekeks/evdev-sharp/blob/2dda60905115f795fbce5e350e39d726f6d4ae75/src/EvDevSharp/EvDevSharp.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Linux-Eingabegeräte-Bibliothek für evdev (netstandard2.0) und ein netcoreapp2.2-Konsolenbeispiel. Keine Avalonia-Oberfläche, keine Lizenzübernahme."
+kekekeks,evhttp-sharp,PUB,https://github.com/kekekeks/evhttp-sharp/blob/22832f5c29ea47117f40aaf82136a0ac226200ec/EvHttpSharp/EvHttpSharp.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historische libevent2-HTTP-Serverbibliothek, .NET Framework 4.0/4.5, mit OWIN- und Nancy-Host. Kein Avalonia-Control."
 kekekeks,example-avalonia-huge-tree,PUB,https://github.com/kekekeks/example-avalonia-huge-tree/blob/c77f1c32721dfa2ef8da1c65c0cce909b3b33eb2/AvaloniaHugeTree/AvaloniaHugeTree.csproj,#137:comment:7684154305,
-kekekeks,FamilyShow,META,https://github.com/kekekeks/FamilyShow,,
-kekekeks,fcmd,META,https://github.com/kekekeks/fcmd,,
+kekekeks,FamilyShow,PUB,https://github.com/kekekeks/FamilyShow/blob/c2e88b4d3c87c437a06381aec693cc78ce985246/FamilyShow/FamilyShow.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Genealogie-Anwendung für net6.0-windows mit UseWPF und UseWindowsForms. Historischer WPF-Vergleich, nicht Avalonia."
+kekekeks,fcmd,PUB,https://github.com/kekekeks/fcmd/blob/2bea08ecec2fbe8c2e1c573bf483be80a3aabfab/fcmd.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer .NET-Framework-4.0-Dateimanager mit Xwt, WinForms und laut README GTK# unter Linux. Kein Avalonia-Toolkit, keine Übernahme."
 kekekeks,FluentAvalonia,PUB,https://github.com/kekekeks/FluentAvalonia/blob/a7a5da3754fcb42de31ae79ffcefa710aa572f1f/FluentAvalonia/FluentAvalonia.csproj,#137:comment:7907641916,
-kekekeks,fluentmigrator,META,https://github.com/kekekeks/fluentmigrator,,
-kekekeks,flutter,META,https://github.com/kekekeks/flutter,,
+kekekeks,fluentmigrator,PUB,https://github.com/kekekeks/fluentmigrator/blob/9a7474a7a717b12eaee3c09f2094ebfcadc78556/src/FluentMigrator/FluentMigrator.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer C#-Datenbankmigrations-Fork (.NET Framework 3.5/4.0, Runner und Buildwerkzeuge), kein Avalonia-UI-Projekt."
+kekekeks,flutter,PUB,https://github.com/kekekeks/flutter/blob/cb94cc07057451941b0e1e6b75919fa0fae19c3a/pubspec.yaml,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Flutter SDK mit Dart-Paketworkspace und mobilen/Web-/Desktop-Hosts, nicht Avalonia/C#. Stamm und zwei Originaldateien geprüft, kein rekursiver Gesamtbaum."
 kekekeks,flutter-builder,PIN,https://github.com/kekekeks/flutter-builder/blob/d290959515e3d55ce790a924affc4cc3712385ee/README.md,,
 kekekeks,flutter-helper-tools,PIN,https://github.com/kekekeks/flutter-helper-tools/blob/0588aa23876532415c75477a55d29b8fe38ead58/flutter-build-helper.sh,,
-kekekeks,FrameworkBenchmarks,META,https://github.com/kekekeks/FrameworkBenchmarks,,
-kekekeks,FreeRDP,META,https://github.com/kekekeks/FreeRDP,,
+kekekeks,FrameworkBenchmarks,PUB,https://github.com/kekekeks/FrameworkBenchmarks/blob/5746105338c9d0c55a17d380ebca51fd63130ba4/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer Webframework-Benchmark (Plaintext, JSON, Datenbank); GitHub-Stamm und README geprüft, kein rekursiver Gesamtbaum; kein Avalonia-UI-Kandidat auf diesen Belegen."
+kekekeks,FreeRDP,PUB,https://github.com/kekekeks/FreeRDP/blob/7d6f9581cd42f3dc56c4906260a9a38d33bf4789/CMakeLists.txt,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Nativer Remote-Desktop-Protokollclient, C/CMake. Stamm, README und CMake geprüft, kein rekursiver Gesamtbaum; kein Avalonia-Control auf diesen Belegen."
 kekekeks,gemini,PUB,https://github.com/kekekeks/gemini/blob/978e9eed556289e462948fe788793d5f8625a727/src/Gemini.Demo/Gemini.Demo.csproj,#137:comment:7873417956,
-kekekeks,Getting-Started-With-OpenCore,META,https://github.com/kekekeks/Getting-Started-With-OpenCore,,
+kekekeks,Getting-Started-With-OpenCore,PUB,https://github.com/kekekeks/Getting-Started-With-OpenCore/blob/3134b09d840292db60ee203de40001058e01ba17/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer Bootloader-Leitfaden (OpenCore EFI), keine C#/Avalonia-Software. Keine fremden Anweisungen ausgeführt."
 kekekeks,gha-test,PIN,https://github.com/kekekeks/gha-test/blob/04d98f90ee227aed2d0ec5be8dad278b25a01ecb/.github/workflows/build.yml,,
-kekekeks,gitlabhq,META,https://github.com/kekekeks/gitlabhq,,
-kekekeks,grokys.github.com,META,https://github.com/kekekeks/grokys.github.com,,
-kekekeks,gsl-firmware,META,https://github.com/kekekeks/gsl-firmware,,
-kekekeks,hal-json-net,META,https://github.com/kekekeks/hal-json-net,,
+kekekeks,gitlabhq,PUB,https://github.com/kekekeks/gitlabhq/blob/a51562d6d9a8b52de5752523e2fe8e2c931f55e9/Gemfile,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer GitLab-Server auf Ruby on Rails 3.2.13. Stamm, README und Gemfile geprüft, kein rekursiver Gesamtbaum; kein Avalonia-UI-Projekt auf diesen Belegen."
+kekekeks,grokys.github.com,PUB,https://github.com/kekekeks/grokys.github.com/blob/22118c50b8c613b1b49d1faeda9f09a4872563dd/_posts/2017-05-08-avalonia-alpha5.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historische Primärquelle zur Entstehung von Perspex/Avalonia: zehn Originalartikel 2015–2017 zu Events, Properties, Binding-Prioritäten und Alpha 1–5. Nur Quellenverweis; kein eigenständiges Software-/NuGet-Profil, aktuelle APIs separat prüfen, keine Text-/Code-/Bildübernahme."
+kekekeks,gsl-firmware,PUB,https://github.com/kekekeks/gsl-firmware/blob/166d7e456826d97bd2d0746adbd0db231129230b/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Silead-Touchscreen-Firmware und Werkzeuge; Hardware-/Linux-Kontext, keine Avalonia/C#-Implementierung. Keine Firmware übernommen oder ausgeführt."
+kekekeks,hal-json-net,PUB,https://github.com/kekekeks/hal-json-net/blob/5292c6f85c819e5fbcd26c13afe79aff3becfc04/HalJsonNet/HalJsonNet.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historische HAL-JSON-Bibliothek für .NET Framework 4.5 mit Newtonsoft.Json und xUnit-Testprojekt, keine Avalonia-Oberfläche."
 kekekeks,helix-toolkit,PUB,https://github.com/kekekeks/helix-toolkit/blob/0d7a6d2f51e7a9f3a8c1e0137047f35c3e24f076/Source/Examples/SharpDX.Core/CoreWpfTest/CoreWpfTest.csproj,#137:comment:7899702598,
 kekekeks,how-skype-fix-vulnerabilities,PIN,https://github.com/kekekeks/how-skype-fix-vulnerabilities/blob/c273c8bf946872792b422c050d1f6d1540e0a15c/README.md,,
-kekekeks,ISO-3166-Countries-with-Regional-Codes,META,https://github.com/kekekeks/ISO-3166-Countries-with-Regional-Codes,,
+kekekeks,ISO-3166-Countries-with-Regional-Codes,PUB,https://github.com/kekekeks/ISO-3166-Countries-with-Regional-Codes/blob/02c8510dd9c17369abf95ecb21af9695b6bb2b37/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Länder-/Regionsdatensätze in JSON/XML/CSV, Ruby-Hilfsskript und Gemfile. Keine Avalonia-Software; Daten-/Lieferlizenz nicht geprüft."
 kekekeks,julius,PUB,https://github.com/kekekeks/julius/tree/d5636a14c2b34c64071c9924ad4a63d333ba17f9,#137:comment:8004030157,
-kekekeks,KestrelHttpServer,META,https://github.com/kekekeks/KestrelHttpServer,,
+kekekeks,KestrelHttpServer,PUB,https://github.com/kekekeks/KestrelHttpServer/blob/3fc69dc71f309fe59be48e0d5cf8592c10bfd120/src/Kestrel.Core/Kestrel.Core.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-kekekeks-einzelentscheidungen,"Historischer ASP.NET-Core-HTTP-Server-Fork mit netstandard2.0/netcoreapp2.1, Libuv-/Sockets-Transport und Tests; keine Avalonia-Software."
 kekekeks,LargeBson,PIN,https://github.com/kekekeks/LargeBson/blob/c6db17710bc87e9f5d04262a68ac25f58a5b0a9b/src/LargeBson/LargeBson.csproj,,
 kekekeks,libvirt-bindings,META,https://github.com/kekekeks/libvirt-bindings,,
 kekekeks,libvirt-csharp,META,https://github.com/kekekeks/libvirt-csharp,,
