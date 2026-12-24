@@ -245,3 +245,5 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): [sieben weitere Fork-/Originalpaare](community-quellensichtung-2026-12-24-c.md). SourceGit 2026.26 und Syndiesis 1.2.3 als eigenständige Desktop-Anwendungen in DE/EN aufgenommen; Releases, Quellstände, XAML und MIT-Quelllizenz getrennt belegt. Solitaire und StockPlot bereits katalogisiert; keine Fremdübernahme, Gesamtauftrag offen.
 
 [#137: Belegindex und noch nicht zugeordnete Quellen](community-belegabgleich-2026-12-24.md) verbindet die 1.062 Profilinventarzeilen mit konkreten Quellbelegen, leeren Repositories und bereits vorhandenen Katalogverweisen. Kein Abschluss des Profils; offene Einzelentscheidungen bleiben zu prüfen.
+
+[#137: Belegindex fortgeführt](community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen): 15 bisher nur als Metadaten verknüpfte Positionen mit konkreten Originaldateien und leerem Repo abgeglichen; 169 META und 26 CAT verbleiben. Keine neue Katalogaufnahme, keine Fremdübernahme.

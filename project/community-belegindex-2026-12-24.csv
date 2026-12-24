@@ -973,7 +973,7 @@ wieslawsoltes,TypefaceUtil,META,https://github.com/wieslawsoltes/TypefaceUtil,,
 wieslawsoltes,uno,PUB,https://github.com/wieslawsoltes/uno/blob/a480ab79d14137e656f2335c8a1c024376b8a1d9/README.md,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,UnoCsx,PIN,https://github.com/wieslawsoltes/UnoCsx/tree/ab805256a092feeabb790871bf04cd5ab3194f63,,
 wieslawsoltes,UnoDock,PUB,https://github.com/wieslawsoltes/UnoDock/blob/6511bfba8427697ad90fa021f57ed34ad19ac9e9/src/UnoDock/UnoDock.csproj,#137:comment:7901552994,
-wieslawsoltes,UnoEdit,META,https://github.com/wieslawsoltes/UnoEdit,,
+wieslawsoltes,UnoEdit,EMPTY,https://api.github.com/repos/wieslawsoltes/UnoEdit/branches,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,Größe 0; keine Branches und keine erreichbare Revision.
 wieslawsoltes,UnoPixelMap,PIN,https://github.com/wieslawsoltes/UnoPixelMap/tree/e98ce48a0c94d7c2da9ff25e665451e93b465088,,
 wieslawsoltes,UnoPlay,PIN,https://github.com/wieslawsoltes/UnoPlay/tree/bab3c00c9c8854845bcf6cb6fcd6eab95e400d78,,
 wieslawsoltes,UnoSpace,PIN,https://github.com/wieslawsoltes/UnoSpace/tree/d09a9f0958d455b50dc1b8a61d05611af0487b90,,
@@ -986,16 +986,16 @@ wieslawsoltes,Vectora,PIN,https://github.com/wieslawsoltes/Vectora/tree/c3a14973
 wieslawsoltes,VectorPaint,PIN,https://github.com/wieslawsoltes/VectorPaint/tree/43b73764663bd7837da65092710d29abb8f55d85,,
 wieslawsoltes,VectorSpace,PUB,https://github.com/wieslawsoltes/VectorSpace/tree/68ea26300877818b65a4d5dba4f323fcb83c37ec,#137:comment:7893177100,
 wieslawsoltes,VectorStudio,PIN,https://github.com/wieslawsoltes/VectorStudio/tree/f56e8040d84e0725e4cb61cce934c612afc2cc2c,,
-wieslawsoltes,Veldra3D,META,https://github.com/wieslawsoltes/Veldra3D,,
+wieslawsoltes,Veldra3D,PUB,https://github.com/wieslawsoltes/Veldra3D/blob/79e9549be68392fe334faded98160892e92668a1/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"Privater Node-Paketmanifeststand 0.2.0; Browser-NURBS-Modellierer mit WebGPU/CPU, keine Avalonia-UI."
 wieslawsoltes,vello,PUB,https://github.com/wieslawsoltes/vello/blob/f3000c8d9e7a9c7e6abb09b9587238bf8b4860ff/Cargo.toml,community-belegabgleich-2026-12-24.md,"Rust-GPU-Renderer; kein Avalonia-C#-Original, nur Rendering-Vergleich; VelloSharp separat."
 wieslawsoltes,VelloSharp,CAT,https://github.com/wieslawsoltes/VelloSharp,VelloSharp,
-wieslawsoltes,Vellum,META,https://github.com/wieslawsoltes/Vellum,,
-wieslawsoltes,Velora,META,https://github.com/wieslawsoltes/Velora,,
-wieslawsoltes,Velsign,META,https://github.com/wieslawsoltes/Velsign,,
-wieslawsoltes,VertexForge,META,https://github.com/wieslawsoltes/VertexForge,,
-wieslawsoltes,Veyra,META,https://github.com/wieslawsoltes/Veyra,,
-wieslawsoltes,VeyraStudio,META,https://github.com/wieslawsoltes/VeyraStudio,,
-wieslawsoltes,VeyraWorkspace,META,https://github.com/wieslawsoltes/VeyraWorkspace,,
+wieslawsoltes,Vellum,PUB,https://github.com/wieslawsoltes/Vellum/blob/2f569049253edc34c5d11ce31ba16d7ba349df85/README.md,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; lokal orientierter HTML/CSS/JavaScript-Designeditor mit WebGPU, kein Avalonia-Control."
+wieslawsoltes,Velora,PUB,https://github.com/wieslawsoltes/Velora/blob/68cb6dc4d0298e121d8e82e60febd3272ed2d59d/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; Next.js 16.3.4 und React 19.2.6, browserbasierte Designanwendung."
+wieslawsoltes,Velsign,PUB,https://github.com/wieslawsoltes/Velsign/blob/8365539ca7c151c8e43034e56136b003f3a6f9ac/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; Next.js/React, PDF-Lib und PDF.js, kein Avalonia-Projekt."
+wieslawsoltes,VertexForge,PUB,https://github.com/wieslawsoltes/VertexForge/blob/35912a0d5a996d8749f5ad08ea07db9d805c26f2/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; Node/JavaScript Polygonmodellierer mit WebGPU, kein Avalonia-Control."
+wieslawsoltes,Veyra,PUB,https://github.com/wieslawsoltes/Veyra/blob/6791115f1d1a77961a83c9149491b74083ad4b88/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; Next.js/React und JavaScript-Pakete, kein Avalonia-UI-Projekt."
+wieslawsoltes,VeyraStudio,PUB,https://github.com/wieslawsoltes/VeyraStudio/blob/eb330153ff4efdbb68814f009af911359093fa86/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; Next.js/React, separate JavaScript-Pakete für Studio/Controls/Renderer; keine Avalonia-Bibliothek."
+wieslawsoltes,VeyraWorkspace,PUB,https://github.com/wieslawsoltes/VeyraWorkspace/blob/c76644555e2841e46c5127ce20a72269a90bac99/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.1.0; frameworkfreier Browser-Arbeitsbereich mit WebGPU/WebRTC und Node-SQLite, keine Avalonia-UI."
 wieslawsoltes,VibeGit,CAT,https://github.com/wieslawsoltes/VibeGit,VibeGit (Ledger.App),
 wieslawsoltes,VibeMemory,CAT,https://github.com/wieslawsoltes/VibeMemory,VibeMemory,
 wieslawsoltes,VideoSpace,META,https://github.com/wieslawsoltes/VideoSpace,,
@@ -1003,11 +1003,11 @@ wieslawsoltes,VirtualAutomation,CAT,https://github.com/wieslawsoltes/VirtualAuto
 wieslawsoltes,VirtualizingObservableCollection,PUB,https://github.com/wieslawsoltes/VirtualizingObservableCollection/blob/70fee429a9216fe6f0e518efad0b83fce1ff8573/ModelFlow/ModelFlow.csproj,#137:comment:7922487296,
 wieslawsoltes,VirtualPanel,PUB,https://github.com/wieslawsoltes/VirtualPanel/blob/e4c65d3ec7d94ffa7a37f5779cccb4b01d2ab245/src/VirtualPanel/VirtualPanel.csproj,#137:comment:7922487296,
 wieslawsoltes,VisualEditor,CAT,https://github.com/wieslawsoltes/VisualEditor,VisualEditor,
-wieslawsoltes,VisualizeScene,META,https://github.com/wieslawsoltes/VisualizeScene,,
-wieslawsoltes,VoltWeave,META,https://github.com/wieslawsoltes/VoltWeave,,
-wieslawsoltes,VoltWeaveCircuitStudio,META,https://github.com/wieslawsoltes/VoltWeaveCircuitStudio,,
-wieslawsoltes,VoltWeaveStudio,META,https://github.com/wieslawsoltes/VoltWeaveStudio,,
-wieslawsoltes,VortexFX,META,https://github.com/wieslawsoltes/VortexFX,,
+wieslawsoltes,VisualizeScene,PUB,https://github.com/wieslawsoltes/VisualizeScene/blob/ef632b18283a8c5d8641ca43ad5eb58dc4aabd1f/src/VisualizeScene.Controls.Uno/VisualizeScene.Controls.Uno.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"C#-Graph-Editor, Uno.Sdk net10.0-desktop/browserwasm mit SkiaRenderer; als Uno-Vergleich, nicht Avalonia-Control."
+wieslawsoltes,VoltWeave,PUB,https://github.com/wieslawsoltes/VoltWeave/blob/0384b23585b735eda745596b9ea95335a1f2a7e7/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; WebGPU-Schaltplaneditor in JavaScript, kein Avalonia-Projekt."
+wieslawsoltes,VoltWeaveCircuitStudio,PUB,https://github.com/wieslawsoltes/VoltWeaveCircuitStudio/blob/1b4bd4732d5003f9988e8ddd63cde858756619ab/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"0.1.0; Browser-Schaltplaneditor und Simulation, kein Avalonia-Projekt."
+wieslawsoltes,VoltWeaveStudio,PUB,https://github.com/wieslawsoltes/VoltWeaveStudio/blob/580693be95da646ca19b77d4298172ee3ea1f1f4/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; WebGPU/Web-Worker für grafische Programmierung/virtuelle Instrumente, keine Avalonia-UI."
+wieslawsoltes,VortexFX,PUB,https://github.com/wieslawsoltes/VortexFX/blob/499731d50e33d1e1750c92c1222f423902414c13/package.json,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"1.0.0; JavaScript/WebGPU-Editor für prozedurale 3D-Szenen, kein Avalonia-Projekt."
 wieslawsoltes,VtNetCore.Avalonia,PUB,https://github.com/wieslawsoltes/VtNetCore.Avalonia/tree/ffe292c0f09193d3da24bad8ad8464878421464f,#137:comment:7884313531,
 wieslawsoltes,W3C_SVG_11_TestSuite,META,https://github.com/wieslawsoltes/W3C_SVG_11_TestSuite,,
 wieslawsoltes,WalletWasabi,PUB,https://github.com/wieslawsoltes/WalletWasabi/blob/37285eeb8b0ebc6f4aeeb7ba94f1e0c61606589c/WalletWasabi.Fluent.Desktop/WalletWasabi.Fluent.Desktop.csproj,community-profilabgleich-2026-12-23.md,
@@ -1036,7 +1036,7 @@ wieslawsoltes,WPFordle,PUB,https://github.com/wieslawsoltes/WPFordle/blob/0ae26a
 wieslawsoltes,WpfToAvalonia,PUB,https://github.com/wieslawsoltes/WpfToAvalonia/blob/dd5d2e5fb84a81a326f803fcb5942bca7c30590b/src/WpfToAvalonia.Playground/WpfToAvalonia.Playground.csproj,#137:comment:7867996648,
 wieslawsoltes,WpfToAvaloniaAnalyzer,PUB,https://github.com/wieslawsoltes/WpfToAvaloniaAnalyzer/blob/61ffb762c431cd6dee583a3c61b4d037d794f9e8/samples/WpfToAvaloniaAnalyzers.Sample.Wpf/WpfToAvaloniaAnalyzers.Sample.Wpf.csproj,#137:comment:7867996648,
 wieslawsoltes,wpftoolkit,PUB,https://github.com/wieslawsoltes/wpftoolkit/blob/f44566d7516826407042c797d0d1cecf766305b2/README.md,#137:comment:7906443123,
-wieslawsoltes,WpfUnitTests,META,https://github.com/wieslawsoltes/WpfUnitTests,,
+wieslawsoltes,WpfUnitTests,PUB,https://github.com/wieslawsoltes/WpfUnitTests/blob/593a5b04eb58b9cade72cfb2782dbc75b1c81cb6/tests/WpfUnitTests/WpfUnitTests.csproj,community-belegabgleich-2026-12-24.md#fünfzehn-weitere-einzelentscheidungen,"Archiviertes WPF-Testprojekt, net5.0-windows, UseWPF=true; historischer Testvergleich, keine Avalonia-Bibliothek."
 wieslawsoltes,wrpc,META,https://github.com/wieslawsoltes/wrpc,,
 wieslawsoltes,wskia,PUB,https://github.com/wieslawsoltes/wskia/blob/69e1f60e0451a7689d39e4836e2d9c1ed3448485/wskia.csproj,community-profilabgleich-2026-12-23.md,
 wieslawsoltes,xaml-csharp-development-skill-for-uno,PUB,https://github.com/wieslawsoltes/xaml-csharp-development-skill-for-uno/blob/0a2f27aa5e28a00d63c836d86ae3757926e8a8fd/SKILL.md,#137:comment:7901552994,
