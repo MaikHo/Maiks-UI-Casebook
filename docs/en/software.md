@@ -1575,3 +1575,11 @@ The cross-platform .NET decompiler has an Avalonia interface with an assembly tr
 Adjusts screen gamma according to the time of day. The Avalonia interface includes settings, hotkeys and a dashboard; platform integration is separate. Release 2.7.3 targets .NET 10 for Windows/Avalonia 12.1.4; the newer original source targets .NET 11 for Windows/Avalonia 12.2.1. The older community fork uses Avalonia 11.0.9. MIT source license. No screen control, installation or distribution assessment.
 
 [Release 2.7.3](https://github.com/Tyrrrz/LightBulb/releases/tag/2.7.3) · [Release package list](https://github.com/Tyrrrz/LightBulb/blob/2.7.3/Directory.Packages.props) · [Newer source](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/Directory.Packages.props) · [MIT license](https://github.com/Tyrrrz/LightBulb/blob/b75b866d37103c66e3ac9c59bc47cc7ba964b2ed/License.txt)
+
+## QuestPDF Previewer
+
+**Historical .NET tool · source version 2022.6.0 · .NET 6 / Avalonia 0.10.10**
+
+The former QuestPDF preview tool provides an Avalonia desktop interface for PDF previews. Its project file defines a standalone .NET tool (`questpdf-previewer`), not an embeddable PDF control. That historical source declares MIT; the newer QuestPDF 2026.9.2 PDF library uses its own Community/Professional/Enterprise license terms. Historical source reference, not an installation recommendation. No package adopted, delivered dependencies audited or runtime tested.
+
+[Historical Previewer project](https://github.com/wieslawsoltes/QuestPDF/blob/b87e8d5d4e47325d7843931ef00a394c368e810f/QuestPDF.Previewer/QuestPDF.Previewer.csproj) · [Historical MIT declaration](https://github.com/wieslawsoltes/QuestPDF/blob/b87e8d5d4e47325d7843931ef00a394c368e810f/LICENSE) · [Newer license terms](https://github.com/QuestPDF/QuestPDF/blob/051e96ce8660c966476e49d04a540dec1218035b/LICENSE.md)
