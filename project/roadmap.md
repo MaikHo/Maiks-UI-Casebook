@@ -250,3 +250,6 @@ Quellensichtung [#137](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137): 
 
 
 Community-Belegabgleich #137 (24.12.2026): 14 weitere Dirkster99-META-Einträge mit exakten Originaldateien und zwei Fork-Vergleichen belegt; überwiegend WPF, keine Avalonia-Übernahme. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#vierzehn-dirkster99-einzelentscheidungen), 155 META und 26 CAT offen.
+
+
+Community-Belegabgleich #137 (24.12.2026): 15 wieslawsoltes-Originalquellen belegt; PrintingTools, NativeMessageBox, ProEdit, LineEditor und SomeCharts als fünf getrenntsprachige Katalogprofile, TreeDemo/LogicSimulator als historische Beispielquellen. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-einzelentscheidungen), 140 META/26 CAT bleiben.
