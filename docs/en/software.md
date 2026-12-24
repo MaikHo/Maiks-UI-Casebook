@@ -1607,3 +1607,43 @@ Git client for Windows, macOS and Linux. The reviewed release-commit `CommitDeta
 Visualizes C# and Visual Basic syntax and semantic information through Roslyn 4.14.0 and an AvaloniaEdit-based code editor. The main view shows how CodeEditor, GridSplitter and analysis views are connected. The older fork 1.1.0 used .NET 8/Avalonia 11.0.10 and Roslyn 4.9.2. Both reviewed source revisions contain an MIT license. Historical architecture and UI source reference, not an embeddable NuGet control; current maintenance, Avalonia 12 compatibility, runtime and delivered-license compliance are not verified. No adoption.
 
 [Release 1.2.3](https://github.com/Rekkonnect/Syndiesis/releases/tag/v1.2.3) · [Reviewed project file](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/Syndiesis/Syndiesis.csproj) · [Main view](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/Syndiesis/Views/MainView.axaml) · [MIT license](https://github.com/Rekkonnect/Syndiesis/blob/41236a7bef017a3a464d87a5fa16f060083b87a1/LICENSE)
+
+## PrintingTools
+
+**NuGet packages · 0.1.0-alpha.1 (prerelease) · .NET 10 / Avalonia 11.3.6**
+
+Separates print preview and pagination from platform print services: `PrintingTools` registers platform adapters, while `PrintingTools.UI` supplies page setup and preview windows. The reviewed XAML separates page navigation, printer selection, PDF export and print. The release includes additional Windows, macOS and Linux packages; the source repository declares MIT. Both NuGet IDs were confirmed at the stated version. No print job, native platform, Avalonia 12 compatibility or delivered-license test; no adoption.
+
+[NuGet PrintingTools](https://www.nuget.org/packages/PrintingTools/0.1.0-alpha.1) · [NuGet UI](https://www.nuget.org/packages/PrintingTools.UI/0.1.0-alpha.1) · [Release](https://github.com/wieslawsoltes/PrintingTools/releases/tag/v0.1.0-alpha.1) · [Preview window](https://github.com/wieslawsoltes/PrintingTools/blob/c96de6e424974d65a8c0037d71137f31582dbd56/src/PrintingTools.UI/Controls/PrintPreviewWindow.axaml) · [Versions](https://github.com/wieslawsoltes/PrintingTools/blob/c96de6e424974d65a8c0037d71137f31582dbd56/Directory.Packages.props) · [MIT license](https://github.com/wieslawsoltes/PrintingTools/blob/c96de6e424974d65a8c0037d71137f31582dbd56/LICENSE)
+
+## NativeMessageBox
+
+**NuGet package · 12.0.0 · .NET 8 wrapper / Avalonia 12.0.0 sample (.NET 10)**
+
+Managed .NET wrapper for native message dialogs, rather than a pure Avalonia control library. The reviewed sample binds a button to `ShowNativeDialogCommand`; native implementation and host integration are separate layers. The release asset and official NuGet version index confirm 12.0.0; the source declares MIT. The package uses platform-specific native libraries. Runtime behavior, delivered components and platform support were not audited; no adoption.
+
+[NuGet 12.0.0](https://www.nuget.org/packages/NativeMessageBox/12.0.0) · [Release](https://github.com/wieslawsoltes/NativeMessageBox/releases/tag/v12.0.0) · [Wrapper project](https://github.com/wieslawsoltes/NativeMessageBox/blob/9dad4fa659b8a11b39bcc2c5f33fb94f98a790ee/src/dotnet/NativeMessageBox/NativeMessageBox.csproj) · [Sample view](https://github.com/wieslawsoltes/NativeMessageBox/blob/9dad4fa659b8a11b39bcc2c5f33fb94f98a790ee/samples/CrossPlatformSample/NativeMessageBox.CrossPlatformSample/Views/MainView.axaml) · [MIT license](https://github.com/wieslawsoltes/NativeMessageBox/blob/9dad4fa659b8a11b39bcc2c5f33fb94f98a790ee/LICENSE)
+
+## ProEdit
+
+**NuGet packages · 0.1.0 · .NET 10 / Avalonia 12.0.5**
+
+Modular document editing with separate layout/rendering and Avalonia controls. The reviewed sample shows `ProEditDocumentViewer` and `ProEditDocumentEditor`, document and zoom bindings, and read-only state. `FlowDocumentView` includes styled properties for its document and zoom. Two specific Avalonia NuGets are confirmed; the release source differs from the later main commit. MIT is declared in the source repository; external subprojects and delivered transitives were not audited. No runtime, format compatibility, collaboration, printing or security claim; no adoption.
+
+[NuGet viewer/editor](https://www.nuget.org/packages/ProEdit.Controls.Skia.Avalonia/0.1.0) · [NuGet FlowDocument](https://www.nuget.org/packages/ProEdit.FlowDocument.Avalonia/0.1.0) · [Release](https://github.com/wieslawsoltes/ProEdit/releases/tag/v0.1.0) · [Sample view](https://github.com/wieslawsoltes/ProEdit/blob/3cc576fe8f33eb60866a341f4f10cf8cd754332e/samples/ProEdit.Controls.Skia.Avalonia.Sample/MainWindow.axaml) · [FlowDocumentView](https://github.com/wieslawsoltes/ProEdit/blob/3cc576fe8f33eb60866a341f4f10cf8cd754332e/src/ProEdit.FlowDocument.Avalonia/FlowDocumentView.cs) · [Versions](https://github.com/wieslawsoltes/ProEdit/blob/3cc576fe8f33eb60866a341f4f10cf8cd754332e/Directory.Packages.props) · [MIT license](https://github.com/wieslawsoltes/ProEdit/blob/3cc576fe8f33eb60866a341f4f10cf8cd754332e/LICENSE)
+
+## LineEditor
+
+**Historical standalone sample software · archived, 2021 · .NET 5 / Avalonia 0.10.0**
+
+Source project for a simple line editor with separate WPF and Avalonia hosts and a shared CanvasViewModel. The historical XAML binds a shape list and properties of the selection, including coordinates and stroke thickness. MIT at the source revision; no NuGet version index found under the project identifier `LineEditor.Avalonia`, no GitHub releases. Not a current control or installation recommendation; no runtime or delivered-license verification and no adoption.
+
+[Project file](https://github.com/wieslawsoltes/LineEditor/blob/41eab87a4a35e90fad760f8c4074d1d8f09b2893/LineEditor.Avalonia/LineEditor.Avalonia.csproj) · [View](https://github.com/wieslawsoltes/LineEditor/blob/41eab87a4a35e90fad760f8c4074d1d8f09b2893/LineEditor.Avalonia/MainWindow.xaml) · [CanvasViewModel](https://github.com/wieslawsoltes/LineEditor/blob/41eab87a4a35e90fad760f8c4074d1d8f09b2893/LineEditor/ViewModels/CanvasViewModel.cs) · [MIT license](https://github.com/wieslawsoltes/LineEditor/blob/41eab87a4a35e90fad760f8c4074d1d8f09b2893/LICENSE.TXT)
+
+## SomeCharts
+
+**Historical library source project · 2022 · .NET 6 / Avalonia 0.10.12**
+
+Older chart renderer with an Avalonia adapter; `AvaloniaGlChartsCanvas` connects its canvas to an OpenGL backend and UI controller. The source README warns that the deferred renderer is broken. The project uses historical prerelease dependencies; MIT is declared in the source, no GitHub releases and no NuGet version index found under `SomeChartsUiAvalonia`. No current maintenance guarantee, runtime or delivered-license validation, and no adoption.
+
+[Source project](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/SomeChartsUiAvalonia/SomeChartsUiAvalonia.csproj) · [OpenGL canvas](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/SomeChartsUiAvalonia/src/controls/opengl/AvaloniaGlChartsCanvas.cs) · [README](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/README.md) · [MIT license](https://github.com/wieslawsoltes/SomeCharts/blob/f4f9cc61500a46418875f6b6f0107f079083d383/LICENSE)
