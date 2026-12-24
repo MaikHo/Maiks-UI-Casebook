@@ -288,7 +288,11 @@ class BuildTests(unittest.TestCase):
                 url = urlsplit(href)
                 if url.netloc:
                     self.assertEqual(url.scheme, "https")
-                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io", "www.nuget.org"})
+                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io", "www.nuget.org", "pypi.org"})
+                    if url.netloc == "pypi.org":
+                        # Only a pinned, public package reference; not a script or an arbitrary PyPI route.
+                        self.assertRegex(url.path, r"^/project/[A-Za-z0-9._-]+/[A-Za-z0-9._+-]+/$")
+                        self.assertFalse(url.query or url.fragment)
                     self.assertEqual(tag, "a")
                     continue
                 self.assertFalse(href.startswith("/"))
