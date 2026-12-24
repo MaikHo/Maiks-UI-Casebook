@@ -262,3 +262,6 @@ Community-Belegabgleich #137 (24.12.2026): 21 weitere Dirkster99-Entscheidungen,
 
 
 Community-Belegabgleich #137 (24.12.2026): 15 weitere wieslawsoltes-Entscheidungen; Functional CRM, DisposableGenerator, DxfToCSharp und HackerNews als getrennte DE-/EN-Katalogprofile. Historische BlazorDemo nur Quellverweis mangels belegter Lizenz. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#fünfzehn-wieslawsoltes-weitere-quellenentscheidungen), 89 META und 26 CAT offen. Keine Fremdübernahme.
+
+
+Community-Belegabgleich #137 (24.12.2026): 22 weitere wieslawsoltes-Einzelentscheidungen; 21 vollständige Bäume, 66 Manifeste, SharpForge gezielt geprüft. PackagingTools, wrpc und XmlParser Diagnostics als DE-/EN-Katalogprofile. [Belegindex](community-belegindex-2026-12-24.csv) und [Einzelentscheidungen](community-belegabgleich-2026-12-24.md#zweiundzwanzig-weitere-wieslawsoltes-einzelentscheidungen); 67 META (kekekeks) und 26 CAT offen. Keine Fremdübernahme.
