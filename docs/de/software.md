@@ -1710,3 +1710,39 @@ Vektorisiert Bitmap-Bilder über `BitmapToVector` und präsentiert Einstellungen
 Inkrementeller Source Generator für INotifyPropertyChanged in ReactiveUI-ViewModels. Das .NET-10-Beispiel nutzt C# 14 `field` und Avalonia 11.1.3. Generator und Abstraktionen sind separate MIT-NuGets; der Release-Tag entspricht dem geprüften Quellstand. Alpha-Version, Generator-/Compiler-Versionen separat prüfen. Keine Übernahme, Ausführung oder Lieferlizenzprüfung.
 
 [Generator auf NuGet](https://www.nuget.org/packages/InpcFieldGenerator/1.0.0-alpha.2) · [Abstraktionen auf NuGet](https://www.nuget.org/packages/InpcFieldGenerator.Abstractions/1.0.0-alpha.2) · [Release](https://github.com/wieslawsoltes/InpcFieldGenerator/releases/tag/v1.0.0-alpha.2) · [Avalonia-Beispiel](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/samples/ReactiveUiSample/ReactiveUiSample.csproj) · [Beispiel-XAML](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/samples/ReactiveUiSample/Views/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/InpcFieldGenerator/blob/849dece30341223ab549e1feb2fcbbc22def1b0d/LICENSE)
+
+
+## Functional CRM
+
+**Archivierte Beispielanwendung · C# 14 / .NET 10 / Avalonia 11.1.3**
+
+Das Repository Csharp14Demos enthält zusätzlich zu seinen Konsolenbeispielen eine CRM-Oberfläche mit DataGrid, Suchfilter und Commands zum Bearbeiten, Importieren und Rückgängigmachen. Das Sample verbindet die `FunctionalExtensions`-Bibliothek mit Avalonia und ReactiveUI. Das Projektmanifest nennt `FunctionalExtensions.TypeClasses` 0.1.0; ein veröffentlichter NuGet-Stand war im offiziellen Paketindex nicht auffindbar. MIT-Quelllizenz; ausschließlich externer Quellverweis, keine Übernahme oder Ausführung.
+
+[Geprüftes CRM-Projekt](https://github.com/wieslawsoltes/Csharp14Demos/blob/bc173f7eb46b1d800e23f675aee3c80b41c7d018/FunctionalExtensions.CrmSample/FunctionalExtensions.CrmSample.csproj) · [View mit Bindings](https://github.com/wieslawsoltes/Csharp14Demos/blob/bc173f7eb46b1d800e23f675aee3c80b41c7d018/FunctionalExtensions.CrmSample/Views/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/Csharp14Demos/blob/bc173f7eb46b1d800e23f675aee3c80b41c7d018/LICENSE)
+
+
+## DisposableGenerator
+
+**NuGet-Entwicklungswerkzeug · 1.0.0 · Avalonia 12.1.0 / ReactiveUI 24**
+
+Inkrementeller C#-Source-Generator für explizite Ressourcenverantwortung: selbst besessene und nur geliehene `IDisposable`/`IAsyncDisposable`-Ressourcen werden getrennt gekennzeichnet. Das .NET-10-Beispiel zeigt die Vererbung mehrerer ReactiveUI-ViewModels und die Verantwortung für untergeordnete ViewModels. Das MIT-Paket zielt auf netstandard2.0; die Nuspec des verifizierten Releases deklariert keine Paketabhängigkeiten. Der Generator ist kein Avalonia-Control. Keine Paketübernahme, Ausführung oder Lieferlizenzprüfung.
+
+[NuGet 1.0.0](https://www.nuget.org/packages/DisposableGenerator/1.0.0) · [Release](https://github.com/wieslawsoltes/DisposableGenerator/releases/tag/v1.0.0) · [Avalonia-/ReactiveUI-Beispiel](https://github.com/wieslawsoltes/DisposableGenerator/blob/db8fa2bc01b0d1f31168ca05f4340c7e7a237536/samples/DisposableGenerator.AvaloniaReactiveUI.Sample/README.md) · [MIT-Lizenz](https://github.com/wieslawsoltes/DisposableGenerator/blob/db8fa2bc01b0d1f31168ca05f4340c7e7a237536/LICENSE)
+
+
+## DxfToCSharp
+
+**Desktop-Werkzeug und NuGet-Pakete · 1.0.0-beta.9 · .NET 9 / Avalonia 11.3.4**
+
+Konvertiert DXF in C# und stellt DXF-/Code-Editoren sowie Konfigurationsmöglichkeiten in einem Avalonia-Desktop-Fenster bereit. Separat veröffentlicht sind Core, Compilation und ein CLI-Tool. Alle drei Beta-9-Pakete deklarieren MIT und dieselbe Release-Revision; der spätere Default-Branch ist davon zu unterscheiden. Die Oberfläche bietet ausdrücklich auch „Compile & Run“; fremden Code nicht ungeprüft ausführen. Kein Control-Paket, keine Ausführung, Paketübernahme oder vollständige Lieferlizenzprüfung.
+
+[Core auf NuGet](https://www.nuget.org/packages/DxfToCSharp.Core/1.0.0-beta.9) · [Compilation auf NuGet](https://www.nuget.org/packages/DxfToCSharp.Compilation/1.0.0-beta.9) · [Tool auf NuGet](https://www.nuget.org/packages/DxfToCSharp.Tool/1.0.0-beta.9) · [Beta-9-Release](https://github.com/wieslawsoltes/DxfToCSharp/releases/tag/v1.0.0-beta.9) · [Release-Paketliste](https://github.com/wieslawsoltes/DxfToCSharp/blob/17b2cd25c599b51c040b1900538a39034dcea17d/Directory.Packages.props) · [Spätere Desktop-View](https://github.com/wieslawsoltes/DxfToCSharp/blob/6322f2c62c45852c6a1fa4b4218aa9a1eef9bf55/src/DxfToCSharp/MainWindow.axaml) · [MIT-Lizenz](https://github.com/wieslawsoltes/DxfToCSharp/blob/6322f2c62c45852c6a1fa4b4218aa9a1eef9bf55/LICENSE)
+
+
+## HackerNews
+
+**Externe Beispielanwendung · Quellstand .NET 8 / Avalonia 11.2.0**
+
+Hacker-News-Reader mit gemeinsamen Avalonia-Views und getrennten Einstiegspunkten für Desktop, Browser, Android und iOS. Die Haupt-View verbindet `SplitView`, Navigation und gebundene ViewModels; die Projektdateien deklarieren CommunityToolkit.Mvvm und verschiedene Avalonia-Plattformpakete. Kein GitHub-Release am geprüften Stand. MIT-Quelllizenz; nicht mit dem SwiftUI-Watch-Reader desselben Autors verwechseln. Keine Installation oder Plattform-/Asset-Lizenzprüfung.
+
+[Gemeinsames UI-Projekt](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/HackerNews.csproj) · [Haupt-View](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/HackerNews/Views/MainView.axaml) · [Versionsdatei](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/Directory.Build.props) · [MIT-Lizenz](https://github.com/wieslawsoltes/HackerNews/blob/bf52e14dcdb999f7164af299a7e0ff5c8486d9c9/LICENSE.md)
