@@ -28,6 +28,16 @@ Der Headless-Test sendet Tastatureingaben und prüft das gespeicherte Zeilenwech
 
 [Binding-Grundlagen](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/)
 
+## Wenn Undo nach einer verzögerten Bindung verschwindet <!-- casebook:delayed-binding-undo -->
+
+Bei einer `TwoWay`-Bindung mit `Delay` kann die Eingabe im TextBox schon sichtbar sein, während der Wert im ViewModel erst später aktualisiert wird. Meldet das ViewModel denselben Text zurück, handelt es sich nicht um eine neue Benutzereingabe. In Avalonia 12.2.1 konnte dieses verzögerte Echo jedoch als externe Textersetzung behandelt werden und dadurch die Undo/Redo-Historie löschen.
+
+Avalonia 12.2.2 unterscheidet hier anhand des exakten Textvergleichs: Ein identisches Echo löscht die Historie nicht; eine tatsächlich abweichende externe Ersetzung wird weiterhin wie zuvor behandelt. Der [Regressionsfall](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/TextBoxTests.cs#L1475-L1512) bindet den Text an eine Eigenschaft mit 300 ms Verzögerung, bearbeitet ihn, löst den Timer aus und prüft, dass Undo weiterhin zum vorherigen Bearbeitungszustand zurückkehrt.
+
+Bei der Fehlersuche also zunächst prüfen, ob der gebundene Wert nur zurückgemeldet oder tatsächlich verändert wird (etwa durch Normalisierung im Setter). Die Korrektur betrifft nur das identische Echo; sie verspricht keine unveränderte Historie für beliebige externe Textänderungen. Das Casebook-Beispiel bleibt auf 12.2.1 und demonstriert diese Bindung nicht. Der Befund stammt aus dem Versionsvergleich und dem Upstream-Test; dieser Test wurde hier nicht selbst ausgeführt.
+
 ## Quellen <!-- casebook:sources -->
 
 Avalonia 12.2.1: [TextBox](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs).
+
+Avalonia 12.2.2: [TextBox-Validator](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TextBox.cs#L678-L689) · [PR #22518](https://github.com/AvaloniaUI/Avalonia/pull/22518).

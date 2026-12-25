@@ -309,3 +309,5 @@ Community-Belegabgleich #137 (25.12.2026): letzte 19 wieslawsoltes-PIN vollstän
 Abschließender Community-Ankerabgleich #137 (25.12.2026): 448 ältere PUB-Zeilen anhand 67 Owner-Kommentaren und 10 Repo-Dokumenten rückgelesen; alle 448 konkreten Original-URLs zugeordnet. LightMvvm als historischer Quellenverweis und remoteui als nicht relevant abschließend präzisiert. [Abschlussabgleich](community-belegabgleich-2026-12-24.md#abschließender-pub-ankerabgleich). Inventarstichtag: 1062 eindeutige Profil/Repo-Zuordnungen, 931 PUB/131 EMPTY, keine PIN/META/CAT. Keine Fremdübernahme.
 
 - **25.12.2026, #328:** ScrollViewer-Referenz EN/DE um den Unterschied zwischen normalisiertem Eingabedelta, tatsächlichem begrenztem Offset und Plattform-Rohwert ergänzt. 12.2.2-API und Originaltest als Quellenbefund, Beispiel/Inventar unverändert 12.2.1; keine Installation, Fremdübernahme oder native Eingabeprüfung.
+
+- **25.12.2026, #330:** TextBox-Referenz EN/DE: verzögertes TwoWay-Binding, identisches Echo und Undo/Redo-Historie. Originalcode 12.2.1/12.2.2 und Upstream-Regressionsfall verglichen; keine Paket-/Beispieländerung und kein eigener 12.2.2-Laufzeittest.
