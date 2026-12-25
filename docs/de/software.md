@@ -364,7 +364,7 @@ Gidon verbindet die Struktur einer modularen Avalonia-Anwendung mit Docking. Das
 
 **NuGet-Metapaket · 12.2.0**
 
-Verknüpft Avalonia-Ereignisse mit wiederverwendbaren Aktionen in XAML, etwa wenn eine Aktion ohne eigenen Click-Handler ausgelöst werden soll. Das Metapaket liefert keine eigene Framework-Assembly. NuGet nennt für .NET 8 und .NET 10 Avalonia ab 12.2.0 sowie separate Module für Aktionen, Ereignisse und weitere Interaktionen. Das separate Scripting-Paket steht nicht in dieser direkten Abhängigkeitsliste und ist nicht Teil dieses Eintrags. Der geprüfte Quellstand verwendet MIT. Transitive Lizenzen und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft; das Casebook liefert das Paket nicht aus.
+Verknüpft Avalonia-Ereignisse mit wiederverwendbaren Aktionen in XAML, etwa wenn eine Aktion ohne eigenen Click-Handler ausgelöst werden soll. Das Metapaket liefert keine eigene Framework-Assembly. NuGet nennt für .NET 8 und .NET 10 Avalonia ab 12.2.0 sowie separate Module für Aktionen, Ereignisse und weitere Interaktionen. Im Projekt ist der Source Generator als Analyzer eingebunden, nicht als Laufzeit-Assembly; das Generatorprojekt kennzeichnet sich als Entwicklungsabhängigkeit. Das separate Scripting-Paket steht nicht in dieser direkten Abhängigkeitsliste und ist nicht Teil dieses Eintrags. Der geprüfte Quellstand verwendet MIT. Transitive Lizenzen und Laufzeitkompatibilität mit Avalonia 12.2.1 sind nicht geprüft; das Casebook liefert das Paket nicht aus.
 
 [NuGet 12.2.0](https://www.nuget.org/packages/Xaml.Behaviors.Avalonia/12.2.0) · [Geprüfte Projektdatei](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/src/Xaml.Behaviors.Avalonia/Xaml.Behaviors.Avalonia.csproj) · [Lizenz](https://github.com/wieslawsoltes/Xaml.Behaviors/blob/a33fc48a28e8752b0903f784eb0d718eb63577e6/LICENSE.TXT)
 
@@ -1069,7 +1069,7 @@ Die Bibliothek verschickt Systembenachrichtigungen, also Meldungen außerhalb de
 
 **NuGet 12.2.0 vom 23.11.2026 · .NET 8 · Avalonia 12.2.0**
 
-Diese eigenständige Community-Paketreihe zeigt hierarchische Daten mit Spalten oder flache Tabellen. `TreeDataGrid.Core` trennt Datenquellen, Spalten, Sortierung und Auswahl von der Avalonia-Oberfläche. Das UI-Paket `TreeDataGrid.Controls.Avalonia` verwendet die Assembly `TreeDataGrid.Avalonia`; das ältere kompatible Paket `TreeDataGrid` die Assembly `Avalonia.Controls.TreeDataGrid`. Beide enthalten dieselben UI-Typen und dürfen laut Projektdokumentation nicht gleichzeitig referenziert werden. Die Theme-URI unterscheidet sich beim Wechsel. Nicht mit dem von AvaloniaUI veröffentlichten Paket `Avalonia.Controls.TreeDataGrid` verwechseln.
+Diese eigenständige Community-Paketreihe zeigt hierarchische Daten mit Spalten oder flache Tabellen. `TreeDataGrid.Core` trennt Datenquellen, Spalten, Sortierung und Auswahl von der Avalonia-Oberfläche. Das UI-Paket `TreeDataGrid.Controls.Avalonia` verwendet die Assembly `TreeDataGrid.Avalonia`; das ältere kompatible Paket `TreeDataGrid` die Assembly `Avalonia.Controls.TreeDataGrid`. Beide enthalten dieselben UI-Typen und dürfen laut Projektdokumentation nicht gleichzeitig referenziert werden. Beim Wechsel vom kompatiblen Paket lautet der Theme-Pfad `avares://TreeDataGrid.Avalonia/Themes/Fluent.axaml` statt `avares://Avalonia.Controls.TreeDataGrid/Themes/Fluent.axaml`; die C#-Namespaces und XAML-Controlnamen bleiben laut Projektdokumentation gleich. Nicht mit dem von AvaloniaUI veröffentlichten Paket `Avalonia.Controls.TreeDataGrid` verwechseln.
 
 Die drei NuGet-Manifeste für 12.2.0 nennen denselben Quellcommit. Die beiden UI-Pakete deklarieren Avalonia 12.2.0, System.Reactive 5.0.0 und TreeDataGrid.Core 12.2.0; das Core-Paket nennt keine Paketabhängigkeiten. Die Quelllizenzen des Projekts und des ursprünglichen Upstreams sind MIT; die Manifeste enthalten kein `license`-Element. Keine Prüfung sämtlicher Lieferabhängigkeiten, keine Paketübernahme und kein eigener Laufzeittest.
 
@@ -1374,7 +1374,7 @@ Das Hauptfenster koordiniert asynchrones Closing und anschließendes Closed-Clea
 
 **Archivierter Rendering-Versuch · .NET 6 · Avalonia 0.10.999 CI-Beta**
 
-Überschreibt Control.Render und übergibt eine eigene ICustomDrawOperation an den damaligen DrawingContext. Der Renderpfad prüft auf den Skia-Kontext und zeichnet eine Ebene mit Unschärfefilter. Historische private beziehungsweise versionsabhängige Rendering-APIs; keine Stamm-Lizenzdatei und keine Aussage zur Kompatibilität mit aktuellen Controls.
+Überschreibt Control.Render und übergibt eine eigene ICustomDrawOperation an den damaligen DrawingContext. Der Renderpfad prüft auf den Skia-Kontext und zeichnet eine Ebene mit Unschärfefilter; HitTest liefert immer false. Das ist keine interaktive Zeichenfläche. Historische private beziehungsweise versionsabhängige Rendering-APIs; keine Stamm-Lizenzdatei und keine Aussage zur Kompatibilität mit aktuellen Controls.
 
 [TestCustomDrawing.csproj](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/TestCustomDrawing.csproj) · [CustomControl.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomControl.cs) · [CustomDrawOp.cs](https://github.com/wieslawsoltes/TestCustomDrawing/blob/cc8e325b52b7999299f87073fd20de13503c9d57/TestCustomDrawing/Custom/CustomDrawOp.cs)
 
@@ -1383,7 +1383,7 @@ Das Hauptfenster koordiniert asynchrones Closing und anschließendes Closed-Clea
 
 **Archiviertes Quellenprojekt · .NET 9 · Avalonia 11.3.6**
 
-FlowDocument-Modell, Renderer und RichTextBox-Editor. Das Beispiel-ViewModel erzeugt ein Dokument über eine Factory und bearbeitet es über ICommand; der Editor verbindet Document per TemplateBinding mit dem RichTextPresenter im ScrollViewer. Das Dokumentprojekt aktiviert unstable private Avalonia APIs, und im geprüften Tree fehlt eine Stamm-Lizenzdatei. Nur historischer Quellverweis, keine Übernahme.
+FlowDocument-Modell, Renderer und RichTextBox-Editor. Das Beispiel-ViewModel erzeugt ein Dokument über eine Factory und bearbeitet es über ICommand; der Editor verbindet Document per TemplateBinding mit dem RichTextPresenter im ScrollViewer. Das Dokumentprojekt aktiviert unstable private Avalonia APIs; EnableAvaloniaPublicInlineHost steht standardmäßig auf false. IgnoresAccessChecksToGenerator ist als nicht weitergereichte Build-Abhängigkeit gekennzeichnet (PrivateAssets=All). Im geprüften Tree fehlt eine Stamm-Lizenzdatei. Nur historischer Quellverweis, keine Übernahme.
 
 [README.md](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/README.md) · [TextFlow.Document.csproj](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document/TextFlow.Document.csproj) · [MainWindowViewModel.cs](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Document.Sample/ViewModels/MainWindowViewModel.cs) · [Generic.axaml](https://github.com/wieslawsoltes/TextFlow/blob/ffb3fdd587b17d6ab7836e6b17ed95591f49d251/TextFlow.Editor/Themes/Generic.axaml)
 
