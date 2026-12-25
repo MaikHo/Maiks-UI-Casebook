@@ -777,6 +777,97 @@ TypedJint ist trotz compilerorientiertem Kern für den Avalonia-Playground relev
 | wieslawsoltes | 620 | 619 | 0 | 1 | 0 | 0 |
 | Gesamt | 1062 | 931 | 0 | 131 | 0 | 0 |
 
-## Nächster Schritt
+## Abschließender PUB-Ankerabgleich
 
-0 META, 0 CAT und 0 PIN. Vor Abschluss #137 die älteren PUB-Nachweisanker noch auf konkrete fachliche Entscheidung je Quelle, Status und Belegzuordnung kontrollieren. Keine Schließung allein aufgrund der Zählwerte.
+25.12.2026: Die 448 älteren PUB-Zeilen ohne neue Entscheidungsnotiz wurden zusätzlich gegen ihre ursprünglichen dokumentierten Sachentscheidungen abgeglichen. Alle 67 zugeordneten GitHub-Kommentare in #137 vom Eigentümerkonto und die zehn repositoryinternen Nachweise direkt gelesen; 448/448 konkrete Original-URLs stimmen mit dem jeweiligen Nachweisanker überein. Je Repo zugeordnete Tabellenzeile bzw. Absatz (auch kurze Ausschlüsse, historische Hinweise und Fork-Deduplizierung) überprüft. Dies ist ein Abgleich vorhandener fachlicher Quellenprüfungen, keine erneute Originaldatei-Lektüre aller 448 Quellen oder neue Laufzeitabnahme. Zwei ausdrücklich offen formulierte ältere Einzelentscheidungen wurden am unveränderten Original-HEAD abschließend geklärt.
+
+| Historischer Nachweisanker | Zu Kontrollbeginn zugeordnete Zeilen |
+|---|---:|
+| [#137:comment:7682197409](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7682197409) | 8 |
+| [#137:comment:7682653560](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7682653560) | 6 |
+| [#137:comment:7684154305](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7684154305) | 7 |
+| [#137:comment:7684693243](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7684693243) | 5 |
+| [#137:comment:7685172298](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7685172298) | 6 |
+| [#137:comment:7687675358](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7687675358) | 1 |
+| [#137:comment:7708883604](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7708883604) | 1 |
+| [#137:comment:7709743831](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7709743831) | 1 |
+| [#137:comment:7805966215](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7805966215) | 1 |
+| [#137:comment:7809383612](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7809383612) | 3 |
+| [#137:comment:7812933926](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7812933926) | 2 |
+| [#137:comment:7832400326](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7832400326) | 1 |
+| [#137:comment:7838998097](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7838998097) | 1 |
+| [#137:comment:7860117893](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7860117893) | 2 |
+| [#137:comment:7860900452](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7860900452) | 3 |
+| [#137:comment:7861654650](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7861654650) | 4 |
+| [#137:comment:7862537256](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7862537256) | 1 |
+| [#137:comment:7863162333](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7863162333) | 3 |
+| [#137:comment:7864750095](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7864750095) | 1 |
+| [#137:comment:7865496601](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7865496601) | 1 |
+| [#137:comment:7866245698](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7866245698) | 1 |
+| [#137:comment:7867038441](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7867038441) | 10 |
+| [#137:comment:7867996648](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7867996648) | 12 |
+| [#137:comment:7871542757](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7871542757) | 10 |
+| [#137:comment:7873417956](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7873417956) | 7 |
+| [#137:comment:7874175581](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7874175581) | 7 |
+| [#137:comment:7876118135](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7876118135) | 8 |
+| [#137:comment:7876726628](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7876726628) | 6 |
+| [#137:comment:7877565189](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7877565189) | 6 |
+| [#137:comment:7879819729](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7879819729) | 5 |
+| [#137:comment:7881252321](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7881252321) | 5 |
+| [#137:comment:7881979403](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7881979403) | 5 |
+| [#137:comment:7883456398](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7883456398) | 5 |
+| [#137:comment:7884313531](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7884313531) | 5 |
+| [#137:comment:7885106470](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7885106470) | 2 |
+| [#137:comment:7886060359](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7886060359) | 4 |
+| [#137:comment:7886979708](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7886979708) | 6 |
+| [#137:comment:7887738994](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7887738994) | 3 |
+| [#137:comment:7889464028](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7889464028) | 3 |
+| [#137:comment:7890412782](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7890412782) | 1 |
+| [#137:comment:7891357755](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7891357755) | 4 |
+| [#137:comment:7892290068](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7892290068) | 3 |
+| [#137:comment:7893177100](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7893177100) | 7 |
+| [#137:comment:7894042731](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7894042731) | 4 |
+| [#137:comment:7899702598](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7899702598) | 4 |
+| [#137:comment:7900656273](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7900656273) | 3 |
+| [#137:comment:7901552994](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7901552994) | 5 |
+| [#137:comment:7902647935](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7902647935) | 5 |
+| [#137:comment:7903799195](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7903799195) | 7 |
+| [#137:comment:7905025902](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7905025902) | 5 |
+| [#137:comment:7906443123](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7906443123) | 6 |
+| [#137:comment:7907641916](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7907641916) | 6 |
+| [#137:comment:7909227945](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7909227945) | 5 |
+| [#137:comment:7910570276](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7910570276) | 4 |
+| [#137:comment:7912119791](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7912119791) | 4 |
+| [#137:comment:7913702197](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7913702197) | 5 |
+| [#137:comment:7915392436](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7915392436) | 5 |
+| [#137:comment:7917448919](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7917448919) | 5 |
+| [#137:comment:7919239739](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7919239739) | 5 |
+| [#137:comment:7920910089](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7920910089) | 5 |
+| [#137:comment:7922487296](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7922487296) | 5 |
+| [#137:comment:7924327174](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7924327174) | 4 |
+| [#137:comment:7925816225](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7925816225) | 8 |
+| [#137:comment:7927435993](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7927435993) | 6 |
+| [#137:comment:7929230521](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7929230521) | 5 |
+| [#137:comment:7930352994](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-7930352994) | 5 |
+| [#137:comment:8004030157](https://github.com/MaikHo/Maiks-UI-Casebook/issues/137#issuecomment-8004030157) | 10 |
+| [community-profilabgleich-2026-12-23.md](community-profilabgleich-2026-12-23.md) | 17 |
+| [community-quellensichtung-2026-12-23-b.md](community-quellensichtung-2026-12-23-b.md) | 14 |
+| [community-quellensichtung-2026-12-23-c.md](community-quellensichtung-2026-12-23-c.md) | 15 |
+| [community-quellensichtung-2026-12-23-d.md](community-quellensichtung-2026-12-23-d.md) | 13 |
+| [community-quellensichtung-2026-12-23-e.md](community-quellensichtung-2026-12-23-e.md) | 15 |
+| [community-quellensichtung-2026-12-23-f.md](community-quellensichtung-2026-12-23-f.md) | 15 |
+| [community-quellensichtung-2026-12-23-g.md](community-quellensichtung-2026-12-23-g.md) | 15 |
+| [community-quellensichtung-2026-12-24-b.md](community-quellensichtung-2026-12-24-b.md) | 24 |
+| [community-quellensichtung-2026-12-24-c.md](community-quellensichtung-2026-12-24-c.md) | 6 |
+| [community-quellensichtung-2026-12-24.md](community-quellensichtung-2026-12-24.md) | 5 |
+
+### Zwei präzisierte Altentscheidungen
+
+- **LightMvvm**: nicht archiviert, 03.09.2023, [Originalbaum 430ee10](https://github.com/kekekeks/LightMvvm/tree/430ee1022fd1a6692478cceb0324ffdc6ef06a4e), 34 Dateien. Die [Root-Props](https://github.com/kekekeks/LightMvvm/blob/430ee1022fd1a6692478cceb0324ffdc6ef06a4e/Directory.Build.props) setzen Avalonia 11.0.0-rc1.1; [Bibliotheks-Props](https://github.com/kekekeks/LightMvvm/blob/430ee1022fd1a6692478cceb0324ffdc6ef06a4e/src/Directory.Build.props) net6.0/netstandard2.0. [ViewLocator](https://github.com/kekekeks/LightMvvm/blob/430ee1022fd1a6692478cceb0324ffdc6ef06a4e/src/LightMvvm.Avalonia/ViewLocator.cs) baut ein DataTemplate mit DI-Factories für ViewModel-Typen. Die [Demo-View](https://github.com/kekekeks/LightMvvm/blob/430ee1022fd1a6692478cceb0324ffdc6ef06a4e/samples/DemoApp/MainWindow.axaml) ist nur ein minimales Fenster. Kein eigenständiges ausgeliefertes Softwareprodukt belegt, keine Stamm-Lizenzdatei, GitHub-Releases leer. Öffentliche NuGet-Flatcontainer-Abfragen [LightMvvm](https://api.nuget.org/v3-flatcontainer/lightmvvm/index.json), [LightMvvm.Avalonia](https://api.nuget.org/v3-flatcontainer/lightmvvm.avalonia/index.json), [LightMvvm.CommunityToolkit](https://api.nuget.org/v3-flatcontainer/lightmvvm.communitytoolkit/index.json) am 25.12.2026 jeweils HTTP 404. Andere IDs nicht ausgeschlossen. **Historischer Quellenverweis**, kein Paket-/Softwareeintrag und keine Übernahme.
+- **remoteui**: nicht archiviert, 27.03.2023, [Originalbaum 57eac83](https://github.com/kekekeks/remoteui/tree/57eac8383609233c8d6c5bf64184bcff30b97bd0), 25 Dateien. [README](https://github.com/kekekeks/remoteui/blob/57eac8383609233c8d6c5bf64184bcff30b97bd0/README.md) beschreibt ASP.NET und React; [Playground](https://github.com/kekekeks/remoteui/blob/57eac8383609233c8d6c5bf64184bcff30b97bd0/Playground/Playground.csproj) .NET 6 Web SDK, [Bibliothek](https://github.com/kekekeks/remoteui/blob/57eac8383609233c8d6c5bf64184bcff30b97bd0/RemoteUi/RemoteUi.csproj) netstandard2.0/Newtonsoft.Json. Vollständiger Baum enthält React-/TypeScript-Frontend, keine Avalonia-UI. **Nicht relevant**, kein Katalogeintrag. Keine Software ausgeführt.
+
+Beide Originalbäume vollständig und unverändert, zwölf gezielt gelesene Dateien mit exakten Blob-SHAs. Keine Fremdübernahme.
+
+### Abschlussstand zum abgegrenzten Profilinventar
+
+1062 eindeutige Profil/Repo-Zuordnungen aus den vollständig paginierten vier Profilinventaren (47 Dirkster99, 182 kekekeks, 213 grokys, 620 wieslawsoltes): 931 PUB (Entscheid/Beleg vorhanden), 131 EMPTY (leer, keine verwertbare Quelle), 0 PIN/META/CAT; alle Zeilen mit Beleg und Nachweisanker. Forks und historische Zweitstände sind nach jeweiliger Entscheidung als Vergleichs-/Quellenverweise abgegrenzt, nicht pauschal neue Katalogeinträge. Der Abschluss bezieht sich auf den dokumentierten Inventarstichtag, nicht eine Garantie gegen spätere Repo-Neuanlagen. DE/EN-Katalog veröffentlicht in Main f1cd2658 (PR #326; Pages 51756363241, vier aktualisierte Profile und Sprachwechsel/ToC öffentlich geprüft). Kein fremdes Paket, Code oder Asset übernommen, keine Laufzeit-/Lizenzfreigabe daraus ableiten. #137 kann nach grüner CI und verifizierter Integration dieses Abschlussnachweises geschlossen werden.
