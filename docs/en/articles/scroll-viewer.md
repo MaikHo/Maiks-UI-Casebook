@@ -24,7 +24,29 @@ After loading the view, the constructor finds the named control. The Click handl
 
 The headless test reads the actual layout sizes, clicks both buttons, and checks the position. It also replaces the long content with short content and verifies that the offset stays at zero. It does not check native touch input or screen readers.
 
+## Wheel and touchpad input are not the scroll offset <!-- casebook:wheel-input-offset -->
+
+When handling a wheel or touchpad event, distinguish three values:
+
+| Value | Meaning |
+| --- | --- |
+| `PointerWheelEventArgs.Delta` | Platform-normalized input movement; not directly the scroll distance in pixels. |
+| `ScrollViewer.Offset` | Current scroll position, bounded by content and viewport. This is what the example uses for navigation. |
+| `PointerWheelEventArgs.PlatformDeltaInfo` (from 12.2.2) | Original platform value with format and unit, for example Windows `Value120` or macOS `Pixels` or `Lines`. If raw information is unavailable, the unit is `None`. |
+
+The [12.2.2 ScrollContentPresenter](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Presenters/ScrollContentPresenter.cs#L753-L797) uses the normalized value. Physical scrolling uses a factor of 50 in this source revision; for logical scrolling, the control supplies its own step size. As an arithmetic example, vertical `Delta.Y = -1` initially increases the physical offset by 50. Clamping to the overflowing content and optional snap points then determine the final position. This explains the source code, not a fixed contract across all versions or devices.
+
+In 12.2.1 the event already has `Delta`, but neither `PlatformDeltaInfo` nor `IsInertial`. In 12.2.2, `IsInertial` identifies momentum after the user lifts their fingers. For general UI code, use `Delta` as the input value; raw units and even sign conventions can differ across platforms. Never use a Windows raw value of 120 directly as a pixel offset on macOS, for example. The upstream test `Wheel_Event_Has_The_Platform_Delta_Info_Of_The_Raw_Event` demonstrates that these two distinct values survive event forwarding.
+
+**Verification boundary:** The existing example and its headless evidence stay on Avalonia 12.2.1. The 12.2.2 notes come from the upstream source contract and its test, which we inspected but did not run ourselves. No upgrade or own native wheel/touchpad run on Windows, Linux or macOS.
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: ScrollViewer.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ScrollViewer.cs)
 - [Official ScrollViewer guide](https://docs.avaloniaui.net/docs/how-to/scrollviewer-how-to)
+- [Avalonia PointerWheelEventArgs (12.2.1)](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/PointerWheelEventArgs.cs)
+- [Avalonia PointerWheelEventArgs.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/PointerWheelEventArgs.cs)
+- [Avalonia PointerWheelPlatformDeltaInfo.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/Raw/PointerWheelPlatformDeltaInfo.cs)
+- [Avalonia PointerWheelPlatformDeltaUnit.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/Raw/PointerWheelPlatformDeltaUnit.cs)
+- [Avalonia ScrollContentPresenter.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Presenters/ScrollContentPresenter.cs)
+- [Avalonia MouseDeviceTests.Gestures.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Input/MouseDeviceTests.Gestures.cs)
