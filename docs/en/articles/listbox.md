@@ -24,6 +24,14 @@ Use a ListBox when the choices should stay visible. If the list should appear on
 
 Avalonia 12.2.1 uses a VirtualizingStackPanel by default. If replacing ItemsPanel or the control template, recheck scrolling and virtualization with realistic data.
 
+## Accessibility: selection is not the position in the list <!-- casebook:automation-set-position -->
+
+A screen reader may need an element’s position within a group and the size of that group. `AutomationProperties.PositionInSet` is a **one-based** position; `SizeOfSet` is the number of elements in that set. Both differ from `SelectedIndex` (zero-based) and the number of currently realized `ListBoxItem` containers. `-1` means unset. If your data model contains 1,000 filtered items and only a window is visible, the 41st item still occupies position 41 of 1,000 when that filtered list is the relevant set. After sorting, filtering or reusing a container, any explicitly supplied values must describe the new data item; do not use its position in the visible window.
+
+The attached properties already existed in 12.2.1; Linux AT-SPI read them directly from the control, while the Windows adapter did not yet expose the corresponding peer query. [Avalonia #23122](https://github.com/AvaloniaUI/Avalonia/pull/23122) introduces `AutomationPeer.GetPositionInSet()` and `GetSizeOfSet()` with overridable core methods in 12.2.2. `ControlAutomationPeer` uses the attached properties by default and reports their changes. Custom peers can supply values appropriate to the logical set. Windows UI Automation passes positive values through and returns `null` for unset or non-positive values; Linux AT-SPI exposes positive values as `posinset` and `setsize`, omitting others. The peer documentation specifies no macOS mapping for these two values. The change does not promise that every standard control or custom template automatically calculates the right metadata or that every screen reader announces it in the same way.
+
+**Test idea for your own virtualized list:** First test the model and selection (for example, a different SelectedIndex after filtering), then the realized container after scrolling and recycling. For 1,000 logical items, explicitly supplied position 41 and size 1,000 should reach the peer, not 1 and the visible window’s size. When the values are unavailable, do not report a misleading set. Lastly test actual UIA or AT-SPI output and, separately, screen reader behavior on the target system. The original 12.2.2 tests cover positive and missing values, peer overrides and PropertyChanged for the attached properties. This is a source review, not our own 12.2.2 runtime or screen reader test. The existing example remains pinned to 12.2.1.
+
 ## Expected result <!-- casebook:expected-result -->
 
 The sample shows three sizes: Small, Medium, and Large. Select Medium and the text below the list becomes “Medium”. With no selection, it reads “No selection”.
@@ -62,3 +70,15 @@ The standalone sample pins Avalonia 12.2.1. The build and Linux headless test ch
 - [ItemsControl](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ItemsControl.cs>)
 - [ListBox: PART_ScrollViewer](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L159-L164>)
 - [SelectableMixin](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Mixins/SelectableMixin.cs#L28-L54>)
+- [AutomationProperties (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Automation/AutomationProperties.cs#L257-L286>)
+- [AutomationPeer (12.2.2)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/AutomationPeer.cs#L376-L416>)
+- [ControlAutomationPeer](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ControlAutomationPeer.cs#L220-L221>)
+- [PropertyChanged](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ControlAutomationPeer.cs#L327-L340>)
+- [Windows UIA](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs#L137-L143>)
+- [Windows UIA unset](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs#L450-L459>)
+- [Linux AT-SPI](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L178-L184>)
+- [Peer tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/ControlAutomationPeerTests.cs#L263-L319>)
+- [Windows integration tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs#L198-L233>)
+- [AT-SPI tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs#L87-L111>)
+- [AT-SPI (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L174-L183>)
+- [Windows UIA (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs>)

@@ -24,6 +24,14 @@ Wenn die Auswahl die ganze Zeit sichtbar bleiben soll, passt eine ListBox. Wenn 
 
 Avalonia 12.2.1 setzt standardmäßig ein VirtualizingStackPanel ein. Wer ItemsPanel oder das ControlTemplate ersetzt, sollte Scrollen und Virtualisierung mit realistischen Daten erneut prüfen.
 
+## Barrierefreiheit: Auswahl ist nicht die Position in der Liste <!-- casebook:automation-set-position -->
+
+Ein Screenreader kann für eine Gruppe die Position des Elements und die Größe der Gruppe benötigen. `AutomationProperties.PositionInSet` bezeichnet eine **einsbasierte** Position, `SizeOfSet` die Anzahl der Elemente im zugehörigen Set. Beide Werte sind unabhängig von `SelectedIndex` (nullbasiert) und der Zahl gerade realisierter `ListBoxItem`-Container. `-1` steht für nicht gesetzt. Wenn dein Datenmodell z. B. 1.000 gefilterte Einträge umfasst und nur ein Ausschnitt sichtbar ist, gehört der 41. Eintrag weiterhin an Position 41 von 1.000, sofern genau diese gefilterte Liste das Set bildet. Nach Sortieren, Filterwechsel und Wiederverwendung des Containers müssen explizit gesetzte Werte zum neuen Datenobjekt passen; verwende nicht die Position im sichtbaren Ausschnitt.
+
+Die Attached Properties gab es in 12.2.1 bereits; Linux AT-SPI las sie direkt am Control, der Windows-Adapter bot dafür noch keine entsprechende Peer-Abfrage. [Avalonia #23122](https://github.com/AvaloniaUI/Avalonia/pull/23122) führt in 12.2.2 `AutomationPeer.GetPositionInSet()` und `GetSizeOfSet()` mit überschreibbaren Core-Methoden ein. Der `ControlAutomationPeer` verwendet standardmäßig die Attached Properties und meldet deren Änderungen. Eigene Peers können andere, zum logischen Set passende Werte liefern. Windows UI Automation reicht positive Werte weiter, nicht gesetzte oder nichtpositive Werte ergeben `null`; Linux AT-SPI liefert positive Werte als `posinset` und `setsize` und lässt andere weg. Die Peer-Dokumentation weist für diese beiden Angaben kein macOS-Mapping aus. Die Änderung ist kein Versprechen, dass jeder Standardcontrol oder ein eigenes Template die Metadaten automatisch passend berechnet oder jeder Screenreader sie gleich ansagt.
+
+**Prüfidee für eine eigene virtualisierte Liste:** Prüfe zuerst Modell und Auswahl (z. B. nach der Filterung ein anderer SelectedIndex), anschließend den realisierten Container nach Scrollen und Recycling. Bei 1.000 logischen Einträgen sollen explizit gelieferte Position 41 und Größe 1.000 am Peer ankommen, nicht 1 und die Größe des sichtbaren Ausschnitts. Bei nicht verfügbaren Werten darf kein falsches Set gemeldet werden. Prüfe zuletzt die tatsächliche UIA-/AT-SPI-Ausgabe und, getrennt davon, das Verhalten mit einem Screenreader auf dem Zielsystem. Die Originaltests in 12.2.2 prüfen positive und fehlende Werte, Peer-Overrides sowie PropertyChanged für Attached Properties; dies ist eine Quellenprüfung, kein eigener 12.2.2-Laufzeit- oder Screenreadertest. Das vorhandene Beispiel bleibt auf 12.2.1.
+
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Im Beispiel stehen drei Größen zur Auswahl: Small, Medium und Large. Klickst du auf Medium, erscheint unter der Liste „Medium“. Ohne Auswahl steht dort „No selection“.
@@ -62,3 +70,15 @@ Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test
 - [ItemsControl](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ItemsControl.cs>)
 - [ListBox: PART_ScrollViewer](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ListBox.cs#L159-L164>)
 - [SelectableMixin](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Mixins/SelectableMixin.cs#L28-L54>)
+- [AutomationProperties (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Automation/AutomationProperties.cs#L257-L286>)
+- [AutomationPeer (12.2.2)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/AutomationPeer.cs#L376-L416>)
+- [ControlAutomationPeer](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ControlAutomationPeer.cs#L220-L221>)
+- [PropertyChanged](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ControlAutomationPeer.cs#L327-L340>)
+- [Windows UIA](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs#L137-L143>)
+- [Windows UIA: nicht gesetzte Werte](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs#L450-L459>)
+- [Linux AT-SPI](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L178-L184>)
+- [Peer-Tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/ControlAutomationPeerTests.cs#L263-L319>)
+- [Windows-Integrationstests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs#L198-L233>)
+- [AT-SPI-Tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs#L87-L111>)
+- [AT-SPI (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L174-L183>)
+- [Windows UIA (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs>)
