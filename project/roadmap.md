@@ -315,3 +315,5 @@ Abschließender Community-Ankerabgleich #137 (25.12.2026): 448 ältere PUB-Zeile
 - **28.12.2026, #332:** Layout-Grundlage EN/DE um Bounds, gerendertes Bild und Snapshot-Lebensdauer ergänzt. Pinned Avalonia 12.2.1/12.2.2-Quellcode und Original-Regressionsprüfungen zu #23130 verglichen; vorhandenes Beispiel unverändert, keine neuen Beispielabhängigkeiten oder eigene 12.2.2-Laufzeitprüfung.
 
 - **28.12.2026, #334:** ListBox-Referenz EN/DE um logische Set-Position/Größe, Recycling/Filter und getrennte Auswahl ergänzt; originaler Peer-/UIA-/AT-SPI-Quellbefund 12.2.1/12.2.2 zu #23122 und Regressionstests geprüft, kein eigener 12.2.2-Laufzeit-/Screenreadertest. Bestehendes Beispiel und Paketgraph unverändert.
+
+- **29.12.2026, #336:** ContextMenu EN/DE: Wechsel vom direkten AutomationPeer-Open (12.2.1) zum Routed Event (12.2.2), macOS-Dropdown-Vorrang, AT-SPI-Aktionsrückgabe und Öffnungsabbruch; Originalcode und Originaltests geprüft, keine eigene 12.2.2-Laufzeit-/Screenreaderprüfung. Vorhandenes Beispiel unverändert.
