@@ -95,3 +95,5 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 Im Reiter **Image** werden dieselbe lokale Zeichnung und zwei Stretch-Varianten verglichen. [Image-Referenz](../../docs/de/articles/image.md)
 
 Im Reiter **PathIcon** erscheint dieselbe Vektorform in zwei Farben neben sichtbaren Schaltflächenbeschriftungen. [PathIcon-Referenz](../../docs/de/articles/path-icon.md)
+
+**HyperlinkButton:** Adresse eingeben und bewusst auf Open help address klicken. Nur HTTPS zum Dokumentationshost mit Standardport und ohne Benutzerinfo ist erlaubt; ein erlaubter Klick kann den Systembrowser starten. Headless prüft ausschließlich den kontrollierten Ersatz-Aufruf. [Control-Referenz](../../docs/de/articles/hyperlink-button.md).

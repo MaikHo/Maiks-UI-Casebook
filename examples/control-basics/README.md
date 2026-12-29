@@ -95,3 +95,5 @@ Open **UniformGrid**. A sits at the top right, with B and C below. The hidden ti
 The **Image** tab compares two stretch modes using the same local drawing. [Image reference](../../docs/en/articles/image.md)
 
 The **PathIcon** tab shows the same vector shape in two colors next to visible button labels. [PathIcon reference](../../docs/en/articles/path-icon.md)
+
+**HyperlinkButton:** Enter an address and deliberately click Open help address. Only HTTPS to the documentation host with the default port and no user information is allowed; an allowed click can open the system browser. Headless tests only the controlled replacement call. [Control reference](../../docs/en/articles/hyperlink-button.md).

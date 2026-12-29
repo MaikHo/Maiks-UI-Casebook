@@ -52,6 +52,10 @@ class InventoryTests(unittest.TestCase):
                 evidence = types[name]["evidence"]
                 self.assertTrue(any(f"/issues/{issue}#issuecomment-" in link for link in evidence))
                 self.assertTrue(any(link.endswith(f"/actions/runs/{run}") for link in evidence))
+            self.assertEqual(types["HyperlinkButton"]["baseType"], "Button")
+            self.assertEqual(types["HyperlinkButton"]["status"], "tested")
+            self.assertTrue(any("/issues/360#issuecomment-" in link
+                                for link in types["HyperlinkButton"]["evidence"]))
             self.assertEqual(types["TableView"]["baseType"], "ListBox")
             self.assertNotIn("DataGrid", types)
             self.assertNotIn("TreeDataGrid", types)

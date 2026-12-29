@@ -33,6 +33,7 @@ public sealed class SampleApp : Application
                     ItemsSource = new TabItem[]
                     {
                         new() { Header = "Button", Content = new SaveView() },
+                        new() { Header = "HyperlinkButton", Content = new HelpLinkView() },
                         new() { Header = "Binding", Content = new NameView() },
                         new() { Header = "Layout", Content = new LayoutView() },
                         new() { Header = "Property System", Content = new PropertiesView() },

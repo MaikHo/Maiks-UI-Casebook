@@ -70,6 +70,8 @@ This does not transfer capture. During capture, the cursor still follows the cap
 
 When implementing your own drag behavior, track the captured pointer and finish or discard the draft as appropriate on `PointerReleased` or `PointerCaptureLost`. `PointerExited` or a false `IsPointerOver` alone does not establish that the drag ended. Validate the domain conditions before applying a change. See [Slider: pointer capture during dragging](https://maikho.github.io/Maiks-UI-Casebook/en/controls/slider/#pointer-drag).
 
+For a button that automatically opens an external address, see [HyperlinkButton: distinguish Click and the launcher](https://maikho.github.io/Maiks-UI-Casebook/en/controls/hyperlink-button/#click-vs-launch).
+
 ## Verification <!-- casebook:verification -->
 
 Avalonia 12.2.1: Linux headless tests exercise the normal command and show that a handled Click does not execute it again. Flyouts, focus, themes and native windows are not covered.
