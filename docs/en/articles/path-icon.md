@@ -22,6 +22,8 @@ In the same file, `StaticResource` resolves the shared shape for both icons. Eac
 
 The headless check tests whether both icons resolve the same triangle, the Fluent template uses each fill color, and the separate label participates in the visible layout. It does not check pixels, color contrast, or native screen reader behavior.
 
+Sharing a geometry is not the same as permitting arbitrary concurrent mutations. See the [version-specific boundary for Skia path initialization and hit testing](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/layout/#geometry-path-initialization).
+
 ## Sources <!-- casebook:sources -->
 
 [Avalonia 12.2.1: PathIcon](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/PathIcon.cs) · [Fluent template](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Themes.Fluent/Controls/PathIcon.xaml) · [Layout foundations](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/layout/)

@@ -22,6 +22,8 @@ In derselben Datei holt `StaticResource` die Form für beide Icons. Die Beschrif
 
 Die Headless-Probe prüft, ob beide Icons dieselbe Dreiecksgeometrie auflösen, das Fluent-Template die beiden Füllfarben anwendet und die separate Beschriftung Platz im sichtbaren Layout hat. Das ersetzt keine Pixelprüfung, keinen Kontrasttest und keinen Test mit einem nativen Screenreader.
 
+Geometrien gemeinsam zu verwenden ist nicht gleichbedeutend mit beliebigen parallelen Änderungen. Siehe die [Versionsgrenze bei Skia-Pfadinitialisierung und Hit Testing](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/layout/#geometry-path-initialization).
+
 ## Quellen <!-- casebook:sources -->
 
 [Avalonia 12.2.1: PathIcon](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/PathIcon.cs) · [Fluent-Template](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Themes.Fluent/Controls/PathIcon.xaml) · [Layout-Grundlagen](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/layout/)
