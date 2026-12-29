@@ -58,6 +58,23 @@ The [optional headless diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/b
 
 **Verification boundary:** Both packages actually ran on Linux x64 with .NET 10. No native wheel/touchpad input or OS measurement, and no claim about logical scrolling or the horizontal Shift path. The regular example remains on 12.2.1; no new delivered dependency.
 
+## ScrollBar thumb: drawn strip versus hit area <!-- casebook:thumb-hit-area -->
+
+A thin collapsed ScrollBar can have enough layout space for dragging while its drawn strip occupies only part of that space. `Thumb.Bounds` describes the layout rectangle, not necessarily the transformed area that takes pointer input. Shrinking the entire Thumb with `RenderTransform` can shrink its hit area too.
+
+- **Fluent2 in 12.2.1:** The [vertical and horizontal template parts](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Themes.Fluent2/Controls/ScrollBar.axaml#L316-L322) apply the collapse transform to the Thumb itself (vertical scale X, horizontal scale Y).
+- **Fluent2 in 12.2.2:** The [template](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Themes.Fluent2/Controls/ScrollBar.axaml#L152-L185) instead leaves a transparent Panel full-sized and scales only its child Border. The expanded state removes the drawing's transform. The invisible surface can accept the press; the drawn strip need not cover that point. This is a theme correction, not a change to all ScrollBar implementations. The [upstream regression](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Themes.UnitTests/Fluent2ScrollBarTests.cs) verifies both directions and checks 40 layout units of actual Thumb movement starting outside the drawn strip.
+
+Our [standalone developer diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/thumb-hit-area/README.md) demonstrates the principle on actual Avalonia 12.2.1 Headless. It does **not** run the Fluent2 theme. The Thumb is created directly in C# with its own template. `Bounds` stays 18×90 (vertical) or 90×18 (horizontal); the drawn thickness is one third. For each orientation a single 30-unit drag gives:
+
+| Press location and template | DragStarted calls | DragDelta on the drag axis |
+| --- | ---: | ---: |
+| Unscaled center, entire Thumb transformed | 0 | 0 |
+| Visible strip, entire Thumb transformed | 1 | 30 |
+| Unscaled center, only the drawing transformed | 1 | 30 |
+
+If a custom scrollbar looks correct but misses presses, inspect the input geometry and nested transforms before changing the ViewModel or scrolling calculations. On the existing example, scroll position remains view state. A Thumb drag event is not the actual ScrollViewer offset; see the [Track diagnostic](https://maikho.github.io/Maiks-UI-Casebook/en/controls/slider/#track-drag-timing). The optional test has no ScrollViewer, animation, theme switch or native input; no 12.2.2 runtime or Fluent2 package test is claimed. No new delivered dependencies.
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: ScrollViewer.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ScrollViewer.cs)
