@@ -347,3 +347,5 @@ Grundlagen [#340](https://github.com/MaikHo/Maiks-UI-Casebook/issues/340): SetCu
 - **29.12.2026, #364:** ScrollViewer-Referenz DE/EN: neues, weitergereichtes Radereignis am Presenter, ursprüngliches `Handled`, getrennte Rohmetadaten ab Avalonia 12.2.2. Eigene zwei gesperrte Headless-Diagnosen bestätigen −1 → 50, Objektwechsel, Unterdrückung bereits behandelter Events und synthetische Metadaten. Keine native Eingabe oder neue Lieferabhängigkeit.
 
 - **29.12.2026, #366:** ListBox-Referenz DE/EN: tatsächliche Scroll-Geometrie und AutomationPeer getrennt; eigene gesperrte 12.2.1-/12.2.2-Headless-Diagnose mit früh abgefragtem Peer, 400/120 Extent/Viewport, direktem Offset 70, 50%/100% und Templatewechsel. Gepinnte Originalquellen/Tests; keine neue Lieferabhängigkeit oder Native-/Screenreader-Prüfung.
+
+- **29.12.2026, #368:** Binding-Grundlagen DE/EN: lokaler null-DataContext gegenüber ClearValue, aktuelle Vererbung, FallbackValue/TargetNullValue am vorhandenen NameViewModel. Linux-Headless 12.2.1 mit sieben Anzeigezuständen und abgekoppelten Quellen; keine neue Lieferabhängigkeit oder Native-Prüfung.
