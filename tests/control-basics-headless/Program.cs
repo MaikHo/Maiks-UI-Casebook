@@ -1248,7 +1248,37 @@ Dispatcher.UIThread.RunJobs();
 Assert(ticketBox.IsFocused, "Label access key moves focus to the designated input");
 ClickAt(window, ticketForm.FindControl<Label>("GroupLabel")!);
 Assert(groupBox.IsFocused, "Clicking the label moves focus to its target");
+// A point inside the label's padding is not necessarily a hit on its text.
+ticketLabel.Padding = new Thickness(20);
+window.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+Assert(ticketLabel.Bounds.Width > 40 && ticketLabel.Bounds.Height > 40,
+    "The padding probe has a real laid-out label");
+var paddingPoint = ticketLabel.TranslatePoint(new Point(5, 5), window)
+    ?? throw new Exception("Label not attached");
+void ClickLabelPadding()
+{
+    window.MouseDown(paddingPoint, MouseButton.Left);
+    window.MouseUp(paddingPoint, MouseButton.Left);
+    Dispatcher.UIThread.RunJobs();
+}
+Assert(groupBox.Focus(), "Start outside the label's target");
+ClickLabelPadding();
+Assert(ticketBox.IsFocused, "The example's transparent background makes padding clickable");
+ticketLabel.Background = null;
+Assert(groupBox.Focus(), "Restore initial focus before removing the background");
+window.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+ClickLabelPadding();
+Assert(!ticketBox.IsFocused, "A null background is not a painted hit area in the padding");
+ticketLabel.Background = Brushes.Transparent;
+Assert(groupBox.Focus(), "Restore initial focus before reinstating the background");
+window.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+ClickLabelPadding();
+Assert(ticketBox.IsFocused, "Transparent restores the padding hit without adding a visible fill");
 window.Close();
+Console.WriteLine("OK: Label padding hit: transparent, null, transparent");
 
 var textEntry = new TextEntryView();
 window = Show(textEntry);
