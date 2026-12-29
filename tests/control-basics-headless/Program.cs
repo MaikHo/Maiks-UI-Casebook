@@ -1399,10 +1399,29 @@ ToolTip.SetIsOpen(tipButton, false);
 Dispatcher.UIThread.RunJobs();
 Assert(!ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == false && tipStatus.IsVisible,
     "Closing detaches the tooltip but leaves the preview format visible");
+// The opening event has distinct routing and cancellation flags. Use the actual attached event on the view's button.
+EventHandler<CancelRoutedEventArgs> cancelTipOpening = (_, args) => args.Cancel = true;
+ToolTip.AddToolTipOpeningHandler(tipButton, cancelTipOpening);
+ToolTip.SetIsOpen(tipButton, true);
+Dispatcher.UIThread.RunJobs();
+Assert(!ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == false && tipStatus.IsVisible &&
+    tipResult.Text == "Preview not opened", "Cancel rejects opening without hiding essential information or executing the button");
+ToolTip.RemoveToolTipOpeningHandler(tipButton, cancelTipOpening);
+EventHandler<CancelRoutedEventArgs> handleTipOpening = (_, args) => args.Handled = true;
+ToolTip.AddToolTipOpeningHandler(tipButton, handleTipOpening);
+ToolTip.SetIsOpen(tipButton, true);
+Dispatcher.UIThread.RunJobs();
+Assert(ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == true &&
+    tipResult.Text == "Preview not opened", "Handled alone does not set Cancel or execute the button");
+ToolTip.RemoveToolTipOpeningHandler(tipButton, handleTipOpening);
+ToolTip.SetIsOpen(tipButton, false);
+Dispatcher.UIThread.RunJobs();
+Assert(!ToolTip.GetIsOpen(tipButton) && tipContent?.IsAttachedToVisualTree() == false,
+    "The accepted tooltip can close independently");
 Click(tipWindow, tipButton);
 Assert(tipResult.Text == "Temporary text preview opened", "The button still works with the tooltip closed");
 tipWindow.Close();
-Console.WriteLine("OK: ToolTip supplemental hint, explicit open/close and independent action");
+Console.WriteLine("OK: ToolTip supplemental hint, explicit open/close, Cancel versus Handled and independent action");
 
 // Headless layout checks a common synthetic source and the actual controls from the view.
 var imageView = new ImageFitView();

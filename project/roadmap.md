@@ -321,3 +321,5 @@ Abschließender Community-Ankerabgleich #137 (25.12.2026): 448 ältere PUB-Zeile
 - **29.12.2026, #338:** Praxisbeispiel Async Preview EN/DE: UI-Thread, sofort abgeschlossene Tasks, Cancellation-Callback-Vertrag und spätes Veröffentlichen getrennt; Avalonia 12.2.1/.NET 10.0.0 Originalquellen. Headless-Prüfung um direktes Ersetzen mit verspätetem Fehler und sofortigen Loader erweitert; Produktbeispiel unverändert, keine neuen Abhängigkeiten oder native Prüfung.
 
 Grundlagen [#340](https://github.com/MaikHo/Maiks-UI-Casebook/issues/340): SetCurrentValue von lokalem SetValue und ClearValue unterscheiden; bestehendes StatusBadge-Beispiel durch Headless-OneWay-Prüffall für effektive Anzeige, unveränderte Quelle und spätere Quelländerung ergänzen. Keine neue Lieferabhängigkeit und keine native Abnahme.
+
+- **29.12.2026, #342:** ToolTip-Referenz EN/DE: Öffnungsabbruch (Cancel vs Handled), fehlerhafter Closing-Zeitpunkt in 12.2.1 und Korrektur ab 12.2.2, Overlay-Host/Style-Priorität; gepinnte Originalquellen/Tests #23086 und #23173. Bestehende 12.2.1-Headless-Probe ergänzt, keine Fremdübernahme, keine neue Lieferabhängigkeit oder eigene native/12.2.2-Laufzeitprüfung.
