@@ -323,3 +323,5 @@ Abschließender Community-Ankerabgleich #137 (25.12.2026): 448 ältere PUB-Zeile
 Grundlagen [#340](https://github.com/MaikHo/Maiks-UI-Casebook/issues/340): SetCurrentValue von lokalem SetValue und ClearValue unterscheiden; bestehendes StatusBadge-Beispiel durch Headless-OneWay-Prüffall für effektive Anzeige, unveränderte Quelle und spätere Quelländerung ergänzen. Keine neue Lieferabhängigkeit und keine native Abnahme.
 
 - **29.12.2026, #342:** ToolTip-Referenz EN/DE: Öffnungsabbruch (Cancel vs Handled), fehlerhafter Closing-Zeitpunkt in 12.2.1 und Korrektur ab 12.2.2, Overlay-Host/Style-Priorität; gepinnte Originalquellen/Tests #23086 und #23173. Bestehende 12.2.1-Headless-Probe ergänzt, keine Fremdübernahme, keine neue Lieferabhängigkeit oder eigene native/12.2.2-Laufzeitprüfung.
+
+- **29.12.2026, #344:** Layout-Grundlage und Viewbox-Querverweis DE/EN: Kindmessung, LayoutTransform und DPI-Rundung anhand der gepinnten 12.2.1-/12.2.2-Implementierung und Originaltests #22718; Rechenwerte keine Messwerte. Bestehende Beispiele und Lieferabhängigkeiten unverändert, keine eigene 12.2.2-/Native-Laufzeitprüfung.

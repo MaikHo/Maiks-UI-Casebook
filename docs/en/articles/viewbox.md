@@ -13,6 +13,8 @@ A `Viewbox` scales one child. Here, a wide turquoise **100 × 50** panel sits in
 
 In Avalonia 12.2.1, the defaults are `Uniform`, `StretchDirection.Both` and `ClipToBounds=true`. The control measures the child separately and scales it through an internal visual container. It does not rearrange rows and columns for a narrow window.
 
+If an explicit transformation should instead affect how much layout space the child requests, see [LayoutTransformControl: child measurement and pixel rounding](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/layout/#layout-transform-rounding).
+
 ## Try it <!-- casebook:expected-result -->
 
 Run `dotnet run --project examples/control-basics` and open **Viewbox**. Compare the four dark frames. Widen the window if they do not all fit on the same row. **Uniform** shows the entire panel and its border. **UniformToFill** is intended to fill the frame and clip at the sides. **Fill** makes the panel look taller; **DownOnly** keeps the original size here.

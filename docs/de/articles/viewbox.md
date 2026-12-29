@@ -13,6 +13,8 @@ Eine `Viewbox` skaliert genau ein Kind. In diesem Beispiel liegt eine türkisfar
 
 In Avalonia 12.2.1 sind `Uniform`, `StretchDirection.Both` und `ClipToBounds=true` die Standards. Das Kind wird separat gemessen und anschließend über einen internen visuellen Container skaliert. Das ist keine neue Aufteilung von Zeilen und Spalten für ein schmales Fenster.
 
+Wenn stattdessen eine explizite Transformation den Platzbedarf des Kindes beeinflussen soll, siehe [LayoutTransformControl: Kindmessung und Pixelrundung](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/layout/#layout-transform-rounding).
+
 ## Ausprobieren <!-- casebook:expected-result -->
 
 Starte `dotnet run --project examples/control-basics` und öffne **Viewbox**. Vergleiche die vier dunklen Rahmen. Mach das Fenster breiter, wenn nicht alle vier Karten nebeneinander passen. Bei **Uniform** ist die ganze Fläche mit Rand sichtbar. **UniformToFill** soll den Rahmen ausfüllen und seitlich zuschneiden. Bei **Fill** wirkt die Fläche höher; **DownOnly** lässt bei diesem Platz die ursprüngliche Größe stehen.
