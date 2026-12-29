@@ -14,7 +14,11 @@
       "updatesourcetrigger",
       "clearvalue",
       "fallbackvalue",
-      "targetnullvalue"
+      "targetnullvalue",
+      "converter",
+      "donothing",
+      "unsetvalue",
+      "convertback"
     ],
     "versions": {
       "avalonia": "12.2.1",

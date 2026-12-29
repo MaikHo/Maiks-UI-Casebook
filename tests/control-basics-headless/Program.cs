@@ -234,6 +234,79 @@ Assert(contextText.Text == "Current changed", "Binding follows the current paren
 bindingContextWindow.Close();
 Console.WriteLine("OK: DataContext local null, TargetNullValue, FallbackValue and ClearValue inheritance");
 
+// Converter return values are not interchangeable, and their direction matters.
+var converterModel = new NameViewModel { Name = "Ready" };
+var converterDisplay = new TextBlock();
+using var converterDisplayBinding = converterDisplay.Bind(TextBlock.TextProperty,
+    new ReflectionBinding(nameof(NameViewModel.Name))
+    {
+        Source = converterModel,
+        Mode = BindingMode.OneWay,
+        FallbackValue = "Unavailable",
+        TargetNullValue = "No name",
+        Converter = new Avalonia.Data.Converters.FuncValueConverter<object, object?>(value => value switch
+        {
+            "hold" => BindingOperations.DoNothing,
+            "missing" => AvaloniaProperty.UnsetValue,
+            _ => value
+        })
+    });
+var converterDisplayWindow = Show(converterDisplay);
+Assert(converterDisplay.Text == "Ready", "Converter starts with the valid value");
+converterModel.Name = "hold";
+Assert(converterDisplay.Text == "Ready" && converterModel.Name == "hold",
+    "DoNothing retains the target value but does not restore the source");
+converterModel.Name = "missing";
+Assert(converterDisplay.Text == "Unavailable", "UnsetValue uses the configured FallbackValue");
+converterModel.Name = null;
+Assert(converterDisplay.Text == "No name", "A real null uses TargetNullValue");
+converterModel.Name = "Recovered";
+Assert(converterDisplay.Text == "Recovered", "A later valid result updates normally");
+converterDisplayWindow.Close();
+
+var converterInputModel = new NameViewModel { Name = "Accepted" };
+var converterInput = new TextBox();
+using var converterInputBinding = converterInput.Bind(TextBox.TextProperty,
+    new ReflectionBinding(nameof(NameViewModel.Name))
+    {
+        Source = converterInputModel,
+        Mode = BindingMode.TwoWay,
+        UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged,
+        FallbackValue = "Unavailable",
+        Converter = new Avalonia.Data.Converters.FuncValueConverter<object?, object?>(
+            value => value,
+            value => value switch
+            {
+                "draft" => BindingOperations.DoNothing,
+                "missing" => AvaloniaProperty.UnsetValue,
+                "invalid" => new BindingNotification(new FormatException("Synthetic invalid name"), BindingErrorType.DataValidationError),
+                _ => value
+            })
+    });
+var converterInputWindow = Show(converterInput);
+Assert(converterInput.Text == "Accepted", "TwoWay binding starts with the source");
+converterInput.SetCurrentValue(TextBox.TextProperty, "draft");
+Assert(converterInput.Text == "draft" && converterInputModel.Name == "Accepted",
+    "ConvertBack DoNothing preserves the source and does not clear the target draft");
+converterInput.SetCurrentValue(TextBox.TextProperty, "invalid");
+Assert(converterInputModel.Name == "Accepted", "A validation error notification prevents the source write");
+var reverseUnsetThrows = false;
+try
+{
+    converterInput.SetCurrentValue(TextBox.TextProperty, "missing");
+}
+catch (MissingMethodException ex) when (ex.StackTrace?.Contains("ReflectionConverter.TryConvert", StringComparison.Ordinal) == true)
+{
+    reverseUnsetThrows = true;
+}
+Assert(reverseUnsetThrows && converterInputModel.Name == "Accepted",
+    "12.2.1 ReflectionBinding ConvertBack UnsetValue tries to instantiate System.String");
+converterInput.SetCurrentValue(TextBox.TextProperty, "Next");
+Assert(converterInputModel.Name == "Next" && converterInput.Text == "Next",
+    "A later valid target update reaches the source");
+converterInputWindow.Close();
+Console.WriteLine("OK: converter DoNothing, UnsetValue and null in both directions");
+
 var threadProbe = new TextBlock { Text = "before" };
 bool rejected = Task.Run(() =>
 {
