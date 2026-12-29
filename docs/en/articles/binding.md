@@ -28,6 +28,32 @@ Distinguish two reasons for an apparently empty display: does a source object ex
 
 `FallbackValue` is used here because the Name path has no source object and produces no value. `TargetNullValue` replaces an actual null read from the source. Assigning null to DataContext can therefore be intentional. If a UserControl accidentally overrides its parent binding, first inspect the effective source instance instead of adding replacement text blindly. A missing property or conversion failure can also trigger FallbackValue; replacement texts alone are not complete diagnostic evidence. The OneWay probe does not write model values and makes no claim about explicit Source bindings, TwoWay source updates, or other inheritance trees.
 
+## Converters: DoNothing, UnsetValue and null <!-- casebook:converter-return-values -->
+
+A converter sits between the source value (Name on the existing NameViewModel here) and the target property. Convert runs towards the display; ConvertBack runs when a TwoWay binding writes back. Do not confuse three different outcomes: an actual null value, no usable value, and an explicit instruction to skip this update.
+
+The original headless probe binds a TextBlock to one NameViewModel through ReflectionBinding with two deliberately distinct replacement texts. A separate TextBox probe binds a second NameViewModel with TwoWay and UpdateSourceTrigger.PropertyChanged. Both use a small test converter; the published NameView example itself remains unchanged.
+
+| Return value or action | Observed result in Avalonia 12.2.1 |
+| --- | --- |
+| Convert: valid value Ready | TextBlock displays Ready |
+| Convert: BindingOperations.DoNothing | Display remains Ready, source contains hold |
+| Convert: AvaloniaProperty.UnsetValue | Display becomes Unavailable (FallbackValue) |
+| Convert: null | Display becomes No name (TargetNullValue) |
+| Convert: later valid value | Display becomes Recovered |
+| ConvertBack: DoNothing for draft | TextBox displays draft; Name remains Accepted |
+| ConvertBack: BindingNotification with DataValidationError | Name remains Accepted |
+| ConvertBack: UnsetValue for missing | MissingMethodException; Name remains Accepted |
+| ConvertBack: later valid value Next | Name becomes Next |
+
+Direction matters. On the forward path, BindingExpression first checks DoNothing (no new publication), then actual null, and finally UnsetValue (FallbackValue if configured). On the reverse path, DoNothing can return before type conversion without replacing the source or the current input draft. It is not a validation error message. For invalid input, a converter can return an error BindingNotification under the IValueConverter contract; the probe verifies only that the source is not written, not the presentation of a validation message.
+
+**Beware of ReflectionBinding:** UnsetValue on the reverse path is not a synonym for DoNothing. In the tested version, ReflectionConverter calls Activator.CreateInstance(type) for UnsetValue. For a string property this throws MissingMethodException before reaching the fallback or setter path. The probe first reproduced this exception uncaught, then explicitly catches the expected exception as a negative regression case. The pinned 12.2.2 source contains the same path; this probe was not run on 12.2.2. Other source types, CompiledBinding and native input are outside this evidence.
+
+For an intentionally pending draft, use DoNothing in ConvertBack when the write itself should simply be skipped. For domain errors, plan separate validation and visible feedback. FallbackValue is not a universal safeguard against overwriting the ViewModel. Test both directions with the actual property type; an unchanged display alone does not prove that the source stayed unchanged.
+
+[Complete original test program](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
+
 ## Why the second text changes <!-- casebook:notify -->
 
 With PropertyChanged as UpdateSourceTrigger, changing the text field writes to Name without waiting for focus to leave. The setter raises separate notifications for Name and Greeting. Without the second notification, the greeting would not know its derived text needs to be read again.
@@ -77,3 +103,11 @@ The additional Linux headless test on Avalonia 12.2.1 uses the existing NameView
 - [ValueStore: effective, inherited, default values](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L292-L309>)
 - [DataContextNode](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/DataContextNode.cs#L7-L33>)
 - [BindingExpression: TargetNullValue and FallbackValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L449-L497>)
+
+- [BindingExpression: forward signals](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L449-L497>)
+- [BindingExpression: reverse write](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
+- [BindingExpression: reverse error notification](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L606-L639>)
+- [ReflectionConverter: specific UnsetValue path](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)
+- [IValueConverter contract](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Converters/IValueConverter.cs#L19-L39>)
+- [12.2.2 source comparison: reverse write](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
+- [12.2.2 source comparison: ReflectionConverter](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)

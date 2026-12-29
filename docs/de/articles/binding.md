@@ -28,6 +28,32 @@ So lässt sich eine vermeintlich leere Anzeige unterscheiden: Gibt es ein Quello
 
 `FallbackValue` wird in diesem Fall verwendet, weil der Pfad Name ohne Quellobjekt keinen Wert liefert. `TargetNullValue` ersetzt dagegen das tatsächlich gelesene null. Eine Zuweisung von null an den DataContext kann daher gewollt sein. Wenn ein UserControl seine Elternbindung versehentlich überschreibt, prüfe zuerst die effektive Quellinstanz statt wahllos Ersatztexte zu setzen. Eine fehlende Property oder ein Konvertierungsfehler kann ebenfalls FallbackValue auslösen; die Ersatztexte selbst sind kein vollständiger Diagnosebeweis. Die Probe ändert keine Modellwerte durch das OneWay-Binding und trifft keine Aussage über explizite Source-Bindings, TwoWay-Quellupdates oder andere Vererbungsbäume.
 
+## Konverter: DoNothing, UnsetValue und null <!-- casebook:converter-return-values -->
+
+Ein Konverter sitzt zwischen dem Quellwert (hier Name im vorhandenen NameViewModel) und der Ziel-Property. Convert läuft zur Anzeige, ConvertBack beim Rückschreiben einer TwoWay-Bindung. Verwechsle dabei nicht drei unterschiedliche Ergebnisse: einen echten null-Wert, einen fehlenden verwertbaren Wert und die ausdrückliche Anweisung, diese Aktualisierung auszulassen.
+
+Die eigene Headless-Probe bindet einen TextBlock per ReflectionBinding an ein NameViewModel und verwendet zwei bewusst unterscheidbare Ersatztexte. Ein separater TextBox-Prüffall bindet ein zweites NameViewModel mit TwoWay und UpdateSourceTrigger.PropertyChanged. Beide verwenden einen kleinen Testkonverter; das veröffentlichte NameView-Beispiel selbst bleibt unverändert.
+
+| Rückgabe bzw. Aktion | Beobachtetes Ergebnis in Avalonia 12.2.1 |
+| --- | --- |
+| Convert: gültiger Wert Ready | TextBlock zeigt Ready |
+| Convert: BindingOperations.DoNothing | Anzeige bleibt Ready, Quelle enthält hold |
+| Convert: AvaloniaProperty.UnsetValue | Anzeige wird Unavailable (FallbackValue) |
+| Convert: null | Anzeige wird No name (TargetNullValue) |
+| Convert: später wieder gültig | Anzeige wird Recovered |
+| ConvertBack: DoNothing bei draft | TextBox zeigt draft; Name bleibt Accepted |
+| ConvertBack: BindingNotification mit DataValidationError | Name bleibt Accepted |
+| ConvertBack: UnsetValue bei missing | MissingMethodException; Name bleibt Accepted |
+| ConvertBack: später gültiger Wert Next | Name wird Next |
+
+Die Richtung ist entscheidend. Beim Hinweg prüft BindingExpression zuerst DoNothing (keine neue Veröffentlichung), dann den echten null-Wert, und zuletzt UnsetValue (FallbackValue, falls konfiguriert). Beim Rückweg kann DoNothing vor der Typkonvertierung abbrechen, ohne die Quelle oder den aktuellen Eingabeentwurf zu ersetzen. Es handelt sich nicht um eine Validierungsfehlermeldung. Ist die Eingabe ungültig, kann ein Konverter entsprechend dem IValueConverter-Vertrag eine BindingNotification mit Fehler zurückgeben; die Probe prüft nur das unterbliebene Rückschreiben, nicht die Darstellung einer Fehlermeldung.
+
+**Achtung bei ReflectionBinding:** UnsetValue im Rückweg ist nicht einfach das Synonym für DoNothing. In der geprüften Version ruft der ReflectionConverter für UnsetValue Activator.CreateInstance(type) auf. Bei einer String-Property löst das eine MissingMethodException aus, bevor der Fallback- oder Setter-Pfad erreicht wird. Die Probe hat diesen Ausnahmefall zunächst ungefangen reproduziert und fängt die erwartete Ausnahme danach gezielt als negative Regression ab. Auch der gepinnte 12.2.2-Quellcode enthält diesen Pfad; mit 12.2.2 wurde diese Probe nicht ausgeführt. Andere Quelltypen, CompiledBinding und native Eingabe sind von diesem Nachweis nicht erfasst.
+
+Für einen absichtlich noch nicht übernommenen Entwurf verwende DoNothing im ConvertBack, wenn wirklich nur der Schreibvorgang entfallen soll. Für fachliche Fehler plane eine separate Validierung und sichtbare Rückmeldung. FallbackValue ist kein universeller Schutz vor dem Überschreiben des ViewModels. Prüfe immer beide Richtungen mit dem tatsächlichen Property-Typ; allein eine unveränderte Anzeige beweist nicht, dass die Quelle unverändert blieb.
+
+[Eigenes vollständiges Prüfprogramm](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
+
 ## Warum sich der zweite Text ändert <!-- casebook:notify -->
 
 PropertyChanged als UpdateSourceTrigger schreibt beim Ändern des Textfelds in Name, nicht erst beim Verlassen des Felds. Der Setter meldet Name und Greeting getrennt. Würde er nur Name melden, wüsste die Grußzeile nicht, dass ihr abgeleiteter Text neu gelesen werden muss.
@@ -77,3 +103,11 @@ Der zusätzliche Linux-Headless-Prüffall mit Avalonia 12.2.1 nutzt das vorhande
 - [ValueStore: effektive, geerbte und Standardwerte](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L292-L309>)
 - [DataContextNode](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/DataContextNode.cs#L7-L33>)
 - [BindingExpression: TargetNullValue und FallbackValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L449-L497>)
+
+- [BindingExpression: Signale zur Anzeige](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L449-L497>)
+- [BindingExpression: Rückschreiben](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
+- [BindingExpression: Fehlermeldung beim Rückschreiben](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs#L606-L639>)
+- [ReflectionConverter: konkreter UnsetValue-Pfad](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)
+- [IValueConverter-Vertrag](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Converters/IValueConverter.cs#L19-L39>)
+- [12.2.2-Quellvergleich: Rückschreiben](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
+- [12.2.2-Quellvergleich: ReflectionConverter](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)
