@@ -196,6 +196,44 @@ nameModel.Name = "";
 Assert(string.IsNullOrEmpty(input.Text) && greeting.Text == "Enter a name", "Empty input shows a prompt");
 window.Close();
 
+// A local null is a value, not removal of the local DataContext override.
+var parentModel = new NameViewModel { Name = "First" };
+var replacementModel = new NameViewModel { Name = "Second" };
+var localModel = new NameViewModel { Name = null };
+var contextText = new TextBlock();
+using var contextBinding = contextText.Bind(TextBlock.TextProperty, new ReflectionBinding(nameof(NameViewModel.Name))
+{
+    Mode = BindingMode.OneWay,
+    FallbackValue = "No source",
+    TargetNullValue = "No name"
+});
+var contextBranch = new Border { Child = contextText };
+var contextRoot = new StackPanel { DataContext = parentModel, Children = { contextBranch } };
+var bindingContextWindow = Show(contextRoot);
+Assert(ReferenceEquals(contextText.DataContext, parentModel) && contextText.Text == "First",
+    "Without a local override the child inherits the parent object");
+contextBranch.DataContext = localModel;
+Assert(ReferenceEquals(contextText.DataContext, localModel) && contextText.Text == "No name",
+    "A real object with a null Name uses TargetNullValue");
+localModel.Name = "Local";
+Assert(contextText.Text == "Local", "The local model is still the binding source");
+contextBranch.DataContext = null;
+Assert(contextBranch.IsSet(StyledElement.DataContextProperty) && contextText.DataContext is null &&
+    contextText.Text == "No source", "Explicit local null blocks inheritance and the missing path uses FallbackValue");
+contextRoot.DataContext = replacementModel;
+parentModel.Name = "Old changed";
+localModel.Name = "Detached changed";
+Assert(contextText.DataContext is null && contextText.Text == "No source",
+    "Neither the previous source nor replacement parent overrides explicit null");
+contextBranch.ClearValue(StyledElement.DataContextProperty);
+Assert(!contextBranch.IsSet(StyledElement.DataContextProperty) &&
+    ReferenceEquals(contextText.DataContext, replacementModel) && contextText.Text == "Second",
+    "ClearValue restores current inheritance, not the previous local object");
+replacementModel.Name = "Current changed";
+Assert(contextText.Text == "Current changed", "Binding follows the current parent model");
+bindingContextWindow.Close();
+Console.WriteLine("OK: DataContext local null, TargetNullValue, FallbackValue and ClearValue inheritance");
+
 var threadProbe = new TextBlock { Text = "before" };
 bool rejected = Task.Run(() =>
 {
