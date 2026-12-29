@@ -40,6 +40,8 @@ In 12.2.1 the event already has `Delta`, but neither `PlatformDeltaInfo` nor `Is
 
 **Verification boundary:** The existing example and its headless evidence stay on Avalonia 12.2.1. The 12.2.2 notes come from the upstream source contract and its test, which we inspected but did not run ourselves. No upgrade or own native wheel/touchpad run on Windows, Linux or macOS.
 
+When the thumb jumps during a ScrollBar drag, consult the [Track drag and layout timing](https://maikho.github.io/Maiks-UI-Casebook/en/controls/slider/#track-drag-timing) diagnostic. A drag vector is not the scroll offset or an independent step.
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: ScrollViewer.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ScrollViewer.cs)
