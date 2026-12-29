@@ -398,6 +398,55 @@ Assert(picker.SelectedItem is null && profileDetail.Text == "No output profile s
     "Clearing the ViewModel clears both the UI selection and the details");
 window.Close();
 
+// A separate synthetic ComboBox uses the same OutputProfile model but a scalar selection key.
+var firstDuplicate = new OutputProfile("shared", "First profile", "First object");
+var secondDuplicate = new OutputProfile("shared", "Second profile", "Second object");
+var uniqueProfile = new OutputProfile("unique", "Unique profile", "Unique object");
+var itemTemplate = new FuncDataTemplate<OutputProfile>((item, _) => new TextBlock { Text = item?.Name ?? string.Empty });
+var selectionTemplate = new FuncDataTemplate<OutputProfile>((item, _) => new TextBlock { Text = item is null ? string.Empty : "ID: " + item.Id });
+var valuePicker = new ComboBox
+{
+    ItemsSource = new[] { firstDuplicate, secondDuplicate, uniqueProfile },
+    SelectedValueBinding = new Binding(nameof(OutputProfile.Id)),
+    ItemTemplate = itemTemplate,
+    SelectionBoxItemTemplate = selectionTemplate
+};
+var valueWindow = Show(valuePicker);
+valuePicker.SelectedValue = "shared";
+Dispatcher.UIThread.RunJobs();
+valueWindow.UpdateLayout();
+Assert(ReferenceEquals(valuePicker.SelectedItem, firstDuplicate) && valuePicker.SelectedIndex == 0 &&
+    Equals(valuePicker.SelectedValue, "shared") && ReferenceEquals(valuePicker.SelectionBoxItem, firstDuplicate) &&
+    Texts(valuePicker).Contains("ID: shared"),
+    "Assigning a matching scalar key selects the first matching item, with a separate closed-box template");
+valuePicker.SelectedIndex = 1;
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(valuePicker.SelectedItem, secondDuplicate) && Equals(valuePicker.SelectedValue, "shared"),
+    "Different selected objects can share the same scalar key");
+valuePicker.SelectedValue = "shared";
+Assert(ReferenceEquals(valuePicker.SelectedItem, secondDuplicate),
+    "Reassigning the unchanged scalar key does not force the first object to be selected");
+valuePicker.SelectedValue = "unique";
+Assert(ReferenceEquals(valuePicker.SelectedItem, uniqueProfile) && valuePicker.SelectedIndex == 2,
+    "A different matching key selects the corresponding object");
+valuePicker.SelectedValue = "missing";
+Dispatcher.UIThread.RunJobs();
+Assert(valuePicker.SelectedItem is null && valuePicker.SelectedIndex == -1 &&
+    Equals(valuePicker.SelectedValue, "missing") && valuePicker.SelectionBoxItem is null,
+    "An unmatched scalar request can remain even when no object is selected");
+valuePicker.SelectedValue = "shared";
+valuePicker.SelectionBoxItemTemplate = null;
+Dispatcher.UIThread.RunJobs();
+valueWindow.UpdateLayout();
+Assert(ReferenceEquals(valuePicker.SelectedItem, firstDuplicate) &&
+    ReferenceEquals(valuePicker.SelectionBoxItemTemplate, itemTemplate) && Texts(valuePicker).Contains("First profile"),
+    "Removing the closed-box override restores the item template without changing selection");
+valuePicker.SelectedValue = null;
+Assert(valuePicker.SelectedIndex == -1 && valuePicker.SelectedItem is null &&
+    valuePicker.SelectedValue is null && valuePicker.SelectionBoxItem is null, "Explicit null clears the selection");
+valueWindow.Close();
+Console.WriteLine("OK: ComboBox value key, duplicate/missing match and selection-box presentation");
+
 var preview = new PreviewSwitchView();
 var switchControl = preview.FindControl<ToggleSwitch>("PreviewSwitch")!;
 // Check the final geometry, not an intermediate animation frame.

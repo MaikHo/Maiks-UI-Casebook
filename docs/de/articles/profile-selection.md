@@ -43,6 +43,28 @@ Die ComboBox zeigt geschlossen nur die aktuelle Auswahl oder den Platzhalter. So
 
 Leere die Auswahl im ViewModel testweise mit `SelectedProfile = null`. In diesem Beispiel sollten wieder der Platzhalter und „No output profile selected.“ erscheinen. Prüfe Liste, Auswahlobjekt und Detailtext getrennt.
 
+## SelectedItem, SelectedValue und Anzeige getrennt betrachten <!-- casebook:selection-value-display -->
+
+Beim Laden gespeicherter Einstellungen ist oft nur die Profil-ID bekannt. Das ist etwas anderes als das Anzeigen des Namens oder das Auswählen eines konkreten Modellobjekts. Im Beispiel oben wird weiterhin das ganze Objekt über `SelectedItem` gebunden. Die folgende **separate Headless-Diagnose** nutzt dasselbe `OutputProfile`-Modell, aber drei synthetische Objekte und `SelectedValueBinding = new Binding(nameof(OutputProfile.Id))`.
+
+- `SelectedItem` ist das ausgewählte Objekt, `SelectedIndex` seine Position in der aktuellen Liste.
+- `SelectedValueBinding` liest aus diesem Objekt den Schlüssel `Id`. `SelectedValue` ist der daraus abgeleitete Wert oder ein ausdrücklich angeforderter Schlüssel. Ohne diese Bindung ist der ausgewählte Wert das Objekt selbst.
+- `ItemTemplate` gestaltet die Einträge. `SelectionBoxItemTemplate` gestaltet separat das geschlossene, nicht editierbare Feld und fällt ohne eigene Vorlage auf die effektive Item-Vorlage zurück. `SelectionBoxItem` ist Darstellungsinhalt, nicht die fachliche Auswahl; bei einem `ContentControl` wird dessen Inhalt verwendet, bei einem direkten Control ohne Vorlage kann Avalonia ein Rectangle mit VisualBrush erzeugen.
+
+| Ausgeführte Aktion (Avalonia 12.2.1) | Tatsächlicher Zustand in der Diagnose |
+| --- | --- |
+| `SelectedValue = "shared"` bei zwei Objekten mit derselben ID | Erstes Objekt, Index 0; im geschlossenen Feld „ID: shared“. |
+| `SelectedIndex = 1` | Zweites Objekt, aber weiterhin Wert „shared“. |
+| Den bereits gleichen Wert „shared“ erneut zuweisen | Zweites Objekt bleibt ausgewählt; keine neue Wertänderung. |
+| `SelectedValue = "unique"` | Drittes Objekt, Index 2. |
+| `SelectedValue = "missing"` | Index -1, `SelectedItem` und `SelectionBoxItem` null; der angeforderte Wert bleibt „missing“. |
+| Wieder „shared“ setzen, dann `SelectionBoxItemTemplate = null` | Erstes Objekt; geschlossene Anzeige „First profile“ aus der Item-Vorlage. |
+| `SelectedValue = null` | Index -1, Objekt, Wert und Darstellungsinhalt null. |
+
+**Diagnose:** Ein nichtleerer Wert beweist keine vorhandene Auswahl, und zwei Zeilen mit gleicher ID sind nicht eindeutig. Verwende für dauerhaft gespeicherte IDs eindeutige Schlüssel und prüfe nach dem Laden das tatsächlich ausgewählte Objekt (oder Index), bevor du eine Aktion ausführst. Wenn nur der geschlossene Text falsch ist, prüfe zuerst die beiden Vorlagen, nicht die Datenquelle. Eine programmgesteuerte `FuncDataTemplate` muss auch null akzeptieren; die Diagnose erreichte den Template-Callback bereits beim Öffnen ohne Auswahl. Das ist kein Grund, dem Modell ein künstliches Platzhalterobjekt hinzuzufügen.
+
+[Ausführbarer Prüfcode im bestehenden Headless-Projekt](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) (Ausgabe „ComboBox value key, duplicate/missing match and selection-box presentation“). Die sieben Schritte wurden tatsächlich mit Avalonia 12.2.1 und dem Fluent-Theme unter Linux Headless geprüft. Keine Aussage zu späteren Framework-Versionen, nativer Eingabe, editierbarem ComboBox-Text oder Screenreader-Ausgabe.
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
 Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft Start ohne Auswahl, Auswahl aus der geöffneten Liste per Tastatur, sichtbaren Profilnamen und Detailtext sowie das Leeren aus dem ViewModel. Ein natives Fenster und Screenreader wurden nicht geprüft.
@@ -52,3 +74,7 @@ Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalon
 - [ComboBox-Quellcode mit Tastatursteuerung und Darstellung](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ComboBox.cs)
 - [Avalonia Docs: ComboBox](https://docs.avaloniaui.net/controls/input/selectors/combobox)
 - [Avalonia Docs: Compiled bindings](https://docs.avaloniaui.net/docs/data-binding/compiled-bindings)
+
+- [SelectingItemsControl: Wertprojektion, erster Treffer und Selektionswechsel](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Originaltests für SelectedValue](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/Primitives/SelectingItemsControlTests_SelectedValue.cs)
+- [Originaltests der ComboBox-Darstellung](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/ComboBoxTests.cs)

@@ -43,6 +43,28 @@ When closed, the ComboBox shows the current selection or the placeholder. If the
 
 As a quick check, set `SelectedProfile = null` in the ViewModel. In this example the placeholder and “No output profile selected.” should reappear. Check the list, the selected object, and the details separately.
 
+## Separate SelectedItem, SelectedValue, and presentation <!-- casebook:selection-value-display -->
+
+When loading saved settings, you may know only a profile ID. That is different from displaying its name or selecting a particular model object. The example above still binds the entire object through `SelectedItem`. The **separate headless diagnosis** below uses the same `OutputProfile` model with three synthetic objects and `SelectedValueBinding = new Binding(nameof(OutputProfile.Id))`.
+
+- `SelectedItem` is the selected object; `SelectedIndex` is its position in the current list.
+- `SelectedValueBinding` reads the `Id` key from that object. `SelectedValue` is the resulting value or an explicitly requested key. Without that binding, the selected value is the object itself.
+- `ItemTemplate` presents the choices. `SelectionBoxItemTemplate` separately presents the closed, noneditable box and falls back to the effective item template without an override. `SelectionBoxItem` is presentation content, not the domain selection; a `ContentControl` is unwrapped to its content, and a direct control without a template can produce a rectangle with a VisualBrush.
+
+| Action performed (Avalonia 12.2.1) | Actual state in the diagnosis |
+| --- | --- |
+| `SelectedValue = "shared"` with two objects sharing that ID | First object, index 0; closed box displays “ID: shared”. |
+| `SelectedIndex = 1` | Second object, but the value remains “shared”. |
+| Assign the unchanged value “shared” again | Second object stays selected; there is no new value change. |
+| `SelectedValue = "unique"` | Third object, index 2. |
+| `SelectedValue = "missing"` | Index -1, `SelectedItem` and `SelectionBoxItem` null; requested value remains “missing”. |
+| Set “shared” again, then `SelectionBoxItemTemplate = null` | First object; closed box displays “First profile” using the item template. |
+| `SelectedValue = null` | Index -1, object, value and presentation content null. |
+
+**Diagnosis:** A nonempty value does not prove that an item is selected, and two rows with the same ID are ambiguous. Persist unique keys and verify the actual selected object (or index) after loading before performing an action. If only the closed-box label is wrong, inspect the two templates before changing the data source. A programmatic `FuncDataTemplate` must also tolerate null; the diagnosis hit the template callback on opening with no selection. That does not justify adding an artificial placeholder object to the model.
+
+[Runnable test code in the existing headless project](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) (output “ComboBox value key, duplicate/missing match and selection-box presentation”). The seven steps were actually exercised using Avalonia 12.2.1 and the Fluent theme on Linux Headless. No claim about later framework versions, native input, editable ComboBox text, or screen-reader output.
+
 ## Provenance and verification <!-- casebook:verification -->
 
 Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 and .NET 10. The headless program checks the unselected state, keyboard selection from the open list, the visible name and details, and clearing the selection from the ViewModel. A native window and screen readers were not tested.
@@ -52,3 +74,7 @@ Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 
 - [ComboBox source for keyboard input and presentation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ComboBox.cs)
 - [Avalonia Docs: ComboBox](https://docs.avaloniaui.net/controls/input/selectors/combobox)
 - [Avalonia Docs: Compiled bindings](https://docs.avaloniaui.net/docs/data-binding/compiled-bindings)
+
+- [SelectingItemsControl: value projection, first match and selection change](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Original SelectedValue tests](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/Primitives/SelectingItemsControlTests_SelectedValue.cs)
+- [Original ComboBox presentation tests](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/ComboBoxTests.cs)
