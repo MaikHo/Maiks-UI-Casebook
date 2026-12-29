@@ -26,11 +26,30 @@ Require(model.Selected?.Id == "export"
     && !ReferenceEquals(original, model.Selected)
     && list.SelectedIndex == 0
     && detail.Text == "Updated export", "Stable ID preserves the new export object");
+var prior = model.Selected!;
+Click("KeepExport");
+Require(Equals(prior, model.Selected)
+    && !ReferenceEquals(prior, model.Selected)
+    && ReferenceEquals(model.Items[0], model.Selected)
+    && ReferenceEquals(list.SelectedItem, model.Selected)
+    && detail.Text == "Updated export", "Equal record values still refer to the current object");
 Click("DropExport");
 Require(model.Selected is null && list.SelectedItem is null && detail.Text == "No item selected.",
     "Missing ID clears selection and detail");
+Click("KeepExport");
+Require(model.Selected is null && list.SelectedItem is null && detail.Text == "No item selected.",
+    "Returning ID does not silently resurrect cleared selection");
+var detached = new SelectionViewModel();
+detached.Selected = detached.Items[1];
+detached.Reload(true);
+var detachedPrior = detached.Selected!;
+detached.Reload(true);
+Require(Equals(detachedPrior, detached.Selected)
+    && !ReferenceEquals(detachedPrior, detached.Selected)
+    && ReferenceEquals(detached.Items[0], detached.Selected),
+    "ViewModel alone requires the current instance even when record values are equal");
 view.Close();
-Console.WriteLine("OK: stable selection follows the new object and clears when the ID disappears");
+Console.WriteLine("OK: stable selection, equal records, cleared and returning IDs, detached ViewModel");
 
 void Click(string name)
 {
