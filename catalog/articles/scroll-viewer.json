@@ -62,6 +62,16 @@
           "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Input/MouseDeviceTests.Gestures.cs",
           "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
           "path": "tests/Avalonia.Base.UnitTests/Input/MouseDeviceTests.Gestures.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/ScrollBar.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/Primitives/ScrollBar.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/ScrollBar.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Controls/Primitives/ScrollBar.cs"
         }
       ],
       "notices": []
