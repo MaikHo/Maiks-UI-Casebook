@@ -32,6 +32,28 @@ The attached properties already existed in 12.2.1; Linux AT-SPI read them direct
 
 **Test idea for your own virtualized list:** First test the model and selection (for example, a different SelectedIndex after filtering), then the realized container after scrolling and recycling. For 1,000 logical items, explicitly supplied position 41 and size 1,000 should reach the peer, not 1 and the visible window’s size. When the values are unavailable, do not report a misleading set. Lastly test actual UIA or AT-SPI output and, separately, screen reader behavior on the target system. The original 12.2.2 tests cover positive and missing values, peer overrides and PropertyChanged for the attached properties. This is a source review, not our own 12.2.2 runtime or screen reader test. The existing example remains pinned to 12.2.1.
 
+## Scroll provider and changing control templates <!-- casebook:scroll-provider-template -->
+
+A list can genuinely scroll even when its `AutomationPeer` reports otherwise. The `ListBox` container manages selection; the `ScrollViewer` in the `ControlTemplate` manages the viewport. `ListBox.Scroll` is set from `PART_ScrollViewer` when the template is applied. `IScrollProvider` is a distinct automation interface, not `SelectedIndex` or the count of realized containers.
+
+In 12.2.1, `ItemsControlAutomationPeer` has a lazy `Scroller` property but its public scroll values and methods read the backing field directly, before it has been populated. From 12.2.2 those members use the property. The specialized `ListBoxAutomationPeer` obtains the provider from the actual scroll host and invalidates its cache when `ListBox.ScrollProperty` changes after a template replacement. An ItemsControl without such a host still reports that it cannot scroll. A missing provider before layout or `NoScroll = -1` therefore does not prove that the visual list cannot scroll.
+
+Our original Headless view (16 ListBoxItems at 25 layout units each, extent 400, viewport 120) creates the peer before applying the template and reuses it afterward. The available movement is 400 − 120 = 280. The following values were actually measured in both package versions:
+
+| Observation | Avalonia 12.2.1 | Avalonia 12.2.2 |
+| --- | --- | --- |
+| Provider before template | false / −1 | false / −1 |
+| After layout: `VerticallyScrollable` / percent | false / −1 | true / 0 |
+| `SetScrollPercent(ScrollPatternIdentifiers.NoScroll, 50)` → actual Y offset | 0 | 140 |
+| Direct `ScrollViewer.Offset = new Vector(0, 70)` → provider percent | −1 | 25 |
+| New template, same provider instance, 100% → new Y offset | 0 | 280 |
+
+The direct offset works in both versions. This separates working scroll geometry from broken automation forwarding. In 12.2.2, scrolling the new viewer leaves the old viewer's previous offset intact. When diagnosing a custom ControlTemplate, check the actual template part and measured extent/viewport first, then the provider before and after layout and template replacement, then actual assistive technology. Do not emulate scrolling by changing `SelectedIndex`. Our non-virtualized diagnostic template is deliberately not a replacement for a production template. This does not verify native input, UIA/AT-SPI output or screen readers.
+
+[Optional diagnostic with both locked projects and run commands](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/listbox-scroll-provider/README.md) · [ScrollViewer](https://maikho.github.io/Maiks-UI-Casebook/en/controls/scroll-viewer/)
+
+Original evidence: [12.2.1: ItemsControlAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Automation/Peers/ItemsControlAutomationPeer.cs#L9-L53) · [12.2.2: ItemsControlAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ItemsControlAutomationPeer.cs#L7-L37) · [12.2.2: ListBoxAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ListBoxAutomationPeer.cs#L6-L39) · [12.2.2: ScrollViewerAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/ScrollViewerAutomationPeer.cs#L48-L70) · [12.2.2: ListBox.OnApplyTemplate](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/ListBox.cs#L159-L163) · [12.2.2: original tests](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/ListBoxAutomationPeerTests.cs#L32-L108)
+
 ## Expected result <!-- casebook:expected-result -->
 
 The sample shows three sizes: Small, Medium, and Large. Select Medium and the text below the list becomes “Medium”. With no selection, it reads “No selection”.
