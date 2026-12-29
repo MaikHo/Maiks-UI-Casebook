@@ -58,6 +58,23 @@ Die [optionale Headless-Diagnose](https://github.com/MaikHo/Maiks-UI-Casebook/bl
 
 **Prüfgrenze:** Beide Pakete tatsächlich auf Linux x64 mit .NET 10 ausgeführt. Keine native Rad-/Touchpad-Eingabe, keine OS-Messung, keine Behauptung über logisches Scrollen oder horizontalen Shift-Pfad. Reguläres Beispiel weiterhin 12.2.1; keine neue Lieferabhängigkeit.
 
+## ScrollBar-Thumb: gezeichneter Streifen und Trefferfläche <!-- casebook:thumb-hit-area -->
+
+Eine schmale eingeklappte ScrollBar kann ausreichend Layoutplatz zum Ziehen haben, obwohl der sichtbare Streifen nur einen Teil davon belegt. `Thumb.Bounds` beschreibt das Layoutrechteck, nicht zwingend die transformierte Fläche für Zeigereingaben. Ein `RenderTransform` am gesamten Thumb kann dessen Trefferfläche ebenfalls verkleinern.
+
+- **Fluent2 in 12.2.1:** Die [vertikalen und horizontalen Template-Elemente](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Themes.Fluent2/Controls/ScrollBar.axaml#L316-L322) skalieren den Thumb selbst beim Einklappen (vertikal die X-, horizontal die Y-Achse).
+- **Fluent2 in 12.2.2:** Das [Template](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Themes.Fluent2/Controls/ScrollBar.axaml#L152-L185) lässt ein transparentes Panel in voller Größe bestehen und skaliert nur dessen inneren Border. Aufgeklappt wird die Transformation der Zeichnung entfernt. Die unsichtbare Fläche kann den Klick empfangen, obwohl der Streifen die Stelle nicht bedeckt. Das ist eine Theme-Korrektur, keine Änderung aller ScrollBar-Implementierungen. Die [Upstream-Regressionsprüfung](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Themes.UnitTests/Fluent2ScrollBarTests.cs) prüft beide Richtungen und 40 Layouteinheiten tatsächliche Thumb-Bewegung ab einem Punkt außerhalb des sichtbaren Streifens.
+
+Unsere [eigenständige Entwicklerdiagnose](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/thumb-hit-area/README.de.md) belegt das Prinzip mit realem Avalonia 12.2.1 Headless. Sie führt **nicht** das Fluent2-Theme aus. Der Thumb wird direkt in C# mit eigenem Template erzeugt. `Bounds` bleibt 18×90 (vertikal) beziehungsweise 90×18 (horizontal); die Zeichnung ist ein Drittel so dick. Je Richtung ergibt eine einzelne Ziehbewegung über 30 Layouteinheiten:
+
+| Klickpunkt und Template | DragStarted-Aufrufe | DragDelta auf der Ziehachse |
+| --- | ---: | ---: |
+| Unskalierte Mitte, ganzer Thumb transformiert | 0 | 0 |
+| Sichtbarer Streifen, ganzer Thumb transformiert | 1 | 30 |
+| Unskalierte Mitte, nur Zeichnung transformiert | 1 | 30 |
+
+Wenn eine eigene ScrollBar korrekt aussieht, aber Klicks verfehlt, prüfe zuerst Eingabegeometrie und verschachtelte Transformationen, nicht das ViewModel oder die Scrollberechnung. Im vorhandenen Beispiel bleibt die Scrollposition View-Zustand. Ein Thumb-Ziehereignis ist nicht der tatsächliche ScrollViewer-Offset; siehe die [Track-Diagnose](https://maikho.github.io/Maiks-UI-Casebook/de/controls/slider/#track-drag-timing). Der optionale Test besitzt keinen ScrollViewer, keine Animation, keinen Theme-Wechsel und keine native Eingabe; keine eigene 12.2.2-Laufzeit- oder Fluent2-Paketprüfung. Keine neue Lieferabhängigkeit.
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: ScrollViewer.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ScrollViewer.cs)
