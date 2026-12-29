@@ -36,11 +36,27 @@ When handling a wheel or touchpad event, distinguish three values:
 
 The [12.2.2 ScrollContentPresenter](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Presenters/ScrollContentPresenter.cs#L753-L797) uses the normalized value. Physical scrolling uses a factor of 50 in this source revision; for logical scrolling, the control supplies its own step size. As an arithmetic example, vertical `Delta.Y = -1` initially increases the physical offset by 50. Clamping to the overflowing content and optional snap points then determine the final position. This explains the source code, not a fixed contract across all versions or devices.
 
-In 12.2.1 the event already has `Delta`, but neither `PlatformDeltaInfo` nor `IsInertial`. In 12.2.2, `IsInertial` identifies momentum after the user lifts their fingers. For general UI code, use `Delta` as the input value; raw units and even sign conventions can differ across platforms. Never use a Windows raw value of 120 directly as a pixel offset on macOS, for example. The upstream test `Wheel_Event_Has_The_Platform_Delta_Info_Of_The_Raw_Event` demonstrates that these two distinct values survive event forwarding.
+In 12.2.1 the event already has `Delta`, but neither `PlatformDeltaInfo` nor `IsInertial`. In 12.2.2, `IsInertial` identifies momentum after the user lifts their fingers. For general UI code, use `Delta` as the input value; raw units and even sign conventions can differ across platforms. Never use a Windows raw value of 120 directly as a pixel offset on macOS, for example. The upstream test `Wheel_Event_Has_The_Platform_Delta_Info_Of_The_Raw_Event` demonstrates that the two distinct values survive the transition from the raw event to the pointer event.
 
 **Verification boundary:** The existing example and its headless evidence stay on Avalonia 12.2.1. The 12.2.2 notes come from the upstream source contract and its test, which we inspected but did not run ourselves. No upgrade or own native wheel/touchpad run on Windows, Linux or macOS.
 
 When the thumb jumps during a ScrollBar drag, consult the [Track drag and layout timing](https://maikho.github.io/Maiks-UI-Casebook/en/controls/slider/#track-drag-timing) diagnostic. A drag vector is not the scroll offset or an independent step.
+
+## Forwarding a wheel event over the ScrollBar <!-- casebook:scrollbar-wheel-forwarding -->
+
+A wheel event can originate over the ScrollBar template part rather than the content. In [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/ScrollBar.cs#L291-L309) and [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/ScrollBar.cs#L291-L313), when its template owner is a ScrollViewer with a presenter and the ScrollBar has a visual root, the ScrollBar marks the original unhandled event as `Handled`. It then creates a **new** `PointerWheelEventArgs` and raises it on the presenter. The pointer, root-relative position, timestamp, modifiers and `Delta` are passed on; 12.2.2 also passes `PlatformDeltaInfo` and `IsInertial`. `PointerPointProperties` are constructed anew. This is not forwarding the identical event object unchanged.
+
+| Observation | Avalonia 12.2.1 | Avalonia 12.2.2 |
+| --- | --- | --- |
+| Original event handled | yes | yes |
+| Same event object at presenter | no | no |
+| `Delta.Y` → physical `Offset.Y` in the probe | −1 → 50 | −1 → 50 |
+| Supplied raw metadata at presenter | API unavailable | `MacOS`, `Pixels`, −8, `IsInertial = true` |
+| Second pre-handled event | no additional presenter call | no additional presenter call |
+
+The [optional headless diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/scrollbar-wheel-forwarding/README.md) runs two actual locked package versions. The C# code builds a small ScrollViewer template from a presenter and a ScrollBar, with content 500 layout units high inside a 100-unit viewport, and checks the newly created event. The raw values are explicitly synthetic, not a macOS touchpad measurement. No ViewModel is needed: the focus is on the control event and layout state. In application code, use `Delta` for general movement, inspect raw metadata only for platform-specific diagnosis, and do not add the same scroll distance a second time in a ViewModel. Ordinary event handlers may skip already-handled events, and `Handled` alone is not proof that the content moved.
+
+**Verification boundary:** Both packages actually ran on Linux x64 with .NET 10. No native wheel/touchpad input or OS measurement, and no claim about logical scrolling or the horizontal Shift path. The regular example remains on 12.2.1; no new delivered dependency.
 
 ## Sources <!-- casebook:sources -->
 
@@ -52,3 +68,5 @@ When the thumb jumps during a ScrollBar drag, consult the [Track drag and layout
 - [Avalonia PointerWheelPlatformDeltaUnit.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/Raw/PointerWheelPlatformDeltaUnit.cs)
 - [Avalonia ScrollContentPresenter.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Presenters/ScrollContentPresenter.cs)
 - [Avalonia MouseDeviceTests.Gestures.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Input/MouseDeviceTests.Gestures.cs)
+- [Avalonia ScrollBar.cs (12.2.1)](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/ScrollBar.cs)
+- [Avalonia ScrollBar.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/ScrollBar.cs)
