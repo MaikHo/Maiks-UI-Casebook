@@ -14,6 +14,14 @@ A direct property registers an accessor to a CLR value. SetAndRaise updates a ba
 
 A styled property can have several competing values. In Avalonia 12.2.1 the order is Animation, LocalValue, StyleTrigger, Template, Style and Inherited. The metadata default applies when there is no effective value. A local assignment is not a neutral default: it can hide a setter. When ClearValue removes that local value, the still applicable style can take effect again.
 
+## SetCurrentValue retains the value source <!-- casebook:current-value -->
+
+When a control itself must change its visible value, an assignment through the CLR wrapper is not always appropriate: this wrapper calls SetValue and sets a local value. `SetCurrentValue(StatusBadge.CaptionProperty, "Temporary")` instead changes the effective value at its current priority without disconnecting the existing value source. It is neither a new default nor an extra priority level.
+
+The headless check extends the existing StatusBadge example without changing its XAML. A second StatusBadge instance supplies the text “Source” to the displayed badge through a OneWay binding. SetCurrentValue displays “Temporary” and length 9 while the source caption remains “Source”. When the source then changes to “Changed”, that text and length 7 appear. OnPropertyChanged still calculates CaptionLength. This demonstrates that this binding survives; it does not establish TwoWay source-update behavior.
+
+The current value is not a permanent lock against subsequent binding or style changes. SetCurrentValue is not a substitute for saving domain state in a ViewModel. To deliberately remove a local override, use ClearValue.
+
 ## Attached properties: the child carries the value <!-- casebook:attached-properties -->
 
 An attached property has a registering type and a host type. Grid defines Grid.Column, but the child carries the column position. Column definitions belong to the grid itself. Use a custom attached property when the information actually belongs on another object. For internal StatusBadge state, a direct property is sufficient here.
@@ -44,7 +52,7 @@ View: The style sets Caption and supplies the template. One instance uses the st
 
 ## Verification <!-- casebook:verification -->
 
-Avalonia 12.2.1: .NET build and Linux headless test. No native window test.
+Avalonia 12.2.1: .NET build and Linux headless test, including the described OneWay SetCurrentValue check and visible template values. No native window test.
 
 ## Sources <!-- casebook:sources -->
 
@@ -58,3 +66,6 @@ Avalonia 12.2.1: .NET build and Linux headless test. No native window test.
 - [ClearValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L130-L148>)
 - [Grid.ColumnProperty](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L2734-L2746>)
 - [ValueStore.GetValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L282-L310>)
+- [AvaloniaObject.SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L377-L422>)
+- [ValueStore: SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L235-L247>)
+- [ValueStore: priority and reevaluation](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L1204-L1224>)

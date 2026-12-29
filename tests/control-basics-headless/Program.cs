@@ -7,6 +7,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -158,6 +159,30 @@ Assert(local.Caption == "Local" && local.CaptionLength == 5, "Local override and
 Assert(Texts(fromStyle).Contains("10") && Texts(local).Contains("5"), "Direct values appear in the template");
 local.ClearValue(StatusBadge.CaptionProperty);
 Assert(local.Caption == "From style" && local.CaptionLength == 10 && Texts(local).Contains("10"), "Clearing local value restores the style and updates the template");
+// Bind the second badge to an independent source. A programmatic current value
+// changes the effective caption without disconnecting the OneWay binding.
+var captionSource = new StatusBadge { Caption = "Source" };
+using (local.Bind(StatusBadge.CaptionProperty, new ReflectionBinding(nameof(StatusBadge.Caption))
+       {
+           Source = captionSource,
+           Mode = BindingMode.OneWay
+       }))
+{
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Source" && local.CaptionLength == 6 && Texts(local).Contains("Source"),
+        "OneWay binding initially supplies the caption");
+    local.SetCurrentValue(StatusBadge.CaptionProperty, "Temporary");
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Temporary" && local.CaptionLength == 9 &&
+        Texts(local).Contains("Temporary") && Texts(local).Contains("9") && captionSource.Caption == "Source",
+        "SetCurrentValue changes the visible effective value without modifying the OneWay source");
+    captionSource.Caption = "Changed";
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Changed" && local.CaptionLength == 7 &&
+        Texts(local).Contains("Changed") && Texts(local).Contains("7"),
+        "The next source change replaces the current value through the still active binding");
+}
+Console.WriteLine("OK: Styled Property effective value, OneWay source and later binding update");
 window.Close();
 
 var narrow = ReadLayout(320);
