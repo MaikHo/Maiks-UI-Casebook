@@ -18,6 +18,26 @@ using ControlBasics;
 
 AppBuilder.Configure<SampleApp>().UseHeadless(new AvaloniaHeadlessPlatformOptions()).SetupWithoutStarting();
 
+// Optional version diagnosis: measure a real Fluent switch after a nested state change.
+if (args.Contains("--toggle-switch-reentrancy"))
+{
+    var probe = new ToggleSwitch { IsChecked = false, KnobTransitions = new Avalonia.Animation.Transitions() };
+    var probeWindow = Show(probe);
+    var track = probe.GetVisualDescendants().OfType<Panel>().Single(x => x.Name == "PART_SwitchKnob");
+    var knob = probe.GetVisualDescendants().OfType<Panel>().Single(x => x.Name == "PART_MovingKnobs");
+    Assert(track.Bounds.Width > 0 && Canvas.GetLeft(knob) == 0, "Reentrancy probe starts unchecked");
+    probe.IsCheckedChanged += (_, _) =>
+    {
+        if (probe.IsChecked == true)
+            probe.SetCurrentValue(ToggleSwitch.IsCheckedProperty, false);
+    };
+    probe.IsChecked = true;
+    Assert(probe.IsChecked == false && probe.Classes.Contains(":unchecked"), "Handler reverts the logical state");
+    Console.WriteLine($"State={probe.IsChecked}; Unchecked={probe.Classes.Contains(":unchecked")}; Left={Canvas.GetLeft(knob)}; Travel={track.Bounds.Width}");
+    probeWindow.Close();
+    return;
+}
+
 var nativeWindow = new NativePreviewWindow();
 nativeWindow.Show();
 nativeWindow.UpdateLayout();
@@ -297,26 +317,44 @@ Assert(picker.SelectedItem is null && profileDetail.Text == "No output profile s
 window.Close();
 
 var preview = new PreviewSwitchView();
+var switchControl = preview.FindControl<ToggleSwitch>("PreviewSwitch")!;
+// Check the final geometry, not an intermediate animation frame.
+switchControl.KnobTransitions = new Avalonia.Animation.Transitions();
 window = Show(preview);
 var switchModel = (PreviewSwitchViewModel)preview.DataContext!;
-var switchControl = preview.FindControl<ToggleSwitch>("PreviewSwitch")!;
 var switchStatus = preview.FindControl<TextBlock>("PreviewStatus")!;
+var switchTrack = switchControl.GetVisualDescendants().OfType<Panel>()
+    .Single(x => x.Name == "PART_SwitchKnob");
+var switchKnob = switchControl.GetVisualDescendants().OfType<Panel>()
+    .Single(x => x.Name == "PART_MovingKnobs");
+var switchTravel = switchTrack.Bounds.Width;
+Assert(switchTravel > 0, "The actual Fluent switch track has a nonzero travel");
 Assert(switchControl.IsChecked == false && !switchModel.PreviewEnabled &&
        switchStatus.Text == "Preview disabled in this window", "ToggleSwitch starts off");
+Assert(switchControl.Classes.Contains(":unchecked") && Canvas.GetLeft(switchKnob) == 0,
+    "Initial pseudo-class and final knob position agree with the unchecked state");
 Click(window, switchControl);
 Assert(switchControl.IsChecked == true && switchModel.PreviewEnabled &&
        switchStatus.Text == "Preview enabled in this window", "Turning on updates the view model and text");
+Assert(switchControl.Classes.Contains(":checked") && Canvas.GetLeft(switchKnob) == switchTravel,
+    "Actual click on updates the checked style and knob separately");
 Click(window, switchControl);
 Assert(switchControl.IsChecked == false && !switchModel.PreviewEnabled &&
        switchStatus.Text == "Preview disabled in this window", "Turning off updates the view model and text again");
+Assert(switchControl.Classes.Contains(":unchecked") && Canvas.GetLeft(switchKnob) == 0,
+    "Actual click off returns the knob and unchecked style");
 switchModel.PreviewEnabled = true;
 Dispatcher.UIThread.RunJobs();
 Assert(switchControl.IsChecked == true && switchStatus.Text == "Preview enabled in this window",
     "View model can turn the switch on");
+Assert(switchControl.Classes.Contains(":checked") && Canvas.GetLeft(switchKnob) == switchTravel,
+    "ViewModel-driven on updates the knob and checked style");
 switchModel.PreviewEnabled = false;
 Dispatcher.UIThread.RunJobs();
 Assert(switchControl.IsChecked == false && switchStatus.Text == "Preview disabled in this window",
     "View model can turn the switch off");
+Assert(switchControl.Classes.Contains(":unchecked") && Canvas.GetLeft(switchKnob) == 0,
+    "ViewModel-driven off updates the knob and unchecked style");
 window.Close();
 
 var displayName = new DisplayNameView();
