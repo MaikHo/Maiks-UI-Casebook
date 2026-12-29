@@ -79,5 +79,38 @@ RequireName("Blair");
 view.Close();
 Finish(pending);
 RequireName("Blair");
+// A separate synthetic Closing handler demonstrates what changes when a later
+// application adds a veto. The example itself does not install this handler.
+(view, pending) = Open("Blair");
+Change(view, "Vetoed result");
+var vetoCount = 0;
+view.Closing += (_, e) =>
+{
+    if (++vetoCount == 1) e.Cancel = true;
+};
+Click(view, "ConfirmButton");
+Dispatcher.UIThread.RunJobs();
+if (pending.IsCompleted || !view.IsVisible || vetoCount != 1)
+    throw new Exception("Closing veto must keep the dialog and its task pending.");
+RequireName("Blair");
+Click(view, "CancelButton"); // Calls parameterless Close().
+Finish(pending);
+RequireName("Vetoed result"); // In 12.2.1 the earlier Close(result) survives the veto.
+
+(view, pending) = Open("Vetoed result");
+Change(view, "Second vetoed result");
+vetoCount = 0;
+view.Closing += (_, e) =>
+{
+    if (++vetoCount == 1) e.Cancel = true;
+};
+Click(view, "ConfirmButton");
+Dispatcher.UIThread.RunJobs();
+if (pending.IsCompleted || !view.IsVisible || vetoCount != 1)
+    throw new Exception("Second closing veto must leave the result pending.");
+view.Close(null); // Explicit result reset; not a native title-bar close simulation.
+Finish(pending);
+RequireName("Vetoed result");
+
 owner.Close();
-Console.WriteLine("OK: dialog binding, no commit on cancel or close, validation, confirmed result, new draft");
+Console.WriteLine("OK: dialog binding, no commit on normal cancel/close, validation, confirmed result, new draft; two closing-veto cases");

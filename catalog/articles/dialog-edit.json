@@ -10,7 +10,9 @@
       "dialog",
       "binding",
       "mvvm",
-      "validation"
+      "validation",
+      "closing",
+      "dialog-result"
     ],
     "versions": {
       "avalonia": "12.2.1",
