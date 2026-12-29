@@ -28,6 +28,21 @@ A useful regression check captures a red area, changes it to green and renders a
 
 The form example below stays on 12.2.1; its existing bounds check is not a pixel test. The 12.2.2 findings come from comparing the [previous source](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Headless/Avalonia.Headless/HeadlessWindowImpl.cs#L232-L260) and the [updated implementation](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Headless/Avalonia.Headless/HeadlessWindowImpl.cs#L240-L311) with the upstream tests above. These new runtime tests were not independently executed in the Casebook.
 
+## LayoutTransformControl: child measurement and pixel rounding <!-- casebook:layout-transform-rounding -->
+
+For a zoomable HMI display, distinguish three cases. A `RenderTransform` changes the rendering, not the space requested during layout. A [Viewbox](https://maikho.github.io/Maiks-UI-Casebook/en/controls/viewbox/) scales its content to fit its frame. A `LayoutTransformControl`, by contrast, accounts for an explicit transformation (such as a `ScaleTransform`) when calculating layout space. It maps the available area back into the child's coordinates, measures the child there, and calculates the transformed space required from the child's desired size.
+
+**Worked calculation:** The outer area is 1000 × 700 logical units; a uniform layout scale of 1.3 initially gives the child 1000 / 1.3 ≈ 769.23 and 700 / 1.3 ≈ 538.46 units. Layout scale and display DPI are separate factors. With layout rounding enabled on the child and a display scaling factor of 1, rounding up to device pixels gives 770 × 539. At a display scaling factor of 1.25, the calculated result is 769.6 × 539.2 logical units instead (per axis: multiply by the DPI factor, round up, then divide back). These are calculated values, not measured window sizes.
+
+| Version | Behaviour in LayoutTransformControl |
+| --- | --- |
+| 12.2.1 | The inverse-transformed measure size is passed to the child without rounding. The later arrange size may be larger due to layout rounding. |
+| 12.2.2 | The measure size is rounded up when rounding is enabled on the **child**. The comparison with `DesiredSize` also uses the rounded available size. Growth caused solely by rounding therefore does not trigger an additional expansion and recentering of the working area. |
+
+The rounding helper uses `child.UseLayoutRounding` and the child's layout-root scale (1.0 without a root); when rounding is disabled the size remains unchanged. Do not blindly impose a fixed pixel size on the outer container or disable rounding across the application. When text wraps, content is clipped unexpectedly or zooming shifts it, first observe the available measure size, `DesiredSize`, arrange size and display scaling separately.
+
+The [original tests for #22718](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/LayoutTransformControlTests.cs#L346-L405) compare the actual measure and arrange sizes passed to a probe at 1.3, 1.15 and 0.85, and also exercise different rounding settings on the container and child. This is not a guarantee of identical rendered pixels or every possible layout. Evidence: [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/LayoutTransformControl.cs#L62-L145), [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/LayoutTransformControl.cs#L63-L149), [child rounding](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/LayoutTransformControl.cs#L248-L258), [DPI rounding helper](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Layout/LayoutHelper.cs#L138-L163). These version statements come from source review; the form example is unchanged and the Casebook has not independently executed those upstream tests.
+
 ## Expected result <!-- casebook:expected-result -->
 
 Open the Layout tab. Name and Notes share a column on the left. Widen the window: the text field on the right grows but the left column does not. The notes stay stacked below. You can edit the field, but nothing is saved.
