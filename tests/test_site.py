@@ -168,11 +168,13 @@ class BuildTests(unittest.TestCase):
                                       "lang": other, "hreflang": other}), page.tags)
                 self.assertIn(("a", {"href": builder.current_release("../software/"),
                                       "aria-current": "page"}), page.tags)
-                for anchor in ("avalonia", "solitaire", "changelog-generator"):
+                for anchor in ("avalonia", "solitaire", "changelog-generator", "avalonia-labs-notifications"):
                     self.assertIn(("h2", {"id": anchor}), page.tags)
                     self.assertIn(("a", {"href": f"#{anchor}"}), page.tags)
                 self.assertIn(("a", {"href": "https://www.nuget.org/packages/Avalonia/12.2.1"}), page.tags)
                 self.assertIn(("a", {"href": "https://github.com/AvaloniaUI/Solitaire"}), page.tags)
+                self.assertIn(("a", {"href": "https://www.nuget.org/packages/Avalonia.Labs.Notifications/12.2.0"}), page.tags)
+                self.assertIn(("a", {"href": "https://api.nuget.org/v3-flatcontainer/avalonia.labs.notifications/12.2.0/avalonia.labs.notifications.nuspec"}), page.tags)
                 self.assertIn(("a", {"href": "https://github.com/grokys/changelog-generator"}), page.tags)
                 self.assertIn(("a", {"href": "https://github.com/grokys/changelog-generator/blob/a27a78f4184a95cf8875c5b989b55d764031521c/changelog-generator.cs"}), page.tags)
                 search = Page(self.out / lang / "search" / "index.html")
@@ -290,7 +292,15 @@ class BuildTests(unittest.TestCase):
                 url = urlsplit(href)
                 if url.netloc:
                     self.assertEqual(url.scheme, "https")
-                    self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io", "www.nuget.org", "pypi.org"})
+                    # Explicit public source references for the notification release comparison.
+                    # Do not broaden the allowed host set to arbitrary paths or active content.
+                    extra_references = {
+                        "https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter",
+                        "https://learn.microsoft.com/en-us/uwp/api/windows.ui.notifications.toastnotification.expirationtime",
+                        "https://api.nuget.org/v3-flatcontainer/avalonia.labs.notifications/12.2.0/avalonia.labs.notifications.nuspec",
+                    }
+                    if href not in extra_references:
+                        self.assertIn(url.netloc, {"github.com", "docs.avaloniaui.net", "maikho.github.io", "modelcontextprotocol.io", "www.nuget.org", "pypi.org"})
                     if url.netloc == "pypi.org":
                         # Only a pinned, public package reference; not a script or an arbitrary PyPI route.
                         self.assertRegex(url.path, r"^/project/[A-Za-z0-9._-]+/[A-Za-z0-9._+-]+/$")
