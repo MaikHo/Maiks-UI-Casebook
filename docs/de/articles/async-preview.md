@@ -22,9 +22,23 @@ Vom Repository-Stamm aus `dotnet run --project examples/control-basics` starten 
 
 [Beispielprojekt und Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Async bedeutet nicht Hintergrund-Thread <!-- casebook:async-thread -->
+
+Der Button startet `StartAsync` auf dem UI-Thread. Auch der Aufruf von `load(option, request.Token)` beginnt dort. `ConfigureAwait(false)` verzichtet darauf, die Fortsetzung an den erfassten Kontext zu binden; es verschiebt weder den Loader-Aufruf noch garantiert es einen Threadwechsel. Liefert der Loader sofort einen bereits abgeschlossenen Task, kann der Code nach dem ersten `await` direkt auf dem UI-Thread weiterlaufen. Auch `Ready` bedeutet nur, dass der aktuelle Loader erfolgreich war, nicht dass bereits ein Bildschirmbild gerendert wurde.
+
+| Situation | Was im Beispiel gilt |
+| --- | --- |
+| Asynchrones Warten auf Datei oder Netzwerk | Einen wirklich asynchronen Dienst awaiten; das Demo-`Task.Delay` simuliert nur das Warten. |
+| Teure CPU-Arbeit, etwa große Bildberechnung | Ausdrücklich auf einem Worker ausführen, etwa mit `Task.Run` und kooperativem Abbruch. Keine Controls oder UI-gebundenen Zustände dort verändern. |
+| Neues Ergebnis oder Fehler einer alten Anfrage | Erst im Dispatcher-Callback prüfen, ob diese Anfrage noch aktiv ist. Zwischen Queue-Eintrag und Ausführung kann eine neue Anfrage begonnen haben. |
+
+`Cancel()` ist zudem kein Warten auf das Ende des Loaders. Registrierte Cancellation-Callbacks können synchron auf dem aufrufenden Thread ausgeführt werden. Im Demo-Aufbau sollten sie daher kurz bleiben, nicht werfen und keine reentranten Start-/Cancel-Aktionen auslösen. Eine teure oder fehlerhafte Cancellation-Implementierung wäre eine zusätzliche Produktanforderung, die dieses Lehrbeispiel nicht abdeckt.
+
+Versionsbezug: [Avalonia 12.2.1: Dispatcher.InvokeAsync](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Threading/Dispatcher.Invoke.cs), [.NET 10.0.0: TaskAwaiter](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/TaskAwaiter.cs), [.NET 10.0.0: CancellationTokenSource](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs).
+
 ## Was der Test abdeckt <!-- casebook:verification -->
 
-Der Headless-Test klickt die echten Buttons. Er hält A gezielt an, bricht ab, lässt B zuerst liefern und schließt erst danach A ab. Der Fake-Loader ignoriert das Abbruchsignal absichtlich. Der Test wartet auf beide abgeschlossenen Tasks und prüft, dass B sichtbar bleibt. Fehler und kooperativer Abbruch erscheinen ebenfalls nicht als fertige Vorschau. Die Reihenfolge kommt aus kontrollierten Tasks, nicht aus Wartezeiten. Kein Test nativer Fenster oder Screenreader.
+Der Headless-Test klickt die echten Buttons. Er hält A gezielt an, bricht ab, lässt B zuerst liefern und schließt erst danach A ab. Der Fake-Loader ignoriert das Abbruchsignal absichtlich. Der Test wartet auf beide abgeschlossenen Tasks und prüft, dass B sichtbar bleibt. Fehler und kooperativer Abbruch erscheinen ebenfalls nicht als fertige Vorschau. Die Reihenfolge kommt aus kontrollierten Tasks, nicht aus Wartezeiten. Kein Test nativer Fenster oder Screenreader. Zusätzlich ersetzen zwei echte Button-Klicks A direkt durch B, ohne vorher Cancel zu klicken; ein späterer Fehler von A darf B nicht überschreiben. Ein sofort abgeschlossener Loader prüft außerdem den UI-Thread beim Aufruf und die sichtbare erfolgreiche Vorschau.
 
 ## Quellen <!-- casebook:sources -->
 
