@@ -14,6 +14,14 @@ Eine Direct Property registriert einen Zugriff auf einen CLR-Wert. SetAndRaise a
 
 Bei einer Styled Property kommen mehrere Werte infrage. In Avalonia 12.2.1 steht Animation vor LocalValue, danach folgen StyleTrigger, Template, Style und Inherited. Der Standardwert aus den Metadaten greift, wenn kein wirksamer Wert gefunden wird. Eine lokale Zuweisung ist deshalb kein neutraler Standard: Sie kann einen Setter verdecken. Entfernt ClearValue diesen lokalen Wert, kommt der weiterhin passende Style wieder zum Zug.
 
+## SetCurrentValue behält die Wertquelle <!-- casebook:current-value -->
+
+Wenn ein Control selbst einen sichtbaren Wert ändern muss, ist eine Zuweisung über den CLR-Wrapper nicht immer passend: Sie ruft hier SetValue auf und setzt einen lokalen Wert. `SetCurrentValue(StatusBadge.CaptionProperty, "Temporary")` ändert dagegen den effektiven Wert bei der aktuellen Priorität, ohne die bestehende Wertquelle abzuschalten. Es ist weder ein neuer Standardwert noch ein eigener Prioritätsrang.
+
+Der Headless-Prüffall ergänzt das bestehende StatusBadge-Beispiel, ohne dessen XAML zu verändern. Eine zweite StatusBadge-Instanz liefert über ein OneWay-Binding den Text „Source“ an das angezeigte Badge. SetCurrentValue zeigt „Temporary“ mitsamt Länge 9 an, während der Quelltext „Source“ bleibt. Ändert sich die Quelle anschließend auf „Changed“, erscheinen dieser Text und Länge 7. CaptionLength wird weiterhin von OnPropertyChanged berechnet. Das belegt den Fortbestand dieser Bindung, nicht das Verhalten eines TwoWay-Quellupdates.
+
+Der aktuelle Wert ist keine dauerhafte Sperre gegen weitere Bindungs- oder Style-Änderungen. SetCurrentValue ist auch kein Ersatz für einen fachlichen Speichervorgang im ViewModel. Soll ein lokaler Override bewusst entfernt werden, bleibt ClearValue die passende Operation.
+
 ## Attached Properties: Der Wert gehört zum Kind <!-- casebook:attached-properties -->
 
 Eine Attached Property hat einen registrierenden Typ und einen Host-Typ. Grid.Column wird vom Grid definiert, steht aber am Kind, das die Spaltenposition trägt. Am Grid selbst stellst du die Spaltendefinitionen ein. Beim eigenen Control solltest du eine Attached Property nur dann einführen, wenn die Information wirklich auf anderen Objekten stehen soll. Für den internen Zustand des StatusBadge genügt hier die Direct Property.
@@ -44,7 +52,7 @@ View: Der Style setzt Caption und liefert das Template. Eine Instanz übernimmt 
 
 ## Prüfnachweis <!-- casebook:verification -->
 
-Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
+Avalonia 12.2.1: .NET-Build und Linux-Headless-Test, einschließlich des beschriebenen OneWay-Prüffalls mit SetCurrentValue und sichtbaren Template-Werten. Kein nativer Fenstertest.
 
 ## Quellen <!-- casebook:sources -->
 
@@ -58,3 +66,6 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test. Kein nativer Fenstertest.
 - [ClearValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L130-L148>)
 - [Grid.ColumnProperty](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Grid.cs#L2734-L2746>)
 - [ValueStore.GetValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L282-L310>)
+- [AvaloniaObject.SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L377-L422>)
+- [ValueStore: SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L235-L247>)
+- [ValueStore: priority and reevaluation](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L1204-L1224>)
