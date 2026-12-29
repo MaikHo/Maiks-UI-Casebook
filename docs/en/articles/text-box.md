@@ -36,6 +36,33 @@ Avalonia 12.2.2 now distinguishes identical text using an exact comparison: an i
 
 When investigating, first distinguish an echoed value from an actual change (for example, normalization in a property setter). This fix covers identical echoes only; it does not promise to preserve history across arbitrary external replacements. The Casebook example remains on 12.2.1 and does not demonstrate this binding. This is a versioned source finding backed by an upstream test, not a test independently executed here.
 
+## Password fields: masking and the accessibility role are different <!-- casebook:password-accessibility -->
+
+A password field is still a `TextBox`. `PasswordChar` sets the mask character; `RevealPassword` disables the visible mask. The actual value remains in `Text`. Never put real passwords in diagnostic logs or example files.
+
+In 12.2.1 the [TextBoxAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Automation/Peers/TextBoxAutomationPeer.cs) returns a masked value with one character per UTF-16 code unit. That is not a separate password-field classification. From 12.2.2 the [peer](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/TextBoxAutomationPeer.cs) also returns `IsPassword()` and raises its property change only when the masking state actually changes.
+
+For the synthetic test string A1B2:
+
+| PasswordChar | RevealPassword | Peer value (both versions) | IsPassword() from 12.2.2 |
+| --- | --- | --- | --- |
+| unset | false | A1B2 | false |
+| `*` | false | `****` | true |
+| `*` | true | A1B2 | false |
+
+The combination of a non-default mask character and disabled reveal determines the role, not the content or control name. The peer value is not identical to the platform accessibility output:
+
+| Platform | Change from 12.2.2 |
+| --- | --- |
+| Windows (Win32 UIA) | [IsPassword property](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs); the [value getter](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.Value.cs) returns an empty string while masked, rather than the mask characters returned in [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.Value.cs). |
+| macOS | [Secure Text Field subrole](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/native/Avalonia.Native/src/OSX/automation.mm); this does not universally remove access to the peer value. |
+| Linux (AT-SPI) | [PasswordText instead of Entry](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.RoleMapping.cs) for a masked edit control. |
+| Android | [password flag](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Android/Avalonia.Android/AvaloniaAccessHelper.cs) and [empty node text with label as hint](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Android/Avalonia.Android/Automation/ValueNodeInfoProvider.cs) while masked. |
+
+For a custom password entry, first verify that the correct TextBox peer exists and the role changes when revealing or hiding the text. Then inspect the actual platform accessibility tree and screen reader with a synthetic string only. Do not log real credentials or secrets. A masked peer value can still disclose length; this classification is neither encryption nor a guarantee against all access to `Text`.
+
+The upstream tests for [peer and state changes](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/TextBoxAutomationPeerTests.cs), [AT-SPI roles](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs) and [Win32 property and value](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs) support this versioned source finding ([PR #23190](https://github.com/AvaloniaUI/Avalonia/pull/23190)). The table describes the source contract, not an independent native measurement. The unchanged Control Basics example uses 12.2.1 and does not contain a password field; the upstream tests were not run here.
+
 ## Sources <!-- casebook:sources -->
 
 Avalonia 12.2.1: [TextBox](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs).

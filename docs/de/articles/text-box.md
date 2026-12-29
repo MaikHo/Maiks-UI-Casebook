@@ -36,6 +36,33 @@ Avalonia 12.2.2 unterscheidet hier anhand des exakten Textvergleichs: Ein identi
 
 Bei der Fehlersuche also zunächst prüfen, ob der gebundene Wert nur zurückgemeldet oder tatsächlich verändert wird (etwa durch Normalisierung im Setter). Die Korrektur betrifft nur das identische Echo; sie verspricht keine unveränderte Historie für beliebige externe Textänderungen. Das Casebook-Beispiel bleibt auf 12.2.1 und demonstriert diese Bindung nicht. Der Befund stammt aus dem Versionsvergleich und dem Upstream-Test; dieser Test wurde hier nicht selbst ausgeführt.
 
+## Passwortfelder: Maskierung ist nicht dieselbe Information wie die Accessibility-Rolle <!-- casebook:password-accessibility -->
+
+Ein Passwortfeld besteht weiterhin aus einem `TextBox`. `PasswordChar` legt das Maskierungszeichen fest; `RevealPassword` schaltet die sichtbare Maskierung ab. Der tatsächliche Wert bleibt in `Text`. Deshalb dürfen echte Passwörter weder in Diagnoseprotokolle noch in Beispieldateien gelangen.
+
+In 12.2.1 liefert der [TextBoxAutomationPeer](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Automation/Peers/TextBoxAutomationPeer.cs) einen maskierten Wert mit einem Zeichen pro UTF-16-Codeeinheit. Das ist keine gesonderte Kennzeichnung als Passwortfeld. Ab 12.2.2 gibt der [Peer](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Automation/Peers/TextBoxAutomationPeer.cs) zusätzlich `IsPassword()` zurück und meldet eine Änderung dieser Eigenschaft nur, wenn sich der Maskierungszustand tatsächlich ändert.
+
+Mit dem ausschließlich künstlichen Testtext A1B2:
+
+| PasswordChar | RevealPassword | Peer-Value (beide Versionen) | IsPassword() ab 12.2.2 |
+| --- | --- | --- | --- |
+| nicht gesetzt | false | A1B2 | false |
+| `*` | false | `****` | true |
+| `*` | true | A1B2 | false |
+
+Die Kombination aus nicht leerem Maskierungszeichen und deaktiviertem Reveal bestimmt die Rolle, nicht der Inhalt oder der Name des Controls. Der Peer-Wert ist nicht gleich der plattformspezifischen Accessibility-Ausgabe:
+
+| Plattform | Änderung ab 12.2.2 |
+| --- | --- |
+| Windows (Win32 UIA) | [IsPassword-Eigenschaft](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs); der [Value-Getter](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Windows/Avalonia.Win32.Automation/AutomationNode.Value.cs) liefert bei Maskierung eine leere Zeichenfolge statt der Sternchen aus [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.Value.cs). |
+| macOS | [Secure Text Field-Subrole](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/native/Avalonia.Native/src/OSX/automation.mm); der Value-Zugriff über den Peer wird dadurch nicht pauschal entfernt. |
+| Linux (AT-SPI) | [PasswordText statt Entry](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.RoleMapping.cs) bei maskiertem Edit-Control. |
+| Android | [Password-Kennzeichen](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Android/Avalonia.Android/AvaloniaAccessHelper.cs) und [leerer Node-Text mit Label als Hint](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Android/Avalonia.Android/Automation/ValueNodeInfoProvider.cs) bei Maskierung. |
+
+Bei einer eigenen Passwort-Eingabe zuerst prüfen, ob der passende TextBox-Peer vorhanden ist und ob beim Umschalten der Anzeige die Rolle wie erwartet wechselt. Anschließend auf der tatsächlichen Zielplattform mit einer künstlichen Zeichenfolge den Accessibility-Baum sowie Screenreader-Verhalten prüfen. Keine echten Zugangsdaten und keine Geheimnisse in Logs verwenden. Ein maskierter Peer-Value kann weiterhin die Länge verraten; die Kennzeichnung ist weder Verschlüsselung noch eine Garantie gegen jeden Zugriff auf `Text`.
+
+Die Originaltests für [Peer und Zustandswechsel](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/TextBoxAutomationPeerTests.cs), [AT-SPI-Rollen](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs) und [Win32-Property und Value](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs) stützen den Versionsbefund ([PR #23190](https://github.com/AvaloniaUI/Avalonia/pull/23190)). Die Tabelle beschreibt den Quellvertrag, keine eigene native Messung. Das unveränderte Control-Basics-Beispiel nutzt 12.2.1 und enthält kein Passwortfeld; die Upstream-Tests wurden hier nicht selbst ausgeführt.
+
 ## Quellen <!-- casebook:sources -->
 
 Avalonia 12.2.1: [TextBox](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs).
