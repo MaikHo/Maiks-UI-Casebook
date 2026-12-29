@@ -26,6 +26,28 @@ Avalonia uses this repository to explore new layouts and controls. APIs may chan
 
 [Reviewed source](https://github.com/AvaloniaUI/Avalonia.Labs/blob/8707493da327e8dccd57bddee2478be66cfc7edb/README.md)
 
+## Avalonia.Labs.Notifications
+
+**NuGet package · platform-specific system notifications · declared MIT**
+
+The application configures a platform-specific manager with `WithAppNotifications`. The catalog sample binds XAML buttons to ViewModel methods: `NativeNotificationManager.Current` provides the manager, `CreateNotification` creates a notification, `Show` hands it to the platform, and `NotificationCompleted` reports distinct user actions (reply, action selection, activation or dismissal). Showing a notification does not prove delivery or task completion. On Apple platforms initialization requires a bundle ID; permissions and system behavior need separate verification.
+
+**Version boundary (29 December 2026):** The official NuGet index lists 12.2.0; its manifest declares MIT, Avalonia 12.1.0 or later and Tmds.DBus.Protocol 0.94.1 or later for net8.0. It identifies release commit `6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b`. The reviewed main revision `22a3085a62caaa8d331ce79e5e57153c14a1e83d` contains 13 additional commits (13 ahead, 0 behind); the following corrections are **not present** in the compared release source files.
+
+| Behavior | 12.2.0 release source | Later main source |
+| --- | --- | --- |
+| Several notifications while Apple permission is pending | Each Show call requests authorization separately. | Reuses the pending authorization task. |
+| Dismissal | The default category is added on demand during CreateNotification. | Ensures the category before registration, sets CustomDismissAction and reports dismissal separately. |
+| Closing / expiration | Removes pending Apple requests only. | Removes pending and already delivered notifications; Close also removes the local entry. |
+| Unicode reply | CFString fallback uses UTF-16 length as the UTF-8 byte budget. | Copies UTF-16 code units directly. |
+| Windows expiration | Expiration exists but is not passed to the toast. | Sets expiration; still shows the toast if setting it fails. |
+
+The Apple implementation still starts adding the request without awaiting it; `ActiveNotifications` is the manager's local collection, not a confirmed delivery status. The [Apple system contract](https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter) distinguishes pending and delivered notifications; [Microsoft's ExpirationTime](https://learn.microsoft.com/en-us/uwp/api/windows.ui.notifications.toastnotification.expirationtime) is an expiration time, not an acknowledgement mechanism.
+
+[NuGet 12.2.0](https://www.nuget.org/packages/Avalonia.Labs.Notifications/12.2.0) · [Package manifest](https://api.nuget.org/v3-flatcontainer/avalonia.labs.notifications/12.2.0/avalonia.labs.notifications.nuspec) · [MIT source license](https://github.com/AvaloniaUI/Avalonia.Labs/blob/6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b/LICENSE) · [Release–main comparison](https://github.com/AvaloniaUI/Avalonia.Labs/compare/6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b...22a3085a62caaa8d331ce79e5e57153c14a1e83d) · [AppBuilder](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/src/Avalonia.Labs.Notifications/AppBuilderExtensions.cs) · [XAML view](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/samples/Avalonia.Labs.Catalog/Views/NativeNotifications.axaml) · [ViewModel](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/samples/Avalonia.Labs.Catalog/ViewModels/NativeNotificationsViewModel.cs)
+
+**Verification limits:** Source and NuGet manifest reviewed; no package installed, no third-party source or assets adopted, no transitive distribution-license review or native run. Do not treat later main-source changes as verified capabilities of the published package.
+
 ## Avalonia.Controls.WebView
 
 **NuGet package · platform dependent**

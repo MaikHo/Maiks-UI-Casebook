@@ -26,6 +26,28 @@ Avalonia erprobt hier unter anderem neue Layouts und Controls. Die APIs können 
 
 [Geprüfter Quellstand](https://github.com/AvaloniaUI/Avalonia.Labs/blob/8707493da327e8dccd57bddee2478be66cfc7edb/README.md)
 
+## Avalonia.Labs.Notifications
+
+**NuGet-Paket · plattformabhängige Systembenachrichtigungen · MIT deklariert**
+
+Mit `WithAppNotifications` richtet die Anwendung einen zur Plattform passenden Manager ein. Das Katalogbeispiel verbindet Buttons in XAML mit Methoden im ViewModel: `NativeNotificationManager.Current` liefert den Manager, `CreateNotification` erzeugt eine Meldung, `Show` reicht sie an die Plattform weiter und `NotificationCompleted` meldet unterschiedliche Benutzeraktionen (Antwort, Auswahl, Aktivierung oder Wegwischen). Die Anzeige einer Meldung ist kein Nachweis ihrer Zustellung oder fachlichen Bearbeitung. Auf Apple-Plattformen benötigt die Initialisierung eine Bundle-ID; die Berechtigung und das Systemverhalten müssen separat geprüft werden.
+
+**Versionsgrenze (29.12.2026):** Der offizielle NuGet-Index führt 12.2.0; dessen Manifest nennt MIT, Avalonia ab 12.1.0 und für net8.0 Tmds.DBus.Protocol ab 0.94.1. Es nennt den Release-Commit `6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b`. Der geprüfte Main-Stand `22a3085a62caaa8d331ce79e5e57153c14a1e83d` enthält 13 zusätzliche Commits gegenüber dem Release (13 voraus, 0 zurück); folgende Korrekturen sind in den verglichenen Release-Quelldateien **noch nicht vorhanden**.
+
+| Verhalten | Release-Quellstand 12.2.0 | Späterer Main-Quellstand |
+| --- | --- | --- |
+| Mehrere Meldungen bei offener Apple-Berechtigungsabfrage | Jeder Show-Aufruf fragt separat an. | Eine ausstehende Berechtigungsaufgabe wird wiederverwendet. |
+| Wegwischen | Default-Kategorie wird bei Bedarf erst in CreateNotification ergänzt. | Kategorie vor Registrierung bereitstellen, CustomDismissAction setzen und Wegwischen getrennt melden. |
+| Schließen / Ablauf | Nur ausstehende Apple-Anfragen werden entfernt. | Ausstehende und bereits ausgelieferte Meldungen werden entfernt; Close entfernt auch den lokalen Eintrag. |
+| Unicode-Antwort | Im CFString-Fallback wird UTF-16-Länge als UTF-8-Bytebudget verwendet. | UTF-16-Codeeinheiten werden direkt kopiert. |
+| Windows-Ablaufzeit | Expiration ist vorhanden, aber nicht an den Toast übergeben. | Ablaufzeit wird gesetzt; bei Fehler wird trotzdem angezeigt. |
+
+Die Apple-Implementierung startet das Hinzufügen weiterhin ohne Await; `ActiveNotifications` ist die lokale Manager-Liste, kein belegter Zustellstatus. Der [Apple-Systemvertrag](https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter) unterscheidet ausstehende und ausgelieferte Benachrichtigungen; [Microsofts ExpirationTime](https://learn.microsoft.com/en-us/uwp/api/windows.ui.notifications.toastnotification.expirationtime) bezeichnet eine Ablaufzeit, nicht einen Bestätigungsmechanismus.
+
+[NuGet 12.2.0](https://www.nuget.org/packages/Avalonia.Labs.Notifications/12.2.0) · [Paketmanifest](https://api.nuget.org/v3-flatcontainer/avalonia.labs.notifications/12.2.0/avalonia.labs.notifications.nuspec) · [MIT-Quelllizenz](https://github.com/AvaloniaUI/Avalonia.Labs/blob/6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b/LICENSE) · [Release–Main-Vergleich](https://github.com/AvaloniaUI/Avalonia.Labs/compare/6f7ec1eb12ff25a3ead5c7bfe3a3c8bfde52748b...22a3085a62caaa8d331ce79e5e57153c14a1e83d) · [AppBuilder](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/src/Avalonia.Labs.Notifications/AppBuilderExtensions.cs) · [XAML-Ansicht](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/samples/Avalonia.Labs.Catalog/Views/NativeNotifications.axaml) · [ViewModel](https://github.com/AvaloniaUI/Avalonia.Labs/blob/22a3085a62caaa8d331ce79e5e57153c14a1e83d/samples/Avalonia.Labs.Catalog/ViewModels/NativeNotificationsViewModel.cs)
+
+**Prüfgrenze:** Quelltexte und NuGet-Manifest geprüft, kein Paket installiert, keine Fremddateien/Assets übernommen, keine transitive Lieferlizenzprüfung oder native Ausführung. Änderungen im späteren Main-Quellstand nicht als nachgewiesene Fähigkeiten des veröffentlichten Pakets ausgeben.
+
 ## Avalonia.Controls.WebView
 
 **NuGet-Paket · plattformabhängig**
