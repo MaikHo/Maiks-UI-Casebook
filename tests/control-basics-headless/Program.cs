@@ -533,6 +533,37 @@ Click(window, cancel);
 pendingPreviews[3].Result.SetCanceled();
 FinishOnUi(canceled);
 Assert(previewStatus.Text == "Canceled" && previewResult.Text == "", "Cooperative cancellation is not a ready preview");
+// A second Start also invalidates the first request, without a separate Cancel click.
+Click(window, startA);
+var superseded = asyncPreview.LastRequest;
+Click(window, startB);
+var replacement = asyncPreview.LastRequest;
+Assert(pendingPreviews.Count == 6 && pendingPreviews[4].Token.IsCancellationRequested
+    && previewStatus.Text == "Loading B", "B directly supersedes A and signals cancellation");
+pendingPreviews[5].Result.SetResult("Replacement B");
+FinishOnUi(replacement);
+Assert(previewStatus.Text == "Ready" && previewResult.Text == "Replacement B",
+    "Replacement B publishes");
+pendingPreviews[4].Result.SetException(new InvalidOperationException("Synthetic late failure"));
+FinishOnUi(superseded);
+Assert(previewStatus.Text == "Ready" && previewResult.Text == "Replacement B",
+    "A late failure cannot overwrite the replacement");
+window.Close();
+
+// A completed Task is legal and does not require the loader to start on a worker.
+bool immediateLoaderOnUi = false;
+var immediatePreview = new AsyncPreviewView((option, token) =>
+{
+    immediateLoaderOnUi = Dispatcher.UIThread.CheckAccess();
+    return Task.FromResult("Immediate " + option);
+});
+window = Show(immediatePreview);
+Click(window, immediatePreview.FindControl<Button>("PreviewA")!);
+FinishOnUi(immediatePreview.LastRequest);
+Assert(immediateLoaderOnUi
+    && immediatePreview.FindControl<TextBlock>("PreviewStatusText")!.Text == "Ready"
+    && immediatePreview.FindControl<TextBlock>("PreviewResultText")!.Text == "Immediate A",
+    "Already completed loader begins on UI thread and publishes its current result");
 window.Close();
 
 var detailsView = new DetailsView();
