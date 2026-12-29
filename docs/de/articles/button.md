@@ -70,6 +70,8 @@ Das ist kein Wechsel der Capture. Der Cursor folgt während der Capture weiterhi
 
 Bei eigener Drag-Logik: Verfolge den eingefangenen Pointer und beende bzw. verwerfe den Entwurf passend zu `PointerReleased` oder `PointerCaptureLost`. Ein `PointerExited` oder ein falsches `IsPointerOver` allein ist kein Nachweis dafür, dass der Drag beendet wurde. Vor einer fachlichen Übernahme müssen die dafür vorgesehenen Bedingungen separat erfüllt sein. Siehe auch [Slider: Pointer Capture beim Ziehen](https://maikho.github.io/Maiks-UI-Casebook/de/controls/slider/#pointer-drag).
 
+Wenn ein Button eine externe Adresse automatisch öffnen soll, siehe [HyperlinkButton: Click und Launcher unterscheiden](https://maikho.github.io/Maiks-UI-Casebook/de/controls/hyperlink-button/#click-vs-launch).
+
 ## Prüfnachweis <!-- casebook:verification -->
 
 Avalonia 12.2.1: Linux-Headless-Test prüft regulären Command und dass ein behandeltes Click-Ereignis ihn nicht nochmals ausführt. Flyout, Fokus, Themes und native Fenster wurden dabei nicht geprüft.

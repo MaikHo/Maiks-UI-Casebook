@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.HelpLinkView">
+    <StackPanel Spacing="8">
+        <TextBlock Text="Only the Avalonia documentation host is allowed." TextWrapping="Wrap" />
+        <TextBox x:Name="HelpAddress" Text="https://docs.avaloniaui.net/" />
+        <HyperlinkButton x:Name="HelpLink" Content="Open help address" />
+        <TextBlock x:Name="HelpResult" Text="No launch requested" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

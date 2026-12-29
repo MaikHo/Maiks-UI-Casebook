@@ -149,6 +149,15 @@
       "declarationLine": 23
     },
     {
+      "name": "HyperlinkButton",
+      "namespace": "Avalonia.Controls",
+      "baseType": "Button",
+      "group": "input",
+      "abstract": false,
+      "sourcePath": "src/Avalonia.Controls/HyperlinkButton.cs",
+      "declarationLine": 12
+    },
+    {
       "name": "Image",
       "namespace": "Avalonia.Controls",
       "baseType": "Control",

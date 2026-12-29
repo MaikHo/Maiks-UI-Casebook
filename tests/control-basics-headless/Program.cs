@@ -135,6 +135,50 @@ Assert(handledClicks == 1 && status.Text == "Saved 1 time(s)",
     "A handled Click reaches the handler but suppresses the button command");
 window.Close();
 
+// Only the injected recorder receives allowed requests; never invoke the OS launcher.
+var helpCalls = new List<Uri>();
+var helpAccepted = false;
+var help = new HelpLinkView(uri =>
+{
+    helpCalls.Add(uri);
+    return Task.FromResult(helpAccepted);
+});
+var helpWindow = Show(help);
+var helpAddress = help.FindControl<TextBox>("HelpAddress")!;
+var helpLink = help.FindControl<HyperlinkButton>("HelpLink")!;
+var helpResult = help.FindControl<TextBlock>("HelpResult")!;
+Assert(helpLink.NavigateUri is null && !helpLink.IsVisited && helpCalls.Count == 0,
+    "No automatic navigation or launch during initialization");
+foreach (var address in new[] {
+    "relative/path", "data:text/plain,example", "http://docs.avaloniaui.net/",
+    "https://example.invalid/", "https://docs.avaloniaui.net.example.invalid/",
+    "https://docs.avaloniaui.net:8443/", "https://user@docs.avaloniaui.net/",
+    "file:///synthetic.txt" })
+{
+    helpAddress.Text = address;
+    Dispatcher.UIThread.RunJobs();
+    Click(helpWindow, helpLink);
+    Assert(helpCalls.Count == 0 && !helpLink.IsVisited && helpResult.Text == "Address not allowed",
+        "An unapproved address never reaches the launcher");
+}
+helpAddress.Text = "https://docs.avaloniaui.net/";
+Dispatcher.UIThread.RunJobs();
+Click(helpWindow, helpLink);
+Assert(helpCalls.Count == 1 && helpCalls[0].AbsoluteUri == "https://docs.avaloniaui.net/" &&
+    !helpLink.IsVisited && helpResult.Text == "Launch refused or failed",
+    "A rejected launch is not a visited link");
+helpAccepted = true;
+Click(helpWindow, helpLink);
+Assert(helpCalls.Count == 2 && helpLink.IsVisited && helpLink.Classes.Contains(":visited") &&
+    helpResult.Text == "Launcher accepted request",
+    "Accepted launch sets visited state; no extra automatic launch");
+helpAddress.Text = "https://docs.avaloniaui.net/controls/";
+Dispatcher.UIThread.RunJobs();
+Assert(!helpLink.IsVisited && !helpLink.Classes.Contains(":visited") && helpCalls.Count == 2,
+    "Editing the address clears the previous visited state without launching");
+helpWindow.Close();
+Console.WriteLine("OK: HyperlinkButton explicit URI policy, controlled launch and visited state");
+
 var name = new NameView();
 window = Show(name);
 var nameModel = (NameViewModel)name.DataContext!;
