@@ -30,11 +30,23 @@ From the repository root, run `dotnet run --project examples/control-basics` and
 
 Does an arrow key move by 10 instead of 2? `SmallChange` is the requested step and `TickFrequency` is the tick spacing. A value loaded from application state may fall between ticks. That is not a contradiction: snapping is an input behavior. Define a separate rule if those values are invalid for your application.
 
+## Pointer capture during dragging <!-- casebook:pointer-drag -->
+
+The Slider preview value comes from `Value`, not the hover state of its `Thumb`. A drag can continue receiving input while the pointer lies over the track instead of the thumb. In 12.2.1 this can incorrectly make `Slider.IsPointerOver` false. The fix starting in 12.2.2 considers the shared visual ancestors of capture and hit testing. In the upstream snapped-slider test, the Slider remains pointer-over while dragging over the track, but the Thumb does not; dragging outside the Slider leaves the parent Panel pointer-over rather than the Slider.
+
+For diagnosis and custom HMI behavior, observe separately which element `e.Pointer.Captured` identifies, whether the pointer is geometrically over the Slider, which value reaches the view model through the TwoWay binding, and when release or loss of capture actually occurs. A visual change does not necessarily mean the binding broke. Do not use hover as a completion or authorization condition for a domain action. The existing example remains a preview value and does not save anything. [Button: pointer capture and hover are different states](https://maikho.github.io/Maiks-UI-Casebook/en/controls/button/#pointer-capture) explains the rule, including sibling and different-root cases.
+
 ## Verification <!-- casebook:verification -->
 
 The headless check covers the initial value and readout, Right and Left on the focused standard Slider, and a view-model update to 23%. Pointer gestures, native windows, alternative themes and screen-reader behavior are outside the test. Original MIT example; no new dependencies or assets.
+
+Additional version finding: compared 12.2.1 and 12.2.2 upstream source and original tests for #22657. These pointer-capture cases were not independently run on 12.2.2 or on native platforms. They are separate from the existing 12.2.1 example test.
 
 ## Sources <!-- casebook:sources -->
 
 - [Slider.cs: keyboard and snapping](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Slider.cs)
 - [RangeBase.cs: range and current value](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/RangeBase.cs)
+
+- [12.2.1 pointer-over logic](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/PointerOverPreProcessor.cs#L121-L124)
+- [12.2.2 pointer-over logic](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/PointerOverPreProcessor.cs#L122-L136)
+- [Upstream headless tests: Button and Slider](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Headless.UnitTests/InputTests.cs#L72-L171)
