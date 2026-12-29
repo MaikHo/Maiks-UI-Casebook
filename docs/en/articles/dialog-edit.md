@@ -40,6 +40,26 @@ In [Validation and drafts within a single view](https://maikho.github.io/Maiks-U
 
 The headless test checks binding, cancel, close without result, blank input, confirmation and opening a fresh draft. See the pull request for CI. Native modality, focus, window buttons and screen readers are outside this test.
 
+## A closing veto and the dialog result are separate states <!-- casebook:closing-result -->
+
+The sample does not install a `Closing` handler that prevents closure. If you add an unsaved-changes confirmation, for example, checking only the returned value is no longer sufficient: Avalonia 12.2.1 stores the argument to `Close(result)` **before** evaluating the `Closing` events. When a handler sets `e.Cancel = true`, the dialog remains open and the task from `ShowDialog<T>()` stays pending. The stored result is not reset. Parameterless `Close()` does not reset it either.
+
+| Action in the same dialog | Dialog/task | Confirmed profile in the main window |
+| --- | --- | --- |
+| Start with Blair | open / pending | Blair |
+| Confirm “Vetoed result”, first `Closing` vetoed | open / pending | Blair |
+| Then Cancel in the sample (`Close()`), closure allowed | closed / completed | **Vetoed result** (the earlier stored result) |
+| New dialog, veto again for “Second vetoed result” | open / pending | Vetoed result |
+| Then explicit `Close(null)`, closure allowed | closed / completed with null | Vetoed result (unchanged) |
+
+These profile values come from the actual headless diagnostic. They are not a recommendation to apply a rejected draft.
+
+**Practical design rule:** Finish validation, confirmation and domain approval before the final `Close(accepted)`. Do not assign a final result while an application-level confirmation can still be vetoed. A custom Cancel button for a nullable reference result can explicitly call `Close(null)`. This does not guarantee behavior for native title-bar closure, owner closure or additional veto handlers: design and test those paths separately when the application introduces closing vetoes. Domain logic must not treat a mere attempt to close as confirmation.
+
+The [reproducible diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) uses the same views and view models as above; only the test installs an extra handler in each attempt that rejects the first closure. The second attempt starts a new dialog. Run `dotnet restore tests/dialog-edit-headless --locked-mode` and `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` to check both counterexamples alongside the normal workflow. No new sample dependency, no native platform/title-bar/screen-reader test.
+
 ## Sources <!-- casebook:sources -->
 
 [Avalonia 12.2.1: ShowDialog and the return value](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Window.cs#L1082-L1168).
+
+[Avalonia 12.2.1: Close, Close(result) and cancellation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Window.cs#L567-L678).

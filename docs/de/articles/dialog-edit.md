@@ -40,6 +40,26 @@ In [Validierung und Entwurf innerhalb einer View](https://maikho.github.io/Maiks
 
 Der Headless-Test prüft Binding, Abbrechen, Schließen ohne Ergebnis, leere Eingabe, Bestätigung und einen frisch geöffneten Entwurf. CI-Nachweis im PR. Native Modalität, Fokus, Fenstertasten und Screenreader sind nicht Gegenstand dieses Tests.
 
+## Schließveto und DialogResult sind getrennte Zustände <!-- casebook:closing-result -->
+
+Das Beispiel installiert keinen `Closing`-Handler, der das Schließen verhindert. Sobald du etwa eine Rückfrage zu ungespeicherten Änderungen ergänzt, reicht es aber nicht mehr, nur auf den Rückgabewert zu schauen: Avalonia 12.2.1 speichert das Argument von `Close(result)`, **bevor** es die `Closing`-Ereignisse auswertet. Setzt ein Handler `e.Cancel = true`, bleibt der Dialog geöffnet; die Task von `ShowDialog<T>()` bleibt offen. Der bereits gespeicherte Rückgabewert wird dabei nicht zurückgesetzt. Das parameterlose `Close()` setzt ihn ebenfalls nicht zurück.
+
+| Aktion im selben Dialog | Dialog/Task | Bestätigtes Profil im Hauptfenster |
+| --- | --- | --- |
+| Start mit Blair | offen / nicht abgeschlossen | Blair |
+| Confirm mit „Vetoed result“, erstes `Closing` abgewiesen | offen / nicht abgeschlossen | Blair |
+| Danach Cancel im Beispiel (`Close()`), Schließen erlaubt | geschlossen / abgeschlossen | **Vetoed result** (übernommener alter Rückgabewert) |
+| Neuer Dialog, erneutes Veto bei „Second vetoed result“ | offen / nicht abgeschlossen | Vetoed result |
+| Danach explizit `Close(null)`, Schließen erlaubt | geschlossen / abgeschlossen mit null | Vetoed result (unverändert) |
+
+Die angegebenen Profilwerte stammen aus der tatsächlichen Headless-Diagnose und sind keine Empfehlung, einen abgewiesenen Entwurf zu übernehmen.
+
+**Designregel für die Praxis:** Führe Validierung, Rückfrage und fachliche Freigabe vor dem endgültigen `Close(accepted)` durch. Solange eine Bestätigung noch abgewiesen werden kann, soll das Fenster keinen endgültigen Ergebniswert setzen. Ein eigener Abbrechen-Button kann bei einem nullable Referenztyp bewusst `Close(null)` verwenden. Das ist keine Garantie für natives Schließen über die Titelleiste, den Owner oder weitere Handler: diese Pfade müssen in einer Anwendung mit Schließveto separat entworfen und getestet werden. Die Fachlogik darf eine ausstehende Bestätigung nicht allein aus dem bloßen Start eines Schließvorgangs ableiten.
+
+Die [reproduzierbare Diagnose](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) verwendet dieselben Views und ViewModels wie oben; nur der Test installiert pro Versuch einen zusätzlichen Handler, der den ersten Schließversuch ablehnt. Der zweite Versuch läuft in einem neuen Dialog. `dotnet restore tests/dialog-edit-headless --locked-mode` und `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` prüfen beide Gegenfälle zusätzlich zum normalen Ablauf. Keine neue Beispielabhängigkeit, keine native Plattform-/Titelleisten-/Screenreader-Prüfung.
+
 ## Quellen <!-- casebook:sources -->
 
 [Avalonia 12.2.1: ShowDialog und Rückgabewert](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Window.cs#L1082-L1168).
+
+[Avalonia 12.2.1: Close, Close(result) und Schließabbruch](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Window.cs#L567-L678).
