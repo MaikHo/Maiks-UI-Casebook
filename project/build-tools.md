@@ -15,3 +15,5 @@ Optionale lokale Gegenproben mit Chromium und einem JSON-Schema-Validator werden
 Markdown-Rendern im Build: [markdown-it-py 4.0.0](https://pypi.org/project/markdown-it-py/4.0.0/) und [mdurl 0.1.2](https://pypi.org/project/mdurl/0.1.2/). Die Wheels sind per SHA-256 fixiert und werden nicht ausgeliefert. Rohes HTML ist deaktiviert.
 
 Syntaxfarben: [Pygments 2.21.0](https://pypi.org/project/Pygments/2.21.0/) (BSD-2-Clause, nur im Build). Ausgeliefert werden die markierten Codeausschnitte und das eigene Stylesheet, keine Pygments-Bibliothek.
+
+Optionale Diagnoseprojekte (keine ausgelieferten Artefakte): [Track-Drag-Timing](../tests/track-drag-timing/README.de.md) mit getrennten Paketgraphen 12.2.1/12.2.2. Nuspec-MIT-Deklarationen der direkten und transitiven Pakete sowie BuildServices stehen im Diagnose-README; eingebettete Font-/Native-Lizenzen sind dadurch nicht vollständig bestimmt.

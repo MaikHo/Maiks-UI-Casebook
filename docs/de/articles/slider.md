@@ -36,6 +36,28 @@ Beim Slider entsteht der Vorschauwert durch `Value`, nicht durch den Hover-Zusta
 
 Für Diagnose und eigenes HMI-Verhalten: Zuerst getrennt beobachten, welches Element `e.Pointer.Captured` meldet, ob der Pointer geometrisch noch über dem Slider liegt, welcher Wert über die TwoWay-Bindung im ViewModel ankommt und wann tatsächlich Release oder Capture-Verlust eintritt. Wenn nur die visuelle Anzeige umspringt, muss nicht die Bindung defekt sein. Nutze Hover nicht als Abschluss- oder Freigabebedingung für eine fachliche Aktion. Das bestehende Beispiel bleibt ein reiner Vorschauwert und speichert nichts. Die [Button-Referenz: Pointer Capture und Hover unterscheiden](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/#pointer-capture) zeigt die Regeln einschließlich Geschwister- und Fremdroot-Fällen.
 
+## Ziehen am Track und Layout-Zeitpunkt <!-- casebook:track-drag-timing -->
+
+Ein `Track` ist der Template-Baustein, der einen `Thumb` und die optionalen Erhöhen-/Verringern-Schaltflächen in Slider beziehungsweise ScrollBar anordnet. Behandle nicht jeden `Thumb.DragDelta`-Vektor als neuen Einzelschritt. In 12.2.1 und 12.2.2 berechnet der Thumb die Pointerposition relativ zum gespeicherten Zieh-Anker in seinen eigenen Koordinaten. Solange Arrange den Thumb nicht verschiebt und den Anker anpasst, können aufeinanderfolgende Ereignisse dieselbe Bewegung erneut enthalten.
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `Thumb.DragDelta.Vector` | Bewegung relativ zum gespeicherten Anker; kein garantiert unabhängiger Einzelschritt. |
+| `Track.ValueFromDistance` | Rechnet die Bewegung anhand der Track-Dichte, Ausrichtung und Richtung in eine Wertänderung um. |
+| `Track.Value` | Übernommener Bereichswert, begrenzt auf Minimum/Maximum. |
+| `ThumbValue` und Bounds | Privat berechneter Thumb-Wert und Layout-Geometrie; beim verzögerten Ziehen kann die Position bis zum Abschluss von Value abweichen. |
+
+In 12.2.1 legt der Handler beim unmittelbaren Ziehen den gesamten Vektor bei jedem Ereignis erneut auf Value um und merkt sich nur die letzte tatsächlich angewendete Bewegung. Ab 12.2.2 zieht er die seit Arrange bereits angewendete Bewegung ab, summiert ausschließlich die Bewegung, die den Wert wirklich geändert hat (wichtig an den Grenzen), ignoriert Nulländerungen und setzt den Akkumulator beim Beginn eines neuen Ziehvorgangs und nach erfolgreichem Arrange zurück. Arrange passt den gespeicherten Thumb-Anker anhand der angewendeten Bewegung und der neuen Anordnung an. Beim verzögerten Ziehen speichert der Handler das letzte ausstehende Ereignis; erst beim Abschluss wird es übernommen. Die Originaltests behandeln zudem Richtungswechsel nach Begrenzung, einen neuen Drag vor Arrange, Änderungen von Wertebereich/Viewport und direktes gegenüber verzögertem Ziehen.
+
+**Eigene separate Headless-Diagnose:** horizontaler nackter Track 200 Layouteinheiten breit, Thumb 100 Einheiten, Wertebereich 0–400, Startwert 200. Kein Arrange zwischen den drei ausdrücklich ausgelösten DragDelta-Ereignissen (10, 20, 20 Einheiten relativ zu einem Anker); danach Arrange.
+
+| Version | Normale Value-Folge | Umgekehrte Value-Folge | Endverschiebung des Thumb |
+| --- | --- | --- | --- |
+| 12.2.1 | 240 → 320 → 400 | 160 → 80 → 0 | 50 |
+| 12.2.2 | 240 → 280 → 280 | 160 → 120 → 120 | 20 |
+
+Die [zwei gesperrten Diagnoseprojekte](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/track-drag-timing/README.de.md) führen denselben eigenen C#-Code mit beiden Versionen aus. Bewusst werden Routed Events und Layout kontrolliert, nicht native Maus-Capture oder Gesten. Das reguläre Slider-Beispiel, seine TwoWay-Bindung und seine 12.2.1-Abhängigkeiten bleiben unverändert. Prüfe Track-Geometrie, Werte und Layout-Zeitpunkte getrennt; versuche nicht, das Frameworkverhalten durch doppelte Delta-Addition im ViewModel zu kompensieren. Nutze nach Prüfung deines Anwendungsstacks die korrigierte unterstützte Version.
+
 ## Prüfnachweis <!-- casebook:verification -->
 
 Die Headless-Probe prüft Start und Textanzeige, Rechts und Links am fokussierten Standard-Slider sowie die Änderung auf 23 % aus dem ViewModel. Pointer-Gesten, native Fenster, alternative Themes und Screenreader sind nicht Teil dieses Tests. Eigenes MIT-Beispiel, keine neuen Pakete oder Assets.
@@ -50,3 +72,9 @@ Zusätzlicher Versionsbefund: Originalquellcode 12.2.1/12.2.2 und Originaltests 
 - [Pointer-Over-Logik 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/PointerOverPreProcessor.cs#L121-L124)
 - [Pointer-Over-Logik 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/PointerOverPreProcessor.cs#L122-L136)
 - [Original-Headless-Tests: Button und Slider](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Headless.UnitTests/InputTests.cs#L72-L171)
+
+- [Track 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/Track.cs)
+- [Track 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/Track.cs)
+- [Thumb 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/Thumb.cs)
+- [Thumb 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/Thumb.cs)
+- [Originaltests zu Track](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Primitives/TrackTests.cs)

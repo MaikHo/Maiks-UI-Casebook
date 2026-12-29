@@ -40,6 +40,8 @@ In 12.2.1 besitzt das Ereignis bereits `Delta`, aber noch nicht `PlatformDeltaIn
 
 **Prüfgrenze:** Das vorhandene Beispiel und sein Headless-Nachweis bleiben auf Avalonia 12.2.1. Die Hinweise zu 12.2.2 beruhen auf dem Upstream-Quellcode. Den Originaltest haben wir gelesen, aber nicht selbst ausgeführt. Kein Upgrade und kein eigener Rad-/Touchpad-Lauf auf Windows, Linux oder macOS.
 
+Wenn der Thumb beim Ziehen an einer ScrollBar springt, hilft die Diagnose [Ziehen am Track und Layout-Zeitpunkt](https://maikho.github.io/Maiks-UI-Casebook/de/controls/slider/#track-drag-timing). Ein Drag-Vektor ist nicht der Scroll-Offset oder ein unabhängiger Einzelschritt.
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: ScrollViewer.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ScrollViewer.cs)
