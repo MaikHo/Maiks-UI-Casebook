@@ -159,6 +159,16 @@ class BuildTests(unittest.TestCase):
                     self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
                     self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
 
+    def test_rotation_center_section_is_linked_in_both_languages(self):
+        for lang in ("de", "en"):
+            page = Page(self.out / lang / "foundations/layout/index.html")
+            section = "rotate-center-changed"
+            self.assertEqual(sum(data.get("id") == section for _, data in page.tags), 1)
+            self.assertEqual(sum(data.get("href") == f"#{section}" for _, data in page.tags), 1)
+            filename = "README.de.md" if lang == "de" else "README.md"
+            link = f"https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/rotate-center/{filename}"
+            self.assertTrue(any(tag == "a" and data.get("href") == link for tag, data in page.tags))
+
     def test_software_catalog_navigation_anchors_and_search(self):
         for lang, other, title in (("de", "en", "NuGets und Software"), ("en", "de", "NuGet packages and software")):
             with self.subTest(lang=lang):
