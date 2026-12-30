@@ -393,22 +393,63 @@ otherButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 Assert(badge.Status == "Activated 2 time(s)", "New part connected exactly once");
 window.Close();
 
+// A stale programmatic selection must not restore a detail that is no longer visible.
+var workQueueModel = new WorkQueueViewModel();
+var activeItem = workQueueModel.VisibleItems[0];
+var completedItem = workQueueModel.VisibleItems[1];
+workQueueModel.Selected = completedItem;
+workQueueModel.OnlyOpen = true;
+workQueueModel.Selected = completedItem;
+Assert(workQueueModel.Selected is null && workQueueModel.Detail == "No item selected.",
+    "A stale selection cannot resurrect an item excluded by the current filter");
+workQueueModel.Selected = new QueueItem(activeItem.Name, activeItem.Detail);
+Assert(workQueueModel.Selected is null, "A foreign value-equivalent record is not a visible instance");
+workQueueModel.Selected = activeItem;
+workQueueModel.Selected = completedItem;
+Assert(ReferenceEquals(workQueueModel.Selected, activeItem) && workQueueModel.Detail.StartsWith("Open:"),
+    "An excluded item cannot displace the current visible selection");
+workQueueModel.Selected = new QueueItem(activeItem.Name, activeItem.Detail);
+Assert(ReferenceEquals(workQueueModel.Selected, activeItem),
+    "A value-equivalent object outside the fixed collection cannot replace the visible instance");
+workQueueModel.Selected = null;
+Assert(workQueueModel.Selected is null && workQueueModel.Detail == "No item selected.",
+    "Explicit null still clears the visible selection");
+workQueueModel.OnlyOpen = false;
+workQueueModel.Selected = completedItem;
+Assert(ReferenceEquals(workQueueModel.Selected, completedItem) && workQueueModel.Detail.StartsWith("Done:"),
+    "The completed item can be selected again when it becomes visible");
+
 var queue = new WorkQueueView();
 window = Show(queue);
 var filter = queue.FindControl<CheckBox>("OnlyOpenFilter")!;
 var workItems = queue.FindControl<ListBox>("QueueItems")!;
 var details = queue.FindControl<TextBlock>("QueueDetail")!;
+var boundQueueModel = (WorkQueueViewModel)queue.DataContext!;
+var previouslyVisible = boundQueueModel.VisibleItems[1];
 Assert(workItems.ItemCount == 2 && details.Text == "No item selected.", "Work queue initial state");
 workItems.SelectedIndex = 1;
 Assert(details.Text?.StartsWith("Done:") == true, "Selected work item drives detail");
 Click(window, filter);
 Assert(workItems.ItemCount == 1 && workItems.SelectedIndex == -1 && details.Text == "No item selected.",
     "Filtering removes completed entries and clears stale detail");
+boundQueueModel.Selected = previouslyVisible;
+Dispatcher.UIThread.RunJobs();
+Assert(workItems.SelectedIndex == -1 && boundQueueModel.Selected is null && details.Text == "No item selected.",
+    "A programmatic hidden selection does not restore stale bound details");
 workItems.SelectedIndex = 0;
 Assert(details.Text?.StartsWith("Open:") == true, "Filtered list still updates detail");
+boundQueueModel.Selected = previouslyVisible;
+Dispatcher.UIThread.RunJobs();
+Assert(workItems.SelectedIndex == 0 && ReferenceEquals(boundQueueModel.Selected, boundQueueModel.VisibleItems[0])
+    && details.Text?.StartsWith("Open:") == true, "A hidden selection does not displace a visible selection");
 Click(window, filter);
-Assert(workItems.ItemCount == 2 && workItems.SelectedIndex == -1, "Disabling filter restores the list and clears selection");
+Assert(workItems.ItemCount == 2 && workItems.SelectedIndex == -1 && details.Text == "No item selected.",
+    "Disabling filter restores the list and clears selection and detail");
+workItems.SelectedIndex = 1;
+Assert(ReferenceEquals(boundQueueModel.Selected, previouslyVisible) && details.Text?.StartsWith("Done:") == true,
+    "The completed item can be selected in the view again");
 window.Close();
+Console.WriteLine("OK: Work Queue rejects hidden and foreign programmatic selections, preserves valid selection, and restores normal selection after unfiltering");
 
 var threshold = new ThresholdView();
 window = Show(threshold);

@@ -16,7 +16,7 @@ Open the Work Queue tab of the sample app. Select Inventory files to see its com
 
 ## Example: Connect the filter and details <!-- casebook:example -->
 
-View model and model: This file holds the small dataset, the visible list and Selected. The OnlyOpen setter clears selection. The Selected setter also notifies the view of a Detail change.
+View model and model: This file holds the small dataset, the visible list and Selected. The OnlyOpen setter clears selection. The Selected setter accepts only visible object instances or null and also notifies the view of a Detail change.
 
 {{code path="WorkQueueViewModel.cs"}}
 
@@ -39,6 +39,23 @@ View: Use TwoWay for the check box and list selection so that the view model rec
 | The same item should remain selected after filtering. | That is a different rule from the one in this example. Look up the old item’s stable ID in the new list. Select the corresponding object only if it is still visible. The old list position may now refer to a different item. |
 
 To see the difference in the existing sample, select **Inventory files**, enable the filter, select **Review export**, and disable the filter. The existing headless test checks cleared selection **and** cleared details when enabling the filter, then checks the restored list and cleared selection when disabling it. This example does not preserve selection by stable ID. The [ListBox reference](https://maikho.github.io/Maiks-UI-Casebook/en/controls/listbox/#items-and-selection) explains why the two bindings are separate.
+
+## A stale selection must not restore old details <!-- casebook:visible-selection-guard -->
+
+Another part of the application may assign `Selected` without a user click, for example when an earlier operation returns a previously retained selection. The ListBox is not the domain boundary of the view model. In the original implementation, assigning the excluded Inventory files object directly after filtering restored its details.
+
+| Step | Expected result in the corrected example |
+| --- | --- |
+| Select Inventory files, then enable Open items only | Empty selection and No item selected. |
+| Assign the old, now excluded object to Selected again | No selection and no stale details. |
+| Select Review export, then assign the excluded object again | The valid selection and its details remain. |
+| Disable the filter and select Inventory files | The item is visible again and the selection is accepted. |
+
+Both lists in this sample contain the same fixed object instances. The setter therefore checks the current visible items using `ReferenceEquals` and ignores invalid assignments. A newly constructed, value-equal record is still not an item instance from the list. An explicit `null` can clear the selection. This rule fits this fixed dataset; when a reload creates new records, use stable-ID mapping as shown in the [separate reload example](https://maikho.github.io/Maiks-UI-Casebook/en/examples/stable-selection/#record-identity).
+
+In the [Avalonia 12.2.1 implementation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs), the SelectedItem property defaults to TwoWay and its setter delegates to the selection model. That binds UI state but does not enforce an invariant on direct assignments to your view model. The regression test checks the view model without a bound view, and filter/selection transitions in the existing headless view. No actual concurrent or delayed data source was started; an old reference was deliberately reassigned. The initial counterexample failed against the original code; the corrected code passed the full Control Basics headless suite twice under .NET 10/Avalonia 12.2.1.
+
+[Test program (C#)](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
 
 ## Origin and verification <!-- casebook:verification -->
 
