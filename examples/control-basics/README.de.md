@@ -19,7 +19,7 @@ dotnet run --project examples/control-basics --no-restore
 Den Beispielcode stellt das Casebook unter MIT bereit. Die Avalonia-Pakete
 (12.2.1) werden per NuGet bezogen, nicht von GitHub Pages als Binärdateien ausgeliefert.
 
-`Work Queue` zeigt Filter, Auswahl und Detail in einem kleinen eigenständigen Fall. Der Bestand ist fiktiv; beim Filterwechsel wird die alte Auswahl bewusst gelöscht.
+`Work Queue` zeigt Filter, Auswahl und Detail in einem kleinen eigenständigen Fall. Der Bestand ist fiktiv; beim Filterwechsel wird die alte Auswahl bewusst gelöscht. Eine nachträgliche Zuweisung eines nicht sichtbaren Objekts wird ignoriert; die gültige Auswahl bleibt erhalten.
 
 Threshold trennt Entwurf und bestätigten Grenzwert. Ändere 40 auf 65, übernimm mit Apply und prüfe dann den ungültigen Wert 95.
 

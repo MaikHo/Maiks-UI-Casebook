@@ -19,7 +19,7 @@ dotnet run --project examples/control-basics --no-restore
 The example source is MIT. Avalonia 12.2.1 packages are restored from NuGet;
 GitHub Pages does not distribute sample binaries.
 
-`Work Queue` shows filtering, selection and details in a small standalone case. Its data is synthetic; switching the filter clears the old selection.
+`Work Queue` shows filtering, selection and details in a small standalone case. Its data is synthetic; switching the filter clears the old selection. A subsequent assignment of an object outside the visible list is ignored; the valid selection remains.
 
 Threshold keeps the draft separate from the confirmed value. Change 40 to 65, click Apply, then try the invalid value 95.
 

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 namespace ControlBasics;
 
@@ -36,7 +37,11 @@ public sealed class WorkQueueViewModel : INotifyPropertyChanged
         get => _selected;
         set
         {
-            if (_selected == value)
+            // This example keeps fixed item instances. Reject selections outside the visible list.
+            if (value is not null && !VisibleItems.Any(item => ReferenceEquals(item, value)))
+                return;
+
+            if (ReferenceEquals(_selected, value))
                 return;
 
             _selected = value;
