@@ -22,11 +22,24 @@ The view creates the ViewModel for this sample and uses it as the data context f
 
 [Full sample project](../../../examples/control-basics/README.md)
 
+## Exact text is not explicit confirmation <!-- casebook:exact-text-selection -->
+
+Suggestion filtering and assignment to `SelectedItem` do not necessarily use the same comparison in Avalonia 12.2.1. `RefreshView` uses `FilterMode`; with text completion disabled, `UpdateTextCompletion` then searches the filtered list using `EqualsCaseSensitive`. `TryGetMatch` returns the first match. The existing sample uses `StartsWithOrdinal` and no text completion.
+
+| Input / state | Suggestions | Selected ID |
+| --- | --- | --- |
+| `settings` after a previous selection | Settings | none |
+| Type `Setup`, without Enter | Setup | doc:setup |
+| `S` after Setup | below minimum length, list closed | none |
+| `Shared` with two identically titled test objects | both | doc:first (first filtered instance) |
+
+The last case is an isolated diagnostic with two artificial objects, not a change to the normal candidate list. A match, or even a non-null `SelectedTopic`, therefore does not prove that the user expressly confirmed that ID. Display distinguishing details for ambiguous titles and perform business actions only on a separately confirmed, validated ID. The topic search itself performs no such action.
+
 ## Verification and limits <!-- casebook:verification -->
 
 [Binding foundations](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/binding/)
 
-Linux Headless checks the initial state, the two-character threshold, the suggestions returned by `Populated`, a non-match, and object selection by keyboard input. It does not cover the native popup, screen readers, or an asynchronous data source.
+Linux Headless checks the initial state, the two-character threshold, the suggestions returned by `Populated`, a non-match, and object selection by keyboard input. It also checks the four table states with actual keyboard input and bound selection ([Headless test program](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)). It does not cover the native popup, screen readers, or an asynchronous data source.
 
 ## Sources <!-- casebook:sources -->
 
