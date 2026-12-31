@@ -1226,7 +1226,36 @@ Dispatcher.UIThread.RunJobs();
 Assert(ReferenceEquals(searchModel.SelectedTopic, searchModel.Topics[1]) &&
        topicSearchStatus.Text == "Selected ID: doc:settings" && !topicSearch.IsDropDownOpen,
     "Accepting Settings binds the object and closes the suggestions");
+searchInput.SelectAll();
+window.KeyTextInput("settings");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "settings" && searchModel.SelectedTopic is null &&
+       observedSuggestions.SequenceEqual(searchModel.Topics.Skip(1).Take(1)),
+    "Case-insensitive suggestions do not imply case-insensitive exact object selection");
+searchInput.SelectAll();
+window.KeyTextInput("Setup");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "Setup" && ReferenceEquals(searchModel.SelectedTopic, searchModel.Topics[0]) &&
+       topicSearchStatus.Text == "Selected ID: doc:setup",
+    "Typing an exact title alone selects an object without Enter");
+searchInput.SelectAll();
+window.KeyTextInput("S");
+Dispatcher.UIThread.RunJobs();
+Assert(searchModel.Query == "S" && searchModel.SelectedTopic is null &&
+       topicSearchStatus.Text == "No topic selected" && !topicSearch.IsDropDownOpen,
+    "Editing below the prefix threshold clears the previously selected object");
+// Diagnostic only: duplicate visible titles cannot identify a unique topic ID.
+TopicChoice[] duplicateTitles = [new("doc:first", "Shared"), new("doc:second", "Shared")];
+topicSearch.SetCurrentValue(AutoCompleteBox.ItemsSourceProperty, duplicateTitles);
+searchInput.SelectAll();
+window.KeyTextInput("Shared");
+Dispatcher.UIThread.RunJobs();
+Assert(observedSuggestions.SequenceEqual(duplicateTitles) &&
+       ReferenceEquals(searchModel.SelectedTopic, duplicateTitles[0]) &&
+       topicSearchStatus.Text == "Selected ID: doc:first",
+    "An exact duplicate title selects the first matching object in the filtered view");
 window.Close();
+Console.WriteLine("OK: AutoCompleteBox case-sensitive exact selection, text edit and ambiguous title");
 
 var exportView = new ExportActionsView();
 window = Show(exportView);
