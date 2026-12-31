@@ -22,6 +22,35 @@ Der Headless-Prüffall ergänzt das bestehende StatusBadge-Beispiel, ohne dessen
 
 Der aktuelle Wert ist keine dauerhafte Sperre gegen weitere Bindungs- oder Style-Änderungen. SetCurrentValue ist auch kein Ersatz für einen fachlichen Speichervorgang im ViewModel. Soll ein lokaler Override bewusst entfernt werden, bleibt ClearValue die passende Operation.
 
+## Threadbindung: TextDecorations sind keine globalen unveränderlichen Werte <!-- casebook:text-decoration-affinity -->
+
+`TextDecorations.Underline` liefert eine Sammlung mit einem `TextDecoration`-Objekt. Dieses Objekt erbt von `AvaloniaObject` und besitzt einen Dispatcher. In Avalonia 12.2.1 wird die vordefinierte Sammlung einmal statisch angelegt, in 12.2.2 dagegen pro Thread. Das ist bei Anwendungen mit mehreren Dispatchern und bei isolierten UI-Tests wichtig.
+
+Die [optionale Entwicklerprobe](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/tests/text-decoration-affinity) verwendet zwei echte Threads ohne Fenster. Der erste liest die vordefinierte Sammlung; ein zweiter liest dieselbe Property erneut, versucht den Zugriff auf ein Objekt des ersten Threads und erstellt eine eigene Dekoration.
+
+| Beobachtung | 12.2.1 | 12.2.2 |
+| --- | --- | --- |
+| Mehrfacher Abruf auf demselben Thread | dieselbe Sammlung | dieselbe Sammlung |
+| Abruf auf zweitem Thread | dieselbe Sammlung | neue Sammlung |
+| Zweiter Thread liest seine abgerufene Location | InvalidOperationException | Underline |
+| Zugriff auf fremdes AvaloniaObject | abgelehnt | abgelehnt |
+| Eigene Dekoration auf zweitem Thread | lesbar | lesbar |
+| Änderung der Vorgabe auf demselben Thread | für weitere Abrufe sichtbar | für weitere Abrufe sichtbar |
+
+Die Thread-spezifische Vorgabe ist weiterhin **veränderbar und innerhalb eines Threads geteilt**. Passe sie deshalb nicht für ein einzelnes Control an. Erstelle im UI-Thread des Controls eine eigene Sammlung und eigene Dekoration:
+
+```csharp
+var text = new TextBlock { Text = "Status" };
+text.TextDecorations = new TextDecorationCollection
+{
+    new TextDecoration { Location = TextDecorationLocation.Underline, StrokeThickness = 2 }
+};
+```
+
+Der Ausschnitt gehört beispielsweise in die View nach `InitializeComponent()` oder in eine Control-Factory, die auf dem zuständigen Dispatcher aufgerufen wird. Ein Hintergrund-Task sollte nur einfache Daten wie den gewünschten Text und die Dicke liefern; die View erzeugt die Avalonia-Objekte auf ihrem Dispatcher. Es ist kein allgemeiner Freibrief, Controls über Threadgrenzen weiterzugeben.
+
+Zwei gesperrte Paketprofile prüfen tatsächliche Objektzugriffe, nicht Rendering, XAML-Parsing, native Fenster oder parallele Änderungen an einer Sammlung. Der bestehende StatusBadge-Test und seine Abhängigkeiten bleiben unverändert.
+
 ## Attached Properties: Der Wert gehört zum Kind <!-- casebook:attached-properties -->
 
 Eine Attached Property hat einen registrierenden Typ und einen Host-Typ. Grid.Column wird vom Grid definiert, steht aber am Kind, das die Spaltenposition trägt. Am Grid selbst stellst du die Spaltendefinitionen ein. Beim eigenen Control solltest du eine Attached Property nur dann einführen, wenn die Information wirklich auf anderen Objekten stehen soll. Für den internen Zustand des StatusBadge genügt hier die Direct Property.
@@ -69,3 +98,11 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test, einschließlich des beschri
 - [AvaloniaObject.SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs#L377-L422>)
 - [ValueStore: SetCurrentValue](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L235-L247>)
 - [ValueStore: priority and reevaluation](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs#L1204-L1224>)
+
+- [Avalonia 12.2.1: TextDecorations.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/TextDecorations.cs)
+- [Avalonia 12.2.1: AvaloniaObject.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs)
+- [Avalonia 12.2.2: TextDecorations.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/TextDecorations.cs)
+- [Avalonia 12.2.2: AvaloniaObject.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/AvaloniaObject.cs)
+- [Avalonia 12.2.2: TextDecorationTests.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Media/TextDecorationTests.cs)
+
+- [Avalonia 12.2.2: TextDecoration.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/TextDecoration.cs)
