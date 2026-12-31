@@ -30,6 +30,8 @@ public sealed class UndoHideViewModel : INotifyPropertyChanged
         get => _selected;
         set
         {
+            // A record's value equality is not membership in this list.
+            if (value is not null && IndexOfOwnedRow(value) < 0) return;
             if (ReferenceEquals(_selected, value)) return;
             _selected = value;
             PropertyChanged?.Invoke(this, new(nameof(Selected)));
@@ -39,10 +41,19 @@ public sealed class UndoHideViewModel : INotifyPropertyChanged
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    private int IndexOfOwnedRow(UndoRow row)
+    {
+        for (var index = 0; index < _rows.Count; index++)
+            if (ReferenceEquals(_rows[index], row))
+                return index;
+
+        return -1;
+    }
+
     private void HideSelected()
     {
         if (Selected is not { } row) return;
-        var index = _rows.IndexOf(row);
+        var index = IndexOfOwnedRow(row);
         if (index < 0) return;
 
         _lastHidden = (row, index);

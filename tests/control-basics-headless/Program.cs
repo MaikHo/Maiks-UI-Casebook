@@ -58,6 +58,41 @@ Assert(nativeStatus.Text == "Preview: local-preview", "The actual fallback item 
 nativeWindow.Close();
 Console.WriteLine("OK: NativeMenu window fallback command and binding");
 
+// A record with equal values is not necessarily the row owned by this collection.
+var undoIdentityModel = new UndoHideViewModel();
+var ownedUndoRows = undoIdentityModel.Rows.ToArray();
+var externalUndoRow = new UndoRow(ownedUndoRows[1].Id, ownedUndoRows[1].Title);
+Assert(externalUndoRow == ownedUndoRows[1] && !ReferenceEquals(externalUndoRow, ownedUndoRows[1]),
+    "The independent record has equal values but a different identity");
+undoIdentityModel.Selected = externalUndoRow;
+undoIdentityModel.Hide.Execute(null);
+undoIdentityModel.Undo.Execute(null);
+Assert(undoIdentityModel.Rows.Zip(ownedUndoRows).All(pair => ReferenceEquals(pair.First, pair.Second)) &&
+    undoIdentityModel.Rows.Count == ownedUndoRows.Length,
+    "A foreign value-equal record cannot replace the original row through Hide/Undo");
+Assert(undoIdentityModel.Selected is null && !undoIdentityModel.Hide.CanExecute(null) &&
+    !undoIdentityModel.Undo.CanExecute(null), "External selection is rejected without creating an undo step");
+
+undoIdentityModel.Selected = ownedUndoRows[1];
+undoIdentityModel.Selected = externalUndoRow;
+Assert(ReferenceEquals(undoIdentityModel.Selected, ownedUndoRows[1]) &&
+    undoIdentityModel.Hide.CanExecute(null), "A foreign assignment preserves a valid selection");
+undoIdentityModel.Hide.Execute(null);
+Assert(undoIdentityModel.Rows.Count == 2 && undoIdentityModel.Selected is null &&
+    !undoIdentityModel.Hide.CanExecute(null) && undoIdentityModel.Undo.CanExecute(null),
+    "Hiding the actual row consumes selection and enables Undo");
+undoIdentityModel.Selected = ownedUndoRows[1];
+undoIdentityModel.Hide.Execute(null);
+Assert(undoIdentityModel.Selected is null && undoIdentityModel.Rows.Count == 2,
+    "The temporarily hidden instance is not a selectable member");
+undoIdentityModel.Undo.Execute(null);
+Assert(ReferenceEquals(undoIdentityModel.Rows[1], ownedUndoRows[1]) &&
+    !undoIdentityModel.Undo.CanExecute(null), "Undo restores the collection's own object once");
+undoIdentityModel.Selected = ownedUndoRows[1];
+Assert(ReferenceEquals(undoIdentityModel.Selected, ownedUndoRows[1]) &&
+    undoIdentityModel.Hide.CanExecute(null), "Restored instance is selectable again");
+Console.WriteLine("OK: foreign value-equal and hidden rows are rejected by the undo action");
+
 var undoView = new UndoHideView();
 var undoWindow = Show(undoView);
 var undoRows = undoView.FindControl<ListBox>("UndoRows")!;
@@ -78,6 +113,10 @@ Click(undoWindow, undoLast);
 Assert(undoRows.ItemCount == 3 && undoModel.Rows.Select(x => x.Id).SequenceEqual(["A-01", "B-02", "C-03"]) &&
     ReferenceEquals(undoModel.Rows[1], initialRows[1]), "Undo restores the same instance and the original index");
 Assert(!undoLast.IsEffectivelyEnabled, "Undo is disabled after restoring the last item");
+undoModel.Selected = new UndoRow(initialRows[1].Id, initialRows[1].Title);
+Dispatcher.UIThread.RunJobs();
+Assert(undoModel.Selected is null && !hideSelected.IsEffectivelyEnabled &&
+    undoRows.SelectedIndex == -1, "A foreign record cannot enable Hide in the bound view");
 Click(undoWindow, undoLast);
 Assert(undoRows.ItemCount == 3, "A second click cannot duplicate the restored item");
 undoWindow.Close();
