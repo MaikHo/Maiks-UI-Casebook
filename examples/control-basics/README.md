@@ -40,6 +40,7 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 **RadioButton:** Choose Compact or Detailed across the two columns. Export preview is independent. The unnamed A/B pairs apply only within their own row.
 
 **DatePicker:** Choose, confirm, and clear an optional inspection date. An empty selection does not mean today.
+**CalendarDatePicker:** Type a date in yyyy-MM-dd, confirm with Enter, and observe that an invalid entry leaves the previously committed date unchanged.
 
 **TimePicker:** Choose an optional time, cancel an edit, or clear the time.
 **MaskedTextBox:** Enter required and optional digits, then check a separate business rule.

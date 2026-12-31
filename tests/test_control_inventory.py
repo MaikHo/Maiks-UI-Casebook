@@ -56,6 +56,10 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(types["HyperlinkButton"]["status"], "tested")
             self.assertTrue(any("/issues/360#issuecomment-" in link
                                 for link in types["HyperlinkButton"]["evidence"]))
+            self.assertEqual(types["CalendarDatePicker"]["baseType"], "TemplatedControl")
+            self.assertEqual(types["CalendarDatePicker"]["status"], "tested")
+            self.assertTrue(any("/issues/390#issuecomment-" in link
+                                for link in types["CalendarDatePicker"]["evidence"]))
             self.assertEqual(types["TableView"]["baseType"], "ListBox")
             self.assertNotIn("DataGrid", types)
             self.assertNotIn("TreeDataGrid", types)

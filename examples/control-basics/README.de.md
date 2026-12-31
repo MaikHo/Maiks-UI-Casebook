@@ -40,6 +40,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 **RadioButton:** Wähle Compact oder Detailed über beide Spalten hinweg. Export preview bleibt unabhängig. Die unbenannten A/B-Paare gelten jeweils nur in ihrer Zeile.
 
 **DatePicker:** Optionales Prüfdatum wählen, bestätigen und löschen. Eine leere Auswahl ist kein heutiges Datum.
+**CalendarDatePicker:** Datum als yyyy-MM-dd eingeben und mit Enter bestätigen. Eine ungültige Eingabe lässt das zuvor bestätigte Datum unverändert.
 
 **TimePicker:** Eine optionale Uhrzeit wählen, eine Änderung verwerfen oder die Uhrzeit zurücksetzen.
 **MaskedTextBox:** Pflicht- und optionale Ziffern eingeben und eine davon unabhängige Fachregel prüfen.

@@ -41,6 +41,15 @@
       "declarationLine": 230
     },
     {
+      "name": "CalendarDatePicker",
+      "namespace": "Avalonia.Controls",
+      "baseType": "TemplatedControl",
+      "group": "input",
+      "abstract": false,
+      "sourcePath": "src/Avalonia.Controls/CalendarDatePicker/CalendarDatePicker.cs",
+      "declarationLine": 28
+    },
+    {
       "name": "Canvas",
       "namespace": "Avalonia.Controls",
       "baseType": "Panel",
