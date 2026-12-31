@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:ControlBasics"
+             x:Class="ControlBasics.CalendarInputView"
+             x:DataType="local:CalendarInputViewModel"
+             x:CompileBindings="True">
+    <StackPanel Margin="12" Spacing="8">
+        <TextBlock Text="Maintenance date (optional, yyyy-MM-dd)" />
+        <CalendarDatePicker x:Name="CalendarInput"
+                            SelectedDateFormat="Custom"
+                            CustomDateFormatString="yyyy-MM-dd"
+                            SelectedDate="{Binding MaintenanceDate, Mode=TwoWay}"
+                            DateValidationError="ShowDateError"
+                            SelectedDateChanged="ClearDateError" />
+        <TextBlock x:Name="DateError" TextWrapping="Wrap" />
+        <Button x:Name="ResetCalendarDate" Content="Clear date" Click="ClearDate" />
+    </StackPanel>
+</UserControl>

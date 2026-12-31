@@ -932,6 +932,62 @@ Assert(datePicker.SelectedDate is null && dateModel.InspectionDate is null,
     "The reset button keeps null rather than substituting today");
 window.Close();
 
+// CalendarDatePicker has a text draft and a distinct committed date.
+var calendarInputView = new CalendarInputView();
+window = Show(calendarInputView);
+var calendarInputModel = (CalendarInputViewModel)calendarInputView.DataContext!;
+var calendarInput = calendarInputView.FindControl<CalendarDatePicker>("CalendarInput")!;
+var calendarText = calendarInput.GetVisualDescendants().OfType<TextBox>().Single(x => x.Name == "PART_TextBox");
+var calendarError = calendarInputView.FindControl<TextBlock>("DateError")!;
+Assert(calendarInput.SelectedDate is null && calendarInputModel.MaintenanceDate is null,
+    "CalendarDatePicker starts with no committed date");
+calendarInputModel.MaintenanceDate = new DateTime(2027, 6, 14);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarText.Text == "2027-06-14", "Model date appears in the custom text format");
+Assert(calendarText.Focus(), "CalendarDatePicker text field can receive focus");
+calendarText.SelectAll();
+window.KeyTextInput("2027-06-16");
+Dispatcher.UIThread.RunJobs();
+Assert(calendarText.Text == "2027-06-16" && calendarInputModel.MaintenanceDate == new DateTime(2027, 6, 14),
+    "Typing a valid text draft does not yet update the model");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInput.SelectedDate == new DateTime(2027, 6, 16) && calendarInputModel.MaintenanceDate == calendarInput.SelectedDate,
+    "Enter commits a valid text draft to the model");
+calendarText.SelectAll();
+window.KeyTextInput("2027-02-30");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInputModel.MaintenanceDate == new DateTime(2027, 6, 16) && calendarText.Text == "2027-06-16" &&
+    !string.IsNullOrEmpty(calendarError.Text), "Invalid date reports error and restores previous selection");
+// A changed valid date dismisses the previous attempt's message.
+calendarText.SelectAll();
+window.KeyTextInput("2027-06-17");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInputModel.MaintenanceDate == new DateTime(2027, 6, 17) &&
+    string.IsNullOrEmpty(calendarError.Text), "A different valid date updates the model and clears the previous message");
+Click(window, calendarInputView.FindControl<Button>("ResetCalendarDate")!);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInput.SelectedDate is null && calendarInputModel.MaintenanceDate is null &&
+    string.IsNullOrEmpty(calendarError.Text), "Clear removes committed date and message");
+Assert(calendarText.Focus(), "Text field regains focus after reset");
+window.KeyTextInput("2027-02-30");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInputModel.MaintenanceDate is null && calendarText.Text == "2027-02-30" &&
+    !string.IsNullOrEmpty(calendarError.Text), "Invalid first date retains null, even when the invalid draft remains visible");
+Click(window, calendarInputView.FindControl<Button>("ResetCalendarDate")!);
+Dispatcher.UIThread.RunJobs();
+Assert(calendarInputModel.MaintenanceDate is null && string.IsNullOrEmpty(calendarText.Text) &&
+    string.IsNullOrEmpty(calendarError.Text), "Clear also removes an invalid text draft when selection was already null");
+window.Close();
+Console.WriteLine("OK: CalendarDatePicker text draft, Enter, typed invalid date with and without selection, recovery and reset");
+
 var timeView = new InspectionTimeView();
 window = Show(timeView);
 var timeModel = (InspectionTimeViewModel)timeView.DataContext!;

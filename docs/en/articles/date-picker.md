@@ -1,6 +1,6 @@
 # DatePicker: choose an optional inspection date
 
-An inspection date need not be known when the form opens. The DatePicker can start empty, and **Clear date** removes a selection.
+An inspection date need not be known when the form opens. The DatePicker can start empty, and **Clear date** removes a selection. [CalendarDatePicker](https://maikho.github.io/Maiks-UI-Casebook/en/controls/calendar-date-picker/) offers an editable text field and a drop-down calendar instead.
 
 ## Properties and state <!-- casebook:type-and-api -->
 

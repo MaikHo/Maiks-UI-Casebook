@@ -1,6 +1,6 @@
 # DatePicker: ein optionales Prüfdatum wählen
 
-Ein Prüfdatum muss nicht schon beim Öffnen des Formulars feststehen. Der DatePicker darf deshalb leer sein. Die Schaltfläche **Clear date** setzt eine getroffene Auswahl zurück.
+Ein Prüfdatum muss nicht schon beim Öffnen des Formulars feststehen. Der DatePicker darf deshalb leer sein. Die Schaltfläche **Clear date** setzt eine getroffene Auswahl zurück. [CalendarDatePicker](https://maikho.github.io/Maiks-UI-Casebook/de/controls/calendar-date-picker/) bietet alternativ ein direktes Texteingabefeld und einen aufklappbaren Kalender.
 
 ## Eigenschaften und Zustand <!-- casebook:type-and-api -->
 
