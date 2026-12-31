@@ -28,7 +28,8 @@
       "status": "test-verified",
       "evidence": [
         "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/48561618478",
-        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/684c73891946cf872ea22458252c58ef50c5d1e8/tests/control-basics-headless/Program.cs"
+        "https://github.com/MaikHo/Maiks-UI-Casebook/blob/684c73891946cf872ea22458252c58ef50c5d1e8/tests/control-basics-headless/Program.cs",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/394"
       ]
     }
   }
