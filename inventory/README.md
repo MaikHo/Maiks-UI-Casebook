@@ -5,7 +5,7 @@
 [JSON](https://maikho.github.io/Maiks-UI-Casebook/catalog/controls-12.2.1.json)
 
 Der Bestand ist eine ausgewählte Referenzgrenze, **keine vollständige API-Liste**.
-Enthalten sind 60 öffentliche Typen aus sechs Bereichen der Assembly
+Enthalten sind 61 öffentliche Typen aus sechs Bereichen der Assembly
 `Avalonia.Controls`, darunter Basistypen, Eingabe, Datendarstellung, Layout und
 Menüs. Spalte „Basisklasse“ bedeutet die **direkte** im Quellcode deklarierte
 Basisklasse, nicht die gesamte Vererbungskette. Interne Typen, Ereignisargumente
