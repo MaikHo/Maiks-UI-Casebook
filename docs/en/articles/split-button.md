@@ -28,6 +28,8 @@ The `Command` belongs to the primary action. The arrow opens the `Flyout`; the b
 
 The headless test separates the initial state, primary click, flyout opening, and text preview selection. It also checks F4 and the disabled state when the primary command is unavailable. It does not check native popup windows or screen readers.
 
+For a persistent Boolean primary state instead of a pure primary action, see [ToggleSplitButton](https://maikho.github.io/Maiks-UI-Casebook/en/controls/toggle-split-button/).
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: SplitButton.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/SplitButton/SplitButton.cs)

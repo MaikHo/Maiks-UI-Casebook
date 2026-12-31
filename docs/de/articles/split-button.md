@@ -28,6 +28,8 @@ Die View erstellt das ViewModel und weist es als `DataContext` zu. Daher finden 
 
 Der Headless-Test trennt Startzustand, Klick auf die Hauptaktion, Öffnen des Flyouts und Auswahl der Textvorschau. Er prüft zusätzlich F4 und den Aktivzustand bei gesperrtem Hauptbefehl. Native Popup-Fenster und Screenreader sind nicht Gegenstand dieses Tests.
 
+Für einen persistenten booleschen Hauptzustand statt einer reinen Hauptaktion siehe [ToggleSplitButton](https://maikho.github.io/Maiks-UI-Casebook/de/controls/toggle-split-button/).
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: SplitButton.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/SplitButton/SplitButton.cs)

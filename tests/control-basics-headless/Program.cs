@@ -1295,6 +1295,56 @@ Assert(!split.IsEffectivelyEnabled && !secondaryPreview.IsEffectivelyEnabled,
     "Disabling the primary command disables the entire SplitButton");
 window.Close();
 
+var toggleSplitView = new PreviewToggleView();
+window = Show(toggleSplitView);
+var toggleSplit = toggleSplitView.FindControl<ToggleSplitButton>("PreviewToggle")!;
+var toggleSplitModel = (PreviewToggleViewModel)toggleSplitView.DataContext!;
+var toggleSplitStatus = toggleSplitView.FindControl<TextBlock>("ToggleStatus")!;
+var togglePrimary = toggleSplit.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_PrimaryButton");
+var toggleSecondary = toggleSplit.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_SecondaryButton");
+var toggleFlyout = (Flyout)toggleSplit.Flyout!;
+var detailAction = (Button)toggleFlyout.Content!;
+var observedOrder = new List<string>();
+toggleSplit.IsCheckedChanged += (_, _) => observedOrder.Add("checked");
+toggleSplit.Click += (_, _) => observedOrder.Add("click");
+Assert(!toggleSplit.IsChecked && !toggleSplitModel.IsPreviewOn && toggleSplitModel.PrimaryRuns == 0
+       && toggleSplitStatus.Text == "Preview off · Standard · commands: 0", "Initial state");
+Click(window, togglePrimary);
+Assert(toggleSplit.IsChecked && toggleSplitModel.IsPreviewOn && toggleSplit.Classes.Contains(":checked")
+       && toggleSplitModel.LastCommandState == true && toggleSplitModel.PrimaryRuns == 1
+       && observedOrder.SequenceEqual(new[] { "checked", "click" }), "Primary toggles and observes new bound state before click command");
+Assert(toggleSplitStatus.Text == "Preview on · Standard · commands: 1", "View reflects model state and action count");
+Click(window, toggleSecondary);
+Assert(toggleFlyout.IsOpen && toggleSplit.IsChecked && toggleSplitModel.PrimaryRuns == 1
+       && observedOrder.Count == 2, "Secondary opens options without toggling or invoking primary");
+var detailHost = TopLevel.GetTopLevel(detailAction)!;
+ClickAt(detailHost, detailAction);
+Assert(toggleSplitModel.Mode == "Detail" && toggleSplit.IsChecked && toggleSplitModel.PrimaryRuns == 1
+       && toggleSplitStatus.Text == "Preview on · Detail · commands: 1", "Flyout choice only changes the independent preview mode");
+toggleFlyout.Hide();
+Dispatcher.UIThread.RunJobs();
+toggleSplitModel.IsPreviewOn = false;
+Dispatcher.UIThread.RunJobs();
+Assert(!toggleSplit.IsChecked && !toggleSplit.Classes.Contains(":checked") && toggleSplitModel.PrimaryRuns == 1
+       && observedOrder.SequenceEqual(new[] { "checked", "click", "checked" }), "Source update toggles visual state without a click or primary command");
+EventHandler<RoutedEventArgs> suppressCommand = (_, args) => args.Handled = true;
+toggleSplit.Click += suppressCommand;
+Click(window, togglePrimary);
+Assert(toggleSplit.IsChecked && toggleSplitModel.IsPreviewOn && toggleSplitModel.PrimaryRuns == 1
+       && observedOrder.SequenceEqual(new[] { "checked", "click", "checked", "checked", "click" }),
+       "Handled Click suppresses the command but does not roll back the preceding state change");
+toggleSplit.Click -= suppressCommand;
+Click(window, togglePrimary);
+Assert(!toggleSplit.IsChecked && !toggleSplitModel.IsPreviewOn && !toggleSplit.Classes.Contains(":checked")
+       && toggleSplitModel.PrimaryRuns == 2 && toggleSplitModel.LastCommandState == false
+       && observedOrder.TakeLast(2).SequenceEqual(new[] { "checked", "click" }),
+       "A subsequent unhandled primary click toggles off and observes the false state");
+toggleSplit.Command = new DisabledPreviewCommand();
+Dispatcher.UIThread.RunJobs();
+Assert(!toggleSplit.IsEffectivelyEnabled && !toggleSecondary.IsEffectivelyEnabled, "Primary command disable applies to both parts");
+window.Close();
+Console.WriteLine("OK: ToggleSplitButton bound state, primary event order, separate flyout, handled click and disable");
+
 var scrollView = new ScrollAreaView();
 window = Show(scrollView);
 var scroller = scrollView.FindControl<ScrollViewer>("NotesScroller")!;

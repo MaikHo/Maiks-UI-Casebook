@@ -53,6 +53,8 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 
 **SplitButton:** Run the PDF preview with the primary button. Open the menu and choose the text preview; opening alone does not change the result. No file is written.
 
+**ToggleSplitButton:** Toggle Preview using the primary part and choose Detail mode separately in the flyout. The primary command observes the new state; opening and choosing an option do not toggle it.
+
 **ScrollViewer:** Jump to the last review step and back. Increase the window height to see when scrolling is no longer needed.
 
 **MenuItem:** Open the preview from the menu or with Ctrl+P. Turn off permission and compare both paths.

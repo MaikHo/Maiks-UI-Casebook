@@ -455,6 +455,15 @@
       "declarationLine": 14
     },
     {
+      "name": "ToggleSplitButton",
+      "namespace": "Avalonia.Controls",
+      "baseType": "SplitButton",
+      "group": "input",
+      "abstract": false,
+      "sourcePath": "src/Avalonia.Controls/SplitButton/ToggleSplitButton.cs",
+      "declarationLine": 18
+    },
+    {
       "name": "ToggleSwitch",
       "namespace": "Avalonia.Controls",
       "baseType": "ToggleButton",

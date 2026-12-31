@@ -53,6 +53,8 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 
 **SplitButton:** Starte die PDF-Vorschau mit dem Hauptbutton. Öffne dann das Menü: Erst der Eintrag für Text ändert den Status. Keine Datei wird erzeugt.
 
+**ToggleSplitButton:** Schalte Preview mit dem Hauptteil ein/aus und wähle Detail mode separat im Flyout. Der Hauptcommand beobachtet den neuen Zustand; Öffnen und alternative Wahl toggeln nicht.
+
 **ScrollViewer:** Springe zum letzten Prüfschritt und zurück. Erhöhe die Fensterhöhe und beobachte, wann kein Scrollen mehr nötig ist.
 
 **MenuItem:** Öffne die Vorschau über das Menü oder mit Ctrl+P. Schalte die Freigabe aus und vergleiche beide Wege.
