@@ -1422,6 +1422,28 @@ for (var index = 0; index < 12; index++)
 Assert(stepSummary.Text == "Step 8 / 8", "Repeated input cannot advance past the last preview step");
 window.Close();
 
+var textWidth = new TextWidthView();
+window = Show(textWidth, 900);
+var wrappedText = textWidth.FindControl<TextBlock>("WrappedText")!;
+var ellipsisText = textWidth.FindControl<TextBlock>("EllipsisText")!;
+const string fullStatus = "Preview complete: review the generated report.";
+Assert(wrappedText.Text == fullStatus && ellipsisText.Text == fullStatus,
+    "The different layouts share the complete source text");
+Assert(wrappedText.TextLayout.TextLines.Count > 1 &&
+       ellipsisText.TextLayout.TextLines.Count == 1 &&
+       ellipsisText.TextLayout.TextLines[0].HasCollapsed,
+    "At the same narrow width Wrap wraps and CharacterEllipsis collapses one line");
+wrappedText.Width = 800;
+ellipsisText.Width = 800;
+window.UpdateLayout();
+Assert(wrappedText.TextLayout.TextLines.Count == 1 &&
+       ellipsisText.TextLayout.TextLines.Count == 1 &&
+       !ellipsisText.TextLayout.TextLines[0].HasCollapsed &&
+       wrappedText.Text == fullStatus && ellipsisText.Text == fullStatus,
+    "A larger width restores the complete layout without changing the source");
+Console.WriteLine("OK: TextBlock narrow wrapping, one collapsed line, wide layout and preserved source text");
+window.Close();
+
 var diagnostic = new DiagnosticTextView();
 window = Show(diagnostic);
 var diagnosticLine = diagnostic.FindControl<SelectableTextBlock>("DiagnosticLine")!;

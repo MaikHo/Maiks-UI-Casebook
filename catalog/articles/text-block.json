@@ -1,0 +1,57 @@
+{
+  "id": "text-block",
+  "path": "controls/text-block",
+  "group": "other",
+  "order": 104,
+  "project": "control-basics",
+  "catalog": {
+    "kind": "control-reference",
+    "tags": [
+      "text-block",
+      "text-wrapping",
+      "text-trimming",
+      "ellipsis"
+    ],
+    "versions": {
+      "avalonia": "12.2.1",
+      "dotnet": "10.0"
+    },
+    "symbols": [
+      {
+        "name": "TextBlock",
+        "namespace": "Avalonia.Controls",
+        "assembly": "Avalonia.Controls",
+        "package": "Avalonia",
+        "baseType": "Control"
+      }
+    ],
+    "license": "MIT",
+    "provenance": {
+      "origin": "original",
+      "sources": [
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBlock.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/TextBlock.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/TextFormatting/TextLayout.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Base/Media/TextFormatting/TextLayout.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/StackPanel.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/StackPanel.cs"
+        }
+      ],
+      "notices": []
+    },
+    "verification": {
+      "status": "test-verified",
+      "evidence": [
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/396#issuecomment-8264852032"
+      ]
+    }
+  }
+}
