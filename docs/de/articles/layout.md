@@ -101,6 +101,27 @@ Eine eigene kleine Diagnose erzeugt einen RotateTransform mit 90° und transform
 
 Quellen: RotateTransform [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/RotateTransform.cs#L33-L94) und [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/RotateTransform.cs#L91-L103); MatrixTransform [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/MatrixTransform.cs#L20-L49) und [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/MatrixTransform.cs#L47-L57); [Transform.RaiseChanged 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Transform.cs#L43-L50). Compositor-Verhalten ist Quellenbefund, nicht Bestandteil des eigenen Objekt-Tests.
 
+## DropShadowDirectionEffect: Winkel, Offset und unveränderlicher Schnappschuss <!-- casebook:shadow-direction-snapshot -->
+
+Ein Schatten ist ein Rendering-Effekt, keine zusätzliche Layout-Spalte. Für ein Control wie Border kannst du zwischen `DropShadowEffect` (explizites `OffsetX` und `OffsetY`) und `DropShadowDirectionEffect` (Richtung in Grad und Tiefe) unterscheiden. Die Offsetwerte sind nicht Richtung und Tiefe: Es sind unterschiedliche Größen.
+
+Die beabsichtigte Konvention in Avalonia 12.2.2 misst Winkel entgegen dem Uhrzeigersinn, mit mathematisch positiver Y-Achse nach oben. In UI-Koordinaten wächst Y nach unten: Daher gilt `x = Tiefe * cos(Winkel)` und `y = -Tiefe * sin(Winkel)` (vorher Grad in Radiant umrechnen). Ein positiver vertikaler Offset verschiebt nach unten.
+
+**Quellenprüfung:** Der [veränderliche Effekt in 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/Effects/DropShadowEffect.cs) verwendet für Y den positiven Sinus und übergibt bei `ToImmutable()` die beiden berechneten Offsets an den Konstruktor für Richtung und Tiefe. Der [unveränderliche Typ in 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/Effects/IDropShadowEffect.cs) interpretiert diese Argumente anschließend als Winkel und Tiefe. In [12.2.2 beim veränderlichen Effekt](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Effects/DropShadowEffect.cs) und [unveränderlichen Effekt](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Effects/IDropShadowEffect.cs) sind das Y-Vorzeichen und die Übernahme von Richtung und Tiefe korrigiert. Die [Originalregressionstests](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Media/EffectTests.cs) prüfen Offsets und Schnappschusseigenschaften. Die folgende eigens geschriebene Probe verwendet die tatsächlichen Pakete, keinen kopierten Testcode.
+
+| Richtung bei Tiefe 8 | 12.2.1 veränderlich X/Y | 12.2.1 unveränderlich X/Y | 12.2.2 beide X/Y |
+| --- | --- | --- | --- |
+| 0° | (8, 0) | (0, 0) | (8, 0) |
+| 30° | (6,928; 4) | (3,971; 0,483) | (6,928; −4) |
+| 120° | (−4; 6,928) | (6,911; −0,483) | (−4; −6,928) |
+| 300° | (4; −6,928) | (−6,911; −0,483) | (4; 6,928) |
+
+Gemessene numerische Eigenschaften, auf drei Nachkommastellen gerundet. Die Probe prüft außerdem das unveränderliche Richtungs-/Tiefenpaar und die Übernahme von Farbe, Deckkraft und Unschärferadius. Der explizite X/Y-Kontrollfall bewahrt in beiden Versionen die Offsets (−2,5; 6) im Schnappschuss, auch nachdem Y der Quelle auf −7 geändert wurde; ein direkt erzeugter unveränderlicher 45°-Effekt zeigt unabhängig davon das unterschiedliche Y-Vorzeichen.
+
+**Anwendung:** Brauchst du in einem Avalonia-12.2.1-Beispiel berechenbare Richtungen, ermittle die gewünschten UI-Offsets ausdrücklich und verwende den Effekt mit expliziten Offsets, nachdem die tatsächliche Paketversion geprüft ist. Bei Winkeln in 12.2.2 die entstehenden Offsets und den Schnappschuss vergleichen, nicht nur die ursprünglichen Eigenschaften abfragen. Die Werte des Effektobjekts sind kein Nachweis gerenderter Pixel, Trefferflächen oder Layoutgröße; die tatsächliche Darstellung separat prüfen.
+
+[Vollständige optionale Probe mit beiden gesperrten Paketprofilen](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/tests/shadow-direction). Zwei tatsächliche .NET-10-Konsolenprofile mit je sechs Fällen, ohne Plattforminitialisierung oder Rendering eines Frames. Keine neue Lieferabhängigkeit, keine Native- oder Pixelprüfung.
+
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Öffne den Reiter Layout. Name und Notes bilden links eine Spalte. Ziehe das Fenster breiter: Das rechte Textfeld wächst, die linke Spalte nicht. Unter dem zweiten Label bleiben die Hinweise untereinander. Das Feld ist bedienbar, speichert aber nichts.

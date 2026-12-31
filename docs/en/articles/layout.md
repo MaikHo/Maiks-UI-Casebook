@@ -101,6 +101,27 @@ A small original diagnostic creates a RotateTransform at 90° and transforms the
 
 Sources: RotateTransform [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/RotateTransform.cs#L33-L94) and [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/RotateTransform.cs#L91-L103); MatrixTransform [12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/MatrixTransform.cs#L20-L49) and [12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/MatrixTransform.cs#L47-L57); [Transform.RaiseChanged 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Transform.cs#L43-L50). Compositor behavior is a source finding, not part of the original object-level test.
 
+## DropShadowDirectionEffect: angle, offset and immutable snapshot <!-- casebook:shadow-direction-snapshot -->
+
+A shadow is a rendering effect, not another layout column. For a control such as Border, choose between `DropShadowEffect` (explicit `OffsetX` and `OffsetY`) and `DropShadowDirectionEffect` (direction in degrees and depth). Do not use the offset values as direction and depth: they are different physical quantities.
+
+The intended convention in Avalonia 12.2.2 measures angles anticlockwise, with the positive mathematical Y axis pointing up. In UI coordinates Y increases downwards, so `x = depth * cos(angle)` and `y = -depth * sin(angle)` (convert degrees to radians first). A positive vertical offset moves down.
+
+**Source check:** [12.2.1 mutable effect](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/Effects/DropShadowEffect.cs) uses positive sine for Y and passes the two computed offsets to the direction/depth constructor on `ToImmutable()`. The [12.2.1 immutable type](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/Effects/IDropShadowEffect.cs) then interprets those arguments as angle and depth. [12.2.2 mutable effect](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Effects/DropShadowEffect.cs) and [immutable effect](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Effects/IDropShadowEffect.cs) correct the Y sign and preserve direction and depth. The [upstream regression tests](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Media/EffectTests.cs) verify offsets and snapshot properties. The following separately authored probe exercises actual packages, not copied test code.
+
+| Direction at depth 8 | 12.2.1 mutable X/Y | 12.2.1 immutable X/Y | 12.2.2 both X/Y |
+| --- | --- | --- | --- |
+| 0° | (8, 0) | (0, 0) | (8, 0) |
+| 30° | (6.928, 4) | (3.971, 0.483) | (6.928, −4) |
+| 120° | (−4, 6.928) | (6.911, −0.483) | (−4, −6.928) |
+| 300° | (4, −6.928) | (−6.911, −0.483) | (4, 6.928) |
+
+Measured numeric properties, rounded to three decimal places. The test also checks the immutable direction/depth pair and preservation of color, opacity and blur radius. The explicit X/Y control preserves offsets (−2.5, 6) in both versions, even after changing the source Y to −7; a directly constructed immutable 45° effect independently shows the Y-sign difference.
+
+**Application:** If you need predictable directions in an Avalonia 12.2.1 sample, calculate the desired screen-space offsets explicitly and use the explicit-offset effect, after confirming the actual package version. If you use angles in 12.2.2, compare the resulting offsets and snapshot rather than reading only the original properties. The underlying effect object is not proof of rendered pixels, hit testing, or layout size; verify actual rendering separately.
+
+[Complete optional probe with both locked package profiles](https://github.com/MaikHo/Maiks-UI-Casebook/tree/main/tests/shadow-direction). The two real .NET 10 console profiles check six cases each, without initializing a platform or rendering a frame. No new delivery dependency, native test or pixel measurement.
+
 ## Expected result <!-- casebook:expected-result -->
 
 Open the Layout tab. Name and Notes share a column on the left. Widen the window: the text field on the right grows but the left column does not. The notes stay stacked below. You can edit the field, but nothing is saved.
