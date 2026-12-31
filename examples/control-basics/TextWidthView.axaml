@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="ControlBasics.TextWidthView">
+    <StackPanel Margin="12" Spacing="8">
+        <!-- casebook:begin text-width -->
+        <TextBlock Text="Wrap" FontWeight="SemiBold" />
+        <TextBlock x:Name="WrappedText" Width="140" HorizontalAlignment="Left"
+                   Text="Preview complete: review the generated report."
+                   TextWrapping="Wrap" />
+        <TextBlock Text="CharacterEllipsis" FontWeight="SemiBold" />
+        <TextBlock x:Name="EllipsisText" Width="140" HorizontalAlignment="Left"
+                   Text="{Binding Text, ElementName=WrappedText}"
+                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+        <!-- casebook:end text-width -->
+    </StackPanel>
+</UserControl>
