@@ -57,7 +57,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 
 **ScrollViewer:** Springe zum letzten Prüfschritt und zurück. Erhöhe die Fensterhöhe und beobachte, wann kein Scrollen mehr nötig ist.
 
-**MenuItem:** Öffne die Vorschau über das Menü oder mit Ctrl+P. Schalte die Freigabe aus und vergleiche beide Wege.
+**MenuItem:** Öffne die Vorschau über das Menü oder mit Ctrl+P. Schalte die Freigabe aus und vergleiche beide Wege. Derselbe Reiter zeigt Haupt- und Untermenü; das Öffnen von File löst noch keine Vorschau aus.
 
 **GridSplitter:** Ziehe den Teiler zwischen Quellen und Vorschau. Bewege ihn auch mit den Pfeiltasten und probiere die Mindestbreite aus.
 

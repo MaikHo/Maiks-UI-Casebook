@@ -7,7 +7,7 @@
     <KeyBinding Gesture="Ctrl+P" Command="{Binding OpenPreview}" />
   </UserControl.KeyBindings>
   <StackPanel Margin="16" Spacing="8">
-    <Menu>
+    <Menu Name="PreviewMenu">
       <MenuItem Name="FileMenu" Header="_File">
         <MenuItem Name="PreviewEntry" Header="_Preview"
                   InputGesture="Ctrl+P" Command="{Binding OpenPreview}" />

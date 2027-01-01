@@ -1368,6 +1368,7 @@ window.Close();
 
 var menuView = new MenuPreviewView();
 window = Show(menuView);
+var previewMenuRoot = menuView.FindControl<Menu>("PreviewMenu")!;
 var menu = menuView.FindControl<MenuItem>("FileMenu")!;
 var menuPreview = menuView.FindControl<MenuItem>("PreviewEntry")!;
 var permitPreview = menuView.FindControl<CheckBox>("AllowPreview")!;
@@ -1375,11 +1376,52 @@ var menuStatus = menuView.FindControl<TextBlock>("MenuPreviewStatus")!;
 var menuModel = (MenuPreviewViewModel)menuView.DataContext!;
 Assert(menuStatus.Text == "No preview" && permitPreview.IsChecked == true,
     "The menu sample starts without a preview and allows the command");
+int menuOpenedCount = 0, menuClosedCount = 0;
+previewMenuRoot.Opened += (_, e) =>
+{
+    Assert(ReferenceEquals(e.Source, previewMenuRoot), "Opened source is the root menu");
+    menuOpenedCount++;
+};
+previewMenuRoot.Closed += (_, e) =>
+{
+    Assert(ReferenceEquals(e.Source, previewMenuRoot), "Closed source is the root menu");
+    menuClosedCount++;
+};
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && previewMenuRoot.SelectedIndex == -1,
+    "The menu root is initially closed and unselected");
+previewMenuRoot.Open();
+previewMenuRoot.Open();
+Dispatcher.UIThread.RunJobs();
+Assert(previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && menuOpenedCount == 1
+    && menuModel.PreviewCount == 0, "Open twice opens the root once without opening the submenu or running a command");
+Assert(previewMenuRoot.SelectedIndex == 0, "Default interaction handler selects the first root item on Opened");
+previewMenuRoot.Close();
+previewMenuRoot.Close();
+Dispatcher.UIThread.RunJobs();
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && previewMenuRoot.SelectedIndex == -1
+    && menuClosedCount == 1 && menuModel.PreviewCount == 0, "Close twice resets selection once without an action");
 ClickAt(window, menu);
-Assert(menu.IsSubMenuOpen && menuModel.PreviewCount == 0, "Opening File does not execute Preview");
+Assert(previewMenuRoot.IsOpen && menu.IsSubMenuOpen && menuOpenedCount == 2
+    && menuModel.PreviewCount == 0, "Clicking File opens the root and submenu without executing Preview");
+previewMenuRoot.Close();
+Dispatcher.UIThread.RunJobs();
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && previewMenuRoot.SelectedIndex == -1
+    && menuClosedCount == 2 && menuModel.PreviewCount == 0, "Close on an open submenu dismisses it without an action");
+ClickAt(window, menu);
+Assert(previewMenuRoot.IsOpen && menu.IsSubMenuOpen && menuModel.PreviewCount == 0,
+    "Opening File again does not execute Preview");
 ClickAt(TopLevel.GetTopLevel(menuPreview)!, menuPreview);
-Assert(!menu.IsSubMenuOpen && menuStatus.Text == "Preview opened: 1",
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && menuStatus.Text == "Preview opened: 1"
+    && menuOpenedCount == 3 && menuClosedCount == 3,
     "A pointer click on the real menu entry runs its command once and closes the menu");
+menu.IsSubMenuOpen = true;
+Dispatcher.UIThread.RunJobs();
+Assert(previewMenuRoot.IsOpen && menu.IsSubMenuOpen && menuOpenedCount == 3
+    && menuModel.PreviewCount == 1, "Direct submenu change sets root IsOpen without raising Menu.Opened");
+previewMenuRoot.Close();
+Dispatcher.UIThread.RunJobs();
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && previewMenuRoot.SelectedIndex == -1
+    && menuClosedCount == 4 && menuModel.PreviewCount == 1, "Explicit close resets direct submenu change");
 Assert(permitPreview.Focus(), "A control in the preview view accepts focus");
 PressPreviewShortcut(window);
 Assert(!menu.IsSubMenuOpen && menuStatus.Text == "Preview opened: 2",
@@ -1398,6 +1440,10 @@ Assert(menuStatus.Text == "Preview opened: 2", "The disabled command cannot run 
 ClickAt(window, menu);
 Assert(menu.IsSubMenuOpen && !menuPreview.IsEffectivelyEnabled,
     "The leaf is disabled when it becomes visible and the command cannot execute");
+ClickAt(window, menuStatus);
+Assert(!previewMenuRoot.IsOpen && !menu.IsSubMenuOpen && menuModel.PreviewCount == 2,
+    "Clicking outside the menu closes it without changing preview count");
+Console.WriteLine("OK: Menu root Open/Close, duplicate calls, selection and submenu independent of command");
 window.Close();
 
 static void PressPreviewShortcut(Window window)
