@@ -28,6 +28,23 @@ Starte `dotnet run --project examples/control-basics` und öffne **RadioButton**
 
 [Projekt und Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Gruppenwechsel ist kein Auswahlabgleich <!-- casebook:dynamic-group-selection -->
+
+Ein `GroupName` beschreibt die Zugehörigkeit, aber sein Wechsel normalisiert nicht automatisch die bereits gewählten Zustände. Das ist wichtig, wenn eine Oberfläche dynamisch Optionen aus verschiedenen Gruppen zusammenführt. In den geprüften Originaldateien ruft `RadioButton.OnGroupNameChanged` nur die Registrierung auf; `RadioButtonGroupManager.Add` setzt keine Auswahl zurück. Erst eine wirksame Änderung von `IsChecked` auf `true` stößt die gegenseitige Abwahl an. Die beiden Dateien sind in 12.2.1 und 12.2.2 bytegleich.
+
+| Aktion im tatsächlichen Headless-Test 12.2.1 | A | B | C |
+| --- | --- | --- | --- |
+| A und B in unterschiedlichen Gruppen anklicken | true | true | false |
+| B zur Gruppe von A und C hinzufügen | true | true | false |
+| B erneut anklicken (bereits ausgewählt) | true | true | false |
+| C anklicken (neue Auswahlflanke) | false | false | true |
+| C programmatisch abwählen | false | false | false |
+| A anklicken | true | false | false |
+
+Für eine fachliche Einzelauswahl speichere den gewählten Wert als Enum oder eindeutige ID im ViewModel, wie im Beispiel oben. Bei dynamischen Gruppen muss die Anwendung ausdrücklich bestimmen, welche Option gültig bleibt oder ob keine zulässig ist. Ein Klick auf ein bereits gewähltes RadioButton repariert eine widersprüchliche Gruppenzusammenlegung nicht. Nicht mit einer Autorisierungs- oder Datenbankprüfung verwechseln.
+
+Die [Headless-Probe](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) verwendet drei separat instanziierte RadioButtons in einem Fenster und reale Mausklicks. Keine Änderung am gelieferten Beispiel oder seinen Abhängigkeiten; native Tastatur-/Screenreader-/12.2.2-Laufzeit- oder dynamische Datenbindungsprüfung sind nicht erfolgt.
+
 ## Prüfung und Grenzen <!-- casebook:verification -->
 
 Die Headless-Prüfung deckt Klick, Rückweg vom ViewModel, wiederholte Auswahl sowie benannte und unbenannte Gruppen ab. Native Tastaturbedienung und Screenreader sind separat zu prüfen. Das Beispiel ist MIT-lizenziert und verwendet keine neuen Pakete oder Assets.
@@ -37,3 +54,5 @@ Die Headless-Prüfung deckt Klick, Rückweg vom ViewModel, wiederholte Auswahl s
 - [RadioButton.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/RadioButton.cs)
 - [RadioButtonGroupManager.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/RadioButtonGroupManager.cs)
 - [Avalonia: RadioButton](https://docs.avaloniaui.net/controls/input/buttons/radiobutton)
+- [RadioButton.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/RadioButton.cs)
+- [RadioButtonGroupManager.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/RadioButtonGroupManager.cs)
