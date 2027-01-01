@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.ComponentModel;
+using System.Globalization;
 using System.Windows.Input;
 
 namespace ControlBasics;
@@ -48,7 +49,7 @@ public sealed class DisplayNameViewModel : INotifyPropertyChanged, INotifyDataEr
     private static string? ValidateName(string? value) => value?.Trim() switch
     {
         null or "" => "Enter a display name.",
-        { Length: < 3 } => "Use at least three characters.",
+        { } text when new StringInfo(text).LengthInTextElements < 3 => "Use at least three characters.",
         _ => null
     };
 
