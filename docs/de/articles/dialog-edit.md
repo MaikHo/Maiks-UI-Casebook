@@ -44,19 +44,20 @@ Der Headless-Test prüft Binding, Abbrechen, Schließen ohne Ergebnis, leere Ein
 
 Das Beispiel installiert keinen `Closing`-Handler, der das Schließen verhindert. Sobald du etwa eine Rückfrage zu ungespeicherten Änderungen ergänzt, reicht es aber nicht mehr, nur auf den Rückgabewert zu schauen: Avalonia 12.2.1 speichert das Argument von `Close(result)`, **bevor** es die `Closing`-Ereignisse auswertet. Setzt ein Handler `e.Cancel = true`, bleibt der Dialog geöffnet; die Task von `ShowDialog<T>()` bleibt offen. Der bereits gespeicherte Rückgabewert wird dabei nicht zurückgesetzt. Das parameterlose `Close()` setzt ihn ebenfalls nicht zurück.
 
-| Aktion im selben Dialog | Dialog/Task | Bestätigtes Profil im Hauptfenster |
+| Aktion im selben Dialog nach abgewiesener Bestätigung | Dialog/Task | Bestätigtes Profil im Hauptfenster |
 | --- | --- | --- |
-| Start mit Blair | offen / nicht abgeschlossen | Blair |
-| Confirm mit „Vetoed result“, erstes `Closing` abgewiesen | offen / nicht abgeschlossen | Blair |
-| Danach Cancel im Beispiel (`Close()`), Schließen erlaubt | geschlossen / abgeschlossen | **Vetoed result** (übernommener alter Rückgabewert) |
-| Neuer Dialog, erneutes Veto bei „Second vetoed result“ | offen / nicht abgeschlossen | Vetoed result |
-| Danach explizit `Close(null)`, Schließen erlaubt | geschlossen / abgeschlossen mit null | Vetoed result (unverändert) |
+| Start mit Blair und erster Confirm-Veto | offen / nicht abgeschlossen | Blair |
+| Abbrechen im aktualisierten Beispiel mit `Close(null)` | geschlossen / abgeschlossen mit null | Blair |
+| Separate Vergleichsprobe: direktes `Close()` ohne Ergebnisargument | geschlossen / abgeschlossen | **Raw parameterless result** (früher gespeicherter Rückgabewert) |
+| Neuer Dialog: Confirm und danach Cancel jeweils abgewiesen | offen / nicht abgeschlossen | Raw parameterless result |
+| Danach direktes `Close()`, Schließen erlaubt | geschlossen / abgeschlossen mit null | Raw parameterless result (unverändert) |
+| Noch ein Dialog: Confirm und Cancel abgewiesen, neuer Text und erneutes Confirm erlaubt | geschlossen / abgeschlossen | Latest confirmed name |
 
-Die angegebenen Profilwerte stammen aus der tatsächlichen Headless-Diagnose und sind keine Empfehlung, einen abgewiesenen Entwurf zu übernehmen.
+**Korrektur des eigenen Beispiels (01.01.2027):** Der frühere Abbrechen-Button rief `Close()` auf. Die Gegenprobe am unveränderten Button schlug tatsächlich fehl: Erwartet war Blair; übernommen wurde Vetoed result. Der Button ruft nun ausdrücklich `Close(null)` auf. Das setzt das gespeicherte Ergebnis selbst dann zurück, wenn auch dieser Schließversuch abgewiesen wird; ein späteres explizites Confirm kann einen neuen Wert setzen. Die getrennte Vergleichsprobe verwendet weiterhin direkt `Close()`, nicht den korrigierten Button.
 
-**Designregel für die Praxis:** Führe Validierung, Rückfrage und fachliche Freigabe vor dem endgültigen `Close(accepted)` durch. Solange eine Bestätigung noch abgewiesen werden kann, soll das Fenster keinen endgültigen Ergebniswert setzen. Ein eigener Abbrechen-Button kann bei einem nullable Referenztyp bewusst `Close(null)` verwenden. Das ist keine Garantie für natives Schließen über die Titelleiste, den Owner oder weitere Handler: diese Pfade müssen in einer Anwendung mit Schließveto separat entworfen und getestet werden. Die Fachlogik darf eine ausstehende Bestätigung nicht allein aus dem bloßen Start eines Schließvorgangs ableiten.
+**Designregel für die Praxis:** Führe Validierung, Rückfrage und fachliche Freigabe vor dem endgültigen `Close(accepted)` durch. Solange eine Bestätigung noch abgewiesen werden kann, soll das Fenster keinen endgültigen Ergebniswert setzen. Der explizite Abbrechen-Button ist keine Garantie für natives Schließen über Titelleiste, Owner oder weitere Handler. Diese Pfade müssen in einer Anwendung mit Schließveto separat entworfen und getestet werden.
 
-Die [reproduzierbare Diagnose](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) verwendet dieselben Views und ViewModels wie oben; nur der Test installiert pro Versuch einen zusätzlichen Handler, der den ersten Schließversuch ablehnt. Der zweite Versuch läuft in einem neuen Dialog. `dotnet restore tests/dialog-edit-headless --locked-mode` und `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` prüfen beide Gegenfälle zusätzlich zum normalen Ablauf. Keine neue Beispielabhängigkeit, keine native Plattform-/Titelleisten-/Screenreader-Prüfung.
+Die [reproduzierbare Diagnose](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) verwendet die tatsächlichen Views und ViewModels oben. Nur der Test installiert zusätzliche Handler, die einen oder zwei Schließversuche abweisen. Mit `dotnet restore tests/dialog-edit-headless --locked-mode` und `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` kannst du den normalen Ablauf, die korrigierte Cancel-Aktion, die rohe Vergleichsprobe sowie erneutes Confirm prüfen. Linux Headless mit Avalonia 12.2.1; keine neue Abhängigkeit, keine native Plattform-/Titelleisten-/Screenreader-Prüfung.
 
 ## Quellen <!-- casebook:sources -->
 

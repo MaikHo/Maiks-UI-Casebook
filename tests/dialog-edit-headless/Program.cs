@@ -93,11 +93,11 @@ Dispatcher.UIThread.RunJobs();
 if (pending.IsCompleted || !view.IsVisible || vetoCount != 1)
     throw new Exception("Closing veto must keep the dialog and its task pending.");
 RequireName("Blair");
-Click(view, "CancelButton"); // Calls parameterless Close().
+Click(view, "CancelButton"); // Explicitly resets the stored result.
 Finish(pending);
-RequireName("Vetoed result"); // In 12.2.1 the earlier Close(result) survives the veto.
+RequireName("Blair"); // Cancel must discard even a stored result after a veto.
 
-(view, pending) = Open("Vetoed result");
+(view, pending) = Open("Blair");
 Change(view, "Second vetoed result");
 vetoCount = 0;
 view.Closing += (_, e) =>
@@ -110,7 +110,52 @@ if (pending.IsCompleted || !view.IsVisible || vetoCount != 1)
     throw new Exception("Second closing veto must leave the result pending.");
 view.Close(null); // Explicit result reset; not a native title-bar close simulation.
 Finish(pending);
-RequireName("Vetoed result");
+RequireName("Blair");
+
+// The raw framework path remains a negative comparison, not a sample button.
+(view, pending) = Open("Blair");
+Change(view, "Raw parameterless result");
+vetoCount = 0;
+view.Closing += (_, e) => { if (++vetoCount == 1) e.Cancel = true; };
+Click(view, "ConfirmButton");
+Dispatcher.UIThread.RunJobs();
+if (pending.IsCompleted || !view.IsVisible) throw new Exception("Confirm veto must remain pending.");
+view.Close();
+Finish(pending);
+RequireName("Raw parameterless result");
+
+// A vetoed cancel still clears the previously stored value; a subsequent
+// programmatic parameterless close must not publish that previous result.
+(view, pending) = Open("Raw parameterless result");
+Change(view, "Not confirmed");
+vetoCount = 0;
+view.Closing += (_, e) => { if (++vetoCount <= 2) e.Cancel = true; };
+Click(view, "ConfirmButton");
+Dispatcher.UIThread.RunJobs();
+Click(view, "CancelButton");
+Dispatcher.UIThread.RunJobs();
+if (pending.IsCompleted || !view.IsVisible || vetoCount != 2)
+    throw new Exception("Both vetoed attempts must remain pending.");
+RequireName("Raw parameterless result");
+view.Close();
+Finish(pending);
+RequireName("Raw parameterless result");
+
+// A new explicit confirmation supplies a new result after a vetoed cancel.
+(view, pending) = Open("Raw parameterless result");
+Change(view, "Old attempted name");
+vetoCount = 0;
+view.Closing += (_, e) => { if (++vetoCount <= 2) e.Cancel = true; };
+Click(view, "ConfirmButton");
+Dispatcher.UIThread.RunJobs();
+Click(view, "CancelButton");
+Dispatcher.UIThread.RunJobs();
+if (pending.IsCompleted || !view.IsVisible || vetoCount != 2)
+    throw new Exception("Both vetoed attempts must remain pending.");
+Change(view, "Latest confirmed name");
+Click(view, "ConfirmButton");
+Finish(pending);
+RequireName("Latest confirmed name");
 
 owner.Close();
-Console.WriteLine("OK: dialog binding, no commit on normal cancel/close, validation, confirmed result, new draft; two closing-veto cases");
+Console.WriteLine("OK: dialog binding, no commit on normal cancel/close, validation, confirmed result, new draft; explicit Cancel, raw parameterless contrast, vetoed Cancel and reconfirmation");

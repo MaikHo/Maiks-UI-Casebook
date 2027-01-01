@@ -44,19 +44,20 @@ The headless test checks binding, cancel, close without result, blank input, con
 
 The sample does not install a `Closing` handler that prevents closure. If you add an unsaved-changes confirmation, for example, checking only the returned value is no longer sufficient: Avalonia 12.2.1 stores the argument to `Close(result)` **before** evaluating the `Closing` events. When a handler sets `e.Cancel = true`, the dialog remains open and the task from `ShowDialog<T>()` stays pending. The stored result is not reset. Parameterless `Close()` does not reset it either.
 
-| Action in the same dialog | Dialog/task | Confirmed profile in the main window |
+| Action in the same dialog after rejected confirmation | Dialog/task | Confirmed profile in the main window |
 | --- | --- | --- |
-| Start with Blair | open / pending | Blair |
-| Confirm “Vetoed result”, first `Closing` vetoed | open / pending | Blair |
-| Then Cancel in the sample (`Close()`), closure allowed | closed / completed | **Vetoed result** (the earlier stored result) |
-| New dialog, veto again for “Second vetoed result” | open / pending | Vetoed result |
-| Then explicit `Close(null)`, closure allowed | closed / completed with null | Vetoed result (unchanged) |
+| Start with Blair and first Confirm vetoed | open / pending | Blair |
+| Cancel in the updated example using `Close(null)` | closed / completed with null | Blair |
+| Separate comparison: direct `Close()` without a result argument | closed / completed | **Raw parameterless result** (earlier stored result) |
+| New dialog: Confirm and then Cancel both vetoed | open / pending | Raw parameterless result |
+| Then direct `Close()`, closure allowed | closed / completed with null | Raw parameterless result (unchanged) |
+| Another dialog: Confirm and Cancel vetoed, new text and another Confirm allowed | closed / completed | Latest confirmed name |
 
-These profile values come from the actual headless diagnostic. They are not a recommendation to apply a rejected draft.
+**Correction to our sample (January 1, 2027):** The previous Cancel button called `Close()`. The regression test on the unchanged button actually failed: expected Blair, but Vetoed result was applied. The button now explicitly calls `Close(null)`. This clears the stored result even if that closing attempt is also vetoed; a later explicit Confirm can supply a new value. The separate comparison still calls `Close()` directly, not the corrected button.
 
-**Practical design rule:** Finish validation, confirmation and domain approval before the final `Close(accepted)`. Do not assign a final result while an application-level confirmation can still be vetoed. A custom Cancel button for a nullable reference result can explicitly call `Close(null)`. This does not guarantee behavior for native title-bar closure, owner closure or additional veto handlers: design and test those paths separately when the application introduces closing vetoes. Domain logic must not treat a mere attempt to close as confirmation.
+**Practical design rule:** Finish validation, confirmation and domain approval before the final `Close(accepted)`. Do not assign a final result while an application-level confirmation can still be vetoed. The explicit Cancel button does not guarantee behavior for native title-bar closure, owner closure or additional handlers. Design and test those paths separately when an application introduces closing vetoes.
 
-The [reproducible diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) uses the same views and view models as above; only the test installs an extra handler in each attempt that rejects the first closure. The second attempt starts a new dialog. Run `dotnet restore tests/dialog-edit-headless --locked-mode` and `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` to check both counterexamples alongside the normal workflow. No new sample dependency, no native platform/title-bar/screen-reader test.
+The [reproducible diagnostic](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/dialog-edit-headless/Program.cs) uses the actual views and view models above. Only the test adds handlers that reject one or two closing attempts. Run `dotnet restore tests/dialog-edit-headless --locked-mode` and `dotnet run --project tests/dialog-edit-headless --configuration Release --no-restore` to check the normal workflow, corrected Cancel action, raw comparison and reconfirmation. Linux Headless using Avalonia 12.2.1; no new dependency, native platform/title-bar or screen-reader test.
 
 ## Sources <!-- casebook:sources -->
 
