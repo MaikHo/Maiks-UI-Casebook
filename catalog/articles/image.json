@@ -9,7 +9,9 @@
     "tags": [
       "image",
       "layout",
-      "stretch"
+      "stretch",
+      "stretchdirection",
+      "source-rectangle"
     ],
     "versions": {
       "avalonia": "12.2.1",
@@ -37,6 +39,51 @@
           "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/DrawingImage.cs",
           "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
           "path": "src/Avalonia.Base/Media/DrawingImage.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/Stretch.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Base/Media/Stretch.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/IImage.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Base/Media/IImage.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/DrawingContext.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Base/Media/DrawingContext.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Media/MediaExtensions.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Base/Media/MediaExtensions.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Image.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Controls/Image.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/Stretch.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Base/Media/Stretch.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/IImage.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Base/Media/IImage.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/DrawingContext.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Base/Media/DrawingContext.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/MediaExtensions.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Base/Media/MediaExtensions.cs"
         }
       ],
       "notices": []

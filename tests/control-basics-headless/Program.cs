@@ -2409,6 +2409,38 @@ Assert(fitImage.DesiredSize == default, "An empty Source measures to zero withou
 imageWindow.Close();
 Console.WriteLine("OK: Image local source, fit/fill sizing and empty source");
 
+// Record the actual IImage.Draw arguments of Image.Render, not reconstructed geometry.
+foreach (var (mode, direction, desired, bounds, sourceRect, destinationRect) in new[]
+{
+    (Stretch.Uniform, StretchDirection.Both, new Size(120, 60), new Size(120, 60), new Rect(0, 0, 160, 80), new Rect(0, 0, 120, 60)),
+    (Stretch.UniformToFill, StretchDirection.Both, new Size(120, 120), new Size(120, 120), new Rect(40, 0, 80, 80), new Rect(0, 0, 120, 120)),
+    (Stretch.Fill, StretchDirection.Both, new Size(120, 120), new Size(120, 120), new Rect(0, 0, 160, 80), new Rect(0, 0, 120, 120)),
+    (Stretch.None, StretchDirection.Both, new Size(120, 80), new Size(120, 80), new Rect(20, 0, 120, 80), new Rect(0, 0, 120, 80)),
+    (Stretch.Uniform, StretchDirection.UpOnly, new Size(120, 80), new Size(120, 60), new Rect(20, 10, 120, 60), new Rect(0, 0, 120, 60)),
+    (Stretch.UniformToFill, StretchDirection.DownOnly, new Size(120, 80), new Size(120, 120), new Rect(20, 0, 120, 80), new Rect(0, 20, 120, 80)),
+})
+{
+    var source = new ImageRectangleProbe();
+    var image = new Image { Source = source, Stretch = mode, StretchDirection = direction };
+    image.Measure(viewport);
+    image.Arrange(new Rect(viewport));
+    using (var context = new DrawingGroup().Open()) image.Render(context);
+    Assert(image.DesiredSize == desired && image.Bounds.Size == bounds && source.Calls == 1 &&
+        source.SourceRect == sourceRect && source.DestinationRect == destinationRect,
+        $"Actual measure, arrange, source and destination rectangles for {mode}/{direction}");
+    image.Source = null;
+    using (var context = new DrawingGroup().Open()) image.Render(context);
+    Assert(source.Calls == 1, "A removed source is not drawn");
+}
+var zeroImageSource = new ImageRectangleProbe();
+var zeroImage = new Image { Source = zeroImageSource };
+zeroImage.Measure(default);
+zeroImage.Arrange(default);
+using (var context = new DrawingGroup().Open()) zeroImage.Render(context);
+Assert(zeroImage.Bounds.Size == default && zeroImageSource.Calls == 0, "Zero bounds skip the draw call");
+Console.WriteLine("OK: Image six actual Measure/Arrange/Render rectangles, removed source and zero bounds");
+
+
 var popupView = new PreviewPopupView();
 var popupWindow = Show(popupView);
 var popupAnchor = popupView.FindControl<Button>("PreviewPopupAnchor")!;
@@ -2549,4 +2581,18 @@ sealed class DisabledPreviewCommand : System.Windows.Input.ICommand
     public bool CanExecute(object? parameter) => false;
     public void Execute(object? parameter) => throw new InvalidOperationException("Disabled command must not run");
     public event EventHandler? CanExecuteChanged { add { } remove { } }
+}
+
+sealed class ImageRectangleProbe : IImage
+{
+    public Size Size => new(160, 80);
+    public Rect SourceRect { get; private set; }
+    public Rect DestinationRect { get; private set; }
+    public int Calls { get; private set; }
+    public void Draw(DrawingContext context, Rect sourceRect, Rect destRect)
+    {
+        Calls++;
+        SourceRect = sourceRect;
+        DestinationRect = destRect;
+    }
 }
