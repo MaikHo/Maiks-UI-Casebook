@@ -28,6 +28,25 @@ From the repository root, run `dotnet run --project examples/control-basics` and
 
 [Complete project and run command](../../../examples/control-basics/README.md)
 
+## Practical probe: a full bar does not confirm completed work <!-- casebook:range-versus-work -->
+
+When an estimated total changes, the view model still owns the count of completed work. The existing example explicitly binds `Value` OneWay. After the second click this diagnosis changes only the initialized control's display bounds and mode, not the domain state. The status remains `Finished: 4 of 4 items.` in all six cases; the artificial bounds simulate inconsistent inputs.
+
+| Step | Model (completed) | Minimum / Maximum | Value | Percentage | IsIndeterminate |
+| --- | ---: | --- | ---: | ---: | --- |
+| Demo completed | 4 | 0 / 4 | 4 | 100 | false |
+| Reduced upper bound | 4 | 0 / 2 | 2 | 100 | false |
+| Expanded upper bound | 4 | 0 / 8 | 4 | 50 | false |
+| Equal bounds | 4 | 8 / 8 | 8 | 100 | false |
+| Unknown total | 4 | 0 / 16 | 4 | 100 (previous value) | true |
+| Determinate again | 4 | 0 / 16 | 4 | 25 | false |
+
+`RangeBase` re-coerces the effective value when bounds change. The visible value can therefore be smaller or larger than the count of completed work; expanding the bounds can reveal the original bound number again. In determinate mode, `ProgressBar.UpdateIndicator` computes the fraction as `(Value - Minimum) / (Maximum - Minimum)`, treats an empty span as 100%, and does not update `Percentage` in the indeterminate branch. The previous value is not a reliable measure of progress in that mode.
+
+For real work, keep the completed count, known or unknown total, and completion/failure state explicitly in the view model. Validate inconsistent numbers at their source, use OneWay for the display, and never infer task completion from `Value == Maximum` or `Percentage == 100`. The status displayed here is only the demo's state, not evidence that an external operation completed.
+
+The [reproducible probe](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) runs with the locked Avalonia 12.2.1 package, Fluent, Linux Headless. [Verification issue #428](https://github.com/MaikHo/Maiks-UI-Casebook/issues/428) records the additional evidence. The probe measures actual control values after dispatcher processing and layout, not pixels or native animation. Both cited original files are byte-identical to [ProgressBar in 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/ProgressBar.cs) and [RangeBase in 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/RangeBase.cs); this is not a 12.2.2 runtime test.
+
 ## What the test covers <!-- casebook:verification -->
 
 The headless test clicks the button on the actual view and checks the mode, value, and readable status before work, during progress, and at completion. It does not measure animation or check a native window or screen reader. Original MIT example; no new dependencies or assets.

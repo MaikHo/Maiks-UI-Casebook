@@ -961,6 +961,34 @@ Click(window, progressNext);
 Assert(!itemProgress.IsIndeterminate && itemProgress.Value == itemProgress.Maximum
     && progressStatus.IsEffectivelyVisible && progressStatus.Text == "Finished: 4 of 4 items."
     && !progressNext.IsEffectivelyEnabled, "Completion is displayed and stops the demo");
+var progressModel = (ProgressViewModel)progressView.DataContext!;
+// A display range is not proof of completed work. Change only the view's bounds.
+void VerifyProgress(string label, double minimum, double maximum, double value,
+    double percentage, bool indeterminate)
+{
+    Dispatcher.UIThread.RunJobs();
+    window.UpdateLayout();
+    Assert(progressModel.CompletedItems == 4 && progressModel.Status == "Finished: 4 of 4 items.",
+        $"{label}: the OneWay binding leaves the operation's completed count unchanged");
+    Assert(itemProgress.Minimum == minimum && itemProgress.Maximum == maximum &&
+        itemProgress.Value == value && itemProgress.Percentage == percentage &&
+        itemProgress.IsIndeterminate == indeterminate,
+        $"{label}: actual RangeBase and ProgressBar values");
+    Console.WriteLine($"OK: ProgressBar {label}: Model=4; Min={minimum}; Max={maximum}; Value={value}; Percent={percentage}; Indeterminate={indeterminate}");
+}
+VerifyProgress("complete", 0, 4, 4, 100, false);
+itemProgress.Maximum = 2;
+VerifyProgress("reduced range", 0, 2, 2, 100, false);
+itemProgress.Maximum = 8;
+VerifyProgress("expanded range", 0, 8, 4, 50, false);
+itemProgress.Minimum = 8;
+VerifyProgress("equal bounds", 8, 8, 8, 100, false);
+itemProgress.IsIndeterminate = true;
+itemProgress.Minimum = 0;
+itemProgress.Maximum = 16;
+VerifyProgress("unknown total", 0, 16, 4, 100, true);
+itemProgress.IsIndeterminate = false;
+VerifyProgress("known total", 0, 16, 4, 25, false);
 window.Close();
 
 var reviewChoice = new ReviewChoiceView();
