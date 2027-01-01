@@ -1007,6 +1007,50 @@ Dispatcher.UIThread.RunJobs();
 window.UpdateLayout();
 Assert(expander.IsExpanded && detailsModel.ShowDetails && (window.GetVisualDescendants().Contains(detailText) && detailText.IsEffectivelyVisible),
     "Space opens the focused Expander header");
+// Observe the effective state, the two binding endpoints, and posted callbacks separately.
+expander.ContentTransition = null;
+var expansionEvents = new List<string>();
+var vetoCollapse = true;
+var vetoExpand = true;
+expander.Expanding += (_, e) => { expansionEvents.Add("Expanding"); e.Cancel = vetoExpand; };
+expander.Collapsing += (_, e) => { expansionEvents.Add("Collapsing"); e.Cancel = vetoCollapse; };
+expander.Expanded += (_, _) => expansionEvents.Add("Expanded");
+expander.Collapsed += (_, _) => expansionEvents.Add("Collapsed");
+string SnapshotExpansion() => $"{expander.IsExpanded}/{detailsModel.ShowDetails}/{detailsHeader.IsChecked}: {string.Join(",", expansionEvents)}";
+Click(window, detailsHeader);
+Assert(SnapshotExpansion() == "True/True/False: Collapsing",
+    "Veto close: expected state and event trace");
+Console.WriteLine("Veto close: " + SnapshotExpansion());
+vetoCollapse = false;
+expansionEvents.Clear();
+expander.SetCurrentValue(Expander.IsExpandedProperty, false);
+Dispatcher.UIThread.RunJobs();
+Assert(SnapshotExpansion() == "False/False/False: Collapsing,Collapsing,Collapsing,Collapsed",
+    "Accepted close: expected state and event trace");
+Console.WriteLine("Accepted close: " + SnapshotExpansion());
+expansionEvents.Clear();
+expander.SetCurrentValue(Expander.IsExpandedProperty, true);
+Dispatcher.UIThread.RunJobs();
+Assert(SnapshotExpansion() == "False/False/False: Expanding",
+    "Veto open: expected state and event trace");
+Console.WriteLine("Veto open: " + SnapshotExpansion());
+vetoExpand = false;
+expansionEvents.Clear();
+expander.SetCurrentValue(Expander.IsExpandedProperty, true);
+Dispatcher.UIThread.RunJobs();
+Assert(SnapshotExpansion() == "True/True/True: Expanding,Expanding,Expanding,Expanding,Expanded",
+    "Accepted open: expected state and event trace");
+Console.WriteLine("Accepted open: " + SnapshotExpansion());
+expansionEvents.Clear();
+expander.SetCurrentValue(Expander.IsExpandedProperty, false);
+expander.SetCurrentValue(Expander.IsExpandedProperty, true);
+Assert(SnapshotExpansion() == "True/True/True: Collapsing,Collapsing,Collapsing,Collapsing,Expanding,Expanding,Expanding,Expanding",
+    "Rapid before: expected state and event trace");
+Console.WriteLine("Rapid before: " + SnapshotExpansion());
+Dispatcher.UIThread.RunJobs();
+Assert(SnapshotExpansion() == "True/True/True: Collapsing,Collapsing,Collapsing,Collapsing,Expanding,Expanding,Expanding,Expanding,Expanded,Expanded",
+    "Rapid after: expected state and event trace");
+Console.WriteLine("Rapid after: " + SnapshotExpansion());
 window.Close();
 
 var dateView = new InspectionDateView();
