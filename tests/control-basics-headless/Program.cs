@@ -1235,6 +1235,81 @@ Assert(immediateLoaderOnUi
     "Already completed loader begins on UI thread and publishes its current result");
 window.Close();
 
+// Cancellation callbacks run synchronously and may start another request on the UI thread.
+var reentryFailures = new List<string>();
+foreach (var replace in new[] { false, true })
+{
+    AsyncPreviewViewModel? reentryModel = null;
+    var oldResult = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+    var newestResult = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+    Task? newest = null;
+    var loaded = new List<string>();
+    bool callbackOnUi = false;
+    var reentryView = new AsyncPreviewView((option, token) =>
+    {
+        loaded.Add(option);
+        if (option == "C") return newestResult.Task;
+        if (option != "A") return Task.FromResult("Preview " + option);
+        token.Register(() =>
+        {
+            callbackOnUi = Dispatcher.UIThread.CheckAccess();
+            newest = reentryModel!.StartAsync("C");
+        });
+        return oldResult.Task;
+    });
+    reentryModel = (AsyncPreviewViewModel)reentryView.DataContext!;
+    window = Show(reentryView);
+    Click(window, reentryView.FindControl<Button>("PreviewA")!);
+    var old = reentryView.LastRequest;
+    Click(window, reentryView.FindControl<Button>(replace ? "PreviewB" : "CancelPreviewButton")!);
+    Assert(newest is not null && callbackOnUi, "Callback synchronously starts C on UI thread");
+    var reentryStatus = reentryView.FindControl<TextBlock>("PreviewStatusText")!;
+    var result = reentryView.FindControl<TextBlock>("PreviewResultText")!;
+    var expected = new[] { "A", "C" };
+    if (!loaded.SequenceEqual(expected) || reentryStatus.Text != "Loading C" || result.Text != "")
+        reentryFailures.Add($"{(replace ? "replace" : "cancel")}: calls={string.Join(",", loaded)}, status={reentryStatus.Text}, text={result.Text}");
+    newestResult.SetResult("Preview C");
+    FinishOnUi(newest!);
+    if (replace) FinishOnUi(reentryView.LastRequest);
+    Assert(reentryStatus.Text == "Ready" && result.Text == "Preview C", "C eventually publishes");
+    oldResult.SetResult("Late A");
+    FinishOnUi(old);
+    if (reentryStatus.Text != "Ready" || result.Text != "Preview C")
+        reentryFailures.Add("Late A did not preserve C");
+    window.Close();
+}
+Assert(reentryFailures.Count == 0, "Reentrant cancellation: " + string.Join("; ", reentryFailures));
+Console.WriteLine("OK: cancellation callback reentry preserves C and never invokes the retired B loader");
+
+// A subscriber can also retire B during the synchronous Loading B notification.
+var notifyCalls = new List<string>();
+var notifyC = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+var notifyView = new AsyncPreviewView((option, token) =>
+{
+    notifyCalls.Add(option);
+    return option == "C" ? notifyC.Task : Task.FromResult("Preview " + option);
+});
+var notifyModel = (AsyncPreviewViewModel)notifyView.DataContext!;
+Task? notifyNewest = null;
+notifyModel.PropertyChanged += (_, e) =>
+{
+    if (e.PropertyName == nameof(AsyncPreviewViewModel.Status) && notifyModel.Status == "Loading B")
+        notifyNewest = notifyModel.StartAsync("C");
+};
+window = Show(notifyView);
+Click(window, notifyView.FindControl<Button>("PreviewB")!);
+FinishOnUi(notifyView.LastRequest);
+Assert(notifyNewest is not null && notifyCalls.SequenceEqual(new[] { "C" }) &&
+       notifyView.FindControl<TextBlock>("PreviewStatusText")!.Text == "Loading C",
+    "A reentrant PropertyChanged subscriber can retire B before B invokes its loader");
+notifyC.SetResult("Preview C");
+FinishOnUi(notifyNewest!);
+Assert(notifyView.FindControl<TextBlock>("PreviewStatusText")!.Text == "Ready" &&
+       notifyView.FindControl<TextBlock>("PreviewResultText")!.Text == "Preview C",
+    "The current request still publishes after notification reentry");
+window.Close();
+Console.WriteLine("OK: PropertyChanged reentry retires B before invoking its loader");
+
 var detailsView = new DetailsView();
 window = Show(detailsView);
 var detailsModel = (DetailsViewModel)detailsView.DataContext!;
