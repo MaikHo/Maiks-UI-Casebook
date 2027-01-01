@@ -1319,6 +1319,34 @@ Assert(namedLeft.IsChecked == false && namedRight.IsChecked == true && namedOthe
     "Same named group deselects across containers even without bindings");
 window.Close();
 
+// Moving a checked radio between named groups only registers it; it does not reconcile existing checks.
+var regroupA = new RadioButton { GroupName = "Dynamic-A", Content = "A" };
+var regroupB = new RadioButton { GroupName = "Dynamic-B", Content = "B" };
+var regroupC = new RadioButton { GroupName = "Dynamic-A", Content = "C" };
+window = Show(new StackPanel { Children = { regroupA, regroupB, regroupC } });
+Click(window, regroupA);
+Click(window, regroupB);
+Assert(regroupA.IsChecked == true && regroupB.IsChecked == true && regroupC.IsChecked == false,
+    "Separate groups start with two independent selections");
+regroupB.GroupName = "Dynamic-A";
+Dispatcher.UIThread.RunJobs();
+Assert(regroupA.IsChecked == true && regroupB.IsChecked == true && regroupC.IsChecked == false,
+    "Changing GroupName alone does not normalize existing checked values");
+Click(window, regroupB);
+Assert(regroupA.IsChecked == true && regroupB.IsChecked == true,
+    "Clicking an already checked member does not initiate a new checked transition");
+Click(window, regroupC);
+Assert(regroupA.IsChecked == false && regroupB.IsChecked == false && regroupC.IsChecked == true,
+    "A new checked transition reconciles the current named group");
+regroupC.IsChecked = false;
+Assert(regroupA.IsChecked == false && regroupB.IsChecked == false && regroupC.IsChecked == false,
+    "Programmatic deselection does not select a replacement automatically");
+Click(window, regroupA);
+Assert(regroupA.IsChecked == true && regroupB.IsChecked == false && regroupC.IsChecked == false,
+    "The group can obtain an exclusive selection again");
+window.Close();
+Console.WriteLine("OK: RadioButton regrouping, unchanged click, new check and explicit empty selection");
+
 var pendingPreviews = new List<(string Option, CancellationToken Token, TaskCompletionSource<string> Result)>();
 var asyncPreview = new AsyncPreviewView((option, token) =>
 {
