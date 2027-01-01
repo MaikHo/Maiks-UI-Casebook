@@ -526,6 +526,34 @@ using (local.Bind(StatusBadge.CaptionProperty, new ReflectionBinding(nameof(Stat
         "The next source change replaces the current value through the still active binding");
 }
 Console.WriteLine("OK: Styled Property effective value, OneWay source and later binding update");
+// A temporary Animation-priority value and the underlying local value are independent.
+local.Caption = "Local";
+Assert(local.GetBaseValue(StatusBadge.CaptionProperty).Value == "Local", "Local base value before override");
+var temporary = local.SetValue(StatusBadge.CaptionProperty, "Overlay", BindingPriority.Animation);
+Assert(temporary is not null && local.IsAnimating(StatusBadge.CaptionProperty) &&
+    local.Caption == "Overlay" && local.CaptionLength == 7 &&
+    local.GetBaseValue(StatusBadge.CaptionProperty).Value == "Local" &&
+    Texts(local).Contains("Overlay"), "Animation priority masks the local value");
+local.Caption = "Changed base";
+Assert(local.Caption == "Overlay" && local.CaptionLength == 7 &&
+    local.GetBaseValue(StatusBadge.CaptionProperty).Value == "Changed base",
+    "A local assignment updates the base while overlay remains effective");
+local.ClearValue(StatusBadge.CaptionProperty);
+Assert(local.Caption == "Overlay" && local.GetBaseValue(StatusBadge.CaptionProperty).Value == "Changed base",
+    "ClearValue during this animation-priority override does not remove the masked local value");
+temporary!.Dispose();
+Assert(!local.IsAnimating(StatusBadge.CaptionProperty) && local.Caption == "Changed base" &&
+    local.CaptionLength == 12 && local.GetBaseValue(StatusBadge.CaptionProperty).Value == "Changed base" &&
+    Texts(local).Contains("Changed base") && Texts(local).Contains("12"), "Disposal reveals the updated base");
+local.ClearValue(StatusBadge.CaptionProperty);
+Assert(local.Caption == "From style" && local.CaptionLength == 10 &&
+    local.GetBaseValue(StatusBadge.CaptionProperty).Value == "From style" && Texts(local).Contains("10"),
+    "ClearValue with the local value effective restores the style");
+var unset = new StatusBadge();
+Assert(unset.Caption == "Ready" && !unset.GetBaseValue(StatusBadge.CaptionProperty).HasValue,
+    "The metadata default is effective but is not returned as an explicit base value");
+Console.WriteLine("OK: Animation-priority value, masked local base and disposal");
+
 window.Close();
 
 var narrow = ReadLayout(320);

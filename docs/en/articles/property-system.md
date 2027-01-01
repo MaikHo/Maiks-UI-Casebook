@@ -22,6 +22,25 @@ The headless check extends the existing StatusBadge example without changing its
 
 The current value is not a permanent lock against subsequent binding or style changes. SetCurrentValue is not a substitute for saving domain state in a ViewModel. To deliberately remove a local override, use ClearValue.
 
+## Animated value and masked base value <!-- casebook:animation-base-value -->
+
+When a control temporarily displays a different value, its effective value is not necessarily the local base value. `GetValue` (through the Caption CLR wrapper here) reads the effective value; `GetBaseValue` returns an optional excluding animated values. Its API contract also excludes inherited and metadata-default values. `IsAnimating` checks the effective animation priority, not whether a frame has been rendered.
+
+We use the second StatusBadge in the existing PropertiesView: XAML creates it, the style supplies “From style”, and its template binds Caption and CaptionLength. The test deliberately sets a temporary value through the public SetValue overload at BindingPriority.Animation. It does not start a timed animation.
+
+| Action | Caption (effective) | GetBaseValue | CaptionLength |
+| --- | --- | --- | --- |
+| Local value | Local | Local | 5 |
+| SetValue at animation priority | Overlay | Local | 7 |
+| Local value changed | Overlay | Changed base | 7 |
+| ClearValue during overlay | Overlay | Changed base | 7 |
+| Dispose temporary value | Changed base | Changed base | 12 |
+| ClearValue afterwards | From style | From style | 10 |
+
+In the tested case, ClearValue does **not** remove the masked local value while animation priority is effective. ValueStore.ClearValue checks the current priority for LocalValue or a SetCurrentValue override. The non-local SetValue overload returns an IDisposable for its own entry. End the temporary value through its handle first; then remove the now-effective local override if you want to restore the style. A new, unattached StatusBadge has the effective metadata default “Ready”, but GetBaseValue.HasValue is false.
+
+The [reproducible developer check](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) tests 12.2.1 with the style, TemplateBinding, displayed text and calculated length. Four relevant original files are byte-identical between 12.2.1 and 12.2.2. This is not a 12.2.2 runtime test or evidence of timed animation or rendering. Use an actual animation's own start/cancellation mechanisms; a visible intermediate value is not confirmed domain state in a ViewModel.
+
 ## Thread affinity: TextDecorations are not global immutable values <!-- casebook:text-decoration-affinity -->
 
 `TextDecorations.Underline` returns a collection containing a `TextDecoration` object. That object inherits from `AvaloniaObject` and owns a dispatcher. Avalonia 12.2.1 creates the predefined collection once statically, while 12.2.2 creates it per thread. This matters when an application uses multiple dispatchers or isolated UI tests.
@@ -106,3 +125,11 @@ Avalonia 12.2.1: .NET build and Linux headless test, including the described One
 - [Avalonia 12.2.2: TextDecorationTests.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Base.UnitTests/Media/TextDecorationTests.cs)
 
 - [Avalonia 12.2.2: TextDecoration.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Media/TextDecoration.cs)
+- [AvaloniaObject.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/AvaloniaObject.cs>)
+- [ValueStore.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/ValueStore.cs>)
+- [EffectiveValue%601.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/PropertyStore/EffectiveValue%601.cs>)
+- [BindingPriority.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/BindingPriority.cs>)
+- [AvaloniaObject.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/AvaloniaObject.cs>)
+- [ValueStore.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/ValueStore.cs>)
+- [EffectiveValue%601.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/EffectiveValue%601.cs>)
+- [BindingPriority.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/BindingPriority.cs>)
