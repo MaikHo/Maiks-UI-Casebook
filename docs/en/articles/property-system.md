@@ -70,6 +70,28 @@ For example, place this code in a View after `InitializeComponent()` or in a con
 
 Two locked package profiles verify actual object access, not rendering, XAML parsing, native windows or concurrent changes to a collection. The existing StatusBadge test and its dependencies remain unchanged.
 
+## DynamicResource: lookup, observation and missing values <!-- casebook:dynamic-resource-lifetime -->
+
+A resource lookup using `TryFindResource` returns the value found at that moment. Assigning that string once to a control's Caption does not continue observing the key. A `DynamicResourceExtension`, in contrast, remains active as a binding and reacts to resource changes. A one-time assignment of a mutable resource object does not make the object itself immutable.
+
+The [developer check #430](https://github.com/MaikHo/Maiks-UI-Casebook/issues/430) uses the two existing StatusBadge instances in PropertiesView. The view holds the synthetic ResourceDictionary entry, and the second badge observes it through `local.Bind(StatusBadge.CaptionProperty, new DynamicResourceExtension(captionKey))`. The first badge receives a string from a one-time lookup. No ViewModel is needed; the control wrapper and TemplateBinding remain unchanged. The initial test expected the style value when the key was missing and failed.
+
+| Action | Observing badge | Assigned string snapshot |
+| --- | --- | --- |
+| Define key on view | Parent (6) | Parent |
+| Replace value on view | Changed (7) | Parent |
+| Nearer key on badge | Near (4) | Parent |
+| Replace shadowed view value | Near (4) | Parent |
+| Nearer key with null | Ready (5) | Parent |
+| Remove nearer key | Later (5) | Parent |
+| Remove last key | Ready (5) | Parent |
+| Restore key | Restored (8) | Parent |
+| Dispose binding and change resource again | From style (10) | Parent |
+
+The number is CaptionLength, also checked in the template. The nearer key with null is present according to `TryFindResource`; it prevents lookup from continuing to the outer value. `DynamicResourceExpression` publishes both null and a missing key as `AvaloniaProperty.UnsetValue`. `UntypedBindingExpressionBase.GetValueOrDefault` can return the metadata default. In this case the still-active local expression shows “Ready”, not the style “From style”. Disposing the binding removes its entry, allowing the existing style to take effect again. Check the key, lookup scope and binding lifetime separately rather than treating a missing key like ClearValue.
+
+Six original files are byte-identical in 12.2.1 and 12.2.2. The own Linux headless check uses 12.2.1 to verify the programmatic binding and actual displayed template text. It does not test XAML parsing of StaticResource or DynamicResource, theme switching, mutable brush objects, pixels or native interaction. No new delivered dependency.
+
 ## Attached properties: the child carries the value <!-- casebook:attached-properties -->
 
 An attached property has a registering type and a host type. Grid defines Grid.Column, but the child carries the column position. Column definitions belong to the grid itself. Use a custom attached property when the information actually belongs on another object. For internal StatusBadge state, a direct property is sufficient here.
@@ -133,3 +155,16 @@ Avalonia 12.2.1: .NET build and Linux headless test, including the described One
 - [ValueStore.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/ValueStore.cs>)
 - [EffectiveValue%601.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/EffectiveValue%601.cs>)
 - [BindingPriority.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/BindingPriority.cs>)
+
+- [DynamicResourceExtension.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Markup/Avalonia.Markup.Xaml/MarkupExtensions/DynamicResourceExtension.cs>)
+- [DynamicResourceExpression.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Markup/Avalonia.Markup.Xaml/Data/DynamicResourceExpression.cs>)
+- [ResourceDictionary.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Controls/ResourceDictionary.cs>)
+- [ResourceNodeExtensions.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
+- [StyledElement.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledElement.cs>)
+- [UntypedBindingExpressionBase.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
+- [DynamicResourceExtension.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Markup/Avalonia.Markup.Xaml/MarkupExtensions/DynamicResourceExtension.cs>)
+- [DynamicResourceExpression.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Markup/Avalonia.Markup.Xaml/Data/DynamicResourceExpression.cs>)
+- [ResourceDictionary.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceDictionary.cs>)
+- [ResourceNodeExtensions.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
+- [StyledElement.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/StyledElement.cs>)
+- [UntypedBindingExpressionBase.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
