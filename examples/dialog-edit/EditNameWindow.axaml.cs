@@ -15,6 +15,6 @@ public sealed partial class EditNameWindow : Window
             Close(accepted);
     }
 
-    private void OnCancel(object? sender, RoutedEventArgs args) => Close();
+    private void OnCancel(object? sender, RoutedEventArgs args) => Close(null);
     // casebook:end dialog-buttons
 }
