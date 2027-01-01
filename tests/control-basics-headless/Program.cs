@@ -1044,6 +1044,32 @@ Assert(numeric.Value == 3.25m && numericModel.PreviewQuantity == 3.25m,
 numericInput.Text = string.Empty;
 Dispatcher.UIThread.RunJobs();
 Assert(numeric.Value is null && numericModel.PreviewQuantity is null, "Clearing the field propagates null, not zero");
+// Display precision is not the precision of the bound decimal.
+numeric.ClipValueToMinMax = true;
+numericModel.PreviewQuantity = 2.346m;
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 2.346m && numericModel.PreviewQuantity == 2.346m && numericInput.Text == "2,35",
+    "F2 shows a rounded spelling without changing the imported decimal");
+numericInput.Focus();
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+window.KeyReleaseQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 2.346m && numericModel.PreviewQuantity == 2.346m,
+    "Enter on the exact formatted text retains the original value");
+numericInput.Text = "2,350";
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 2.350m && numericModel.PreviewQuantity == 2.350m,
+    "A different parseable spelling updates the underlying decimal");
+numericModel.PreviewQuantity = 2.346m;
+Dispatcher.UIThread.RunJobs();
+numeric.FormatString = "F1";
+Dispatcher.UIThread.RunJobs();
+Assert(numeric.Value == 2.346m && numericModel.PreviewQuantity == 2.346m && numericInput.Text == "2,3",
+    "Changing the display format does not quantize the value");
+Click(window, numericIncrease);
+Assert(numeric.Value == 2.846m && numericModel.PreviewQuantity == 2.846m && numericInput.Text == "2,8",
+    "Spin uses the retained decimal, not the rounded spelling");
+Console.WriteLine("OK: NumericUpDown F2 display, unchanged Enter, changed spelling, F1 and spinner precision");
 Console.WriteLine("OK: NumericUpDown text, spinner, clipping and two-way binding");
 window.Close();
 

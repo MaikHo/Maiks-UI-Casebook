@@ -10,7 +10,9 @@
       "numeric-up-down",
       "decimal",
       "binding",
-      "input"
+      "input",
+      "format-string",
+      "display-precision"
     ],
     "versions": {
       "avalonia": "12.2.1",
@@ -33,6 +35,11 @@
           "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs",
           "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
           "path": "src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs"
         }
       ],
       "notices": []
@@ -41,7 +48,8 @@
       "status": "test-verified",
       "evidence": [
         "https://github.com/MaikHo/Maiks-UI-Casebook/issues/171#issuecomment-7700108966",
-        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/49294113876"
+        "https://github.com/MaikHo/Maiks-UI-Casebook/actions/runs/49294113876",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/444"
       ]
     }
   }
