@@ -26,6 +26,22 @@ Starte im Repository `dotnet run --project examples/control-basics` und öffne *
 
 [Vollständiges Projekt und Startbefehl](../../../examples/control-basics/README.de.md)
 
+## Binärer Klickzyklus ist keine Wertvalidierung <!-- casebook:binary-null -->
+
+`IsThreeState` steuert in 12.2.1 nur den Wechsel beim Klick. Es ist keine Regel, die einen bereits gesetzten oder gebundenen `bool?`-Wert automatisch auf `false` korrigiert. Die beiden Originaldateien `CheckBox.cs` und `ToggleButton.cs` sind zwischen 12.2.1 und 12.2.2 bytegleich. Die folgende Laufzeitprobe verwendet ausschließlich 12.2.1.
+
+| Aktion im Headless-Test | Wert in Control und ViewModel | Pseudoklasse / Änderung |
+| --- | --- | --- |
+| Ausgangszustand unentschieden | `null` | `:indeterminate` |
+| `IsThreeState = false` | `null` | Kein neues `IsCheckedChanged` |
+| Erster Klick | `false` | `:unchecked`, 1 Änderung |
+| Zweiter Klick | `true` | `:checked`, 2 Änderungen |
+| Dritter Klick | `false` | 3 Änderungen |
+| ViewModel setzt wieder `null` | `null` | `:indeterminate`, 4 Änderungen |
+| `IsThreeState = true` | `null` | Keine weitere Änderung |
+
+Wenn fachlich kein unbestimmter Wert zulässig ist, verwende eine passende nicht-nullbare Eigenschaft im ViewModel oder eine ausdrückliche Validierung beziehungsweise Umstellung des Zustands. Verlasse dich nicht auf die Einstellung des Controls. Der Test zählt das geroutete `IsCheckedChanged` am Control, nicht fachliche Speichervorgänge oder native Accessibility-Ereignisse.
+
 ## Was der Test abdeckt <!-- casebook:verification -->
 
 Der Headless-Test klickt beide Controls in der echten View. Er prüft die Zustände und das Binding in beide Richtungen. Er prüft weder ein natives Fenster noch die Ausgabe eines Screenreaders. Das Beispiel ist unter MIT lizenziert und benötigt keine neuen Abhängigkeiten oder Assets.
@@ -34,4 +50,6 @@ Der Headless-Test klickt beide Controls in der echten View. Er prüft die Zustä
 
 - [CheckBox.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/CheckBox.cs)
 - [ToggleButton.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/ToggleButton.cs)
+- [CheckBox.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/CheckBox.cs)
+- [ToggleButton.cs (12.2.2)](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/ToggleButton.cs)
 - [Avalonia-Leitfaden: CheckBox](https://docs.avaloniaui.net/controls/input/selectors/checkbox)

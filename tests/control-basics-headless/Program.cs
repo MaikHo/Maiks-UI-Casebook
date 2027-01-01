@@ -984,6 +984,35 @@ reviewChoiceModel.IncludeDraft = null;
 Dispatcher.UIThread.RunJobs();
 Assert(draftChoice.IsChecked is null && draftDecision.Text == "Not decided yet.",
     "A model update returns through the bindings to the rendered view");
+// Disabling the third click state is not a coercion of the nullable value.
+var checkedChanges = 0;
+draftChoice.IsCheckedChanged += (_, _) => checkedChanges++;
+draftChoice.IsThreeState = false;
+Dispatcher.UIThread.RunJobs();
+Assert(draftChoice.IsChecked is null && reviewChoiceModel.IncludeDraft is null
+    && draftChoice.Classes.Contains(":indeterminate") && checkedChanges == 0,
+    "Switching to binary mode does not coerce null or raise IsCheckedChanged");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked == false && reviewChoiceModel.IncludeDraft == false
+    && draftChoice.Classes.Contains(":unchecked") && checkedChanges == 1,
+    "A click from indeterminate enters false even in binary mode");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked == true && reviewChoiceModel.IncludeDraft == true
+    && draftChoice.Classes.Contains(":checked") && checkedChanges == 2,
+    "Next binary click enters true");
+Click(window, draftChoice);
+Assert(draftChoice.IsChecked == false && reviewChoiceModel.IncludeDraft == false
+    && checkedChanges == 3, "Binary click from true returns directly to false");
+reviewChoiceModel.IncludeDraft = null;
+Dispatcher.UIThread.RunJobs();
+Assert(draftChoice.IsChecked is null && draftDecision.Text == "Not decided yet."
+    && draftChoice.Classes.Contains(":indeterminate") && checkedChanges == 4,
+    "A null model value still reaches the binary-mode CheckBox");
+draftChoice.IsThreeState = true;
+Dispatcher.UIThread.RunJobs();
+Assert(draftChoice.IsChecked is null && checkedChanges == 4,
+    "Re-enabling three-state also leaves the current value unchanged");
+Console.WriteLine("OK: CheckBox binary mode changes the click cycle without coercing nullable model state");
 Assert(!onlyUnread.IsThreeState && onlyUnread.IsChecked == false, "Binary check box starts unchecked");
 Click(window, onlyUnread);
 Assert(onlyUnread.IsChecked == true && reviewChoiceModel.IncludeDraft is null,
