@@ -743,6 +743,40 @@ Assert(DataValidationErrors.GetHasErrors(nameInput) && Texts(displayName).Contai
 nameState.ApplyCommand.Execute(null);
 Assert(nameState.AppliedName == "Ada" && appliedName.Text == "Ada",
     "Invalid input after Apply cannot replace the last valid value");
+// .NET strings contain UTF-16 code units; the form's minimum is text elements.
+foreach (var (unicodeDraft, expectedLength, expectedValid) in new[]
+{
+    ("😀a", 3, false),
+    ("a\u0301b", 3, false),
+    ("👩‍💻", 5, false),
+    ("😀ab", 4, true),
+    ("a\u0301bc", 4, true),
+    ("  👩‍💻ab  ", 7, true)
+})
+{
+    var previous = nameState.AppliedName;
+    Assert(nameInput.Focus(), "Unicode display name input receives focus");
+    nameInput.SelectAll();
+    window.KeyTextInput(unicodeDraft);
+    Dispatcher.UIThread.RunJobs();
+    var trimmed = unicodeDraft.Trim();
+    Assert(trimmed.Length == expectedLength, "Fixture has the expected UTF-16 length");
+    Assert((new System.Globalization.StringInfo(trimmed).LengthInTextElements >= 3) == expectedValid, "Fixture text-element threshold matches expected rule");
+    Assert(nameState.DraftName == unicodeDraft && nameInput.Text == unicodeDraft, "Unicode draft survives actual input and binding");
+    Assert(!DataValidationErrors.GetHasErrors(nameInput) == expectedValid
+        && applyName.IsEffectivelyEnabled == expectedValid
+        && nameState.ApplyCommand.CanExecute(null) == expectedValid,
+        "Validation and button use text elements, not the UTF-16 length: " + unicodeDraft);
+    Assert(appliedName.Text == previous, "Typing never applies a Unicode draft");
+    if (expectedValid)
+        Click(window, applyName);
+    else
+        nameState.ApplyCommand.Execute(null); // direct caller cannot bypass validation
+    Assert(nameState.AppliedName == (expectedValid ? trimmed : previous)
+        && appliedName.Text == nameState.AppliedName,
+        "Apply trims only; rejected text cannot replace the prior value");
+}
+Console.WriteLine("OK: Unicode minimum length and raw draft preservation (six cases)");
 window.Close();
 
 var numericView = new NumericDoseView();
