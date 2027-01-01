@@ -32,9 +32,26 @@ The button starts `StartAsync` on the UI thread. The call to `load(option, reque
 | Expensive CPU work, such as large image processing | Explicitly run it on a worker, for example with `Task.Run` and cooperative cancellation. Do not change controls or UI-bound state there. |
 | A result or fault from an older request | Check whether the request is still active inside the dispatcher callback. A new request may have started between queuing and executing the callback. |
 
-`Cancel()` is not a wait for the loader to finish. Registered cancellation callbacks can execute synchronously on the calling thread. In this demo, keep them short, non-throwing and free of reentrant start/cancel actions. Expensive or faulty cancellation implementations introduce additional production requirements that this teaching example does not cover.
+`Cancel()` does not wait for the loader to finish. Registered cancellation callbacks can execute synchronously on the calling thread. Keep them short and non-throwing. The next section extends the example to cover a bounded but important case: a synchronous callback starts a newer preview on the UI thread.
 
 Version evidence: [Avalonia 12.2.1: Dispatcher.InvokeAsync](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Threading/Dispatcher.Invoke.cs), [.NET 10.0.0: TaskAwaiter](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/TaskAwaiter.cs), [.NET 10.0.0: CancellationTokenSource](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs).
+
+## A callback starts a newer preview <!-- casebook:callback-reentry -->
+
+A cancellation callback is not merely a later notification. In the tested flow the loader calls `token.Register(...)`; `Cancel()` invokes the registered callback synchronously. If that callback starts C, the earlier `Cancel` or `StartAsync("B")` call is still on the stack. All actions run on the same UI thread, but their logical states overlap. `PropertyChanged` can also start a request synchronously.
+
+| Controlled sequence | Before the correction | After the correction |
+| --- | --- | --- |
+| Cancel A; cancellation callback starts C | Loaders A, C; display incorrectly says `Canceled` while C waits | Loaders A, C; `Loading C` |
+| B replaces A; A's cancellation callback starts C | Loaders A, C, B; display says `Loading B` even though C is current | Loaders A, C; `Loading C`; B's loader is never invoked |
+| `PropertyChanged` for `Loading B` starts C | Without the check after `Show`, loader B is invoked too | Only loader C; `Loading C` |
+| Complete C; A delivers afterward | The late result must not replace C | `Ready`, `Preview C` remains visible |
+
+When replacing a request, set its reference **before** `previous.Cancel()` and check that reference again afterward. The check after `Show` is also necessary because its event subscribers can reenter synchronously. On explicit cancellation, `Cancel` first sets the reference to null and displays `Canceled`, then signals the old token. A newer C started later in that same call can therefore keep its own display state. This prevents unnecessary work before invoking the loader and complements the identity check that is still required immediately before publishing a result.
+
+The three counterexamples use the same bound view model and actual button clicks in the Linux headless host of Avalonia 12.2.1 / .NET 10. C waits on a TaskCompletionSource, not a sleep. Two cases failed against the original code; a separate negative control without the second identity check also failed. The correction does not make the example generally reentrancy- or thread-safe. It assumes non-throwing callbacks and UI-thread access; exceptions from cancellation callbacks or event subscribers, blocking work, native interaction, and external side effects are not covered. In particular, .NET permits `Cancel()` to propagate an `AggregateException` from callbacks. Production code must handle that failure path explicitly.
+
+Source evidence: [.NET 10.0.15: CancellationTokenSource.Cancel](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs#L230-L280), [.NET 10.0.15: ExecuteCallbackHandlers](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs#L695-L815), [.NET 10.0.15: CancellationToken.Register](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationToken.cs#L133-L163). [Reproducible headless test in the repository](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs).
 
 ## What the test covers <!-- casebook:verification -->
 

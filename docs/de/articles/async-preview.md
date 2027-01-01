@@ -32,9 +32,26 @@ Der Button startet `StartAsync` auf dem UI-Thread. Auch der Aufruf von `load(opt
 | Teure CPU-Arbeit, etwa große Bildberechnung | Ausdrücklich auf einem Worker ausführen, etwa mit `Task.Run` und kooperativem Abbruch. Keine Controls oder UI-gebundenen Zustände dort verändern. |
 | Neues Ergebnis oder Fehler einer alten Anfrage | Erst im Dispatcher-Callback prüfen, ob diese Anfrage noch aktiv ist. Zwischen Queue-Eintrag und Ausführung kann eine neue Anfrage begonnen haben. |
 
-`Cancel()` ist zudem kein Warten auf das Ende des Loaders. Registrierte Cancellation-Callbacks können synchron auf dem aufrufenden Thread ausgeführt werden. Im Demo-Aufbau sollten sie daher kurz bleiben, nicht werfen und keine reentranten Start-/Cancel-Aktionen auslösen. Eine teure oder fehlerhafte Cancellation-Implementierung wäre eine zusätzliche Produktanforderung, die dieses Lehrbeispiel nicht abdeckt.
+`Cancel()` wartet nicht darauf, dass der Loader seine Arbeit beendet. Registrierte Abbruchrückrufe können synchron auf dem aufrufenden Thread laufen. Sie sollten kurz sein und keine Exceptions werfen. Das folgende Beispiel schützt zusätzlich vor einem begrenzten, aber wichtigen Fall: Ein synchroner Rückruf stößt auf dem UI-Thread eine neuere Vorschau an.
 
 Versionsbezug: [Avalonia 12.2.1: Dispatcher.InvokeAsync](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Threading/Dispatcher.Invoke.cs), [.NET 10.0.0: TaskAwaiter](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/TaskAwaiter.cs), [.NET 10.0.0: CancellationTokenSource](https://github.com/dotnet/runtime/blob/60629d14374c56f1cb51819049ad1fa529307f8d/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs).
+
+## Rückruf startet eine neuere Vorschau <!-- casebook:callback-reentry -->
+
+Ein Cancellation-Callback ist nicht nur eine spätere Benachrichtigung. Im getesteten Ablauf ruft der Loader `token.Register(...)` auf; `Cancel()` ruft den registrierten Rückruf synchron auf. Startet dieser Rückruf C, befindet sich der alte Aufruf von `Cancel` oder `StartAsync("B")` noch auf dem Stack. Alle Aktionen laufen auf demselben UI-Thread, aber ihre logischen Zustände überlappen sich. Auch `PropertyChanged` kann synchron einen neuen Auftrag starten.
+
+| Kontrollierter Ablauf | Vor der Korrektur | Nach der Korrektur |
+| --- | --- | --- |
+| A abbrechen; Abbruchrückruf startet C | Loader A, C; Anzeige fälschlich `Canceled` während C wartet | Loader A, C; `Loading C` |
+| B ersetzt A; Abbruchrückruf von A startet C | Loader A, C, B; Anzeige `Loading B`, obwohl C aktuell ist | Loader A, C; `Loading C`; kein Loader-Aufruf für B |
+| `PropertyChanged` zu `Loading B` startet C | Ohne Prüfung nach `Show` wird auch der Loader B aufgerufen | Nur Loader C; `Loading C` |
+| C abschließen; A liefert danach | Das spätere Ergebnis von A darf C nicht ersetzen | `Ready`, `Preview C` bleibt erhalten |
+
+Die aktuelle Referenz wird beim Ersetzen **vor** `previous.Cancel()` gesetzt und danach erneut verglichen. Auch nach `Show` ist eine Prüfung nötig, da dessen Ereignisbeobachter synchron reentrant sein können. Beim ausdrücklichen Abbruch setzt `Cancel` zuerst die Referenz auf null und zeigt `Canceled`, bevor es den alten Token signalisiert. So kann ein später im selben Aufruf gestartetes C seine eigene Anzeige behalten. Das verhindert unnötige Arbeit vor dem Start des Loaders und ergänzt die weiterhin erforderliche Identitätsprüfung unmittelbar vor der Veröffentlichung des Ergebnisses.
+
+Die drei Gegenproben verwenden denselben gebundenen ViewModel-Typ und echte Button-Klicks im Linux-Headless-Host von Avalonia 12.2.1 / .NET 10. C wird per TaskCompletionSource angehalten, nicht durch einen Sleep. Zwei Fälle waren am ursprünglichen Code rot; eine getrennte Gegenprobe ohne zweite Prüfung war ebenfalls rot. Die Korrektur macht das Beispiel nicht allgemein reentranz-/threadsicher. Sie setzt nicht werfende Rückrufe und UI-Thread-Zugriff voraus; Ausnahmen in Cancellation-Callbacks oder Ereignisbeobachtern, blockierende Arbeit, native Bedienung und externe Seiteneffekte sind nicht abgedeckt. Insbesondere kann `Cancel()` laut .NET-Vertrag eine `AggregateException` aus Rückrufen weitergeben. Produktionscode muss diesen Fehlerpfad ausdrücklich behandeln.
+
+Quellbeleg: [.NET 10.0.15: CancellationTokenSource.Cancel](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs#L230-L280), [.NET 10.0.15: ExecuteCallbackHandlers](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationTokenSource.cs#L695-L815), [.NET 10.0.15: CancellationToken.Register](https://github.com/dotnet/runtime/blob/a3788b71495457354b64ca8040b6ded5ff6ca4f9/src/libraries/System.Private.CoreLib/src/System/Threading/CancellationToken.cs#L133-L163). [Reproduzierbarer Headless-Test im Repository](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs).
 
 ## Was der Test abdeckt <!-- casebook:verification -->
 

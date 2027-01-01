@@ -21,7 +21,13 @@ public sealed class AsyncPreviewViewModel(Func<string, CancellationToken, Task<s
         using var request = new CancellationTokenSource();
         active = request;
         previous?.Cancel();
+        // Cancel invokes callbacks synchronously; one may have started a newer request.
+        if (!ReferenceEquals(active, request))
+            return;
         Show("Loading " + option, "");
+        // PropertyChanged subscribers can also reenter before the loader starts.
+        if (!ReferenceEquals(active, request))
+            return;
 
         string status;
         string preview;
@@ -57,8 +63,9 @@ public sealed class AsyncPreviewViewModel(Func<string, CancellationToken, Task<s
         if (active is not { } request)
             return;
         active = null;
-        request.Cancel();
+        // Publish our own state before callbacks can start another request.
         Show("Canceled", "");
+        request.Cancel();
     }
 
     private void Show(string status, string preview)
