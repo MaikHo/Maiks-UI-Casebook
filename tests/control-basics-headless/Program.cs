@@ -1330,7 +1330,49 @@ Dispatcher.UIThread.RunJobs();
 Assert(ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[0]) &&
        ShowsSettingsDetail("Default workspace: Demo") && !ShowsSettingsDetail("Theme: System"),
     "Changing SelectedPage in the ViewModel returns to the General detail");
+// The example's fixed-page ViewModel must preserve an owned selected instance.
+settingsModel.SelectedPage = null;
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(settingsModel.SelectedPage, settingsModel.Pages[0]) &&
+       ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[0]) &&
+       ShowsSettingsDetail("Default workspace: Demo"), "Reject null before a bound fixed-page selection diverges");
+var externalPage = new SettingsPage(settingsModel.Pages[1].Title, settingsModel.Pages[1].Detail);
+Assert(externalPage == settingsModel.Pages[1] && !ReferenceEquals(externalPage, settingsModel.Pages[1]),
+    "An external record may be value-equal but is not owned by the page list");
+settingsModel.SelectedPage = externalPage;
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(settingsModel.SelectedPage, settingsModel.Pages[0]) &&
+       ReferenceEquals(settingsTabs.SelectedContent, settingsModel.Pages[0]), "Reject foreign page instances");
+settingsModel.SelectedPage = settingsModel.Pages[1];
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(settingsTabs.SelectedItem, settingsModel.Pages[1]) && ShowsSettingsDetail("Theme: System"),
+    "An owned selection still works after rejected requests");
 window.Close();
+
+// A deliberately unguarded binding source demonstrates the framework boundary.
+var rawSelection = new TextBlock { Tag = settingsModel.Pages[0] };
+var rawTabs = new TabControl { ItemsSource = settingsModel.Pages };
+using var rawSelectionBinding = rawTabs.Bind(SelectingItemsControl.SelectedItemProperty,
+    new Binding("Tag") { Source = rawSelection, Mode = BindingMode.TwoWay });
+window = Show(rawTabs);
+Assert(rawTabs.SelectedIndex == 0 && ReferenceEquals(rawTabs.SelectedContent, settingsModel.Pages[0]),
+    "Unguarded control starts on General");
+rawSelection.Tag = null;
+Dispatcher.UIThread.RunJobs();
+Assert(rawSelection.Tag is null && rawTabs.SelectedIndex == 0 &&
+       ReferenceEquals(rawTabs.SelectedItem, settingsModel.Pages[0]) && ReferenceEquals(rawTabs.SelectedContent, settingsModel.Pages[0]),
+    "AlwaysSelected preserves the first tab but does not restore an unchanged selection to the source");
+rawSelection.Tag = settingsModel.Pages[1];
+Dispatcher.UIThread.RunJobs();
+Assert(rawTabs.SelectedIndex == 1 && ReferenceEquals(rawTabs.SelectedContent, settingsModel.Pages[1]),
+    "A valid source value still selects Display");
+rawTabs.SelectedIndex = -1;
+Dispatcher.UIThread.RunJobs();
+Assert(rawTabs.SelectedIndex == 0 && ReferenceEquals(rawSelection.Tag, settingsModel.Pages[0]) &&
+       ReferenceEquals(rawTabs.SelectedContent, settingsModel.Pages[0]),
+    "Losing the second selection chooses the first and returns its changed value to the source");
+window.Close();
+Console.WriteLine("OK: fixed-page selection guard and AlwaysSelected source divergence with TwoWay binding");
 
 var topicView = new TopicTreeView();
 window = Show(topicView);

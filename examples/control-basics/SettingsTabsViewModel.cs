@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 namespace ControlBasics;
 
@@ -23,7 +24,9 @@ public sealed class SettingsTabsViewModel : INotifyPropertyChanged
         get => selectedPage;
         set
         {
-            if (ReferenceEquals(selectedPage, value)) return;
+            // This fixed list always has a selected page. Reject non-members before the binding sees them.
+            if (value is null || !Pages.Any(page => ReferenceEquals(page, value)) ||
+                ReferenceEquals(selectedPage, value)) return;
             selectedPage = value;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SelectedPage)));
         }
