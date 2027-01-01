@@ -590,6 +590,43 @@ CheckAvailability(true, true, true, 3);
 availabilityWindow.Close();
 Console.WriteLine("OK: Local IsEnabled, effective ancestor state, command and click are separate");
 
+// MaxLength limits insertion, not arbitrary values assigned to Text.
+var limitedText = new TextBox { MaxLength = 3 };
+var limitWindow = Show(limitedText);
+Assert(limitedText.Focus(), "MaxLength probe obtains input focus");
+limitWindow.KeyTextInput("ABCDE");
+Dispatcher.UIThread.RunJobs();
+Assert(limitedText.Text == "ABC", "Input is truncated to the three UTF-16 units");
+limitedText.Text = "ABCDE";
+Assert(limitedText.Text == "ABCDE", "Programmatically supplied text can exceed MaxLength");
+limitedText.MaxLength = 2;
+Assert(limitedText.Text == "ABCDE", "Lowering MaxLength does not truncate existing text");
+limitedText.Text = "ABC";
+limitedText.MaxLength = 3;
+limitedText.SelectionStart = 1;
+limitedText.SelectionEnd = 3;
+limitWindow.KeyTextInput("XYZ");
+Dispatcher.UIThread.RunJobs();
+Assert(limitedText.Text == "AXY", "Selection replacement uses the available units after removing the selection");
+limitedText.Text = "";
+limitedText.MaxLength = 1;
+limitWindow.KeyTextInput("\U0001F600");
+Dispatcher.UIThread.RunJobs();
+Assert(limitedText.Text is { Length: 1 } && char.IsHighSurrogate(limitedText.Text[0]),
+    "One UTF-16 unit may retain only the high surrogate of an emoji");
+limitedText.Text = "";
+limitWindow.KeyTextInput("e\u0301");
+Dispatcher.UIThread.RunJobs();
+Assert(limitedText.Text == "e", "One UTF-16 unit may remove a combining mark");
+limitedText.MaxLength = 0;
+limitedText.Text = "";
+limitWindow.KeyTextInput("ABCDE");
+Dispatcher.UIThread.RunJobs();
+Assert(limitedText.Text == "ABCDE", "Zero means no length limit");
+limitWindow.Close();
+Console.WriteLine("OK: TextBox MaxLength limits text input in UTF-16 units, not all property values");
+
+
 
 // A lookup snapshot and a live resource expression have separate lifetimes.
 const string captionKey = "Casebook.Caption.ResourceProbe";
