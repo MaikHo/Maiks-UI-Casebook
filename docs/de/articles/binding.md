@@ -100,6 +100,26 @@ PropertyChanged als UpdateSourceTrigger schreibt beim Ändern des Textfelds in N
 
 UpdateSourceTrigger bestimmt den Zeitpunkt der Übernahme, nicht den Thread. Die BindingExpression behandelt PropertyChanged und LostFocus getrennt. Im Beispiel wird die Name-Property sofort beim Tippen geändert. Rechenarbeit darf im Hintergrund laufen; für direkte Zugriffe auf Controls das Ergebnis über Dispatcher.UIThread zurück an die UI geben. Post stellt die Aktion in die Warteschlange und wartet nicht auf ihre Ausführung. Daraus folgt keine pauschale Garantie für Ereignisse auf fremden Threads oder alle Binding-Varianten.
 
+## LostFocus und Explicit schützen keinen getrennten Eingabeentwurf <!-- casebook:delayed-binding-draft -->
+
+Bei einer TwoWay-Bindung mit `UpdateSourceTrigger=LostFocus` wird die momentan sichtbare Ziel-Property beim Fokusverlust zurückgeschrieben. Mit `Explicit` ist dafür ein ausdrückliches `UpdateSource()` notwendig. In der geprüften `BindingExpression` gibt es hierfür unterschiedliche Rückschreibpfade; die Aktualisierung vom Modell zur Anzeige bleibt in beiden Fällen aktiv. `BindingOperations.GetBindingExpressionBase(control, property)` liefert die aktive Expression, deren `UpdateTarget()` die Quelle erneut liest. Der Trigger ist weder eine eigene Kopie des Entwurfs noch eine fachliche Speichern- oder Abbruchregel.
+
+Die separate Headless-Diagnose verwendet das vorhandene `NameViewModel` mit zwei per `ReflectionBinding` gebundenen TextBoxen und einer Schaltfläche als anderem Fokusziel. Beim Context-Wechsel wird ein neues, separat erzeugtes ViewModel gesetzt.
+
+| Ausgeführte Aktion | Sichtbarer Zieltext | Fachlicher Quellwert |
+| --- | --- | --- |
+| LostFocus-Feld: Original durch Draft ersetzen, Fokus bleibt | Draft | Original |
+| Fokus auf die Schaltfläche setzen | Draft | Draft; Explicit-Feld zeigt ebenfalls Draft |
+| LostFocus-Feld: Unsaved tippen, Quelle auf External setzen | External trotz Fokus | External |
+| Pending old tippen, DataContext auf New context wechseln, dann Fokus abgeben | New context | altes Modell External, neues New context |
+| Explicit-Feld: Explicit draft tippen, Fokus abgeben | Explicit draft | New context |
+| Aktive Expression: UpdateTarget() | New context | New context |
+| Commit tippen, UpdateSource() aufrufen | Commit; LostFocus-Feld zeigt ebenfalls Commit | Commit |
+
+Ein sichtbarer Text kann also zunächst unübernommen sein und trotzdem durch eine Änderung von außen verschwinden. Wer einen Entwurf über eine Kontextänderung hinweg bewahren oder Abbrechen mit Wiederherstellung anbieten will, modelliert den Entwurf und den bestätigten Wert als getrennte Properties bzw. Objekte und definiert die Konfliktregel ausdrücklich. Auch `UpdateSource()` ist eine Binding-Rückschreibung, kein Datenbank-Commit.
+
+[Ausführbare Prüfung](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): sieben Zustandsgruppen am echten Fluent-Headless-12.2.1-Pfad, programmatisch erzeugte ReflectionBinding. Drei Originaldateien 12.2.1/12.2.2 sind bytegleich. Keine native Fokus-/IME-/CompiledBinding-/12.2.2-Laufzeit- oder Datenbankprüfung.
+
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Im Reiter Binding steht zuerst Guest im Feld und Hello, Guest! darunter. Ersetze Guest durch Ada: Noch während das Feld den Fokus hat, steht darunter Hello, Ada!. Wenn das Feld leer ist, erscheint Enter a name. Es werden keine Daten gespeichert.
@@ -164,3 +184,10 @@ Zusätzlicher Linux-Headless-Fall: logischer Owner, visuelle Platzierung und tat
 - [LogicalAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/LogicalAncestorElementNode.cs)
 - [VisualAncestorElementNode 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
 - [VisualAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
+
+- [Avalonia 12.2.1: BindingExpression](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.2: BindingExpression](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.1: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingOperations.cs)
+- [Avalonia 12.2.2: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingOperations.cs)
+- [Avalonia 12.2.1: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingExpressionBase.cs)
+- [Avalonia 12.2.2: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingExpressionBase.cs)

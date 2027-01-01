@@ -280,6 +280,67 @@ nameModel.Name = "";
 Assert(string.IsNullOrEmpty(input.Text) && greeting.Text == "Enter a name", "Empty input shows a prompt");
 window.Close();
 
+// Delayed source updates do not make a TextBox a detached draft store.
+var delayedModel = new NameViewModel { Name = "Original" };
+var delayedInput = new TextBox();
+var explicitInput = new TextBox();
+var nextFocus = new Button { Content = "Other field" };
+var delayRoot = new StackPanel
+{
+    DataContext = delayedModel,
+    Children = { delayedInput, explicitInput, nextFocus }
+};
+using var delayedBinding = delayedInput.Bind(TextBox.TextProperty,
+    new ReflectionBinding(nameof(NameViewModel.Name))
+    { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.LostFocus });
+using var explicitBinding = explicitInput.Bind(TextBox.TextProperty,
+    new ReflectionBinding(nameof(NameViewModel.Name))
+    { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.Explicit });
+var delayWindow = Show(delayRoot);
+void TypeName(TextBox box, string text)
+{
+    Assert(box.Focus(), "Focused field receives the draft");
+    box.SelectAll();
+    delayWindow.KeyTextInput(text);
+    Dispatcher.UIThread.RunJobs();
+}
+TypeName(delayedInput, "Draft");
+Assert(delayedInput.Text == "Draft" && delayedModel.Name == "Original" && explicitInput.Text == "Original",
+    "LostFocus holds the pending edit in the target until focus changes");
+Assert(nextFocus.Focus(), "Other field receives focus");
+Dispatcher.UIThread.RunJobs();
+Assert(delayedModel.Name == "Draft" && explicitInput.Text == "Draft", "Focus loss writes current target");
+TypeName(delayedInput, "Unsaved");
+delayedModel.Name = "External";
+Dispatcher.UIThread.RunJobs();
+Assert(delayedInput.IsFocused && delayedInput.Text == "External" && delayedModel.Name == "External",
+    "A source update can replace the focused LostFocus draft");
+TypeName(delayedInput, "Pending old");
+var switchedModel = new NameViewModel { Name = "New context" };
+delayRoot.DataContext = switchedModel;
+Dispatcher.UIThread.RunJobs();
+Assert(delayedInput.IsFocused && delayedInput.Text == "New context" &&
+    delayedModel.Name == "External" && switchedModel.Name == "New context", "Context switch replaces pending old target text");
+Assert(nextFocus.Focus(), "Focus moves after context switch");
+Dispatcher.UIThread.RunJobs();
+Assert(delayedModel.Name == "External" && switchedModel.Name == "New context", "No old draft written on later focus loss");
+TypeName(explicitInput, "Explicit draft");
+Assert(nextFocus.Focus(), "Explicit field loses focus");
+Dispatcher.UIThread.RunJobs();
+Assert(explicitInput.Text == "Explicit draft" && switchedModel.Name == "New context",
+    "Explicit trigger does not commit on focus loss");
+var expression = BindingOperations.GetBindingExpressionBase(explicitInput, TextBox.TextProperty)!;
+expression.UpdateTarget();
+Dispatcher.UIThread.RunJobs();
+Assert(explicitInput.Text == "New context" && switchedModel.Name == "New context", "UpdateTarget replaces pending text");
+TypeName(explicitInput, "Commit");
+expression.UpdateSource();
+Dispatcher.UIThread.RunJobs();
+Assert(explicitInput.Text == "Commit" && switchedModel.Name == "Commit" && delayedInput.Text == "Commit",
+    "UpdateSource writes the current text and other bound control observes it");
+delayWindow.Close();
+Console.WriteLine("OK: LostFocus and Explicit target drafts, source/context replacement and explicit refresh/commit");
+
 // A local null is a value, not removal of the local DataContext override.
 var parentModel = new NameViewModel { Name = "First" };
 var replacementModel = new NameViewModel { Name = "Second" };
