@@ -24,7 +24,10 @@
       "inheritance-parent",
       "contentpresenter",
       "relativesource",
-      "findancestor"
+      "findancestor",
+      "lostfocus",
+      "explicit",
+      "draft"
     ],
     "versions": {
       "avalonia": "12.2.1",
@@ -44,6 +47,36 @@
           "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/RelativeSource.cs",
           "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
           "path": "src/Avalonia.Base/Data/RelativeSource.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/Core/BindingExpression.cs",
+          "revision": "12.2.1",
+          "path": "src/Avalonia.Base/Data/Core/BindingExpression.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingOperations.cs",
+          "revision": "12.2.1",
+          "path": "src/Avalonia.Base/Data/BindingOperations.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingExpressionBase.cs",
+          "revision": "12.2.1",
+          "path": "src/Avalonia.Base/Data/BindingExpressionBase.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/Core/BindingExpression.cs",
+          "revision": "12.2.2",
+          "path": "src/Avalonia.Base/Data/Core/BindingExpression.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingOperations.cs",
+          "revision": "12.2.2",
+          "path": "src/Avalonia.Base/Data/BindingOperations.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingExpressionBase.cs",
+          "revision": "12.2.2",
+          "path": "src/Avalonia.Base/Data/BindingExpressionBase.cs"
         }
       ],
       "notices": []

@@ -100,6 +100,26 @@ With PropertyChanged as UpdateSourceTrigger, changing the text field writes to N
 
 UpdateSourceTrigger controls when the source is written, not which thread is used. BindingExpression handles PropertyChanged and LostFocus separately. This example writes Name as the user types. Run computation in the background if needed, but return to Dispatcher.UIThread before accessing controls directly. Post schedules the action without waiting for it to run. This does not imply a thread-safety guarantee for arbitrary events or binding variants.
 
+## LostFocus and Explicit do not protect a detached input draft <!-- casebook:delayed-binding-draft -->
+
+A TwoWay binding with `UpdateSourceTrigger=LostFocus` writes the current target property back when focus is lost. With `Explicit`, an explicit `UpdateSource()` call is required. The reviewed `BindingExpression` has distinct reverse-write paths, but model-to-target updates remain active in both cases. `BindingOperations.GetBindingExpressionBase(control, property)` retrieves the active expression; `UpdateTarget()` reads the source again. The trigger is neither a separate draft copy nor a domain save or cancel rule.
+
+The separate headless diagnosis uses the existing `NameViewModel`, two TextBoxes wired with `ReflectionBinding`, and a button as another focus target. Changing the context assigns a new, separately created ViewModel.
+
+| Action performed | Visible target text | Domain source value |
+| --- | --- | --- |
+| LostFocus field: replace Original with Draft, keep focus | Draft | Original |
+| Move focus to the button | Draft | Draft; Explicit field also shows Draft |
+| LostFocus field: type Unsaved, set source to External | External despite retained focus | External |
+| Type Pending old, change DataContext to New context, then move focus | New context | Old model External, new model New context |
+| Explicit field: type Explicit draft, move focus | Explicit draft | New context |
+| Active expression: UpdateTarget() | New context | New context |
+| Type Commit, call UpdateSource() | Commit; LostFocus field also shows Commit | Commit |
+
+Visible text can therefore remain uncommitted yet still disappear when an external change arrives. To preserve drafts across context changes or support Cancel with restoration, model the draft and the confirmed value separately and define the conflict policy explicitly. `UpdateSource()` is a binding write-back, not a database commit.
+
+[Runnable check](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): seven state groups in the actual Fluent Headless 12.2.1 path, programmatic ReflectionBinding. Three original files in 12.2.1/12.2.2 are byte-identical. No native focus, IME, CompiledBinding, 12.2.2 runtime or database test.
+
 ## Expected result <!-- casebook:expected-result -->
 
 The Binding tab starts with Guest in the field and Hello, Guest! below it. Replace Guest with Ada: while the field keeps focus, the label reads Hello, Ada!. An empty field shows Enter a name. Nothing is saved.
@@ -164,3 +184,10 @@ Additional Linux Headless case: logical owner, visual placement and actual DataC
 - [LogicalAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/LogicalAncestorElementNode.cs)
 - [VisualAncestorElementNode 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
 - [VisualAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
+
+- [Avalonia 12.2.1: BindingExpression](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.2: BindingExpression](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.1: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingOperations.cs)
+- [Avalonia 12.2.2: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingOperations.cs)
+- [Avalonia 12.2.1: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingExpressionBase.cs)
+- [Avalonia 12.2.2: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingExpressionBase.cs)
