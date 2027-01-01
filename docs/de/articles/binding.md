@@ -28,6 +28,27 @@ So lässt sich eine vermeintlich leere Anzeige unterscheiden: Gibt es ein Quello
 
 `FallbackValue` wird in diesem Fall verwendet, weil der Pfad Name ohne Quellobjekt keinen Wert liefert. `TargetNullValue` ersetzt dagegen das tatsächlich gelesene null. Eine Zuweisung von null an den DataContext kann daher gewollt sein. Wenn ein UserControl seine Elternbindung versehentlich überschreibt, prüfe zuerst die effektive Quellinstanz statt wahllos Ersatztexte zu setzen. Eine fehlende Property oder ein Konvertierungsfehler kann ebenfalls FallbackValue auslösen; die Ersatztexte selbst sind kein vollständiger Diagnosebeweis. Die Probe ändert keine Modellwerte durch das OneWay-Binding und trifft keine Aussage über explizite Source-Bindings, TwoWay-Quellupdates oder andere Vererbungsbäume.
 
+## Logischer Owner, visuelle Platzierung und Binding-Quelle <!-- casebook:logical-visual-context -->
+
+Ein Control kann im logischen Baum einem anderen Element gehören als im visuellen Baum. Bei einem ContentControl kommt noch eine dritte Beziehung hinzu: die Vererbung des DataContext. Prüfe deshalb bei einer unerwarteten Binding-Quelle nicht nur Parent oder die visuelle Hierarchie.
+
+Die eigene Fluent-Headless-Probe unter Avalonia 12.2.1 erzeugt ein ContentControl mit einem NameViewModel (Name = Owner) als DataContext und einem TextBlock als direktem Content. Der TextBlock bindet Name über eine OneWay-ReflectionBinding. Nach dem Anzeigen ist ContentControl der logische Owner (Parent), aber dessen tatsächlich erzeugter ContentPresenter ist der visuelle Parent (GetVisualParent). Die drei Beziehungen werden im Prüfprogramm direkt an denselben Objektinstanzen überprüft.
+
+| Aktion im Prüffall | Logischer Parent | Visueller Parent | Effektive Anzeige |
+| --- | --- | --- | --- |
+| Direktes Control als Content | ContentControl | ContentPresenter | Owner |
+| Presenter.DataContext = eigenes Objekt | ContentControl | ContentPresenter | Presenter |
+| Owner.Name ändert sich | ContentControl | ContentPresenter | Presenter |
+| Presenter.ClearValue(DataContextProperty) | ContentControl | ContentPresenter | Owner changed |
+| Content = Item mit DataTemplate | ContentControl | ContentPresenter | Item |
+| Item.Name ändert sich | ContentControl | ContentPresenter | Item changed |
+
+Der ContentPresenter verwendet für sein Kind die logischen Kinder des registrierten Hosts, setzt aber den Vererbungs-Parent auf sich selbst und fügt das Kind seinen visuellen Kindern hinzu. Bei direktem Control-Inhalt ohne ContentTemplate entfernt er seinen lokalen DataContext; bei Dateninhalt mit ContentTemplate setzt er den Kontext auf das dargestellte Objekt. Darum kann sich die Binding-Quelle ändern, ohne dass sich die logische oder visuelle Zuordnung ändert. Die Aktion Presenter.DataContext dient hier ausdrücklich als Diagnose, nicht als Empfehlung, interne Theme-Elemente zu manipulieren: Ein erneuter Aufbau des Templates oder des Contents kann diesen Kontext ersetzen.
+
+Für einen Fehler in einer eigenen View prüfe die Quellinstanz des Bindings, die Wertquelle des DataContext und die beiden Parent-Beziehungen getrennt. Das vorhandene Binding-Beispiel sowie der [ContentControl-Artikel](https://maikho.github.io/Maiks-UI-Casebook/de/controls/content-control/) zeigen die reguläre Verwendung. Die Prüfung deckt dieses konkrete Fluent-Template, einen direkten TextBlock und einen mit FuncDataTemplate erzeugten TextBlock ab; sie beweist keine allgemeine Gleichheit oder Ungleichheit der Bäume, keine bestimmte RelativeSource-Auswertung und keinen nativen Layout- oder Rendering-Nachweis.
+
+[Eigenes vollständiges Prüfprogramm](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
+
 ## Konverter: DoNothing, UnsetValue und null <!-- casebook:converter-return-values -->
 
 Ein Konverter sitzt zwischen dem Quellwert (hier Name im vorhandenen NameViewModel) und der Ziel-Property. Convert läuft zur Anzeige, ConvertBack beim Rückschreiben einer TwoWay-Bindung. Verwechsle dabei nicht drei unterschiedliche Ergebnisse: einen echten null-Wert, einen fehlenden verwertbaren Wert und die ausdrückliche Anweisung, diese Aktualisierung auszulassen.
@@ -88,6 +109,8 @@ Geprüft mit Avalonia 12.2.1: .NET-Build und Linux-Headless-Eingabe ohne Fokuswe
 
 Der zusätzliche Linux-Headless-Prüffall mit Avalonia 12.2.1 nutzt das vorhandene NameViewModel und kontrollierte Parent-/Child-Controls; die sieben oben aufgeführten Anzeigezustände sowie das Abkoppeln alter Quellen sind tatsächlich geprüft. [Prüfprogramm und vollständige Assertions](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs). Keine Änderung am ausgelieferten Beispiel, kein nativer Fenstertest.
 
+Zusätzlicher Linux-Headless-Fall: logischer Owner, visuelle Platzierung und tatsächliche DataContext-Vererbung in sechs Schritten am ContentControl, Avalonia 12.2.1. Kein zusätzlicher nativer Test.
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia: Data binding syntax](<https://docs.avaloniaui.net/docs/data-binding/data-binding-syntax>)
@@ -111,3 +134,7 @@ Der zusätzliche Linux-Headless-Prüffall mit Avalonia 12.2.1 nutzt das vorhande
 - [IValueConverter-Vertrag](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Converters/IValueConverter.cs#L19-L39>)
 - [12.2.2-Quellvergleich: Rückschreiben](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
 - [12.2.2-Quellvergleich: ReflectionConverter](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)
+
+- [ContentControl: logische Kinder und registrierter Presenter](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L140-L163>)
+- [ContentPresenter: Vererbungs-Parent, visuelle/logische Kinder und DataContext](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Presenters/ContentPresenter.cs#L525-L588>)
+- [StyledElement: expliziter Vererbungs-Parent](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledElement.cs#L509-L512>)

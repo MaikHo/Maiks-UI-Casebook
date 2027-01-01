@@ -18,7 +18,11 @@
       "converter",
       "donothing",
       "unsetvalue",
-      "convertback"
+      "convertback",
+      "logical-tree",
+      "visual-tree",
+      "inheritance-parent",
+      "contentpresenter"
     ],
     "versions": {
       "avalonia": "12.2.1",
