@@ -554,6 +554,57 @@ Assert(unset.Caption == "Ready" && !unset.GetBaseValue(StatusBadge.CaptionProper
     "The metadata default is effective but is not returned as an explicit base value");
 Console.WriteLine("OK: Animation-priority value, masked local base and disposal");
 
+// A lookup snapshot and a live resource expression have separate lifetimes.
+const string captionKey = "Casebook.Caption.ResourceProbe";
+properties.Resources[captionKey] = "Parent";
+using (local.Bind(StatusBadge.CaptionProperty,
+    new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension(captionKey)))
+{
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Parent" && local.CaptionLength == 6 && Texts(local).Contains("Parent"),
+        "The dynamic expression resolves the containing view's resource");
+    Assert(local.TryFindResource(captionKey, out var initialResource) && Equals(initialResource, "Parent"),
+        "A direct lookup resolves the same initial resource");
+    fromStyle.Caption = (string)initialResource!;
+    properties.Resources[captionKey] = "Changed";
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Changed" && local.CaptionLength == 7 && Texts(local).Contains("Changed") &&
+        fromStyle.Caption == "Parent", "The live expression updates but an assigned lookup snapshot does not");
+    local.Resources[captionKey] = "Near";
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Near" && local.CaptionLength == 4 && Texts(local).Contains("Near"),
+        "A nearer resource shadows the view resource");
+    properties.Resources[captionKey] = "Later";
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Near" && fromStyle.Caption == "Parent", "The shadowed resource does not change the effective caption");
+    local.Resources[captionKey] = null;
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.TryFindResource(captionKey, out var nullResource) && nullResource is null &&
+        local.Caption == "Ready" && local.CaptionLength == 5 && Texts(local).Contains("Ready"),
+        "A present null shadows the parent lookup, but the live expression publishes UnsetValue");
+    local.Resources.Remove(captionKey);
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Later" && local.CaptionLength == 5 && Texts(local).Contains("Later"),
+        "Removing the nearer resource reveals the latest parent value");
+    properties.Resources.Remove(captionKey);
+    Dispatcher.UIThread.RunJobs();
+    Assert(!local.TryFindResource(captionKey, out _) && local.Caption == "Ready" &&
+        local.CaptionLength == 5 && Texts(local).Contains("Ready"),
+        "A missing key exposes the metadata default, not the existing style, in this local resource expression");
+    properties.Resources[captionKey] = "Restored";
+    Dispatcher.UIThread.RunJobs();
+    Assert(local.Caption == "Restored" && local.CaptionLength == 8 && Texts(local).Contains("Restored"),
+        "The same live expression observes a restored resource");
+}
+properties.Resources[captionKey] = "After disposal";
+Dispatcher.UIThread.RunJobs();
+Assert(local.Caption == "From style" && local.CaptionLength == 10 && fromStyle.Caption == "Parent",
+    "Disposal ends the resource expression without changing the assigned snapshot");
+properties.Resources.Remove(captionKey);
+fromStyle.ClearValue(StatusBadge.CaptionProperty);
+Console.WriteLine("OK: dynamic resource lookup, shadowing, removal, restoration and disposal");
+
+
 window.Close();
 
 var narrow = ReadLayout(320);

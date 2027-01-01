@@ -70,6 +70,28 @@ Der Ausschnitt gehört beispielsweise in die View nach `InitializeComponent()` o
 
 Zwei gesperrte Paketprofile prüfen tatsächliche Objektzugriffe, nicht Rendering, XAML-Parsing, native Fenster oder parallele Änderungen an einer Sammlung. Der bestehende StatusBadge-Test und seine Abhängigkeiten bleiben unverändert.
 
+## DynamicResource: nachschlagen, beobachten und fehlende Werte <!-- casebook:dynamic-resource-lifetime -->
+
+Eine Ressourcenabfrage mit `TryFindResource` liefert den gerade gefundenen Wert. Wenn du diesen String einmal an die Caption eines Controls zuweist, beobachtet die Zuweisung den Schlüssel nicht weiter. Eine `DynamicResourceExtension` bleibt dagegen als Binding aktiv und reagiert auf Ressourcenänderungen. Bei veränderlichen Ressourcenobjekten bedeutet eine einmalige Zuweisung nicht, dass auch das Objekt selbst unveränderlich ist.
+
+Die [Entwicklerprobe #430](https://github.com/MaikHo/Maiks-UI-Casebook/issues/430) benutzt die zwei vorhandenen StatusBadge-Instanzen des PropertiesView. Die View hält die künstliche ResourceDictionary-Definition, das zweite Badge beobachtet den Schlüssel über `local.Bind(StatusBadge.CaptionProperty, new DynamicResourceExtension(captionKey))`. Das erste Badge bekommt einen einmalig nachgeschlagenen String. Ein ViewModel ist hierfür nicht nötig; der Control-Wrapper und TemplateBinding bleiben unverändert. Der ursprüngliche Test erwartete bei fehlendem Schlüssel den Style-Wert und schlug fehl.
+
+| Aktion | Beobachtendes Badge | Einmalig zugewiesener String |
+| --- | --- | --- |
+| Schlüssel in der View definiert | Parent (6) | Parent |
+| Wert in der View ersetzt | Changed (7) | Parent |
+| Näherer Schlüssel am Badge | Near (4) | Parent |
+| Verdeckten Wert in der View ersetzen | Near (4) | Parent |
+| Näherer Schlüssel mit null | Ready (5) | Parent |
+| Näheren Schlüssel entfernen | Later (5) | Parent |
+| Letzten Schlüssel entfernen | Ready (5) | Parent |
+| Schlüssel wieder anlegen | Restored (8) | Parent |
+| Binding beenden, Ressource erneut ändern | From style (10) | Parent |
+
+Die Zahl ist die zugleich im Template geprüfte CaptionLength. Der näher liegende Schlüssel mit null ist bei `TryFindResource` vorhanden; er verhindert die weitere Suche nach dem äußeren Wert. `DynamicResourceExpression` übergibt null und einen fehlenden Schlüssel als `AvaloniaProperty.UnsetValue`. `UntypedBindingExpressionBase.GetValueOrDefault` kann den Metadatenstandard liefern. Genau hier zeigt die noch aktive lokale Bindung „Ready“, nicht den Style „From style“. Erst Dispose beendet den Binding-Eintrag, sodass der bestehende Style wieder wirksam wird. Prüfe deshalb Schlüssel, Suchbereich und die Lebensdauer des Bindings getrennt, statt den fehlenden Schlüssel mit ClearValue gleichzusetzen.
+
+Sechs Originaldateien sind in 12.2.1 und 12.2.2 bytegleich. Die eigene Linux-Headless-Probe prüft das programmgesteuerte Binding und tatsächlich angezeigte Template-Texte mit 12.2.1. Sie prüft weder den XAML-Parser für StaticResource oder DynamicResource noch Theme-Umschaltung, veränderliche Brush-Objekte, Pixel oder native Bedienung. Keine neue Lieferabhängigkeit.
+
 ## Attached Properties: Der Wert gehört zum Kind <!-- casebook:attached-properties -->
 
 Eine Attached Property hat einen registrierenden Typ und einen Host-Typ. Grid.Column wird vom Grid definiert, steht aber am Kind, das die Spaltenposition trägt. Am Grid selbst stellst du die Spaltendefinitionen ein. Beim eigenen Control solltest du eine Attached Property nur dann einführen, wenn die Information wirklich auf anderen Objekten stehen soll. Für den internen Zustand des StatusBadge genügt hier die Direct Property.
@@ -133,3 +155,16 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test, einschließlich des beschri
 - [ValueStore.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/ValueStore.cs>)
 - [EffectiveValue%601.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/PropertyStore/EffectiveValue%601.cs>)
 - [BindingPriority.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/BindingPriority.cs>)
+
+- [DynamicResourceExtension.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Markup/Avalonia.Markup.Xaml/MarkupExtensions/DynamicResourceExtension.cs>)
+- [DynamicResourceExpression.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Markup/Avalonia.Markup.Xaml/Data/DynamicResourceExpression.cs>)
+- [ResourceDictionary.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Controls/ResourceDictionary.cs>)
+- [ResourceNodeExtensions.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
+- [StyledElement.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledElement.cs>)
+- [UntypedBindingExpressionBase.cs (f82550b9)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
+- [DynamicResourceExtension.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Markup/Avalonia.Markup.Xaml/MarkupExtensions/DynamicResourceExtension.cs>)
+- [DynamicResourceExpression.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Markup/Avalonia.Markup.Xaml/Data/DynamicResourceExpression.cs>)
+- [ResourceDictionary.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceDictionary.cs>)
+- [ResourceNodeExtensions.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
+- [StyledElement.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/StyledElement.cs>)
+- [UntypedBindingExpressionBase.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
