@@ -554,6 +554,43 @@ Assert(unset.Caption == "Ready" && !unset.GetBaseValue(StatusBadge.CaptionProper
     "The metadata default is effective but is not returned as an explicit base value");
 Console.WriteLine("OK: Animation-priority value, masked local base and disposal");
 
+// Local input intent, effective ancestor state and command permission are separate.
+var availabilityCommand = new AvailabilityProbeCommand();
+var availabilityButton = new Button { Content = "Run", Command = availabilityCommand };
+var availabilityParent = new Border { Child = availabilityButton };
+var availabilityWindow = Show(availabilityParent);
+void CheckAvailability(bool localEnabled, bool effectiveEnabled, bool canExecute, int expectedCalls)
+{
+    Dispatcher.UIThread.RunJobs();
+    Assert(availabilityButton.IsEnabled == localEnabled &&
+        availabilityButton.IsEffectivelyEnabled == effectiveEnabled &&
+        availabilityButton.Classes.Contains(":disabled") == !effectiveEnabled &&
+        availabilityCommand.CanExecute(null) == canExecute,
+        "Expected local, effective, pseudoclass and command states");
+    Click(availabilityWindow, availabilityButton);
+    Assert(availabilityCommand.Calls == expectedCalls, "Only enabled button clicks execute");
+}
+CheckAvailability(true, true, true, 1);
+availabilityParent.IsEnabled = false;
+CheckAvailability(true, false, true, 1);
+availabilityCommand.SetAllowed(false);
+availabilityParent.IsEnabled = true;
+CheckAvailability(true, false, false, 1);
+availabilityButton.IsEnabled = false;
+availabilityCommand.SetAllowed(true);
+CheckAvailability(false, false, true, 1);
+availabilityButton.IsEnabled = true;
+CheckAvailability(true, true, true, 2);
+availabilityParent.IsEnabled = false;
+availabilityButton.IsEnabled = false;
+availabilityParent.IsEnabled = true;
+CheckAvailability(false, false, true, 2);
+availabilityButton.IsEnabled = true;
+CheckAvailability(true, true, true, 3);
+availabilityWindow.Close();
+Console.WriteLine("OK: Local IsEnabled, effective ancestor state, command and click are separate");
+
+
 // A lookup snapshot and a live resource expression have separate lifetimes.
 const string captionKey = "Casebook.Caption.ResourceProbe";
 properties.Resources[captionKey] = "Parent";
@@ -2669,5 +2706,19 @@ sealed class ImageRectangleProbe : IImage
         Calls++;
         SourceRect = sourceRect;
         DestinationRect = destRect;
+    }
+}
+
+sealed class AvailabilityProbeCommand : System.Windows.Input.ICommand
+{
+    private bool allowed = true;
+    public int Calls { get; private set; }
+    public bool CanExecute(object? parameter) => allowed;
+    public void Execute(object? parameter) => Calls++;
+    public event EventHandler? CanExecuteChanged;
+    public void SetAllowed(bool value)
+    {
+        allowed = value;
+        CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -92,6 +92,26 @@ The number is CaptionLength, also checked in the template. The nearer key with n
 
 Six original files are byte-identical in 12.2.1 and 12.2.2. The own Linux headless check uses 12.2.1 to verify the programmatic binding and actual displayed template text. It does not test XAML parsing of StaticResource or DynamicResource, theme switching, mutable brush objects, pixels or native interaction. No new delivered dependency.
 
+## Local enabled intent and effective input state <!-- casebook:effective-enabled -->
+
+Why does a button stay disabled even though its IsEnabled is true? IsEnabled is a styled property that you can set or bind. IsEffectivelyEnabled is a read-only direct property that also takes the visual parent's effective enabled state into account. A Button additionally combines its own IsEnabled with the command's last evaluated CanExecute in IsEnabledCore. The :disabled pseudoclass follows the effective state.
+
+The [reproducible headless check](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) creates a Border with a Button and a small ICommand on Avalonia's UI thread. The command raises CanExecuteChanged when its permission changes. Show attaches the border to a real headless window. The check reads both properties and :disabled, then performs an actual click at the center of the button. The cumulative call count records execution of the test command.
+
+| State before click | Button.IsEnabled | IsEffectivelyEnabled | CanExecute | :disabled | Calls |
+| --- | --- | --- | --- | --- | --- |
+| Everything enabled | true | true | true | no | 1 |
+| Parent disabled | true | false | true | yes | 1 |
+| Parent enabled, command disabled | true | false | false | yes | 1 |
+| Button disabled, command enabled | false | false | true | yes | 1 |
+| Button enabled again | true | true | true | no | 2 |
+| Parent off/on, button remains disabled | false | false | true | yes | 2 |
+| Button enabled again | true | true | true | no | 3 |
+
+Toggling the parent does not overwrite the child's value. Set IsEnabled on the containing control to disable input for an entire region while preserving individual control settings. When a business action becomes executable or non-executable, the command implementation must signal the change. Read IsEffectivelyEnabled for UI diagnostics instead of using IsEnabled as the only explanation. Neither the visible state nor CanExecute is a security or authorization boundary: the business operation must enforce its own prerequisites.
+
+The original InputElement.cs and Button.cs files are byte-identical in 12.2.1 and 12.2.2. The seven states were actually checked using Avalonia 12.2.1 with Fluent Headless on Linux; no native input, focus or screen-reader check, 12.2.2 runtime test, or business authorization proof.
+
 ## Attached properties: the child carries the value <!-- casebook:attached-properties -->
 
 An attached property has a registering type and a host type. Grid defines Grid.Column, but the child carries the column position. Column definitions belong to the grid itself. Use a custom attached property when the information actually belongs on another object. For internal StatusBadge state, a direct property is sufficient here.
@@ -168,3 +188,8 @@ Avalonia 12.2.1: .NET build and Linux headless test, including the described One
 - [ResourceNodeExtensions.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
 - [StyledElement.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/StyledElement.cs>)
 - [UntypedBindingExpressionBase.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
+
+- [Avalonia 12.2.1: InputElement.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/InputElement.cs)
+- [Avalonia 12.2.1: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs)
+- [Avalonia 12.2.2: InputElement.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/InputElement.cs)
+- [Avalonia 12.2.2: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Button.cs)

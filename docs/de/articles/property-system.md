@@ -92,6 +92,26 @@ Die Zahl ist die zugleich im Template geprüfte CaptionLength. Der näher liegen
 
 Sechs Originaldateien sind in 12.2.1 und 12.2.2 bytegleich. Die eigene Linux-Headless-Probe prüft das programmgesteuerte Binding und tatsächlich angezeigte Template-Texte mit 12.2.1. Sie prüft weder den XAML-Parser für StaticResource oder DynamicResource noch Theme-Umschaltung, veränderliche Brush-Objekte, Pixel oder native Bedienung. Keine neue Lieferabhängigkeit.
 
+## Lokale Freigabe und tatsächlicher Eingabezustand <!-- casebook:effective-enabled -->
+
+Warum bleibt ein Button deaktiviert, obwohl sein IsEnabled true ist? IsEnabled ist eine Styled Property, die du selbst setzen oder binden kannst. IsEffectivelyEnabled ist eine schreibgeschützte Direct Property und berücksichtigt zusätzlich den wirksamen Zustand des visuellen Elternteils. Ein Button kombiniert in IsEnabledCore seinen eigenen IsEnabled-Wert außerdem mit dem zuletzt ausgewerteten CanExecute des Commands. Die Pseudoklasse :disabled folgt dem wirksamen Zustand.
+
+Die [reproduzierbare Headless-Prüfung](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) erzeugt auf dem Avalonia-UI-Thread einen Border mit einem Button und einem kleinen ICommand, dessen CanExecuteChanged bei einer Freigabeänderung ausgelöst wird. Show hängt den Border in ein echtes Headless-Fenster ein. Der Prüfer liest beide Eigenschaften und :disabled und klickt anschließend tatsächlich in die Mitte des Buttons. Die kumulierte Aufrufzahl zählt die Ausführung des Test-Commands.
+
+| Zustand vor Klick | Button.IsEnabled | IsEffectivelyEnabled | CanExecute | :disabled | Aufrufe |
+| --- | --- | --- | --- | --- | --- |
+| Alles frei | true | true | true | nein | 1 |
+| Elternteil deaktiviert | true | false | true | ja | 1 |
+| Elternteil frei, Command gesperrt | true | false | false | ja | 1 |
+| Button deaktiviert, Command frei | false | false | true | ja | 1 |
+| Button wieder frei | true | true | true | nein | 2 |
+| Elternteil aus/an, Button bleibt aus | false | false | true | ja | 2 |
+| Button wieder frei | true | true | true | nein | 3 |
+
+Das Umschalten des Elternteils überschreibt den Wert am Kind nicht. Setze IsEnabled am Rahmen, wenn du einen ganzen Bereich für Eingaben sperren willst; die einzelnen Control-Werte bleiben bestehen. Ändert sich die fachliche Ausführbarkeit einer Aktion, muss die zugehörige Command-Implementierung die Änderung signalisieren. Lies IsEffectivelyEnabled für die UI-Diagnose statt IsEnabled als alleinige Erklärung zu verwenden. Weder der sichtbare Zustand noch CanExecute sind eine Sicherheits- oder Autorisierungsgrenze: Die fachliche Operation muss ihre eigenen Voraussetzungen prüfen.
+
+Originaldateien InputElement.cs und Button.cs sind in 12.2.1 und 12.2.2 bytegleich. Die sieben Zustände wurden tatsächlich mit Avalonia 12.2.1 und Fluent Headless unter Linux geprüft; keine native Eingabe, keine Fokus-/Screenreaderprüfung, kein 12.2.2-Lauf und kein Beleg für fachliche Berechtigungen.
+
 ## Attached Properties: Der Wert gehört zum Kind <!-- casebook:attached-properties -->
 
 Eine Attached Property hat einen registrierenden Typ und einen Host-Typ. Grid.Column wird vom Grid definiert, steht aber am Kind, das die Spaltenposition trägt. Am Grid selbst stellst du die Spaltendefinitionen ein. Beim eigenen Control solltest du eine Attached Property nur dann einführen, wenn die Information wirklich auf anderen Objekten stehen soll. Für den internen Zustand des StatusBadge genügt hier die Direct Property.
@@ -168,3 +188,8 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test, einschließlich des beschri
 - [ResourceNodeExtensions.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Controls/ResourceNodeExtensions.cs>)
 - [StyledElement.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/StyledElement.cs>)
 - [UntypedBindingExpressionBase.cs (544998ee)](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/UntypedBindingExpressionBase.cs>)
+
+- [Avalonia 12.2.1: InputElement.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/InputElement.cs)
+- [Avalonia 12.2.1: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs)
+- [Avalonia 12.2.2: InputElement.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/InputElement.cs)
+- [Avalonia 12.2.2: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Button.cs)
