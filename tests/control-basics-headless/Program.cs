@@ -273,6 +273,53 @@ Assert(contextText.Text == "Current changed", "Binding follows the current paren
 bindingContextWindow.Close();
 Console.WriteLine("OK: DataContext local null, TargetNullValue, FallbackValue and ClearValue inheritance");
 
+// Logical ownership, visual placement and the DataContext inheritance source differ.
+var ownerContext = new NameViewModel { Name = "Owner" };
+var presenterContext = new NameViewModel { Name = "Presenter" };
+var directContent = new TextBlock();
+using var directContentBinding = directContent.Bind(TextBlock.TextProperty,
+    new ReflectionBinding(nameof(NameViewModel.Name)) { Mode = BindingMode.OneWay });
+var contentHost = new ContentControl { Content = directContent, DataContext = ownerContext };
+var contentWindow = Show(contentHost);
+var actualPresenter = contentHost.Presenter!;
+Assert(actualPresenter is not null && ReferenceEquals(actualPresenter.Child, directContent) &&
+    ReferenceEquals(directContent.Parent, contentHost) &&
+    ReferenceEquals(directContent.GetVisualParent(), actualPresenter),
+    "ContentControl owns the child logically, but the presenter hosts it visually");
+Assert(ReferenceEquals(directContent.DataContext, ownerContext) && directContent.Text == "Owner",
+    "Without a presenter override, direct control content inherits the owner's context");
+actualPresenter!.DataContext = presenterContext;
+Assert(ReferenceEquals(directContent.Parent, contentHost) &&
+    ReferenceEquals(directContent.GetVisualParent(), actualPresenter) &&
+    ReferenceEquals(directContent.DataContext, presenterContext) && directContent.Text == "Presenter",
+    "Presenter override changes the inherited binding without changing either tree parent");
+ownerContext.Name = "Owner changed";
+Assert(directContent.Text == "Presenter", "Logical owner change is not the active source");
+actualPresenter.ClearValue(StyledElement.DataContextProperty);
+Assert(ReferenceEquals(directContent.DataContext, ownerContext) && directContent.Text == "Owner changed",
+    "Removing the presenter override restores the current owner context");
+var itemContext = new NameViewModel { Name = "Item" };
+contentHost.ContentTemplate = new FuncDataTemplate<NameViewModel>((_, _) =>
+{
+    var generated = new TextBlock();
+    generated.Bind(TextBlock.TextProperty,
+        new ReflectionBinding(nameof(NameViewModel.Name)) { Mode = BindingMode.OneWay });
+    return generated;
+});
+contentHost.Content = itemContext;
+contentWindow.UpdateLayout();
+Dispatcher.UIThread.RunJobs();
+var generatedContent = (TextBlock)actualPresenter.Child!;
+Assert(!ReferenceEquals(generatedContent, directContent) &&
+    ReferenceEquals(generatedContent.Parent, contentHost) &&
+    ReferenceEquals(generatedContent.GetVisualParent(), actualPresenter) &&
+    ReferenceEquals(generatedContent.DataContext, itemContext) && generatedContent.Text == "Item",
+    "DataTemplate content gets the item context while keeping the distinct parents");
+itemContext.Name = "Item changed";
+Assert(generatedContent.Text == "Item changed", "Generated content follows the item source");
+contentWindow.Close();
+Console.WriteLine("OK: logical owner, visual presenter and inherited binding context");
+
 // Converter return values are not interchangeable, and their direction matters.
 var converterModel = new NameViewModel { Name = "Ready" };
 var converterDisplay = new TextBlock();

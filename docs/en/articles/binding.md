@@ -28,6 +28,27 @@ Distinguish two reasons for an apparently empty display: does a source object ex
 
 `FallbackValue` is used here because the Name path has no source object and produces no value. `TargetNullValue` replaces an actual null read from the source. Assigning null to DataContext can therefore be intentional. If a UserControl accidentally overrides its parent binding, first inspect the effective source instance instead of adding replacement text blindly. A missing property or conversion failure can also trigger FallbackValue; replacement texts alone are not complete diagnostic evidence. The OneWay probe does not write model values and makes no claim about explicit Source bindings, TwoWay source updates, or other inheritance trees.
 
+## Logical owner, visual placement and binding source <!-- casebook:logical-visual-context -->
+
+A control can belong to a different element in the logical tree than in the visual tree. A ContentControl adds a third relationship: DataContext inheritance. When diagnosing an unexpected binding source, do not inspect only Parent or the visual hierarchy.
+
+Our Fluent Headless probe on Avalonia 12.2.1 creates a ContentControl with a NameViewModel (Name = Owner) as DataContext and a TextBlock as direct Content. The TextBlock reads Name through a OneWay ReflectionBinding. After showing the window, ContentControl is the logical owner (Parent), but its actual generated ContentPresenter is the visual parent (GetVisualParent). The probe checks all three relationships against the same object instances.
+
+| Probe action | Logical parent | Visual parent | Effective display |
+| --- | --- | --- | --- |
+| Direct control as Content | ContentControl | ContentPresenter | Owner |
+| Presenter.DataContext = separate object | ContentControl | ContentPresenter | Presenter |
+| Owner.Name changes | ContentControl | ContentPresenter | Presenter |
+| Presenter.ClearValue(DataContextProperty) | ContentControl | ContentPresenter | Owner changed |
+| Content = Item with DataTemplate | ContentControl | ContentPresenter | Item |
+| Item.Name changes | ContentControl | ContentPresenter | Item changed |
+
+ContentPresenter uses the registered host's logical children for its child, but sets itself as the inheritance parent and adds the child to its own visual children. For direct control content without a ContentTemplate it clears its local DataContext; for data content with a ContentTemplate it sets the context to the displayed object. A binding source can therefore change without changing logical or visual placement. Setting Presenter.DataContext is a diagnostic step here, not a recommendation to manipulate internal theme elements: rebuilding the template or content can replace that context.
+
+When investigating your own view, check the actual binding source instance, the DataContext value source and each parent relationship separately. The existing binding sample and the [ContentControl article](https://maikho.github.io/Maiks-UI-Casebook/en/controls/content-control/) show normal usage. This probe covers this specific Fluent template, a direct TextBlock and a TextBlock generated through FuncDataTemplate; it does not prove a universal relationship between the trees, any particular RelativeSource evaluation or native layout/rendering.
+
+[Our complete verification program](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
+
 ## Converters: DoNothing, UnsetValue and null <!-- casebook:converter-return-values -->
 
 A converter sits between the source value (Name on the existing NameViewModel here) and the target property. Convert runs towards the display; ConvertBack runs when a TwoWay binding writes back. Do not confuse three different outcomes: an actual null value, no usable value, and an explicit instruction to skip this update.
@@ -88,6 +109,8 @@ Checked with Avalonia 12.2.1: .NET build and Linux headless input without losing
 
 The additional Linux headless test on Avalonia 12.2.1 uses the existing NameViewModel and controlled parent/child controls; the seven displayed states above and the detachment of old sources are actually tested. [Test program and complete assertions](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs). No change to the delivered example and no native window test.
 
+Additional Linux Headless case: logical owner, visual placement and actual DataContext inheritance in six steps on ContentControl, Avalonia 12.2.1. No additional native test.
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia: Data binding syntax](<https://docs.avaloniaui.net/docs/data-binding/data-binding-syntax>)
@@ -111,3 +134,7 @@ The additional Linux headless test on Avalonia 12.2.1 uses the existing NameView
 - [IValueConverter contract](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Converters/IValueConverter.cs#L19-L39>)
 - [12.2.2 source comparison: reverse write](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs#L310-L365>)
 - [12.2.2 source comparison: ReflectionConverter](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/TargetTypeConverter.cs#L147-L174>)
+
+- [ContentControl: logical children and registered presenter](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L140-L163>)
+- [ContentPresenter: inheritance parent, visual/logical children and DataContext](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Presenters/ContentPresenter.cs#L525-L588>)
+- [StyledElement: explicit inheritance parent](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledElement.cs#L509-L512>)
