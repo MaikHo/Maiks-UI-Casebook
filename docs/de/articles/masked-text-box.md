@@ -26,6 +26,22 @@ Starte `dotnet run --project examples/control-basics` und öffne **MaskedTextBox
 
 [Beispielprojekt](../../../examples/control-basics/README.de.md)
 
+## Vollständige Maske ist keine ASCII-Kennung <!-- casebook:ascii-identifier -->
+
+Die Maskenzeichen `0` und `9` verwenden im .NET-10.0.15-`MaskedTextProvider` die Prüfung `char.IsDigit`; bei `9` ist zusätzlich ein Leerzeichen zulässig. Die Ziffernzweige prüfen `AsciiOnly` nicht. Das Avalonia-Control 12.2.1 reicht die Einstellung an diesen Provider weiter; die Quelldatei ist in 12.2.2 bytegleich. Unsere Fachkennung ist dagegen absichtlich auf `[0-9]` begrenzt. Das ViewModel übernimmt nicht einfach die Anzeige oder `MaskCompleted`, sondern prüft in `Apply` die eigene Syntax und den reservierten Präfix.
+
+| Aktion im tatsächlichen gebundenen Headless-Beispiel | Text / Draft | MaskCompleted / MaskFull | AcceptedCode |
+| --- | --- | --- | --- |
+| ASCII-Ausgangswert bereits übernommen | `12-345` | true / true | `12-345` |
+| Arabisch-indische Ziffern, AsciiOnly=false, Apply | `١٢-٣٤٥` | true / true | `12-345` |
+| Dieselbe Eingabe, AsciiOnly=true, Apply | `١٢-٣٤٥` | true / true | `12-345` |
+| Fullwidth-Ziffern, AsciiOnly=true, optional leer, Apply | `１２-３４_` | true / false | `12-345` |
+| Wieder gültige ASCII-Kennung, Apply | `23-456` | true / true | `23-456` |
+
+Der Benutzer kann also eine vollständige Maske sehen, ohne eine zulässige Fachkennung eingegeben zu haben. Eine Fachregel für internationale Ziffern wäre eine andere Entscheidung: dafür müssten Speicherung, Vergleich und gegebenenfalls eine ausdrücklich definierte Normalisierung gemeinsam festgelegt werden. Dieses Beispiel normalisiert keine Ziffern.
+
+[Ausführbare Gegenprobe](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): tatsächliche Texteingabe und Apply-Klick im Fluent-Headless-12.2.1-Beispiel; kein Native-/IME-/Clipboard-/allgemeiner Unicode-/12.2.2-Laufzeitnachweis.
+
 ## Prüfung und Grenzen <!-- casebook:verification -->
 
 [Binding-Grundlagen](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/)
@@ -36,3 +52,6 @@ Headless geprüft: leerer Start, unzulässiger Buchstabe an der ersten Ziffernst
 
 - [Avalonia 12.2.1: MaskedTextBox.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MaskedTextBox.cs)
 - [Avalonia-Dokumentation: MaskedTextBox](https://docs.avaloniaui.net/controls/input/text-input/maskedtextbox)
+
+- [.NET 10.0.15: MaskedTextProvider.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.ComponentModel.TypeConverter/src/System/ComponentModel/MaskedTextProvider.cs)
+- [Avalonia 12.2.2: MaskedTextBox.cs](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Controls/MaskedTextBox.cs)

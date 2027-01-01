@@ -26,6 +26,22 @@ Run `dotnet run --project examples/control-basics` and open **MaskedTextBox**. T
 
 [Example project](../../../examples/control-basics/README.md)
 
+## A complete mask is not an ASCII identifier <!-- casebook:ascii-identifier -->
+
+In .NET 10.0.15 the `MaskedTextProvider` tests the `0` and `9` mask positions with `char.IsDigit`; `9` additionally accepts a space. The digit branches do not check `AsciiOnly`. Avalonia 12.2.1 passes that setting to the provider; the control source is byte-identical in 12.2.2. Our domain identifier deliberately uses `[0-9]`. The ViewModel does not accept the display or `MaskCompleted` as proof: its `Apply` method checks the domain grammar and reserved prefix.
+
+| Action in the actual bound headless sample | Text / Draft | MaskCompleted / MaskFull | AcceptedCode |
+| --- | --- | --- | --- |
+| Previously accepted ASCII value | `12-345` | true / true | `12-345` |
+| Arabic-Indic digits, AsciiOnly=false, Apply | `١٢-٣٤٥` | true / true | `12-345` |
+| Same input, AsciiOnly=true, Apply | `١٢-٣٤٥` | true / true | `12-345` |
+| Fullwidth digits, AsciiOnly=true, optional empty, Apply | `１２-３４_` | true / false | `12-345` |
+| Valid ASCII again, Apply | `23-456` | true / true | `23-456` |
+
+A user can therefore see a complete mask without entering an acceptable domain identifier. Supporting international digits would be a different domain decision: storage, comparison and any explicitly specified normalization would need to agree. This sample does not normalize digits.
+
+[Runnable counterexample](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): actual text input and Apply clicks in the Fluent Headless 12.2.1 sample; no native, IME, clipboard, general Unicode or 12.2.2 runtime claim.
+
 ## Verification and limits <!-- casebook:verification -->
 
 [Binding foundations](https://maikho.github.io/Maiks-UI-Casebook/en/foundations/binding/)
@@ -36,3 +52,6 @@ The headless check covers the initial empty value, a rejected letter in the firs
 
 - [Avalonia 12.2.1: MaskedTextBox.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MaskedTextBox.cs)
 - [Avalonia documentation: MaskedTextBox](https://docs.avaloniaui.net/controls/input/text-input/maskedtextbox)
+
+- [.NET 10.0.15: MaskedTextProvider.cs](https://github.com/dotnet/runtime/blob/v10.0.15/src/libraries/System.ComponentModel.TypeConverter/src/System/ComponentModel/MaskedTextProvider.cs)
+- [Avalonia 12.2.2: MaskedTextBox.cs](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Controls/MaskedTextBox.cs)

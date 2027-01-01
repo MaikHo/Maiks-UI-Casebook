@@ -1688,6 +1688,41 @@ Assert(codeInput.MaskCompleted == true && codeInput.MaskFull == true,
     "A reserved prefix still passes the mask");
 Click(window, applyCode);
 Assert(codeModel.AcceptedCode == "12-345", "A reserved prefix cannot replace the accepted code");
+// Mask completeness does not verify the application's ASCII-only identifier.
+foreach (var asciiOnly in new[] { false, true })
+{
+    codeInput.AsciiOnly = asciiOnly;
+    codeModel.Draft = "";
+    Dispatcher.UIThread.RunJobs();
+    codeInput.Focus();
+    codeInput.CaretIndex = 0;
+    foreach (var digit in "١٢٣٤٥")
+        window.KeyTextInput(digit.ToString());
+    Dispatcher.UIThread.RunJobs();
+    Console.WriteLine($"MASK UNICODE: AsciiOnly={asciiOnly}; text={codeInput.Text}; draft={codeModel.Draft}; completed={codeInput.MaskCompleted}; full={codeInput.MaskFull}");
+    Assert(codeInput.Text == "١٢-٣٤٥" && codeModel.Draft == codeInput.Text &&
+           codeInput.MaskCompleted == true && codeInput.MaskFull == true,
+        "Arabic-Indic digits satisfy the digit mask even with AsciiOnly");
+    Click(window, applyCode);
+    Assert(codeModel.AcceptedCode == "12-345", "The ASCII domain grammar rejects Unicode digits");
+}
+codeModel.Draft = "";
+Dispatcher.UIThread.RunJobs();
+codeInput.Focus();
+codeInput.CaretIndex = 0;
+foreach (var digit in "１２３４")
+    window.KeyTextInput(digit.ToString());
+Dispatcher.UIThread.RunJobs();
+Assert(codeInput.Text == "１２-３４_" && codeModel.Draft == codeInput.Text &&
+       codeInput.MaskCompleted == true && codeInput.MaskFull == false,
+    "Fullwidth digits satisfy mandatory positions with optional slot empty");
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode == "12-345", "Fullwidth digits do not change the accepted domain code");
+codeModel.Draft = "23-456";
+Dispatcher.UIThread.RunJobs();
+Click(window, applyCode);
+Assert(codeModel.AcceptedCode == "23-456", "ASCII recovery updates the domain value");
+Console.WriteLine("OK: Unicode digits satisfy mask; ASCII grammar still gates acceptance");
 window.Close();
 
 var settingsView = new SettingsTabsView();
