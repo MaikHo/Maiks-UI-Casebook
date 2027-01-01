@@ -42,9 +42,25 @@ In this example, Enter commits the text in the numeric field. The resulting `Val
 
 If `Draft` updates but Apply stays disabled, first check `ApplyCommand.CanExecute` and the `CanExecuteChanged` notification. If only the displayed text is stale, check the notification for `AppliedText`. See [Button: when the command does not run](https://maikho.github.io/Maiks-UI-Casebook/en/controls/button/#command-checks).
 
+## Invalid input text does not mean an invalid Value <!-- casebook:raw-text-draft -->
+
+The view model's application rule only examines the parsed number. A `NumericUpDown` also has its own editing text. During real typing in Avalonia 12.2.1 a valid value can reach the view model before Enter. A failed parse retains the last valid number. The inner spinner may be disabled while the external Apply command remains executable.
+
+| Action in the existing tab | Visible input text | `Draft` | `Applied` | Apply enabled? |
+| --- | --- | ---: | ---: | --- |
+| Confirm 10 | 10 | 10 | 10 | Yes |
+| Type 72 without Enter | 72 | 72 | 10 | Yes |
+| Select all and type “not a number” | not a number | 72 | 10 | Yes |
+| Enter (parse fails) | not a number | 72 | 10 | Yes |
+| Actually click Apply | 72 | 72 | 72 | Yes |
+
+Losing focus calls `CommitInput(true)` in the pinned [implementation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs#L453-L459). Forced text synchronization formats the existing value back into the editor; see [SyncTextAndValueProperties](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs#L1089-L1150). The button applies the last parsable draft here, **not** the invalid text. This is the observed teaching-demo behavior, not a suitable confirmation guarantee for machine control.
+
+If a product must validate the user's latest visible input, keep a separate raw string draft in the view model instead (for example, a TwoWay-bound TextBox). Parse with an explicitly chosen culture and range rule at the application commit; invalid text must leave the confirmed value unchanged. Both `CanExecute` and the commit must enforce the same rule. Do not rely solely on `NumericUpDown.Value` or focus-loss and click ordering for this guarantee. That stricter design is a recommendation, not an implementation or tested property of this sample.
+
 ## Origin and verification <!-- casebook:verification -->
 
-Original MIT sample code, no copied assets and no new packages. Project: Avalonia 12.2.1 and .NET 10. The headless test exercises typed input with Enter, the Value property and the real Apply button. It also checks an empty draft and an invalid direct command invocation. Decimal separator parsing and a native window were not tested.
+Original MIT sample code, no copied assets and no new packages. Project: Avalonia 12.2.1 and .NET 10. The headless test exercises typed input with Enter, the Value property and the real Apply button. It also checks an empty draft and an invalid direct command invocation. The additional real keyboard/pointer probe reproduces all five table states in Fluent Headless 12.2.1. Decimal separators, other themes/versions and native windows were not tested in this probe.
 
 ## Sources <!-- casebook:sources -->
 

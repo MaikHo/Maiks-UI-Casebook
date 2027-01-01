@@ -42,9 +42,25 @@ Enter bestätigt im Beispiel den Text im Zahlenfeld. Der daraus entstandene `Val
 
 Wenn `Draft` korrekt ankommt, Apply aber nicht freigegeben wird, prüfe zuerst `ApplyCommand.CanExecute` und das Signal `CanExecuteChanged`. Bleibt nur der Anzeigetext stehen, prüfe die Meldung für `AppliedText`. Siehe auch [Button: Wenn der Command nicht läuft](https://maikho.github.io/Maiks-UI-Casebook/de/controls/button/#command-checks).
 
+## Ungültiger Eingabetext ist kein ungültiger Value <!-- casebook:raw-text-draft -->
+
+Die Fachregel im ViewModel betrachtet ausschließlich den bereits geparsten Zahlenwert. Ein `NumericUpDown` hat daneben seinen eigenen Texteingabezustand. Beim echten Tippen in Avalonia 12.2.1 kann ein gültiger Wert schon vor Enter im ViewModel ankommen. Bei einem fehlgeschlagenen Parse bleibt der letzte gültige Zahlenwert erhalten. Der innere Spinner kann gesperrt sein, obwohl der außerhalb gebundene Apply-Command weiterhin ausführbar ist.
+
+| Bedienung im vorhandenen Reiter | Sichtbarer Eingabetext | `Draft` | `Applied` | Apply aktiv? |
+| --- | --- | ---: | ---: | --- |
+| 10 bestätigt | 10 | 10 | 10 | Ja |
+| 72 eintippen, ohne Enter | 72 | 72 | 10 | Ja |
+| Alles markieren, „not a number“ tippen | not a number | 72 | 10 | Ja |
+| Enter (Parse schlägt fehl) | not a number | 72 | 10 | Ja |
+| Tatsächlich auf Apply klicken | 72 | 72 | 72 | Ja |
+
+Der Fokusverlust ruft in der gepinnten [Implementierung](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs#L453-L459) `CommitInput(true)` auf. Die Synchronisation formatiert bei erzwungenem Textupdate den bestehenden Wert zurück; siehe [SyncTextAndValueProperties](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/NumericUpDown/NumericUpDown.cs#L1089-L1150). Der Button übernimmt hier den letzten parsebaren Entwurf, **nicht** den ungültigen Text. Das ist der beobachtete Ablauf der Lehrdemo, keine geeignete Bestätigungsgarantie für eine Maschinensteuerung.
+
+Wenn ein Produkt die letzte sichtbare Benutzereingabe zwingend validieren soll, führe stattdessen einen eigenständigen rohen String-Entwurf im ViewModel (beispielsweise ein TwoWay-gebundenes TextBox-Feld). Parse mit ausdrücklich gewählter Kultur und Bereichsregel direkt beim fachlichen Commit; bei ungültigem Text muss der bestätigte Wert unverändert bleiben. `CanExecute` und der eigentliche Commit müssen dieselbe Regel verwenden. Verlasse dich dafür nicht allein auf `NumericUpDown.Value` oder auf die Reihenfolge eines Fokuswechsels und Klicks. Diese strengere Variante wird hier empfohlen, aber nicht als implementiert oder getestet ausgegeben.
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
-Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Projekt: Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft einen getippten Wert mit Enter, den Datenfluss über die Value-Eigenschaft und den echten Apply-Button. Es prüft auch den leeren Entwurf und die direkte Command-Ausführung bei ungültigem Wert. Dezimaltrennzeichen und ein natives Fenster wurden nicht geprüft.
+Eigenständiger MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Projekt: Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft einen getippten Wert mit Enter, den Datenfluss über die Value-Eigenschaft und den echten Apply-Button. Es prüft auch den leeren Entwurf und die direkte Command-Ausführung bei ungültigem Wert. Die zusätzliche echte Tastatur-/Zeigerprobe reproduziert alle fünf Tabellenzustände in Fluent Headless 12.2.1. Dezimaltrennzeichen, andere Themes/Versionen und native Fenster wurden in dieser Probe nicht geprüft.
 
 ## Quellen <!-- casebook:sources -->
 

@@ -523,6 +523,29 @@ Dispatcher.UIThread.RunJobs();
 Assert(draft.Value == 10 && apply.IsEffectivelyEnabled, "A valid boundary enables the button again");
 Click(window, apply);
 Assert(model.Applied == 10, "Lower boundary is inclusive");
+// Value is not the raw editing text. Observe a failed parse after a valid, unapplied draft.
+Assert(editor.Focus(), "Threshold editor regains focus");
+editor.SelectAll();
+window.KeyTextInput("72");
+Dispatcher.UIThread.RunJobs();
+Assert(model.Draft == 72 && model.Applied == 10 && apply.IsEffectivelyEnabled,
+    "A valid text edit can update Draft even before Enter");
+editor.SelectAll();
+window.KeyTextInput("not a number");
+Dispatcher.UIThread.RunJobs();
+Assert(editor.Text == "not a number" && draft.Value == 72 && model.Draft == 72
+    && model.Applied == 10 && apply.IsEffectivelyEnabled,
+    "Invalid raw text preserves the last parsed draft and does not disable a Value-only command");
+window.KeyPressQwerty(PhysicalKey.Enter, Avalonia.Input.RawInputModifiers.None);
+Dispatcher.UIThread.RunJobs();
+Assert(editor.Text == "not a number" && model.Draft == 72 && model.Applied == 10
+    && apply.IsEffectivelyEnabled, "Failed Enter leaves the raw invalid text visible");
+Click(window, apply);
+Dispatcher.UIThread.RunJobs();
+Assert(editor.Text == "72" && draft.Value == 72 && model.Draft == 72
+    && model.Applied == 72 && applied.Text == "Applied: 72 %",
+    "Actual Apply click loses editor focus, restores parsed text and applies the earlier draft");
+Console.WriteLine("OK: NumericUpDown invalid raw text, retained Value, failed Enter and focus-loss Apply of the previous draft");
 window.Close();
 
 var profiles = new ProfileSelectionView();
