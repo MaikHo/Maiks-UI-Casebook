@@ -29,6 +29,19 @@ The middle control marks the event Handled during Tunnel. The earlier root callb
 AddHandler without a routes argument defaults to Direct | Bubble, not Tunnel | Bubble. The root's default handler therefore receives one Bubble callback in this combined event. The separately registered Direct event only invokes the source's handler, even if the ancestors subscribe to it.
 
 
+## Removing handlers: the current route remains <!-- casebook:subscription-snapshot -->
+
+If a view becomes inactive during an event or a handler changes its subscriptions, removal does not cancel the event route that already started. In Avalonia 12.2.1 and 12.2.2, Interactive.RaiseEvent builds the instance-handler list before the first invocation. EventRoute uses that list for both phases; RemoveHandler removes matching registrations from the control, not from the route that has already been constructed.
+
+| State in the example | Observed invocations |
+| --- | --- |
+| Root tunnel handler removes the twice-registered old bubble handler and adds a new one | root:Tunnel → old:Bubble → old:Bubble |
+| Next RaiseEvent with new arguments | root:Tunnel → new:Bubble |
+| Tunnel invalidates the state and removes the guarded handler | deactivated → guarded:inactive, no business effect |
+| Next RaiseEvent | deactivated, no removed-handler invocation |
+
+The duplicate registration is deliberate: RemoveHandler removes both matching instance registrations for that delegate, but not the two copies in the current route. Check whether a view or operation is still active at the start of its handler if it can become invalid during an event. The guard here is a simple local bool, not a thread-safe lock, authorization check, or way to undo an effect that already happened.
+
 ## Complete example code <!-- casebook:example -->
 
 The registration defines both events. CreateTree connects the three controls via Child and Children.
@@ -47,11 +60,21 @@ A new tree demonstrates the default subscription and direct callback as separate
 
 {{code path="Program.cs" region="direct-default"}}
 
+The tunnel handler changes the Border subscriptions. The expected invocation lists distinguish the current route from a later RaiseEvent.
+
+{{code path="Program.cs" region="subscription-snapshot"}}
+
+The state guard prevents the simulated effect even when the removed handler is invoked once more on the current route.
+
+{{code path="Program.cs" region="handler-lifetime"}}
+
 [Complete example project](../../../examples/routed-events/README.md)
 
 ## Run and limits <!-- casebook:verification -->
 
 Run both locked profiles with .NET 10: their output records six callbacks in order for the combined event, two ordinary callbacks followed by the handled observer, one default Bubble callback, and one Direct callback; the program asserts these sequences and the exact source reference. Avalonia 12.2.1 and 12.2.2 EventRoute implementations are identical; Interactive.BuildEventRoute visibility changes from protected to protected internal, not the routing algorithm. The example uses only public APIs. Actual Linux Headless object events, no native input, templated popup route, class-handler ordering, or screen-reader verification. 17 package/version pairs from existing locks, all 17 local NuSpec license declarations MIT; no new delivered package/version pairs or copied third-party code.
+
+The four additional instance-subscription and state-guard cases ran in both locked Linux Headless profiles. The original four cases remain intact; no claim about class handlers, asynchronous or nested raises, native input, or real business operations.
 
 ## Sources <!-- casebook:sources -->
 

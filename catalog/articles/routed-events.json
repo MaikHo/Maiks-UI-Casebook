@@ -14,7 +14,9 @@
       "sender",
       "source",
       "handled",
-      "handledEventsToo"
+      "handledEventsToo",
+      "RemoveHandler",
+      "event-route-lifetime"
     ],
     "versions": {
       "avalonia": "12.2.1",
@@ -71,7 +73,8 @@
     "verification": {
       "status": "test-verified",
       "evidence": [
-        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/406"
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/406",
+        "https://github.com/MaikHo/Maiks-UI-Casebook/issues/442"
       ]
     }
   }
