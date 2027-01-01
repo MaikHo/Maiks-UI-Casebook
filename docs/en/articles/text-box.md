@@ -63,8 +63,32 @@ For a custom password entry, first verify that the correct TextBox peer exists a
 
 The upstream tests for [peer and state changes](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/TextBoxAutomationPeerTests.cs), [AT-SPI roles](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs) and [Win32 property and value](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs) support this versioned source finding ([PR #23190](https://github.com/AvaloniaUI/Avalonia/pull/23190)). The table describes the source contract, not an independent native measurement. The unchanged Control Basics example uses 12.2.1 and does not contain a password field; the upstream tests were not run here.
 
+## MaxLength restricts input, not the business text value <!-- casebook:max-length-input -->
+
+A TextBox with MaxLength = 3 accepts only ABC when you type ABCDE. But assigning Text = "ABCDE" is still possible. MaxLength does not prevent a ViewModel, loaded record or other code from supplying a longer value. Lowering MaxLength afterwards also leaves the existing text unchanged in the tested version.
+
+The [headless probe #438](https://github.com/MaikHo/Maiks-UI-Casebook/issues/438) creates a standalone TextBox in a window, focuses it and sends synthetic text input events. The selection replacement explicitly selects BC. The limit uses UTF-16 code units in the existing text, the selected units and the inserted units.
+
+| Action | MaxLength | Actual text |
+| --- | --- | --- |
+| Enter ABCDE into an empty field | 3 | ABC |
+| Assign Text = ABCDE directly | 3 | ABCDE |
+| Reduce the limit with ABCDE present | 2 | ABCDE |
+| Select BC in ABC, enter XYZ | 3 | AXY |
+| Enter emoji U+1F600 into an empty field | 1 | high surrogate U+D83D only |
+| Enter e + U+0301 into an empty field | 1 | e |
+| Enter ABCDE with the limit disabled | 0 | ABCDE |
+
+The emoji consists of two UTF-16 code units; this input path may truncate it in the middle of the surrogate pair. An isolated high surrogate is **not** a valid Unicode scalar. A base letter plus combining accent can also be separated. Use MaxLength as an input convenience, but validate the business value separately. If counting user-perceived characters, define the contract explicitly, for example with .NET StringInfo text elements; separately reject invalid Unicode sequences before persistence or encoding. See the [display name validation example](https://maikho.github.io/Maiks-UI-Casebook/en/examples/display-name-validation/).
+
+The test observes actual Text values after headless KeyTextInput, not pixels or native IME, clipboard or screen-reader behavior. 12.2.2 changes the external text replacement/Undo handling discussed above; the MaxLength calculation and truncation path remains unchanged. No 12.2.2 runtime test or new delivered dependency. The full developer probe is in [Program.cs](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs).
+
 ## Sources <!-- casebook:sources -->
 
 Avalonia 12.2.1: [TextBox](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs).
 
 Avalonia 12.2.2: [TextBox validator](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TextBox.cs#L678-L689) · [PR #22518](https://github.com/AvaloniaUI/Avalonia/pull/22518).
+
+- [Avalonia 12.2.1: TextBox MaxLength](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs#L600-L608)
+- [Avalonia 12.2.1: TextBox input truncation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs#L1217-L1225)
+- [Avalonia 12.2.2: TextBox input truncation](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TextBox.cs#L1223-L1231)

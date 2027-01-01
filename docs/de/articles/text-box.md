@@ -63,8 +63,32 @@ Bei einer eigenen Passwort-Eingabe zuerst prüfen, ob der passende TextBox-Peer 
 
 Die Originaltests für [Peer und Zustandswechsel](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/TextBoxAutomationPeerTests.cs), [AT-SPI-Rollen](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs) und [Win32-Property und Value](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.IntegrationTests.Win32/Automation/AutomationNodeTests.cs) stützen den Versionsbefund ([PR #23190](https://github.com/AvaloniaUI/Avalonia/pull/23190)). Die Tabelle beschreibt den Quellvertrag, keine eigene native Messung. Das unveränderte Control-Basics-Beispiel nutzt 12.2.1 und enthält kein Passwortfeld; die Upstream-Tests wurden hier nicht selbst ausgeführt.
 
+## MaxLength begrenzt Eingaben, nicht den fachlichen Textwert <!-- casebook:max-length-input -->
+
+Eine TextBox mit MaxLength = 3 lässt beim Tippen von ABCDE nur ABC zu. Aber die Zuweisung Text = "ABCDE" bleibt möglich. MaxLength verhindert also nicht, dass ein ViewModel, ein geladener Datensatz oder anderer Code einen längeren Wert liefert. Auch das nachträgliche Senken von MaxLength verändert den vorhandenen Text in der geprüften Version nicht.
+
+Die [Headless-Probe #438](https://github.com/MaikHo/Maiks-UI-Casebook/issues/438) erzeugt eine eigenständige TextBox im Fenster, setzt den Fokus und übergibt künstliche Text-Input-Ereignisse. Für die Auswahlersetzung wird die Auswahl explizit auf BC gesetzt. Die Längengrenze wird anhand der UTF-16-Codeeinheiten des vorhandenen Textes, der ausgewählten Einheiten und der eingefügten Einheiten berechnet.
+
+| Aktion | MaxLength | Tatsächlicher Text |
+| --- | --- | --- |
+| ABCDE in leeres Feld eingeben | 3 | ABC |
+| Text direkt auf ABCDE setzen | 3 | ABCDE |
+| Grenze bei bestehendem ABCDE senken | 2 | ABCDE |
+| BC in ABC auswählen, XYZ eingeben | 3 | AXY |
+| Emoji U+1F600 in leeres Feld eingeben | 1 | nur hoher Surrogatwert U+D83D |
+| e + U+0301 in leeres Feld eingeben | 1 | e |
+| ABCDE mit ausgeschalteter Grenze eingeben | 0 | ABCDE |
+
+Das Emoji besteht in UTF-16 aus zwei Einheiten; das Eingabelimit kann es in diesem Pfad mitten im Surrogatpaar abschneiden. Ein einzelner hoher Surrogatwert ist **kein** gültiger Unicode-Skalar. Auch eine Kombination aus Grundbuchstabe und Akzent kann aufgelöst werden. Verwende daher MaxLength für die UI-Eingabegrenze, aber prüfe den fachlichen Wert separat. Wenn sichtbare Zeichen gezählt werden sollen, definiere den Vertrag ausdrücklich, zum Beispiel mit Textbestandteilen in .NET StringInfo; validiere ungültige Unicode-Folgen gesondert vor Persistenz oder Kodierung. Siehe das [Praxisbeispiel Anzeigename](https://maikho.github.io/Maiks-UI-Casebook/de/examples/display-name-validation/).
+
+Der Test erfasst tatsächliche Textwerte nach Headless-KeyTextInput, keinen Pixel- oder nativen IME-/Clipboard-/Screenreader-Pfad. In 12.2.2 wurde die Textersetzungs-/Undo-Behandlung geändert (siehe oben); der MaxLength-Berechnungs- und Abschneidepfad ist unverändert. Kein 12.2.2-Laufzeitnachweis, keine neue Lieferabhängigkeit. Die vollständige Entwicklerprobe steht in [Program.cs](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs).
+
 ## Quellen <!-- casebook:sources -->
 
 Avalonia 12.2.1: [TextBox](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs).
 
 Avalonia 12.2.2: [TextBox-Validator](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TextBox.cs#L678-L689) · [PR #22518](https://github.com/AvaloniaUI/Avalonia/pull/22518).
+
+- [Avalonia 12.2.1: TextBox MaxLength](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs#L600-L608)
+- [Avalonia 12.2.1: TextBox input truncation](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TextBox.cs#L1217-L1225)
+- [Avalonia 12.2.2: TextBox input truncation](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TextBox.cs#L1223-L1231)
