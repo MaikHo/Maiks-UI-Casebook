@@ -10,3 +10,5 @@ den Sprachfassungen. Der Code steht unter der MIT-Lizenz dieses Repositories.
   und Direct Properties sowie ein TemplatedControl mit benanntem Template Part.
 - [StorageProvider: Datei-URI und Zugriff](storage-uri/README.de.md): zwei
   gesperrte Konsolenprofile zu Avalonia 12.2.1/12.2.2, ohne native Dialoge.
+- [Routed Events: Source, sender und Handled](routed-events/README.de.md):
+  zwei gesperrte Headless-Profile für Avalonia 12.2.1/12.2.2.
