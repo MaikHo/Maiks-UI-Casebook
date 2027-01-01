@@ -135,8 +135,53 @@ var secondButton = rowButtons.Single(b => ReferenceEquals(b.DataContext, rowMode
 Assert(ReferenceEquals(secondButton.Command, rowModel.PreviewRow) &&
     ReferenceEquals(secondButton.CommandParameter, rowModel.Rows[1]),
     "The second button binds the parent command and its own row, not selection");
+var previewId = rowAction.FindControl<TextBlock>("PreviewId")!;
+var foreignRow = new ReviewRow("C-03", "Review");
+var equalForeignRow = new ReviewRow(rowModel.Rows[1].Id, rowModel.Rows[1].Title);
+Assert(equalForeignRow == rowModel.Rows[1] && !ReferenceEquals(equalForeignRow, rowModel.Rows[1]),
+    "The second foreign record has equal values but a different identity");
+foreach (object? invalid in new object?[] { null, "B-02", foreignRow, equalForeignRow })
+{
+    rowModel.PreviewRow.Execute(invalid);
+    Dispatcher.UIThread.RunJobs();
+    Assert(previewId.Text == "None" && rowModel.LastActionId == "None", "Direct Execute must not bypass membership validation");
+    Assert(!rowModel.PreviewRow.CanExecute(invalid), "Row command rejects parameters not owned by its list");
+    secondButton.SetCurrentValue(Button.CommandParameterProperty, invalid);
+    Dispatcher.UIThread.RunJobs();
+    Assert(!secondButton.IsEffectivelyEnabled, "Button reevaluates CanExecute after an invalid parameter");
+    Click(rowWindow, secondButton);
+    Assert(previewId.Text == "None", "Click with a non-member parameter must not invoke the command");
+}
+// A value-equal replacement updates the stored parameter without necessarily refreshing CanExecute.
+secondButton.SetCurrentValue(Button.CommandParameterProperty, rowModel.Rows[1]);
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(secondButton.CommandParameter, rowModel.Rows[1]) &&
+       rowModel.PreviewRow.CanExecute(secondButton.CommandParameter) && !secondButton.IsEffectivelyEnabled,
+    "Value-equal owned replacement leaves the previously disabled button stale in this profile");
+secondButton.SetCurrentValue(Button.CommandParameterProperty, null);
+secondButton.SetCurrentValue(Button.CommandParameterProperty, rowModel.Rows[1]);
+Dispatcher.UIThread.RunJobs();
+Assert(secondButton.IsEffectivelyEnabled, "A distinct intermediate parameter forces a fresh CanExecute evaluation");
 Click(rowWindow, secondButton);
-Assert(rowAction.FindControl<TextBlock>("PreviewId")!.Text == "B-02", "The actual second button previews the second row ID");
+Assert(previewId.Text == "B-02", "The actual second button previews the second row ID");
+rowModel.PreviewRow.Execute(rowModel.Rows[0]);
+Dispatcher.UIThread.RunJobs();
+Assert(previewId.Text == "A-01", "Direct invocation with an actual owned row still works");
+secondButton.SetCurrentValue(Button.CommandParameterProperty, equalForeignRow);
+Dispatcher.UIThread.RunJobs();
+Assert(ReferenceEquals(secondButton.CommandParameter, equalForeignRow) && secondButton.IsEffectivelyEnabled &&
+       !rowModel.PreviewRow.CanExecute(secondButton.CommandParameter),
+    "Value-equal foreign replacement leaves previously enabled button stale");
+Click(rowWindow, secondButton);
+rowModel.PreviewRow.Execute(equalForeignRow);
+Dispatcher.UIThread.RunJobs();
+Assert(previewId.Text == "A-01", "Button click and direct Execute both reject the stale-enabled foreign parameter");
+secondButton.SetCurrentValue(Button.CommandParameterProperty, null);
+secondButton.SetCurrentValue(Button.CommandParameterProperty, rowModel.Rows[1]);
+Dispatcher.UIThread.RunJobs();
+Click(rowWindow, secondButton);
+Assert(previewId.Text == "B-02", "Distinct parameter replacement recovers valid operation");
+Console.WriteLine("OK: row command parameter membership, stale enablement and guarded direct Execute");
 rowWindow.Close();
 Console.WriteLine("OK: row command and clicked row parameter");
 
