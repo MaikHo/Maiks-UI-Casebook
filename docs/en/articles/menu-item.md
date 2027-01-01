@@ -30,6 +30,8 @@ The Linux headless test clicks the actual menu entry and checks **Ctrl+P** with 
 
 For a shared system menu and window fallback, see [NativeMenu](https://maikho.github.io/Maiks-UI-Casebook/en/controls/native-menu/).
 
+For the menu root, Opened and submenu state, see [Menu](https://maikho.github.io/Maiks-UI-Casebook/en/controls/menu/).
+
 ## Sources <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: MenuItem.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MenuItem.cs)

@@ -30,6 +30,8 @@ Der Linux-Headless-Test klickt den echten Menüeintrag, prüft **Ctrl+P** bei ge
 
 Für dasselbe Menü in Systemleiste und Fenster siehe [NativeMenu](https://maikho.github.io/Maiks-UI-Casebook/de/controls/native-menu/).
 
+Zum Menüzustand, Opened und Untermenü siehe [Menu](https://maikho.github.io/Maiks-UI-Casebook/de/controls/menu/).
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: MenuItem.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/MenuItem.cs)
