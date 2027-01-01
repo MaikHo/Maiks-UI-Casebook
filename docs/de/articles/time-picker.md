@@ -28,13 +28,37 @@ Starte `dotnet run --project examples/control-basics` und öffne **TimePicker**.
 
 [Beispielprojekt](../../../examples/control-basics/README.de.md)
 
+## Importierte Uhrzeit und Bestätigung <!-- casebook:imported-time -->
+
+Ein importierter Formularwert kann genauer sein als der Picker. `MinuteIncrement` und `UseSeconds` ändern nicht unmittelbar den bereits gebundenen `TimeSpan?`. Beim Öffnen übernimmt der Presenter diesen Wert als Ausgangspunkt; seine Selektoren haben jedoch eigene Raster und Layoutzustände. Beim Bestätigen baut er einen neuen `TimeSpan` aus Stunden, Minuten und optional Sekunden auf, ohne Bruchteile. Der neue Wert wird über `SetCurrentValue` weitergegeben, ohne das TwoWay-Binding zu entfernen.
+
+Die folgende Probe beginnt nach dem Rücksetzen des vorhandenen 24-Stunden-Beispiels bei `MinuteIncrement=15`, `UseSeconds=false` und verwendet die echte View sowie ihr gebundenes ViewModel:
+
+| Aktion | Wert im ViewModel |
+| --- | --- |
+| Import `09:08:42.500` | `09:08:42.500` |
+| Öffnen, Minuten-Selektor meldet `0` | `09:08:42.500` |
+| Escape ohne Bestätigung | `09:08:42.500` |
+| Wieder öffnen, Bestätigung ohne weitere Eingabe | `09:00:00` |
+| `UseSeconds=true`, Import `09:15:42.500`, öffnen und bestätigen | `09:15:42` |
+
+Der Rasterwert `0` ist das beobachtete Ergebnis dieses konkreten Headless-Ablaufs, keine allgemeine Rundungsregel oder Garantie für die optische Position des Selektors. Der Originalcode von `DateTimePickerPanel` unterscheidet den berechneten Wert vom Index und aktualisiert die Scrollposition. Wenn die Genauigkeit fachlich wichtig ist, bewahre den Importwert getrennt als Original und verwende den Picker als Entwurf. Übernimm erst nach ausdrücklicher fachlicher Bestätigung und prüfe dabei auch Sekunden und Bruchteile. Das Beispiel speichert weiterhin keine Datei und implementiert keine Importfunktion; die Probe setzt den importierten Formularwert direkt im ViewModel.
+
 ## Prüfung und Grenzen <!-- casebook:verification -->
 
 [Binding-Grundlagen](https://maikho.github.io/Maiks-UI-Casebook/de/foundations/binding/)
 
 Der Headless-Test prüft den leeren Start, einen Wert aus dem ViewModel, die Bestätigung im Auswahlfenster, Escape ohne Übernahme und das Rücksetzen. Native Fenster, alle Ländereinstellungen und Screenreader sind damit nicht geprüft.
 
+
+Zusätzliche echte Linux-Fluent-Headless-12.2.1-Probe im [Prüfprogramm](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): fünf Import-/Bestätigungszustände wie oben. Drei Originaldateien der beiden Versionen sind bytegleich; keine 12.2.2-Laufzeit-, Native-, Pixel-, Kultur- oder fachliche Speicherprüfung. Keine neue Lieferabhängigkeit.
+
 ## Quellen <!-- casebook:sources -->
 
 - [Avalonia 12.2.1: TimePicker.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/DateTimePickers/TimePicker.cs)
 - [Avalonia 12.2.1: TimePickerPresenter.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/DateTimePickers/TimePickerPresenter.cs)
+
+- [Avalonia 12.2.1: DateTimePickerPanel.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/DateTimePickers/DateTimePickerPanel.cs)
+- [Avalonia 12.2.2: TimePicker.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/DateTimePickers/TimePicker.cs)
+- [Avalonia 12.2.2: TimePickerPresenter.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/DateTimePickers/TimePickerPresenter.cs)
+- [Avalonia 12.2.2: DateTimePickerPanel.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/DateTimePickers/DateTimePickerPanel.cs)

@@ -1588,6 +1588,36 @@ Assert(!timePopup.IsOpen && timePicker.SelectedTime == confirmedTime && timeMode
     "Escape closes the popup without publishing the second edit");
 Click(window, resetTime);
 Assert(timePicker.SelectedTime is null && timeModel.InspectionTime is null, "The reset button keeps null rather than midnight");
+// The inspection form receives an off-grid value from another source.
+var importedTime = new TimeSpan(9, 8, 42).Add(TimeSpan.FromMilliseconds(500));
+timeModel.InspectionTime = importedTime;
+Dispatcher.UIThread.RunJobs();
+Assert(timePicker.SelectedTime == importedTime, "An imported value is not validated by MinuteIncrement");
+Click(window, timeFlyout);
+timePresenter = (TimePickerPresenter)timePopup.Child!;
+minutes = timePresenter.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.DateTimePickerPanel>().Single(b => b.Name == "PART_MinuteSelector");
+Console.WriteLine($"TIME IMPORT: model={timeModel.InspectionTime:c}; minute draft={minutes.SelectedValue}; seconds={timePicker.UseSeconds}");
+Assert(timeModel.InspectionTime == importedTime && minutes.SelectedValue == 0, "Opening can show an earlier grid minute without applying it");
+timePresenter.RaiseEvent(new KeyEventArgs { RoutedEvent = InputElement.KeyDownEvent, Key = Key.Escape });
+Dispatcher.UIThread.RunJobs();
+Assert(timeModel.InspectionTime == importedTime, "Escaping preserves the imported seconds and fractions");
+Click(window, timeFlyout);
+timePresenter = (TimePickerPresenter)timePopup.Child!;
+confirmTime = timePresenter.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_AcceptButton");
+confirmTime.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+Console.WriteLine($"TIME CONFIRM: model={timeModel.InspectionTime:c}");
+Assert(timeModel.InspectionTime == new TimeSpan(9, 0, 0), "Confirm without edits adopts the popup minute and loses hidden seconds/fractions");
+timePicker.UseSeconds = true;
+timeModel.InspectionTime = new TimeSpan(9, 15, 42).Add(TimeSpan.FromMilliseconds(500));
+Dispatcher.UIThread.RunJobs();
+Click(window, timeFlyout);
+timePresenter = (TimePickerPresenter)timePopup.Child!;
+confirmTime = timePresenter.GetVisualDescendants().OfType<Button>().Single(b => b.Name == "PART_AcceptButton");
+confirmTime.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+Dispatcher.UIThread.RunJobs();
+Console.WriteLine($"TIME SECONDS: model={timeModel.InspectionTime:c}");
+Assert(timeModel.InspectionTime == new TimeSpan(9, 15, 42), "Visible seconds survive but fractions do not");
 window.Close();
 
 var codeView = new InspectionCodeView();
