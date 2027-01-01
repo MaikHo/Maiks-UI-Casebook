@@ -30,6 +30,19 @@ Der Border markiert das Ereignis während des Tunnels als Handled. Der vorherige
 AddHandler ohne routes-Argument verwendet Direct | Bubble, nicht Tunnel | Bubble. Der standardmäßig registrierte Handler am StackPanel erhält bei diesem kombinierten Ereignis deshalb genau einen Bubble-Aufruf. Beim separat registrierten Direct-Ereignis wird nur der Handler der Quelle aufgerufen, auch wenn die Eltern dafür Handler registriert haben.
 
 
+## Handler entfernen: Die laufende Route bleibt bestehen <!-- casebook:subscription-snapshot -->
+
+Wenn sich eine View während eines Ereignisses deaktiviert oder ein Handler die Registrierung ändert, ist das Entfernen nicht dasselbe wie der Abbruch des bereits begonnenen Ereigniswegs. In Avalonia 12.2.1 und 12.2.2 baut Interactive.RaiseEvent die Liste der Instanzhandler vor dem ersten Aufruf auf. EventRoute verwendet diese Liste für beide Phasen; RemoveHandler entfernt die passenden Registrierungen aus der Liste am Control, nicht aus dieser bereits erzeugten Route.
+
+| Zustand im Beispiel | Tatsächliche Aufrufe |
+| --- | --- |
+| Tunnel am root entfernt den zweimal registrierten alten Bubble-Handler und fügt einen neuen hinzu | root:Tunnel → old:Bubble → old:Bubble |
+| Nächster RaiseEvent mit neuen Argumenten | root:Tunnel → new:Bubble |
+| Tunnel deaktiviert den Zustand und entfernt den geschützten Handler | deactivated → guarded:inactive, keine Fachaktion |
+| Nächster RaiseEvent | deactivated, kein Aufruf des entfernten Handlers |
+
+Die doppelte Registrierung ist absichtlich: RemoveHandler entfernt beide passenden Instanzregistrierungen für diesen Delegate, aber nicht die zwei Kopien in der laufenden Route. Eine aktive Zustandsprüfung am Anfang des Handlers ist deshalb sinnvoll, wenn eine View oder ein Vorgang seine Gültigkeit schon während eines Ereignisses verlieren kann. Der Guard im Beispiel ist ein einfaches lokales bool; er ist keine thread-sichere Sperre, keine Autorisierung und kann eine bereits ausgeführte Aktion nicht rückgängig machen.
+
 ## Vollständiger Beispielcode <!-- casebook:example -->
 
 Die Registrierung definiert die beiden Ereignisse. CreateTree verbindet die drei Controls über Child und Children.
@@ -48,11 +61,21 @@ Ein neuer Baum zeigt die Standardregistrierung sowie den direkten Aufruf als get
 
 {{code path="Program.cs" region="direct-default"}}
 
+Der Tunnel-Handler ändert die Registrierungen des Border. Die erwarteten Aufruflisten unterscheiden die laufende Route von einem späteren RaiseEvent ausdrücklich.
+
+{{code path="Program.cs" region="subscription-snapshot"}}
+
+Eine Zustandsprüfung verhindert die simulierte Wirkung auch dann, wenn der abgemeldete Handler noch einmal in der laufenden Route aufgerufen wird.
+
+{{code path="Program.cs" region="handler-lifetime"}}
+
 [Vollständiges Beispielprojekt](../../../examples/routed-events/README.de.md)
 
 ## Ausführung und Grenzen <!-- casebook:verification -->
 
 Beide gesperrten Varianten mit .NET 10 ausführen: Die Ausgabe enthält sechs geordnete Aufrufe für das kombinierte Ereignis, zwei reguläre Aufrufe gefolgt vom Beobachter des behandelten Ereignisses, einen Standard-Bubble-Aufruf und einen Direct-Aufruf. Das Programm prüft die Folgen sowie die exakte Source-Referenz. Die EventRoute-Implementierungen von Avalonia 12.2.1 und 12.2.2 sind identisch; lediglich die Sichtbarkeit von Interactive.BuildEventRoute ändert sich von protected zu protected internal, nicht der Routingalgorithmus. Das Beispiel nutzt nur öffentliche APIs. Tatsächliche Linux-Headless-Objektereignisse, keine Prüfung nativer Eingaben, von Popup-Template-Routen, der Reihenfolge von Klassenhandlern oder Screenreadern. 17 Paket-/Versionspaare aus bestehenden Lockfiles, alle 17 lokalen NuSpec-Lizenzdeklarationen MIT; keine neuen ausgelieferten Paket-/Versionspaare oder kopierten Fremdquelltexte.
+
+Die vier zusätzlichen Prüffälle zu Instanzregistrierungen und Zustands-Guard liefen in beiden gesperrten Linux-Headless-Profilen. Die ursprünglichen vier Fälle bleiben erhalten; keine Übertragung auf Klassenhandler, asynchrone oder verschachtelte Raises, native Eingabe oder echte Fachoperation.
 
 ## Quellen <!-- casebook:sources -->
 

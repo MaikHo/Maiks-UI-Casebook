@@ -85,6 +85,52 @@ tree.Leaf.RaiseEvent(new RoutedEventArgs(direct));
 Expect("direct", observed, "leaf:Direct:False");
 // casebook:end direct-default
 
+// casebook:begin subscription-snapshot
+tree = CreateTree();
+observed.Clear();
+EventHandler<RoutedEventArgs> oldHandler = (_, e) => observed.Add($"old:{e.Route}");
+EventHandler<RoutedEventArgs> newHandler = (_, e) => observed.Add($"new:{e.Route}");
+tree.Middle.AddHandler(combined, oldHandler, RoutingStrategies.Bubble);
+tree.Middle.AddHandler(combined, oldHandler, RoutingStrategies.Bubble);
+bool changed = false;
+tree.Root.AddHandler(combined, (_, _) =>
+{
+    observed.Add("root:Tunnel");
+    if (changed) return;
+    changed = true;
+    tree.Middle.RemoveHandler(combined, oldHandler);
+    tree.Middle.AddHandler(combined, newHandler, RoutingStrategies.Bubble);
+}, RoutingStrategies.Tunnel);
+
+tree.Leaf.RaiseEvent(new RoutedEventArgs(combined));
+Expect("current-route", observed, "root:Tunnel", "old:Bubble", "old:Bubble");
+observed.Clear();
+tree.Leaf.RaiseEvent(new RoutedEventArgs(combined));
+Expect("next-route", observed, "root:Tunnel", "new:Bubble");
+// casebook:end subscription-snapshot
+
+// casebook:begin handler-lifetime
+tree = CreateTree();
+observed.Clear();
+bool active = true;
+EventHandler<RoutedEventArgs> guarded = (_, _) =>
+{
+    observed.Add(active ? "effect" : "guarded:inactive");
+};
+tree.Middle.AddHandler(combined, guarded, RoutingStrategies.Bubble);
+tree.Root.AddHandler(combined, (_, _) =>
+{
+    active = false;
+    tree.Middle.RemoveHandler(combined, guarded);
+    observed.Add("deactivated");
+}, RoutingStrategies.Tunnel);
+tree.Leaf.RaiseEvent(new RoutedEventArgs(combined));
+Expect("guarded-current-route", observed, "deactivated", "guarded:inactive");
+observed.Clear();
+tree.Leaf.RaiseEvent(new RoutedEventArgs(combined));
+Expect("guarded-next-route", observed, "deactivated");
+// casebook:end handler-lifetime
+
 static void Expect(string label, List<string> actual, params string[] expected)
 {
     if (!actual.SequenceEqual(expected))
