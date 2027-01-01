@@ -288,13 +288,50 @@ Assert(actualPresenter is not null && ReferenceEquals(actualPresenter.Child, dir
     "ContentControl owns the child logically, but the presenter hosts it visually");
 Assert(ReferenceEquals(directContent.DataContext, ownerContext) && directContent.Text == "Owner",
     "Without a presenter override, direct control content inherits the owner's context");
+// Explicit RelativeSource chooses a tree; an ancestor is not the inherited context.
+using var logicalOwnerBinding = directContent.Bind(Control.TagProperty,
+    new ReflectionBinding("DataContext.Name")
+    {
+        RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor)
+        {
+            Tree = TreeType.Logical, AncestorType = typeof(ContentControl)
+        },
+        FallbackValue = "Missing owner"
+    });
+using var visualPresenterBinding = directContent.Bind(ToolTip.TipProperty,
+    new ReflectionBinding("DataContext.Name")
+    {
+        RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor)
+        {
+            AncestorType = typeof(Avalonia.Controls.Presenters.ContentPresenter)
+        },
+        FallbackValue = "Missing presenter"
+    });
+Assert(Equals(directContent.Tag, "Owner") && Equals(ToolTip.GetTip(directContent), "Owner"),
+    "Logical owner and default visual presenter are initially found");
 actualPresenter!.DataContext = presenterContext;
+Assert(Equals(directContent.Tag, "Owner") && Equals(ToolTip.GetTip(directContent), "Presenter"),
+    "Explicit ancestor bindings use different sources when the presenter context changes");
 Assert(ReferenceEquals(directContent.Parent, contentHost) &&
     ReferenceEquals(directContent.GetVisualParent(), actualPresenter) &&
     ReferenceEquals(directContent.DataContext, presenterContext) && directContent.Text == "Presenter",
     "Presenter override changes the inherited binding without changing either tree parent");
 ownerContext.Name = "Owner changed";
 Assert(directContent.Text == "Presenter", "Logical owner change is not the active source");
+Assert(Equals(directContent.Tag, "Owner changed") && Equals(ToolTip.GetTip(directContent), "Presenter"),
+    "Explicit logical ancestor reacts while inherited and visual sources stay unchanged");
+visualPresenterBinding.Dispose();
+using var missingLogicalPresenterBinding = directContent.Bind(ToolTip.TipProperty,
+    new ReflectionBinding("DataContext.Name")
+    {
+        RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor)
+        {
+            Tree = TreeType.Logical, AncestorType = typeof(Avalonia.Controls.Presenters.ContentPresenter)
+        },
+        FallbackValue = "Missing presenter"
+    });
+Assert(Equals(ToolTip.GetTip(directContent), "Missing presenter"),
+    "The visual presenter is not a logical ancestor and the binding falls back");
 actualPresenter.ClearValue(StyledElement.DataContextProperty);
 Assert(ReferenceEquals(directContent.DataContext, ownerContext) && directContent.Text == "Owner changed",
     "Removing the presenter override restores the current owner context");
@@ -318,7 +355,7 @@ Assert(!ReferenceEquals(generatedContent, directContent) &&
 itemContext.Name = "Item changed";
 Assert(generatedContent.Text == "Item changed", "Generated content follows the item source");
 contentWindow.Close();
-Console.WriteLine("OK: logical owner, visual presenter and inherited binding context");
+Console.WriteLine("OK: logical owner, visual presenter, inherited binding context and four RelativeSource states");
 
 // Converter return values are not interchangeable, and their direction matters.
 var converterModel = new NameViewModel { Name = "Ready" };

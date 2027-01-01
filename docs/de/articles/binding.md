@@ -49,6 +49,23 @@ Für einen Fehler in einer eigenen View prüfe die Quellinstanz des Bindings, di
 
 [Eigenes vollständiges Prüfprogramm](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs)
 
+## RelativeSource: Welcher Baum wird durchsucht? <!-- casebook:relative-source-tree -->
+
+Ein Binding mit `RelativeSource` und `FindAncestor` sucht ein Steuerelement relativ zum Ziel, nicht das ViewModel direkt. Erst der Pfad `DataContext.Name` liest vom gefundenen Steuerelement das Modell und dessen Name. Das ist hilfreich, wenn ein Steuerelement innerhalb einer Vorlage seinen eigenen DataContext hat, aber gezielt auf einen übergeordneten Kontext zugreifen soll.
+
+Die vorherige Headless-Probe wird um zwei gleichzeitig aktive ReflectionBindings am direkten TextBlock erweitert: `Tag` sucht ausdrücklich `ContentControl` mit `Tree = TreeType.Logical`; `ToolTip.Tip` sucht den `ContentPresenter` mit dem Standardbaum (Visual). Beide lesen `DataContext.Name`. Ein drittes Binding sucht den Presenter absichtlich im logischen Baum.
+
+| Zustand | Erbliches Text-Binding | Logischer Owner (Tag) | Visueller Presenter (Tip) |
+| --- | --- | --- | --- |
+| Start | Owner | Owner | Owner |
+| Presenter.DataContext = Presenter | Presenter | Owner | Presenter |
+| Owner.Name = Owner changed | Presenter | Owner changed | Presenter |
+| Tip sucht Presenter im logischen Baum | Presenter | Owner changed | Missing presenter (FallbackValue) |
+
+`TreeType.Visual` ist der Standard von RelativeSource. Die ausdrückliche Auswahl von `TreeType.Logical` verwendet einen anderen Ancestor-Tracker. Der angegebene AncestorType ist daher nicht automatisch in beiden Bäumen vorhanden. Im Beispiel ist der ContentPresenter nur der visuelle Parent. Das fehlende Ergebnis führt zur konfigurierten FallbackValue, nicht zur Suche im anderen Baum. Das explizite Binding an den logischen ContentControl bleibt trotz des lokalen Presenter-Kontexts beim gewünschten Owner. Die Probe benutzt Tag und Tip nur als getrennt beobachtbare Ziel-Properties, nicht zur Gestaltung eines Tooltips.
+
+Das ist eine tatsächliche ReflectionBinding-Prüfung mit Fluent 12.2.1; die vier herangezogenen Originaldateien sind in 12.2.2 bytegleich. Keine eigene 12.2.2-Laufzeit-, CompiledBinding-, XAML-Parser-, native Tooltip- oder Screenreader-Prüfung. Das bestehende Beispiel bleibt unverändert. [Prüfprogramm](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs).
+
 ## Konverter: DoNothing, UnsetValue und null <!-- casebook:converter-return-values -->
 
 Ein Konverter sitzt zwischen dem Quellwert (hier Name im vorhandenen NameViewModel) und der Ziel-Property. Convert läuft zur Anzeige, ConvertBack beim Rückschreiben einer TwoWay-Bindung. Verwechsle dabei nicht drei unterschiedliche Ergebnisse: einen echten null-Wert, einen fehlenden verwertbaren Wert und die ausdrückliche Anweisung, diese Aktualisierung auszulassen.
@@ -138,3 +155,12 @@ Zusätzlicher Linux-Headless-Fall: logischer Owner, visuelle Platzierung und tat
 - [ContentControl: logische Kinder und registrierter Presenter](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/ContentControl.cs#L140-L163>)
 - [ContentPresenter: Vererbungs-Parent, visuelle/logische Kinder und DataContext](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Presenters/ContentPresenter.cs#L525-L588>)
 - [StyledElement: expliziter Vererbungs-Parent](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/StyledElement.cs#L509-L512>)
+
+- [RelativeSource 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/RelativeSource.cs)
+- [RelativeSource 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/RelativeSource.cs)
+- [ReflectionBinding 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/ReflectionBinding.cs)
+- [ReflectionBinding 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/ReflectionBinding.cs)
+- [LogicalAncestorElementNode 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/LogicalAncestorElementNode.cs)
+- [LogicalAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/LogicalAncestorElementNode.cs)
+- [VisualAncestorElementNode 12.2.1](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
+- [VisualAncestorElementNode 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/ExpressionNodes/VisualAncestorElementNode.cs)
