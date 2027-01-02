@@ -14,6 +14,26 @@ Eine Direct Property registriert einen Zugriff auf einen CLR-Wert. SetAndRaise a
 
 Bei einer Styled Property kommen mehrere Werte infrage. In Avalonia 12.2.1 steht Animation vor LocalValue, danach folgen StyleTrigger, Template, Style und Inherited. Der Standardwert aus den Metadaten greift, wenn kein wirksamer Wert gefunden wird. Eine lokale Zuweisung ist deshalb kein neutraler Standard: Sie kann einen Setter verdecken. Entfernt ClearValue diesen lokalen Wert, kommt der weiterhin passende Style wieder zum Zug.
 
+## Bedingte Styles: Reihenfolge statt CSS-Spezifität <!-- casebook:conditional-style-order -->
+
+Bei einem Klassen-Selektor wie `StatusBadge.warning.urgent` ist die zusätzliche Klasse zunächst nur eine weitere Trefferbedingung. Sie erzeugt im geprüften Fall keine höhere Priorität als `StatusBadge.warning`. Wenn beide Styles im selben Style-Host stehen und denselben Setter liefern, kann der später registrierte passende Style gewinnen. Zähle also nicht wie bei CSS Selektorbestandteile.
+
+Die [reproduzierbare Entwicklerprobe #460](https://github.com/MaikHo/Maiks-UI-Casebook/issues/460) erzeugt eine zweite, unveränderte PropertiesView und ergänzt deren Styles vor dem Anzeigen des Fensters. Das bestehende XAML erzeugt das Badge und stellt den unbedingten Setter „From style“ sowie das Template bereit. Der erste neue Style passt auf beide Klassen und liefert „Specific“, der zweite passt allein auf warning und liefert „Later“. Im letzten Schritt wird ein dritter Style für beide Klassen hinzugefügt. Das Template liest Caption und CaptionLength des tatsächlichen Controls; ein ViewModel ist für diese Darstellung nicht erforderlich.
+
+| Aktion | Sichtbare Caption | CaptionLength |
+| --- | --- | --- |
+| Keine Klassen | From style | 10 |
+| warning hinzufügen | Later | 5 |
+| urgent zusätzlich hinzufügen | Later | 5 |
+| Caption lokal auf Local setzen | Local | 5 |
+| ClearValue(CaptionProperty) | Later | 5 |
+| warning entfernen | From style | 10 |
+| Dritten Style für beide Klassen anhängen, warning erneut hinzufügen | Last specific | 13 |
+
+In 12.2.1 liefert `StyleInstance.GetPriority` bei vorhandenem Activator StyleTrigger statt Style. `StyledElement.ApplyStyles` wendet die Style-Liste in Reihenfolge an; der ValueStore bewertet die wirksamen Frames in umgekehrter Reihenfolge und unterscheidet Prioritäten. Bei gleichen bedingten Prioritäten im selben Host gewinnt hier nicht der spezifischere Selektor. Ein lokaler Wert ist weiterhin vorrangig; ClearValue gibt die Auswahl wieder an die passenden Styles zurück. Lege zusammengehörige Zustands-Styles bewusst in geeigneter Reihenfolge an und teste Kombinationen, statt aus der Zahl der Klassen auf das Ergebnis zu schließen.
+
+Die [Testdatei](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) prüft sieben Zustände mit echten Caption-/DirectProperty-Werten und den Template-Texten unter Locked Linux Fluent Headless 12.2.1. Die fünf betrachteten Originaldateien sind zwischen 12.2.1 und 12.2.2 bytegleich. Nicht geprüft: XAML-Parser für die programmatisch erstellten Styles, alle Style-Host-Hierarchien, ContainerQuery, ControlTheme, Pixel-/Native-Darstellung und 12.2.2-Laufzeit. Der Prüffall ändert keine ausgelieferten Abhängigkeiten.
+
 ## SetCurrentValue behält die Wertquelle <!-- casebook:current-value -->
 
 Wenn ein Control selbst einen sichtbaren Wert ändern muss, ist eine Zuweisung über den CLR-Wrapper nicht immer passend: Sie ruft hier SetValue auf und setzt einen lokalen Wert. `SetCurrentValue(StatusBadge.CaptionProperty, "Temporary")` ändert dagegen den effektiven Wert bei der aktuellen Priorität, ohne die bestehende Wertquelle abzuschalten. Es ist weder ein neuer Standardwert noch ein eigener Prioritätsrang.
@@ -220,3 +240,10 @@ Avalonia 12.2.1: .NET-Build und Linux-Headless-Test, einschließlich des beschri
 - [Avalonia 12.2.2: FocusManager.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusManager.cs)
 - [Avalonia 12.2.2: KeyboardDevice.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/KeyboardDevice.cs)
 - [Avalonia 12.2.2: FocusChangingEventArgs.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusChangingEventArgs.cs)
+
+- [Avalonia 12.2.1: Style.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/Style.cs)
+- [Avalonia 12.2.1: StyleInstance.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/StyleInstance.cs)
+- [Avalonia 12.2.1: Selector.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/Selector.cs)
+- [Avalonia 12.2.2: Style.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/Style.cs)
+- [Avalonia 12.2.2: StyleInstance.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/StyleInstance.cs)
+- [Avalonia 12.2.2: Selector.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/Selector.cs)
