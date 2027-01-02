@@ -2529,6 +2529,33 @@ window.KeyPressQwerty(PhysicalKey.C, Avalonia.Input.RawInputModifiers.Control);
 Dispatcher.UIThread.RunJobs();
 Assert(!diagnosticLine.CanCopy && diagnosticLine.SelectedText == "" && copyRequests == 1 &&
     diagnosticLine.Text == originalDiagnostic, "Copy with empty selection has no effect");
+// Text replacement changes what the numerical selection denotes.
+void ObserveDiagnostic(string step, int start, int end, string selection, bool canCopy, int requests)
+{
+    Dispatcher.UIThread.RunJobs();
+    Assert(diagnosticLine.SelectionStart == start && diagnosticLine.SelectionEnd == end,
+        step + ": selection endpoints");
+    Assert(diagnosticLine.SelectedText == selection && diagnosticLine.CanCopy == canCopy &&
+        Texts(diagnostic).Contains("Selected: " + selection), step + ": selection, copy state and bound text");
+    diagnosticLine.Copy();
+    Assert(copyRequests == requests, step + ": copy request count");
+    Console.WriteLine($"Selection replacement {step}: {start},{end}; selected={selection}; copy={canCopy}; requests={requests}");
+}
+diagnosticLine.SelectionStart = 15;
+diagnosticLine.SelectionEnd = 8;
+ObserveDiagnostic("reverse", 15, 8, "abc-017", true, 2);
+diagnosticLine.Text = "Preview xyz-999: Busy";
+ObserveDiagnostic("same length", 15, 8, "xyz-999", true, 3);
+diagnosticLine.Text = "Short";
+ObserveDiagnostic("shorter", 5, 5, "", false, 3);
+diagnosticLine.Text = originalDiagnostic;
+ObserveDiagnostic("restored text", 15, 8, "abc-017", true, 4);
+// Select zero explicitly at the beginning of each new diagnostic, not just at a temporarily clamped index.
+diagnosticLine.SelectionStart = 0;
+diagnosticLine.SelectionEnd = 0;
+ObserveDiagnostic("reset endpoints", 0, 0, "", false, 4);
+diagnosticLine.Text = "Preview xyz-999: Busy";
+ObserveDiagnostic("after reset", 0, 0, "", false, 4);
 window.Close();
 
 var toolView = new ToolPaneView();
