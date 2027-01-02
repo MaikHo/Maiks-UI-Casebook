@@ -75,7 +75,7 @@ ProgressBar shows an unknown total first, then 1 of 4 and 4 of 4. Click **Next d
 
 **Viewbox:** Fit, clip, stretch or keep the same child at its original size.
 
-**ItemsControl:** Two status cards share one template, without selection.
+**ItemsControl:** Two status cards share one template without selection; Approve review replaces the immutable review record and updates its card.
 
 **Label:** Press Alt+T or click the Group label to move focus.
 
