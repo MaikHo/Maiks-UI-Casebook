@@ -41,6 +41,17 @@ Require(model.Selected is null && list.SelectedItem is null && detail.Text == "N
     "Returning ID does not silently resurrect cleared selection");
 var detached = new SelectionViewModel();
 detached.Selected = detached.Items[1];
+var observedReloads = 0;
+detached.PropertyChanged += (_, e) =>
+{
+    if (e.PropertyName != nameof(SelectionViewModel.Items)) return;
+    observedReloads++;
+    var expected = observedReloads <= 2 ? detached.Items[0] : null;
+    Require(ReferenceEquals(expected, detached.Selected) &&
+        detached.Detail == (expected?.Detail ?? "No item selected."),
+        "An Items subscriber must observe the expected current selection and detail");
+    Console.WriteLine($"Items notification {observedReloads}: selected={detached.Selected?.Id ?? "none"}; detail={detached.Detail}");
+};
 detached.Reload(true);
 var detachedPrior = detached.Selected!;
 detached.Reload(true);
@@ -48,6 +59,9 @@ Require(Equals(detachedPrior, detached.Selected)
     && !ReferenceEquals(detachedPrior, detached.Selected)
     && ReferenceEquals(detached.Items[0], detached.Selected),
     "ViewModel alone requires the current instance even when record values are equal");
+detached.Reload(false);
+Require(detached.Selected is null && detached.Detail == "No item selected." && observedReloads == 3,
+    "Removal publishes a coherent empty selection");
 view.Close();
 Console.WriteLine("OK: stable selection, equal records, cleared and returning IDs, detached ViewModel");
 
