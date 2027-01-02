@@ -36,8 +36,12 @@ public sealed class SelectionViewModel : INotifyPropertyChanged
         var inventory = new SelectionItem("inventory", "Review", "Updated inventory");
         var export = new SelectionItem("export", "Review", "Updated export");
         _items = includeExport ? [export, inventory] : [inventory];
+        var restored = Array.Find(_items, item => item.Id == selectedId);
+        // Publish the new list and its own selection before notifying observers.
+        _selected = restored;
         Notify(nameof(Items));
-        Selected = Array.Find(_items, item => item.Id == selectedId);
+        // ItemsSource may synchronously feed selection changes back through the binding.
+        Selected = restored;
         // Reassert the final item after ItemsSource changed, including a cleared selection.
         Notify(nameof(Selected));
         Notify(nameof(Detail));
