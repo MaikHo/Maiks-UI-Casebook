@@ -1036,6 +1036,38 @@ profileModel.SelectedProfile = null;
 Dispatcher.UIThread.RunJobs();
 Assert(picker.SelectedItem is null && profileDetail.Text == "No output profile selected.",
     "Clearing the ViewModel clears both the UI selection and the details");
+
+var savedProfileId = profiles.FindControl<TextBox>("SavedProfileId")!;
+var restoreProfile = profiles.FindControl<Button>("RestoreProfileButton")!;
+var profileChanges = 0;
+profileModel.PropertyChanged += (_, e) =>
+{
+    if (e.PropertyName == nameof(ProfileSelectionViewModel.SelectedProfile))
+        profileChanges++;
+};
+void RestoreProfileState(string id, int expectedIndex, int changes)
+{
+    savedProfileId.Text = id;
+    ClickAt(window, restoreProfile);
+    Dispatcher.UIThread.RunJobs();
+    var expected = expectedIndex < 0 ? null : profileModel.Profiles[expectedIndex];
+    Assert(ReferenceEquals(profileModel.SelectedProfile, expected) &&
+        ReferenceEquals(picker.SelectedItem, expected) && picker.SelectedIndex == expectedIndex,
+        "Restored ID resolves to the current list instance, or clears selection");
+    Assert(profileDetail.Text == (expected is null ? "No output profile selected." :
+        $"{expected.Id}: {expected.Description}") && profileChanges == changes,
+        "Restored ID updates the dependent detail and does not duplicate selection notifications");
+    if (expected is not null)
+        Assert(Texts(picker).Contains(expected.Name), "Restored label comes from the current item template");
+    Console.WriteLine($"Profile restore {id}: index={picker.SelectedIndex}; changes={profileChanges}; detail={profileDetail.Text}");
+}
+RestoreProfileState("print", 1, 1);
+RestoreProfileState("print", 1, 1);
+RestoreProfileState("missing", -1, 2);
+RestoreProfileState("preview", 0, 3);
+RestoreProfileState("Preview", -1, 4);
+RestoreProfileState("print", 1, 5);
+RestoreProfileState("", -1, 6);
 window.Close();
 
 // A separate synthetic ComboBox uses the same OutputProfile model but a scalar selection key.

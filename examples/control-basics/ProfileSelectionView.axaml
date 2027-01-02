@@ -16,6 +16,10 @@
                 </DataTemplate>
             </ComboBox.ItemTemplate>
         </ComboBox>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="SavedProfileId" MinWidth="100" PlaceholderText="Saved ID" Text="print" />
+            <Button x:Name="RestoreProfileButton" Content="Restore ID" Click="RestoreProfile" />
+        </StackPanel>
         <TextBlock x:Name="ProfileDetail" Text="{Binding Detail}" TextWrapping="Wrap" />
     </StackPanel>
 </UserControl>
