@@ -14,6 +14,26 @@ A direct property registers an accessor to a CLR value. SetAndRaise updates a ba
 
 A styled property can have several competing values. In Avalonia 12.2.1 the order is Animation, LocalValue, StyleTrigger, Template, Style and Inherited. The metadata default applies when there is no effective value. A local assignment is not a neutral default: it can hide a setter. When ClearValue removes that local value, the still applicable style can take effect again.
 
+## Conditional styles: order instead of CSS specificity <!-- casebook:conditional-style-order -->
+
+An additional class in a selector such as `StatusBadge.warning.urgent` is another matching condition. In the case tested, it does not create a higher priority than `StatusBadge.warning`. When both styles are in the same style host and set the same property, the later registered matching style can win. Do not count selector components as you would with CSS.
+
+The [reproducible developer probe #460](https://github.com/MaikHo/Maiks-UI-Casebook/issues/460) creates another unchanged PropertiesView and adds to its Styles before showing the window. Existing XAML creates the badge and provides the unconditional setter “From style” and its template. The first new style matches both classes and supplies “Specific”; the second matches warning alone and supplies “Later”. In the final step a third style for both classes is appended. The template reads Caption and CaptionLength from the actual control; a ViewModel is unnecessary for this presentation.
+
+| Action | Visible Caption | CaptionLength |
+| --- | --- | --- |
+| No classes | From style | 10 |
+| Add warning | Later | 5 |
+| Also add urgent | Later | 5 |
+| Set Caption locally to Local | Local | 5 |
+| ClearValue(CaptionProperty) | Later | 5 |
+| Remove warning | From style | 10 |
+| Append third style for both classes, add warning again | Last specific | 13 |
+
+In 12.2.1, `StyleInstance.GetPriority` returns StyleTrigger instead of Style when an activator is present. `StyledElement.ApplyStyles` applies the style list in order; the ValueStore evaluates effective frames in reverse order and distinguishes priorities. At equal conditional priorities in the same host, the more specific selector does not win here. A local value still takes precedence; ClearValue hands selection back to the matching styles. Deliberately order related state styles and test combinations instead of inferring the result from the number of classes.
+
+The [test file](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) checks seven states with actual Caption and DirectProperty values and template text under locked Linux Fluent Headless 12.2.1. The five original files examined are byte-identical between 12.2.1 and 12.2.2. Not tested: XAML parsing of the programmatically created styles, all style host hierarchies, ContainerQuery, ControlTheme, pixel/native rendering or 12.2.2 runtime. The probe changes no delivered dependencies.
+
 ## SetCurrentValue retains the value source <!-- casebook:current-value -->
 
 When a control itself must change its visible value, an assignment through the CLR wrapper is not always appropriate: this wrapper calls SetValue and sets a local value. `SetCurrentValue(StatusBadge.CaptionProperty, "Temporary")` instead changes the effective value at its current priority without disconnecting the existing value source. It is neither a new default nor an extra priority level.
@@ -220,3 +240,10 @@ Avalonia 12.2.1: .NET build and Linux headless test, including the described One
 - [Avalonia 12.2.2: FocusManager.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusManager.cs)
 - [Avalonia 12.2.2: KeyboardDevice.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/KeyboardDevice.cs)
 - [Avalonia 12.2.2: FocusChangingEventArgs.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusChangingEventArgs.cs)
+
+- [Avalonia 12.2.1: Style.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/Style.cs)
+- [Avalonia 12.2.1: StyleInstance.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/StyleInstance.cs)
+- [Avalonia 12.2.1: Selector.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Styling/Selector.cs)
+- [Avalonia 12.2.2: Style.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/Style.cs)
+- [Avalonia 12.2.2: StyleInstance.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/StyleInstance.cs)
+- [Avalonia 12.2.2: Selector.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Styling/Selector.cs)

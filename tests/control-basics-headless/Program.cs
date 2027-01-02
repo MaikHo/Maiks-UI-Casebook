@@ -12,6 +12,7 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ControlBasics;
@@ -604,6 +605,48 @@ Assert(local.Caption == "Local" && local.CaptionLength == 5, "Local override and
 Assert(Texts(fromStyle).Contains("10") && Texts(local).Contains("5"), "Direct values appear in the template");
 local.ClearValue(StatusBadge.CaptionProperty);
 Assert(local.Caption == "From style" && local.CaptionLength == 10 && Texts(local).Contains("10"), "Clearing local value restores the style and updates the template");
+// Equal-priority conditional styles and the order of matching setters.
+var cascadeView = new PropertiesView();
+cascadeView.Styles.Add(new Style(s => s.OfType<StatusBadge>().Class("warning").Class("urgent"))
+{
+    Setters = { new Setter(StatusBadge.CaptionProperty, "Specific") }
+});
+cascadeView.Styles.Add(new Style(s => s.OfType<StatusBadge>().Class("warning"))
+{
+    Setters = { new Setter(StatusBadge.CaptionProperty, "Later") }
+});
+var cascadeWindow = Show(cascadeView);
+var cascadeBadge = cascadeView.FindControl<StatusBadge>("FromStyle")!;
+void CascadeState(string step, string expected)
+{
+    Dispatcher.UIThread.RunJobs();
+    cascadeWindow.UpdateLayout();
+    Assert(cascadeBadge.Caption == expected && cascadeBadge.CaptionLength == expected.Length &&
+        Texts(cascadeBadge).Contains(expected) && Texts(cascadeBadge).Contains(expected.Length.ToString()),
+        $"{step}: effective style and visible template: {cascadeBadge.Caption}");
+    Console.WriteLine($"Style {step}: {cascadeBadge.Caption}, {cascadeBadge.CaptionLength}");
+}
+CascadeState("base", "From style");
+cascadeBadge.Classes.Add("warning");
+CascadeState("warning", "Later");
+cascadeBadge.Classes.Add("urgent");
+CascadeState("both", "Later");
+cascadeBadge.Caption = "Local";
+CascadeState("local", "Local");
+cascadeBadge.ClearValue(StatusBadge.CaptionProperty);
+CascadeState("clear", "Later");
+cascadeBadge.Classes.Remove("warning");
+CascadeState("no warning", "From style");
+cascadeView.Styles.Add(new Style(s => s.OfType<StatusBadge>().Class("warning").Class("urgent"))
+{
+    Setters = { new Setter(StatusBadge.CaptionProperty, "Last specific") }
+});
+cascadeBadge.Classes.Add("warning");
+CascadeState("new last", "Last specific");
+cascadeWindow.Close();
+window.Activate();
+Dispatcher.UIThread.RunJobs();
+
 // Bind the second badge to an independent source. A programmatic current value
 // changes the effective caption without disconnecting the OneWay binding.
 var captionSource = new StatusBadge { Caption = "Source" };
