@@ -2045,6 +2045,42 @@ Assert(VisibleLabel("Appearance") is null &&
        ReferenceEquals(topicModel.SelectedNode, topicModel.Roots[0].Children[1]) &&
        topicDetail.Text == "Change how the example looks.",
     "Collapsing Guides hides children but keeps selected data and detail in this example");
+
+// Selection data, visible containers and automatic scrolling have separate lifetimes.
+topicTree.AutoScrollToSelectedItem = true;
+var treeChanges = 0;
+topicTree.SelectionChanged += (_, _) => treeChanges++;
+void TreeState(string step, TopicNode? expected, string visibleSelection, bool expanded, int changes, string detail)
+{
+    Dispatcher.UIThread.RunJobs();
+    window.UpdateLayout();
+    var labels = topicTree.GetVisualDescendants().OfType<TreeViewItem>()
+        .Where(x => x.IsEffectivelyVisible && x.IsSelected)
+        .Select(x => ((TopicNode)x.DataContext!).Title);
+    var actual = string.Join(",", labels);
+    Assert(ReferenceEquals(topicModel.SelectedNode, expected) &&
+           ReferenceEquals(topicTree.SelectedItem, expected) &&
+           topicTree.SelectedItems.Count == (expected is null ? 0 : 1) &&
+           (expected is null || ReferenceEquals(topicTree.SelectedItems[0], expected)) &&
+           guides.IsExpanded == expanded && actual == visibleSelection &&
+           treeChanges == changes && topicDetail.Text == detail,
+        $"TreeView {step}: data selection, container selection, expansion, event count and detail");
+    Console.WriteLine($"Tree {step}: model={expected?.Title ?? "-"}; count={topicTree.SelectedItems.Count}; expanded={expanded}; visible={actual}; changes={changes}; detail={detail}");
+}
+var setupNode = topicModel.Roots[0].Children[0];
+var appearanceNode = topicModel.Roots[0].Children[1];
+TreeState("collapsed", appearanceNode, "", false, 0, appearanceNode.Detail);
+topicModel.SelectedNode = setupNode;
+TreeState("hidden", setupNode, "", false, 1, setupNode.Detail);
+guides.IsExpanded = true;
+TreeState("expanded", setupNode, "Setup", true, 1, setupNode.Detail);
+var externalNode = new TopicNode("External", "Not in Roots.", []);
+topicModel.SelectedNode = externalNode;
+TreeState("external", externalNode, "", true, 2, externalNode.Detail);
+ClickTopic(VisibleLabel("Appearance")!);
+TreeState("click", appearanceNode, "Appearance", true, 3, appearanceNode.Detail);
+topicModel.SelectedNode = null;
+TreeState("cleared", null, "", true, 4, "Select a topic.");
 window.Close();
 
 var topicSearchView = new TopicSearchView();
