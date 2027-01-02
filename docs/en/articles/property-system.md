@@ -112,6 +112,26 @@ Toggling the parent does not overwrite the child's value. Set IsEnabled on the c
 
 The original InputElement.cs and Button.cs files are byte-identical in 12.2.1 and 12.2.2. The seven states were actually checked using Avalonia 12.2.1 with Fluent Headless on Linux; no native input, focus or screen-reader check, 12.2.2 runtime test, or business authorization proof.
 
+## Focus request, actual target and focus region <!-- casebook:focus-request-region -->
+
+A control with keyboard focus (`IsFocused`) is not the same as a container with a focused control in its visual subtree (`IsKeyboardFocusWithin`, `:focus-within` pseudoclass). `GotFocus` and `LostFocus` are bubbling events. A container can receive them when focus moves between its own children even though focus never leaves the region.
+
+The [Headless developer probe #454](https://github.com/MaikHo/Maiks-UI-Casebook/issues/454) creates two buttons A/B inside a StackPanel and a third button C outside it on the UI thread. `Show` attaches both regions to a test window. The view or a thin UI adapter can read `TopLevel.GetTopLevel(control)?.FocusManager?.GetFocusedElement()` after a focus request; the ViewModel does not need a window or control reference. The probe counts events received by the inner StackPanel and compares actual focus with all three buttons' properties.
+
+| Action | Focus() return | Actual target | Focus within inner region | Cumulative GotFocus/LostFocus at region |
+| --- | --- | --- | --- | --- |
+| Focus A | true | A | yes | 1/0 |
+| Focus B | true | B | yes | 2/1 |
+| C, GettingFocus cancels via TryCancel | false | B | yes | 2/1 |
+| C, GettingFocus redirects via TrySetNewFocusedElement(A) | false | A | yes | 3/2 |
+| Focus C without handler | true | C | no | 3/3 |
+| Focus A again | true | A | yes | 4/3 |
+| Hide inner region | no request | no focus | no | 4/4 |
+
+The shared container itself is never focused in these seven states; its `:focus-within` pseudoclass matches `IsKeyboardFocusWithin`. `FocusManager.FocusCore` returns true only when the effectively focused element equals the requested element. False therefore does not necessarily mean “the old focus is unchanged”: in the redirect case, B actually moves to A. Confirmation of a business action (such as saving a field) must not rely on the container's `LostFocus` alone or a successful focus request. Read the region's state for region highlighting and the actual focus target for subsequent processing; keep business decisions separate.
+
+Four original files are byte-identical in 12.2.1 and 12.2.2. The seven states are verified using locked Fluent Headless 12.2.1 without additional delivered dependencies. This is not a test of Tab navigation, native focus assignment, focus restoration in other windows, screen readers, the timing of individual PropertyChanged callbacks or the 12.2.2 runtime. Hiding the region in this isolated setup resulted in no focus; it does not establish a general rule that hiding any control always clears focus.
+
 ## Attached properties: the child carries the value <!-- casebook:attached-properties -->
 
 An attached property has a registering type and a host type. Grid defines Grid.Column, but the child carries the column position. Column definitions belong to the grid itself. Use a custom attached property when the information actually belongs on another object. For internal StatusBadge state, a direct property is sufficient here.
@@ -193,3 +213,10 @@ Avalonia 12.2.1: .NET build and Linux headless test, including the described One
 - [Avalonia 12.2.1: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Button.cs)
 - [Avalonia 12.2.2: InputElement.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/InputElement.cs)
 - [Avalonia 12.2.2: Button.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Button.cs)
+
+- [Avalonia 12.2.1: FocusManager.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/FocusManager.cs)
+- [Avalonia 12.2.1: KeyboardDevice.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/KeyboardDevice.cs)
+- [Avalonia 12.2.1: FocusChangingEventArgs.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Input/FocusChangingEventArgs.cs)
+- [Avalonia 12.2.2: FocusManager.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusManager.cs)
+- [Avalonia 12.2.2: KeyboardDevice.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/KeyboardDevice.cs)
+- [Avalonia 12.2.2: FocusChangingEventArgs.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Input/FocusChangingEventArgs.cs)
