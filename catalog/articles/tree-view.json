@@ -9,7 +9,10 @@
     "tags": [
       "tree-view",
       "selecteditem",
-      "tree-data-template"
+      "tree-data-template",
+      "selection-membership",
+      "auto-scroll",
+      "tree-container"
     ],
     "versions": {
       "avalonia": "12.2.1",
@@ -32,6 +35,21 @@
           "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TreeView.cs",
           "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
           "path": "src/Avalonia.Controls/TreeView.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/TreeViewItem.cs",
+          "revision": "f82550b9cd828c89a362de308cf57e433b6f147f",
+          "path": "src/Avalonia.Controls/TreeViewItem.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TreeView.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Controls/TreeView.cs"
+        },
+        {
+          "url": "https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/TreeViewItem.cs",
+          "revision": "544998eebf83ef4682b3201b40118a5554f9a69d",
+          "path": "src/Avalonia.Controls/TreeViewItem.cs"
         }
       ],
       "notices": []
