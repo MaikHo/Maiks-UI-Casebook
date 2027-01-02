@@ -38,6 +38,47 @@ if (args.Contains("--toggle-switch-reentrancy"))
     return;
 }
 
+// Focus requests, routed notifications and the state of a complete visual region.
+var focusA = new Button { Content = "A" };
+var focusB = new Button { Content = "B" };
+var focusC = new Button { Content = "C" };
+var focusRegion = new StackPanel { Children = { focusA, focusB } };
+var focusWindow = Show(new StackPanel { Children = { focusRegion, focusC } });
+var focusGot = 0;
+var focusLost = 0;
+focusRegion.GotFocus += (_, _) => focusGot++;
+focusRegion.LostFocus += (_, _) => focusLost++;
+var focusManager = focusWindow.FocusManager!;
+void FocusState(string step, bool? result, bool? expectedResult, InputElement? expected, bool within, int got, int lost)
+{
+    var current = focusManager.GetFocusedElement();
+    var name = ReferenceEquals(current, focusA) ? "A" : ReferenceEquals(current, focusB) ? "B" :
+        ReferenceEquals(current, focusC) ? "C" : current is null ? "none" : "other";
+    Assert(result == expectedResult && ReferenceEquals(current, expected), $"{step}: request and actual focus target");
+    Assert(!focusRegion.IsFocused && focusRegion.IsKeyboardFocusWithin == within &&
+        focusRegion.Classes.Contains(":focus-within") == within, $"{step}: region state and pseudoclass");
+    Assert(focusA.IsFocused == ReferenceEquals(current, focusA) && focusB.IsFocused == ReferenceEquals(current, focusB) &&
+        focusC.IsFocused == ReferenceEquals(current, focusC), $"{step}: individual focus states");
+    Assert(focusGot == got && focusLost == lost, $"{step}: cumulative routed focus notifications");
+    Console.WriteLine($"Focus {step}: request={result?.ToString() ?? "n/a"}; current={name}; region={focusRegion.IsFocused}/{focusRegion.IsKeyboardFocusWithin}/{focusRegion.Classes.Contains(":focus-within")}; got={focusGot}; lost={focusLost}");
+}
+FocusState("A", focusA.Focus(), true, focusA, true, 1, 0);
+FocusState("B", focusB.Focus(), true, focusB, true, 2, 1);
+EventHandler<FocusChangingEventArgs> cancelC = (_, e) => { Assert(e.TryCancel(), "C focus may be cancelled"); };
+focusC.GettingFocus += cancelC;
+FocusState("cancel C", focusC.Focus(), false, focusB, true, 2, 1);
+focusC.GettingFocus -= cancelC;
+EventHandler<FocusChangingEventArgs> redirectC = (_, e) => { Assert(e.TrySetNewFocusedElement(focusA), "C may redirect to A"); };
+focusC.GettingFocus += redirectC;
+FocusState("redirect C to A", focusC.Focus(), false, focusA, true, 3, 2);
+focusC.GettingFocus -= redirectC;
+FocusState("C", focusC.Focus(), true, focusC, false, 3, 3);
+FocusState("A again", focusA.Focus(), true, focusA, true, 4, 3);
+focusRegion.IsVisible = false;
+Dispatcher.UIThread.RunJobs();
+FocusState("hide region", null, null, null, false, 4, 4);
+focusWindow.Close();
+
 var nativeWindow = new NativePreviewWindow();
 nativeWindow.Show();
 nativeWindow.UpdateLayout();
