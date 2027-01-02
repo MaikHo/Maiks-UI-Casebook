@@ -20,6 +20,28 @@ ItemsSource is the list, not the chosen item. Bind that choice separately. For m
 
 Use a ListBox when the choices should stay visible. If the list should appear only when opened, see the [ComboBox example](https://maikho.github.io/Maiks-UI-Casebook/en/examples/profile-selection/#state). For single selection, the binding pattern still uses `ItemsSource` and `SelectedItem`. For multiple selections, the ViewModel needs a collection rather than just a `SelectedItem` property.
 
+## Selection mode and actual selection set <!-- casebook:selection-mode-model -->
+
+`SelectionMode` describes the intended selection interaction. The actual selected indexes come from `ListBox.Selection`. `Selection.SingleSelect` controls the selection model; `SelectedItem` and `SelectedIndex` report a primary value. They are not three independent business sources. An unchanged `SelectedItem` in particular does not imply an unchanged selection set.
+
+The [Headless developer probe #456](https://github.com/MaikHo/Maiks-UI-Casebook/issues/456) extends the existing Small, Medium and Large example. The window still creates its MainWindowViewModel and binds `SelectedItem` to `SelectedOption`. After the original single-selection check, the test uses `list.Selection` in the real window and checks mode, model, indexes, `SelectedItems.Count`, primary value, status label, all realized `ListBoxItem.IsSelected` values and `:selected`, plus cumulative `SelectionChanged` events. The primary index remains 2 (Large) throughout all nine subsequent states.
+
+| Action | SelectionMode | SingleSelect | Selected indexes | Cumulative SelectionChanged |
+| --- | --- | --- | --- | --- |
+| Set Multiple mode, Select(2) | Multiple | false | 2 | 1 |
+| Add Select(0) | Multiple | false | 0, 2 | 2 |
+| Change mode to Single | Single | true | 2 | 3 |
+| Set only Selection.SingleSelect to false | Single | false | 2 | 3 |
+| SelectRange(0, 1) | Single | false | 0, 1, 2 | 4 |
+| Assign the same Single mode again | Single | false | 0, 1, 2 | 4 |
+| Change mode to Multiple | Multiple | false | 0, 1, 2 | 4 |
+| Change mode back to Single | Single | true | 2 | 5 |
+| SelectRange(0, 1) in the single model | Single | true | 2 (InvalidOperationException) | 5 |
+
+All three containers actually displayed the corresponding selection set even though the existing ViewModel and status label reported Large throughout. `SelectingItemsControl` updates the existing model's SingleSelect property on a **change** to SelectionMode; when initializing the model, it prepares the mode accordingly. `SelectionModel.SingleSelect=true` reduces the multiple selection to the previous primary index in this test. A subsequent direct model change does not automatically reconcile the visible mode in this probe. Assigning the same mode value again does not cause a new value change, either. Avoid introducing a second independent writer of selection mode. If an application must process exactly one record, validate the actual business selection set and the specific record; neither the mode nor the status label constitutes business approval. When multiple selection is intended, let the ViewModel represent an appropriate collection.
+
+Three original files are byte-identical between 12.2.1 and 12.2.2. Nine actual states in the existing locked Fluent Headless 12.2.1 test, no new delivered dependency and no change to the application example. Programmatic selection here is not a Ctrl/Shift-click, native input, virtualization, screen-reader or 12.2.2 runtime test.
+
 ## Layout and large lists <!-- casebook:layout -->
 
 Avalonia 12.2.1 uses a VirtualizingStackPanel by default. If replacing ItemsPanel or the control template, recheck scrolling and virtualization with realistic data.
@@ -104,3 +126,8 @@ The standalone sample pins Avalonia 12.2.1. The build and Linux headless test ch
 - [AT-SPI tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs#L87-L111>)
 - [AT-SPI (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L174-L183>)
 - [Windows UIA (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs>)
+
+- [Avalonia 12.2.1: SelectingItemsControl.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Avalonia 12.2.1: SelectionModel.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Selection/SelectionModel.cs)
+- [Avalonia 12.2.2: SelectingItemsControl.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Avalonia 12.2.2: SelectionModel.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Selection/SelectionModel.cs)
