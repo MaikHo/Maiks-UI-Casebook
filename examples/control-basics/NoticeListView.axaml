@@ -5,24 +5,27 @@
              x:DataType="local:NoticeListViewModel"
              x:CompileBindings="True">
     <Border Padding="12">
-        <!-- casebook:begin items-template -->
-        <ItemsControl x:Name="NoticeItems" ItemsSource="{Binding Notices}">
-            <ItemsControl.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <WrapPanel Orientation="Horizontal" />
-                </ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="local:Notice">
-                    <Border Margin="0,0,8,8" Padding="8" BorderThickness="1" BorderBrush="Gray">
-                        <StackPanel>
-                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding Detail}" />
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
-        <!-- casebook:end items-template -->
+        <StackPanel Spacing="8">
+            <!-- casebook:begin items-template -->
+            <ItemsControl x:Name="NoticeItems" ItemsSource="{Binding Notices}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:Notice">
+                        <Border Margin="0,0,8,8" Padding="8" BorderThickness="1" BorderBrush="Gray">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Detail}" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button x:Name="ApproveReviewButton" Content="Approve review" Command="{Binding ApproveReview}" />
+            <!-- casebook:end items-template -->
+        </StackPanel>
     </Border>
 </UserControl>

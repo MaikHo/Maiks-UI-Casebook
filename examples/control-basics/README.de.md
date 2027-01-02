@@ -75,7 +75,7 @@ ProgressBar zeigt zuerst eine unbekannte Gesamtmenge, danach 1 von 4 und 4 von 4
 
 **Viewbox:** Dasselbe Kind einpassen, zuschneiden, verzerren oder nicht vergrößern.
 
-**ItemsControl:** Zwei Statuskarten nutzen dieselbe Vorlage, ohne Auswahl.
+**ItemsControl:** Zwei Statuskarten nutzen dieselbe Vorlage, ohne Auswahl; Approve review ersetzt den unveränderlichen Review-Record und aktualisiert seine Karte.
 
 **Label:** Alt+T oder ein Klick auf Group setzt den Fokus ins jeweilige Feld.
 

@@ -2615,6 +2615,32 @@ Assert(ReferenceEquals(noticeItems.ItemsSource, noticeModel.Notices) && noticeIt
 var noticeTexts = Texts(noticeItems).ToArray();
 Assert(noticeTexts.SequenceEqual(new[] { "Build", "Passed", "Review", "Pending" }),
     "ItemsControl renders each notice title and detail in its own template");
+// The action replaces only the immutable review record and sends one Replace event.
+var firstNotice = noticeModel.Notices[0];
+var pendingNotice = noticeModel.Notices[1];
+var noticeEvents = new List<System.Collections.Specialized.NotifyCollectionChangedEventArgs>();
+((System.Collections.Specialized.INotifyCollectionChanged)noticeModel.Notices).CollectionChanged +=
+    (_, e) => noticeEvents.Add(e);
+var approveReview = noticeView.FindControl<Button>("ApproveReviewButton")!;
+Assert(ReferenceEquals(approveReview.Command, noticeModel.ApproveReview), "View binds the actual approval command");
+Click(window, approveReview);
+Assert(ReferenceEquals(noticeItems.ItemsSource, noticeModel.Notices) && noticeItems.ItemCount == 2 &&
+    ReferenceEquals(noticeModel.Notices[0], firstNotice) &&
+    !ReferenceEquals(noticeModel.Notices[1], pendingNotice) && pendingNotice.Detail == "Pending" &&
+    noticeModel.Notices[1].Detail == "Approved", "Approval replaces only the review record");
+Assert(noticeEvents.Count == 1 && noticeEvents[0].Action == System.Collections.Specialized.NotifyCollectionChangedAction.Replace &&
+    noticeEvents[0].OldStartingIndex == 1 && noticeEvents[0].NewStartingIndex == 1 &&
+    ReferenceEquals(noticeEvents[0].OldItems![0], pendingNotice) &&
+    ReferenceEquals(noticeEvents[0].NewItems![0], noticeModel.Notices[1]), "One Replace event carries the exact old and new records");
+Assert(Texts(noticeItems).SequenceEqual(new[] { "Build", "Passed", "Review", "Approved" }),
+    "Replacing a notice updates the visible card");
+Console.WriteLine($"Notice approval: source={noticeModel.Notices[1].Detail}; visual={string.Join("/", Texts(noticeItems))}; changes={noticeEvents.Count}");
+var approvedNotice = noticeModel.Notices[1];
+Click(window, approveReview);
+Assert(ReferenceEquals(noticeModel.Notices[1], approvedNotice) && noticeEvents.Count == 1 &&
+    Texts(noticeItems).SequenceEqual(new[] { "Build", "Passed", "Review", "Approved" }),
+    "Repeated approval is a no-op");
+Console.WriteLine($"Notice repeated: source={noticeModel.Notices[1].Detail}; visual={string.Join("/", Texts(noticeItems))}; changes={noticeEvents.Count}");
 window.Close();
 
 var ticketForm = new TicketFormView();
