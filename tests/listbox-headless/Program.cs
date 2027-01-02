@@ -1,4 +1,6 @@
+#nullable enable
 using System;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -32,6 +34,31 @@ list.SelectedIndex = -1;
 RequireSelection(large, false);
 if (vm.SelectedOption != null || result.Text != "No selection")
     throw new Exception($"Clear selection: {vm.SelectedOption}; {result.Text}");
+// SelectionMode, selection model and bound primary item are not interchangeable.
+var all = Enumerable.Range(0, 3).Select(i => (ListBoxItem)list.ContainerFromIndex(i)!).ToArray();
+var events = 0;
+list.SelectionChanged += (_, _) => events++;
+void State(string step, SelectionMode mode, bool single, int[] expected, int expectedEvents) {
+    if (list.SelectionMode != mode || list.Selection.SingleSelect != single ||
+        !list.Selection.SelectedIndexes.SequenceEqual(expected) || list.SelectedIndex != 2 ||
+        !ReferenceEquals(vm.SelectedOption, vm.Options[2]) || result.Text != "Large" ||
+        list.SelectedItems?.Count != expected.Length || events != expectedEvents)
+        throw new Exception($"{step}: inconsistent selection/model/label/events");
+    for (var index = 0; index < all.Length; index++) RequireSelection(all[index], expected.Contains(index));
+    var indexes = string.Join(",", list.Selection.SelectedIndexes);
+    Console.WriteLine($"{step}: mode={list.SelectionMode}; single={list.Selection.SingleSelect}; indices={indexes}; primary={list.SelectedIndex}; label={result.Text}; events={events}; containers={string.Join(",",all.Select(x=>x.IsSelected))}");
+}
+list.SelectionMode = SelectionMode.Multiple;
+list.Selection.Select(2); State("select large", SelectionMode.Multiple, false, new[] { 2 }, 1);
+list.Selection.Select(0); State("add small", SelectionMode.Multiple, false, new[] { 0,2 }, 2);
+list.SelectionMode = SelectionMode.Single; State("mode single", SelectionMode.Single, true, new[] { 2 }, 3);
+list.Selection.SingleSelect = false; State("model multiple", SelectionMode.Single, false, new[] { 2 }, 3);
+list.Selection.SelectRange(0, 1); State("range under single mode", SelectionMode.Single, false, new[] { 0,1,2 }, 4);
+list.SelectionMode = SelectionMode.Single; State("same single mode", SelectionMode.Single, false, new[] { 0,1,2 }, 4);
+list.SelectionMode = SelectionMode.Multiple; State("mode multiple", SelectionMode.Multiple, false, new[] { 0,1,2 }, 4);
+list.SelectionMode = SelectionMode.Single; State("mode single again", SelectionMode.Single, true, new[] { 2 }, 5);
+try { list.Selection.SelectRange(0, 1); throw new Exception("range accepted"); }
+catch (InvalidOperationException) { State("range rejected", SelectionMode.Single, true, new[] { 2 }, 5); }
 view.Close();
 Console.WriteLine("INITIAL=3/NONE; LISTBOX->VM->TEXT=Medium; VM->LISTBOX->TEXT=Large; CLEAR=NONE");
 

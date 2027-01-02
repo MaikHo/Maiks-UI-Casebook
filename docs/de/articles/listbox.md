@@ -20,6 +20,28 @@ ItemsSource ist die Liste, nicht der ausgewählte Eintrag. Binde den gewählten 
 
 Wenn die Auswahl die ganze Zeit sichtbar bleiben soll, passt eine ListBox. Wenn die Liste erst beim Aufklappen erscheinen soll, nimm das [ComboBox-Beispiel](https://maikho.github.io/Maiks-UI-Casebook/de/examples/profile-selection/#state). Bei Einfachauswahl bleiben `ItemsSource` und `SelectedItem` das Bindungsmuster. Für mehrere ausgewählte Werte brauchst du im ViewModel eine Sammlung statt nur einer `SelectedItem`-Property.
 
+## Auswahlmodus und tatsächliche Auswahlmenge <!-- casebook:selection-mode-model -->
+
+`SelectionMode` beschreibt die beabsichtigte Auswahlbedienung. Die tatsächlichen ausgewählten Indizes kommen aus `ListBox.Selection`. `Selection.SingleSelect` steuert das Auswahlmodell; `SelectedItem` beziehungsweise `SelectedIndex` melden einen Primärwert. Das sind keine drei voneinander unabhängigen fachlichen Quellen. Ein unverändertes `SelectedItem` bedeutet insbesondere nicht, dass die Auswahlmenge unverändert geblieben ist.
+
+Die [Headless-Entwicklerprobe #456](https://github.com/MaikHo/Maiks-UI-Casebook/issues/456) erweitert das vorhandene Beispiel mit Small, Medium und Large. Das Fenster erzeugt weiterhin sein MainWindowViewModel und bindet `SelectedItem` an `SelectedOption`. Der Test arbeitet nach der ursprünglichen Einfachauswahl im echten Fenster mit `list.Selection` und prüft Modus, Modell, Indexmenge, `SelectedItems.Count`, Primärwert, Statuslabel, alle realisierten `ListBoxItem.IsSelected`-Werte samt `:selected` sowie kumulierte `SelectionChanged`-Ereignisse. In den neun Folgezuständen bleibt der Primärindex 2 (Large) unverändert.
+
+| Aktion | SelectionMode | SingleSelect | Ausgewählte Indizes | SelectionChanged kumuliert |
+| --- | --- | --- | --- | --- |
+| Modus Multiple, Select(2) | Multiple | false | 2 | 1 |
+| Select(0) hinzufügen | Multiple | false | 0, 2 | 2 |
+| Modus auf Single stellen | Single | true | 2 | 3 |
+| Nur Selection.SingleSelect auf false stellen | Single | false | 2 | 3 |
+| SelectRange(0, 1) | Single | false | 0, 1, 2 | 4 |
+| Erneut gleichen Modus Single zuweisen | Single | false | 0, 1, 2 | 4 |
+| Modus auf Multiple stellen | Multiple | false | 0, 1, 2 | 4 |
+| Modus wieder auf Single stellen | Single | true | 2 | 5 |
+| SelectRange(0, 1) im Single-Modell | Single | true | 2 (InvalidOperationException) | 5 |
+
+Die drei Container zeigten tatsächlich die jeweilige Auswahlmenge, obwohl das vorhandene ViewModel in allen Fällen Large und das Statuslabel Large meldeten. Der `SelectingItemsControl` setzt bei einer **Änderung** von SelectionMode die SingleSelect-Property des vorhandenen Modells; bei dessen Initialisierung wird der Modus entsprechend vorbereitet. `SelectionModel.SingleSelect=true` reduziert die Mehrfachauswahl im geprüften Fall auf den bisherigen Primärindex. Eine direkte spätere Modelländerung gleicht den sichtbaren Modus dagegen in dieser Probe nicht automatisch ab. Auch die erneute Zuweisung desselben Mode-Wertes löst keine neue Wertänderung aus. Erzeuge deshalb keinen zweiten unabhängigen Writer für den Auswahlmodus. Wenn eine Anwendung explizit nur genau einen Datensatz verarbeiten darf, prüfe die fachliche Auswahlmenge und den konkreten Datensatz; weder der Modus noch das Statuslabel sind eine fachliche Freigabe. Bei beabsichtigter Mehrfachauswahl muss das ViewModel eine geeignete Sammlung repräsentieren.
+
+Drei Originaldateien sind zwischen 12.2.1 und 12.2.2 bytegleich. Neun tatsächliche Zustände im bestehenden Locked-Fluent-Headless-12.2.1-Test, keine neue Lieferabhängigkeit und keine Änderung am Anwendungsbeispiel. Programmgesteuerte Selektion ist hier nicht mit Ctrl-/Shift-Klick, nativer Bedienung, Virtualisierung, Screenreader oder 12.2.2-Laufzeit gleichzusetzen.
+
 ## Layout und große Listen <!-- casebook:layout -->
 
 Avalonia 12.2.1 setzt standardmäßig ein VirtualizingStackPanel ein. Wer ItemsPanel oder das ControlTemplate ersetzt, sollte Scrollen und Virtualisierung mit realistischen Daten erneut prüfen.
@@ -104,3 +126,8 @@ Das eigenständige Beispiel pinnt Avalonia 12.2.1. Build und Linux-Headless-Test
 - [AT-SPI-Tests](<https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/tests/Avalonia.Controls.UnitTests/Automation/AtSpiAccessibleHandlerTests.cs#L87-L111>)
 - [AT-SPI (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.FreeDesktop.AtSpi/AtSpiNode.cs#L174-L183>)
 - [Windows UIA (12.2.1)](<https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Windows/Avalonia.Win32.Automation/AutomationNode.cs>)
+
+- [Avalonia 12.2.1: SelectingItemsControl.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Avalonia 12.2.1: SelectionModel.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Selection/SelectionModel.cs)
+- [Avalonia 12.2.2: SelectingItemsControl.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
+- [Avalonia 12.2.2: SelectionModel.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Selection/SelectionModel.cs)
