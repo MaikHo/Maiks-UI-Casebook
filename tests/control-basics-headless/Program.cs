@@ -39,6 +39,43 @@ if (args.Contains("--toggle-switch-reentrancy"))
     return;
 }
 
+// A general error notification is not a request for object-level errors.
+var validationScope = new ValidationScopeProbe();
+var validationInput = new TextBox { DataContext = validationScope };
+using var validationBinding = validationInput.Bind(TextBox.TextProperty,
+    new ReflectionBinding(nameof(ValidationScopeProbe.Value)) { Mode = BindingMode.TwoWay });
+var validationWindow = Show(validationInput);
+void ValidationState(string step, bool expectedModel, string? expectedField)
+{
+    Dispatcher.UIThread.RunJobs();
+    var errors = DataValidationErrors.GetErrors(validationInput)?.Select(error => error.ToString()).ToArray()
+        ?? Array.Empty<string?>();
+    Assert(validationInput.Text == "Draft" && validationScope.HasErrors == expectedModel,
+        step + ": value and model state");
+    Assert(DataValidationErrors.GetHasErrors(validationInput) == (expectedField is not null) &&
+        errors.SequenceEqual(expectedField is null ? Array.Empty<string?>() : new[] { expectedField }),
+        step + ": field error collection");
+    Console.WriteLine($"Validation {step}: model={expectedModel}; field={string.Join("|", errors)}; text={validationInput.Text}");
+}
+ValidationState("initial", false, null);
+validationScope.ObjectError = "Object conflict";
+validationScope.Raise(null);
+ValidationState("object only", true, null);
+validationScope.FieldError = "Field conflict";
+validationScope.Raise("Other");
+ValidationState("other property", true, null);
+validationScope.Raise("");
+ValidationState("all properties", true, "Field conflict");
+validationScope.ObjectError = null;
+validationScope.FieldError = null;
+validationScope.Raise(nameof(ValidationScopeProbe.Value));
+ValidationState("clear", false, null);
+validationScope.FieldError = "New field conflict";
+validationScope.IgnoreHasErrors = true;
+validationScope.Raise(null);
+ValidationState("inconsistent model", false, "New field conflict");
+validationWindow.Close();
+
 // Focus requests, routed notifications and the state of a complete visual region.
 var focusA = new Button { Content = "A" };
 var focusB = new Button { Content = "B" };
@@ -3121,4 +3158,18 @@ sealed class AvailabilityProbeCommand : System.Windows.Input.ICommand
         allowed = value;
         CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
+}
+
+sealed class ValidationScopeProbe : System.ComponentModel.INotifyDataErrorInfo
+{
+    public string Value { get; set; } = "Draft";
+    public string? ObjectError { get; set; }
+    public string? FieldError { get; set; }
+    public bool IgnoreHasErrors { get; set; }
+    public bool HasErrors => !IgnoreHasErrors && (ObjectError is not null || FieldError is not null);
+    public System.Collections.IEnumerable GetErrors(string? propertyName) =>
+        (string.IsNullOrEmpty(propertyName) ? ObjectError : propertyName == nameof(Value) ? FieldError : null)
+        is { } error ? new[] { error } : Array.Empty<string>();
+    public event EventHandler<System.ComponentModel.DataErrorsChangedEventArgs>? ErrorsChanged;
+    public void Raise(string? propertyName) => ErrorsChanged?.Invoke(this, new(propertyName));
 }

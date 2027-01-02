@@ -120,6 +120,25 @@ Ein sichtbarer Text kann also zunächst unübernommen sein und trotzdem durch ei
 
 [Ausführbare Prüfung](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): sieben Zustandsgruppen am echten Fluent-Headless-12.2.1-Pfad, programmatisch erzeugte ReflectionBinding. Drei Originaldateien 12.2.1/12.2.2 sind bytegleich. Keine native Fokus-/IME-/CompiledBinding-/12.2.2-Laufzeit- oder Datenbankprüfung.
 
+## Objektfehler sind nicht automatisch Feldfehler <!-- casebook:validation-scope -->
+
+Bei `INotifyDataErrorInfo` kann `HasErrors` auf einen Fehler im gesamten Objekt hinweisen. Die für ein einzelnes Binding zuständige Avalonia-Komponente fragt dagegen `GetErrors(propertyName)` für genau dessen Quellproperty ab. Ein `ErrorsChanged` mit leerem oder null-Namen veranlasst auch ein einzelnes Binding zur erneuten Abfrage; es bedeutet nicht, dass die Fehler des gesamten Objekts automatisch in jedes Eingabefeld kopiert werden.
+
+Die getrennte Headless-Diagnose benutzt ein kleines Prüfobjekt mit unverändertem Text `Draft`, einer Objektfehlerliste und einer getrennten Property-Fehlerliste. Das echte ReflectionBinding der TextBox ist TwoWay. Die Fehlerlisten und Benachrichtigungen werden kontrolliert unabhängig verändert.
+
+| Aktion | HasErrors am Modell | Fehler am TextBox-Binding |
+| --- | --- | --- |
+| Anfang ohne Fehler | false | keiner |
+| Nur Objektfehler, ErrorsChanged(null) | true | keiner |
+| Property-Fehler ergänzen, fremden Namen melden | true | keiner |
+| ErrorsChanged("") | true | Field conflict |
+| Beide Fehler löschen, richtige Property melden | false | keiner |
+| Property-Fehler bei absichtlich falschem HasErrors=false, ErrorsChanged(null) | false | New field conflict |
+
+In allen sechs Fällen bleibt der Text exakt `Draft`. Die absichtlich inkonsistente letzte Zeile ist eine Negativkontrolle: Die Feldanzeige hängt von der Property-Fehlerliste ab und ersetzt nicht den fachlichen Vertrag von `HasErrors`. Halte beide Signale im ViewModel konsistent, zeige Objektfehler getrennt an und prüfe beim Übernehmen alle fachlichen Regeln statt nur die rote Feldmarkierung. Siehe auch das [Formularbeispiel](https://maikho.github.io/Maiks-UI-Casebook/de/examples/display-name-validation/).
+
+[Ausführbare Prüffälle](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) mit Avalonia 12.2.1/Fluent Linux Headless; drei Originaldateien 12.2.1/12.2.2 bytegleich. Keine allgemeine Formular-, native, Nebenläufigkeits-, CompiledBinding- oder Persistenzprüfung.
+
 ## Erwartetes Ergebnis <!-- casebook:expected-result -->
 
 Im Reiter Binding steht zuerst Guest im Feld und Hello, Guest! darunter. Ersetze Guest durch Ada: Noch während das Feld den Fokus hat, steht darunter Hello, Ada!. Wenn das Feld leer ist, erscheint Enter a name. Es werden keine Daten gespeichert.
@@ -191,3 +210,10 @@ Zusätzlicher Linux-Headless-Fall: logischer Owner, visuelle Platzierung und tat
 - [Avalonia 12.2.2: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingOperations.cs)
 - [Avalonia 12.2.1: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingExpressionBase.cs)
 - [Avalonia 12.2.2: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingExpressionBase.cs)
+
+- [Avalonia 12.2.1: IndeiValidationPlugin.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia 12.2.1: BindingExpression.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.1: DataValidationErrors.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/DataValidationErrors.cs)
+- [Avalonia 12.2.2: IndeiValidationPlugin.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia 12.2.2: BindingExpression.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.2: DataValidationErrors.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/DataValidationErrors.cs)

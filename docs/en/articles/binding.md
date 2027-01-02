@@ -120,6 +120,25 @@ Visible text can therefore remain uncommitted yet still disappear when an extern
 
 [Runnable check](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs): seven state groups in the actual Fluent Headless 12.2.1 path, programmatic ReflectionBinding. Three original files in 12.2.1/12.2.2 are byte-identical. No native focus, IME, CompiledBinding, 12.2.2 runtime or database test.
 
+## Object errors are not automatically field errors <!-- casebook:validation-scope -->
+
+With `INotifyDataErrorInfo`, `HasErrors` may indicate an error on the entire object. The Avalonia component responsible for an individual binding instead requests `GetErrors(propertyName)` for that particular source property. An `ErrorsChanged` event with an empty or null name makes an individual binding request its errors again; it does not automatically copy object-level errors into every input field.
+
+The separate Headless diagnostic uses a small fixture with unchanged text `Draft`, an object error list and a separate property error list. The real TextBox ReflectionBinding is TwoWay. Error collections and notifications are independently controlled.
+
+| Action | Model HasErrors | TextBox binding errors |
+| --- | --- | --- |
+| Initially no errors | false | none |
+| Object error only, ErrorsChanged(null) | true | none |
+| Add property error, notify unrelated name | true | none |
+| ErrorsChanged("") | true | Field conflict |
+| Clear both errors, notify correct property | false | none |
+| Property error with deliberately incorrect HasErrors=false, ErrorsChanged(null) | false | New field conflict |
+
+The text stays exactly `Draft` in all six states. The deliberately inconsistent final row is a negative control: field feedback depends on the property error list and does not replace the business contract of `HasErrors`. Keep both signals consistent in the ViewModel, display object errors separately, and check all business rules when applying a draft rather than testing only a red field indicator. See also the [form example](https://maikho.github.io/Maiks-UI-Casebook/en/examples/display-name-validation/).
+
+[Executable checks](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) with Avalonia 12.2.1/Fluent Linux Headless; three original source files are byte-identical in 12.2.1 and 12.2.2. No general form, native, concurrency, CompiledBinding or persistence verification.
+
 ## Expected result <!-- casebook:expected-result -->
 
 The Binding tab starts with Guest in the field and Hello, Guest! below it. Replace Guest with Ada: while the field keeps focus, the label reads Hello, Ada!. An empty field shows Enter a name. Nothing is saved.
@@ -191,3 +210,10 @@ Additional Linux Headless case: logical owner, visual placement and actual DataC
 - [Avalonia 12.2.2: BindingOperations](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingOperations.cs)
 - [Avalonia 12.2.1: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.1/src/Avalonia.Base/Data/BindingExpressionBase.cs)
 - [Avalonia 12.2.2: BindingExpressionBase](https://github.com/AvaloniaUI/Avalonia/blob/12.2.2/src/Avalonia.Base/Data/BindingExpressionBase.cs)
+
+- [Avalonia 12.2.1: IndeiValidationPlugin.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia 12.2.1: BindingExpression.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.1: DataValidationErrors.cs](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/DataValidationErrors.cs)
+- [Avalonia 12.2.2: IndeiValidationPlugin.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/Plugins/IndeiValidationPlugin.cs)
+- [Avalonia 12.2.2: BindingExpression.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Base/Data/Core/BindingExpression.cs)
+- [Avalonia 12.2.2: DataValidationErrors.cs](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/DataValidationErrors.cs)
