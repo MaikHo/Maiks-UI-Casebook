@@ -1599,6 +1599,43 @@ Assert(!popup.IsOpen && dateModel.InspectionDate?.Date == fromModel.AddDays(1).D
 Click(window, resetDate);
 Assert(datePicker.SelectedDate is null && dateModel.InspectionDate is null,
     "The reset button keeps null rather than substituting today");
+// Compare equal UTC instants with different calendar days.
+var earlyDate = new DateTimeOffset(2026, 12, 14, 0, 0, 0, TimeSpan.FromHours(2));
+var previousDate = new DateTimeOffset(2026, 12, 13, 22, 0, 0, TimeSpan.Zero);
+Assert(earlyDate == previousDate && !earlyDate.EqualsExact(previousDate),
+    "Equal instants are not equal calendar representations");
+var dateChanges = 0;
+datePicker.SelectedDateChanged += (_, _) => dateChanges++;
+var dayText = datePicker.GetVisualDescendants().OfType<TextBlock>().Single(x => x.Name == "PART_DayTextBlock");
+var emptyDayText = dayText.Text;
+void VerifyDate(string label, DateTimeOffset? model, DateTimeOffset? picker, string? day, int events)
+{
+    Assert((model is { } m ? dateModel.InspectionDate?.EqualsExact(m) == true : dateModel.InspectionDate is null)
+        && (picker is { } p ? datePicker.SelectedDate?.EqualsExact(p) == true : datePicker.SelectedDate is null)
+        && dayText.Text == (day ?? emptyDayText) && dateChanges == events,
+        $"Date representation and event trace: {label}");
+    Console.WriteLine($"Date identity {label}: {dateModel.InspectionDate:yyyy-MM-dd HH:mm zzz}/{datePicker.SelectedDate:yyyy-MM-dd HH:mm zzz}; day={dayText.Text}; events={dateChanges}");
+}
+dateModel.InspectionDate = earlyDate;
+Dispatcher.UIThread.RunJobs();
+VerifyDate("first", earlyDate, earlyDate, earlyDate.ToString(datePicker.DayFormat), 1);
+dateModel.InspectionDate = previousDate;
+Dispatcher.UIThread.RunJobs();
+VerifyDate("same instant", previousDate, earlyDate, earlyDate.ToString(datePicker.DayFormat), 1);
+dateModel.InspectionDate = null;
+Dispatcher.UIThread.RunJobs();
+VerifyDate("clear", null, null, null, 2);
+dateModel.InspectionDate = previousDate;
+Dispatcher.UIThread.RunJobs();
+VerifyDate("assign after clear", previousDate, previousDate, previousDate.ToString(datePicker.DayFormat), 3);
+datePicker.SetCurrentValue(DatePicker.SelectedDateProperty, earlyDate);
+Dispatcher.UIThread.RunJobs();
+VerifyDate("target same instant", previousDate, earlyDate, previousDate.ToString(datePicker.DayFormat), 3);
+// A genuinely different instant still notifies and refreshes the display.
+var distinctDate = earlyDate.AddDays(1);
+datePicker.SetCurrentValue(DatePicker.SelectedDateProperty, distinctDate);
+Dispatcher.UIThread.RunJobs();
+VerifyDate("distinct target", distinctDate, distinctDate, distinctDate.ToString(datePicker.DayFormat), 4);
 window.Close();
 
 // CalendarDatePicker has a text draft and a distinct committed date.
