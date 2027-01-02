@@ -65,6 +65,24 @@ Beim Laden gespeicherter Einstellungen ist oft nur die Profil-ID bekannt. Das is
 
 [Ausführbarer Prüfcode im bestehenden Headless-Projekt](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) (Ausgabe „ComboBox value key, duplicate/missing match and selection-box presentation“). Die sieben Schritte wurden tatsächlich mit Avalonia 12.2.1 und dem Fluent-Theme unter Linux Headless geprüft. Keine Aussage zu späteren Framework-Versionen, nativer Eingabe, editierbarem ComboBox-Text oder Screenreader-Ausgabe.
 
+## Gespeicherte Profil-ID wiederherstellen <!-- casebook:restore-profile-id -->
+
+Wenn beim Start aus Einstellungen nur die ID bekannt ist, erzeuge nicht nochmals ein Profilobjekt. `RestoreProfile(savedId)` sucht im festen, eindeutigen Profilbestand nach dem exakt passenden Schlüssel (`StringComparison.Ordinal`) und weist die dort vorhandene Instanz an `SelectedProfile` zu. Bei unbekannter oder leerer ID setzt die Suche die Auswahl auf `null`; es wird weder ein Ersatzobjekt erzeugt noch stillschweigend das erste Profil gewählt. Für eine dynamische Datenquelle muss die Anwendung eindeutige IDs und den passenden Ladezeitpunkt selbst sicherstellen.
+
+Im Reiter **Output Profile** ist das Feld **Saved ID** nur ein künstlicher Einstellungswert. Die View leitet beim Klick auf **Restore ID** den Text an das ViewModel weiter; dadurch bleiben Dateizugriff und Settings-Format aus dem Beispiel heraus. Der vorhandene TwoWay-Pfad über `SelectedItem` zeigt das aufgelöste Modellobjekt und `Detail` an. Das Ergebnis ist unmittelbar überprüfbar:
+
+| ID im Eingabefeld, danach Restore ID | Auswahlindex und Detailanzeige | Kumulierte Änderungen von SelectedProfile |
+| --- | --- | --- |
+| print | 1, print: Full-resolution output for printing. | 1 |
+| print (erneut) | 1, unverändert | 1 |
+| missing | -1, No output profile selected. | 2 |
+| preview | 0, preview: Quick preview at reduced resolution. | 3 |
+| Preview | -1, No output profile selected. | 4 |
+| print | 1, print: Full-resolution output for printing. | 5 |
+| leer | -1, No output profile selected. | 6 |
+
+Der [ausführbare Headless-Test](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) klickt tatsächlich den Button und prüft Listenreferenz, Index, Detailtext und getrennte Änderungsereignisse. Die Anzeige des Namens kommt weiterhin aus dem ItemTemplate. Die ursprünglichen Dateien ComboBox und SelectingItemsControl der Tags 12.2.1 und 12.2.2 sind bytegleich; ausgeführt wurde nur das gesperrte Paket 12.2.1 unter Linux mit Fluent Headless. Keine tatsächliche Settings-Persistenz, dynamische Liste, Native-/12.2.2-Laufzeit- oder Screenreader-Prüfung.
+
 ## Herkunft und Prüfnachweis <!-- casebook:verification -->
 
 Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalonia 12.2.1 und .NET 10. Das Headless-Testprogramm prüft Start ohne Auswahl, Auswahl aus der geöffneten Liste per Tastatur, sichtbaren Profilnamen und Detailtext sowie das Leeren aus dem ViewModel. Ein natives Fenster und Screenreader wurden nicht geprüft.
@@ -78,3 +96,6 @@ Eigener MIT-Beispielcode, keine übernommenen Assets, keine neuen Pakete. Avalon
 - [SelectingItemsControl: Wertprojektion, erster Treffer und Selektionswechsel](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
 - [Originaltests für SelectedValue](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/Primitives/SelectingItemsControlTests_SelectedValue.cs)
 - [Originaltests der ComboBox-Darstellung](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/ComboBoxTests.cs)
+
+- [ComboBox 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/ComboBox.cs)
+- [SelectingItemsControl 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)

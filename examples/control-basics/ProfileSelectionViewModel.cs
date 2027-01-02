@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel;
 
 namespace ControlBasics;
@@ -25,6 +27,13 @@ public sealed class ProfileSelectionViewModel : INotifyPropertyChanged
             PropertyChanged?.Invoke(this, new(nameof(SelectedProfile)));
             PropertyChanged?.Invoke(this, new(nameof(Detail)));
         }
+    }
+
+    // A persisted key is not a new model object. Resolve it in the current list.
+    public void RestoreProfile(string? savedId)
+    {
+        SelectedProfile = Profiles.FirstOrDefault(profile =>
+            string.Equals(profile.Id, savedId, StringComparison.Ordinal));
     }
 
     public string Detail => SelectedProfile is { } profile

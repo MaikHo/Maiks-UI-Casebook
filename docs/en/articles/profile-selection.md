@@ -65,6 +65,24 @@ When loading saved settings, you may know only a profile ID. That is different f
 
 [Runnable test code in the existing headless project](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) (output “ComboBox value key, duplicate/missing match and selection-box presentation”). The seven steps were actually exercised using Avalonia 12.2.1 and the Fluent theme on Linux Headless. No claim about later framework versions, native input, editable ComboBox text, or screen-reader output.
 
+## Restore a saved profile ID <!-- casebook:restore-profile-id -->
+
+When startup settings contain only the ID, do not construct another profile object. `RestoreProfile(savedId)` looks for the exact key (`StringComparison.Ordinal`) in the fixed set of unique profiles and assigns the existing list instance to `SelectedProfile`. An unknown or empty ID clears the selection to `null`; no placeholder object or implicit first choice is introduced. With a dynamic data source, the application must ensure unique IDs and restore at the appropriate loading stage.
+
+In the **Output Profile** tab, **Saved ID** is only a simulated setting. Clicking **Restore ID** forwards the text from the View to the ViewModel; file access and settings formats remain outside this example. The existing TwoWay `SelectedItem` binding displays the resolved object and `Detail`. The result is directly observable:
+
+| ID in the field, then Restore ID | Selection index and detail display | Cumulative SelectedProfile changes |
+| --- | --- | --- |
+| print | 1, print: Full-resolution output for printing. | 1 |
+| print (again) | 1, unchanged | 1 |
+| missing | -1, No output profile selected. | 2 |
+| preview | 0, preview: Quick preview at reduced resolution. | 3 |
+| Preview | -1, No output profile selected. | 4 |
+| print | 1, print: Full-resolution output for printing. | 5 |
+| empty | -1, No output profile selected. | 6 |
+
+The [runnable headless test](https://github.com/MaikHo/Maiks-UI-Casebook/blob/main/tests/control-basics-headless/Program.cs) actually clicks the button and checks list identity, index, details and distinct change notifications. The name still comes from the item template. The original ComboBox and SelectingItemsControl files at tags 12.2.1 and 12.2.2 are byte-identical; only locked 12.2.1 Linux Fluent Headless was executed. No actual settings persistence, dynamic-list, native, 12.2.2 runtime or screen-reader verification.
+
 ## Provenance and verification <!-- casebook:verification -->
 
 Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 and .NET 10. The headless program checks the unselected state, keyboard selection from the open list, the visible name and details, and clearing the selection from the ViewModel. A native window and screen readers were not tested.
@@ -78,3 +96,6 @@ Original MIT sample code, no copied assets and no new packages. Avalonia 12.2.1 
 - [SelectingItemsControl: value projection, first match and selection change](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
 - [Original SelectedValue tests](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/Primitives/SelectingItemsControlTests_SelectedValue.cs)
 - [Original ComboBox presentation tests](https://github.com/AvaloniaUI/Avalonia/blob/f82550b9cd828c89a362de308cf57e433b6f147f/tests/Avalonia.Controls.UnitTests/ComboBoxTests.cs)
+
+- [ComboBox 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/ComboBox.cs)
+- [SelectingItemsControl 12.2.2](https://github.com/AvaloniaUI/Avalonia/blob/544998eebf83ef4682b3201b40118a5554f9a69d/src/Avalonia.Controls/Primitives/SelectingItemsControl.cs)
